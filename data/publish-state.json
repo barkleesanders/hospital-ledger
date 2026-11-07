@@ -1,33 +1,33 @@
 {
-  "committed_at": "2026-11-03T23:07:12.430999+00:00",
+  "committed_at": "2026-11-07T11:24:50.590980+00:00",
   "manifest": {
     "artifacts": {
       "meta/hospitals.json": {
-        "bytes": 3229849,
-        "sha256": "8af4a80629cbdabe93c9c356420249aea262d94f9f9c4d210684326d5876cd18"
+        "bytes": 3231697,
+        "sha256": "2eedd5e0d01e7d477319d5463cb6cb19e8ca4f42d874034751556ff6e1aa4573"
       },
       "meta/summary.json": {
-        "bytes": 7148,
-        "sha256": "161645bb10dd5c610bd540799c8727636f927f27bdc62a7e01debb43453f4633"
+        "bytes": 7146,
+        "sha256": "cb0fda12d9ad89709612272393837686ead0a487f4043af4fd501d79109fca8d"
       },
       "prices/index.json": {
-        "bytes": 1829220,
-        "sha256": "88824d5f252e560cdce43484b3305ceb8611b0aaf5fb87e057edb3d1967eb392"
+        "bytes": 1965867,
+        "sha256": "629305eb62de20789cc23f8cc0103f7ef5044752fba51bddfd024ac1bf8aa72e"
       }
     },
     "contract_version": "1",
-    "generated_at": "2026-11-03T23:05:19Z",
-    "git_commit": "cd44646c5f4605e833aad05e8fda0970f2c22f92",
+    "generated_at": "2026-11-07T11:15:56Z",
+    "git_commit": "868f2ae1a36168496911dbd7eacaa6ea384a78c3",
     "git_repo": "https://github.com/barkleesanders/hospital-ledger",
-    "note": "wave 52 pricing updated_ccns=222007",
+    "note": "wave 57 pricing updated_ccns=25100E",
     "producer": "muse.ai nova (wave-loop)",
     "refresh_tier": "counts",
     "summary": {
       "cms_required_total": 4625,
-      "compliance_pct": 87.2,
-      "compliant": 4035,
-      "standardized_price_hospitals": 5015,
-      "standardized_price_rows": 81478710,
+      "compliance_pct": 87.4,
+      "compliant": 4041,
+      "standardized_price_hospitals": 5399,
+      "standardized_price_rows": 84703838,
       "total_facilities": 5426
     },
     "unhashed_counts": {
@@ -37,10 +37,10 @@
     }
   },
   "wave": {
-    "generated_at": "2026-11-03T23:05:19Z",
+    "generated_at": "2026-11-07T11:15:56Z",
     "published_ccns": [
-      "222007"
+      "25100E"
     ],
-    "wave": 52
+    "wave": 57
   }
 }
