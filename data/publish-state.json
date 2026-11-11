@@ -1,47 +1,51 @@
 {
-  "committed_at": "2026-11-09T11:19:45.009645+00:00",
+  "committed_at": "2026-11-11T11:51:47.049422+00:00",
   "manifest": {
     "artifacts": {
       "meta/hospitals.json": {
-        "bytes": 3171447,
-        "sha256": "bc7e4f522220a18430cfcd0a0f99d42ef9a3e7176f1a97dbcf4d08d7c46ae768"
+        "bytes": 3178979,
+        "sha256": "d0f7aa074f853cf603887d7f85b834f5be318c5c39f56e89acc42495be79f1f6"
       },
       "meta/summary.json": {
-        "bytes": 7107,
-        "sha256": "b23f92f1831200a759409a18ca48df015d8d06813f0b1ce50d9f9e1c810624b7"
+        "bytes": 7143,
+        "sha256": "f1ccf7dd8db59c61725fa0836e48cdee6bb2f4ef7ae721663c01008263e98c15"
       },
       "prices/index.json": {
-        "bytes": 2006282,
-        "sha256": "7a31c8b39f743eb34d3a5bb1572b82d543eefbef5660aa2e4f5659683bda3d39"
+        "bytes": 2028372,
+        "sha256": "c965077bf17837d13d6db42d18809b521e7b8e8301df9b1c5e9b80d80b681ecb"
       }
     },
     "contract_version": "1",
-    "generated_at": "2026-11-09T11:16:39Z",
-    "git_commit": "0bac856cd42c888dd81caa7858f0f52d5f9daee1",
+    "generated_at": "2026-11-11T11:33:05Z",
+    "git_commit": "e45d8de3769d44c8e3bdea8e0a761973a2da82c9",
     "git_repo": "https://github.com/barkleesanders/hospital-ledger",
-    "note": "wave 59 pricing updated_ccns=269802,269807",
+    "note": "wave 61 pricing updated_ccns=282000,29001E,290022,292003,292008,293026",
     "producer": "muse.ai nova (wave-loop)",
     "refresh_tier": "counts",
     "summary": {
       "cms_required_total": 4625,
-      "compliance_pct": 83.3,
-      "compliant": 3851,
-      "standardized_price_hospitals": 5512,
-      "standardized_price_rows": 86257148,
+      "compliance_pct": 83.7,
+      "compliant": 3872,
+      "standardized_price_hospitals": 5570,
+      "standardized_price_rows": 87553976,
       "total_facilities": 5426
     },
     "unhashed_counts": {
       "cpt_detail_files": 0,
       "payer_files": 0,
-      "prices_files": 2
+      "prices_files": 6
     }
   },
   "wave": {
-    "generated_at": "2026-11-09T11:16:39Z",
+    "generated_at": "2026-11-11T11:33:05Z",
     "published_ccns": [
-      "269802",
-      "269807"
+      "282000",
+      "29001E",
+      "290022",
+      "292003",
+      "292008",
+      "293026"
     ],
-    "wave": 59
+    "wave": 61
   }
 }
