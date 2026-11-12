@@ -1,5 +1,5 @@
 {
-  "committed_at": "2026-11-11T11:51:47.049422+00:00",
+  "committed_at": "2026-11-12T11:28:12.303494+00:00",
   "manifest": {
     "artifacts": {
       "meta/hospitals.json": {
@@ -8,44 +8,39 @@
       },
       "meta/summary.json": {
         "bytes": 7143,
-        "sha256": "f1ccf7dd8db59c61725fa0836e48cdee6bb2f4ef7ae721663c01008263e98c15"
+        "sha256": "827730ea7899f56e18942360a441cd0b9ee2ca356ff871e388e82a70370a7931"
       },
       "prices/index.json": {
-        "bytes": 2028372,
-        "sha256": "c965077bf17837d13d6db42d18809b521e7b8e8301df9b1c5e9b80d80b681ecb"
+        "bytes": 2029094,
+        "sha256": "55147b1700d2ae489620c0370c7c9a22ec545ad1171accdd96f696643fb29930"
       }
     },
     "contract_version": "1",
-    "generated_at": "2026-11-11T11:33:05Z",
-    "git_commit": "e45d8de3769d44c8e3bdea8e0a761973a2da82c9",
+    "generated_at": "2026-11-12T11:18:53Z",
+    "git_commit": "abe9485274f035229c423b401d6e95004c8c2f5b",
     "git_repo": "https://github.com/barkleesanders/hospital-ledger",
-    "note": "wave 61 pricing updated_ccns=282000,29001E,290022,292003,292008,293026",
+    "note": "wave 62 pricing updated_ccns=31001F",
     "producer": "muse.ai nova (wave-loop)",
     "refresh_tier": "counts",
     "summary": {
       "cms_required_total": 4625,
       "compliance_pct": 83.7,
       "compliant": 3872,
-      "standardized_price_hospitals": 5570,
-      "standardized_price_rows": 87553976,
+      "standardized_price_hospitals": 5572,
+      "standardized_price_rows": 87571545,
       "total_facilities": 5426
     },
     "unhashed_counts": {
       "cpt_detail_files": 0,
       "payer_files": 0,
-      "prices_files": 6
+      "prices_files": 1
     }
   },
   "wave": {
-    "generated_at": "2026-11-11T11:33:05Z",
+    "generated_at": "2026-11-12T11:18:53Z",
     "published_ccns": [
-      "282000",
-      "29001E",
-      "290022",
-      "292003",
-      "292008",
-      "293026"
+      "31001F"
     ],
-    "wave": 61
+    "wave": 62
   }
 }
