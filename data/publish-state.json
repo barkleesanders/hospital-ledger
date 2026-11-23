@@ -1,33 +1,33 @@
 {
-  "committed_at": "2026-11-21T11:29:35.933247+00:00",
+  "committed_at": "2026-11-23T11:24:03.261461+00:00",
   "manifest": {
     "artifacts": {
       "meta/hospitals.json": {
-        "bytes": 3179029,
-        "sha256": "98ec0e530947dd4a1e84a01353fcf732adc0a19d98b0d0bd218db3aa106774bc"
+        "bytes": 3178091,
+        "sha256": "8a439034079fbdc21c21fc949f2e232ce7cafcd89f1ec7f3eb06b4494349b747"
       },
       "meta/summary.json": {
         "bytes": 7143,
-        "sha256": "bcaa89b8695a0bcf75fd6eb7267eac9850d1a4ef5ceee4512a77b2c12a74477b"
+        "sha256": "13d1fc37705b8e5eb0acf436b1fbca5ef68ef297acb658a002b3395e1ddd3893"
       },
       "prices/index.json": {
-        "bytes": 2032136,
-        "sha256": "c87168dba4504b7c8aeb2e781ac98485f4b576c766fba429ae3853d0b34ad5b7"
+        "bytes": 2032890,
+        "sha256": "4cad065719c06ee49fe350749ea5155d72f3239cb623e359dbbbc905a4686932"
       }
     },
     "contract_version": "1",
-    "generated_at": "2026-11-21T11:13:52Z",
-    "git_commit": "262c44b228776d5a31924462896e205a9e8066bb",
+    "generated_at": "2026-11-23T11:23:03Z",
+    "git_commit": "8117beb08bf1af55ddb751480ce16489ffcdde87",
     "git_repo": "https://github.com/barkleesanders/hospital-ledger",
-    "note": "wave 70 pricing updated_ccns=360242,360372",
+    "note": "wave 72 pricing updated_ccns=37006E,370243",
     "producer": "muse.ai nova (wave-loop)",
     "refresh_tier": "counts",
     "summary": {
       "cms_required_total": 4625,
       "compliance_pct": 83.7,
       "compliant": 3873,
-      "standardized_price_hospitals": 5580,
-      "standardized_price_rows": 87649306,
+      "standardized_price_hospitals": 5582,
+      "standardized_price_rows": 87713970,
       "total_facilities": 5426
     },
     "unhashed_counts": {
@@ -37,11 +37,11 @@
     }
   },
   "wave": {
-    "generated_at": "2026-11-21T11:13:52Z",
+    "generated_at": "2026-11-23T11:23:03Z",
     "published_ccns": [
-      "360242",
-      "360372"
+      "37006E",
+      "370243"
     ],
-    "wave": 70
+    "wave": 72
   }
 }
