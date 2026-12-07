@@ -1,33 +1,33 @@
 {
-  "committed_at": "2026-12-04T11:24:29.688547+00:00",
+  "committed_at": "2026-12-07T11:21:33.175942+00:00",
   "manifest": {
     "artifacts": {
       "meta/hospitals.json": {
-        "bytes": 3178964,
-        "sha256": "2bee4a256a921fbdd1d3a0c0050c1e6c783950c3f6046a044b32ed7e2bf51453"
+        "bytes": 3239233,
+        "sha256": "81939d76d42682f8370fe8fee895857d6d5a7da6953145fa78ad8ee9a56c0129"
       },
       "meta/summary.json": {
-        "bytes": 7143,
-        "sha256": "85d6d0db91ffb4f0199e32533a3d6bb2c7ffdc036d8948f5ca86f0279a6de059"
+        "bytes": 7138,
+        "sha256": "d0212fbbe6fd3bc16fcef09988abcec45a2f8efff7011704830039906c141ef0"
       },
       "prices/index.json": {
-        "bytes": 2037762,
-        "sha256": "5da94270f1bd050a4166f764d53de4c6e15fa270835c41462a00340a94d39d18"
+        "bytes": 2038455,
+        "sha256": "216ee86af09a904f7a8985e4cdf6f52fdda120237050eec4a747d7a9dd76ab07"
       }
     },
     "contract_version": "1",
-    "generated_at": "2026-12-04T11:19:05Z",
-    "git_commit": "0bc52be672ac15646842e6f0bc637f220ebad73a",
+    "generated_at": "2026-12-07T11:15:29Z",
+    "git_commit": "8a6f4e671c84aead3057fd29dcf931fa3242a263",
     "git_repo": "https://github.com/barkleesanders/hospital-ledger",
-    "note": "wave 83 pricing updated_ccns=450191,450340",
+    "note": "wave 86 pricing updated_ccns=452018,452060",
     "producer": "muse.ai nova (wave-loop)",
     "refresh_tier": "counts",
     "summary": {
       "cms_required_total": 4625,
-      "compliance_pct": 83.7,
-      "compliant": 3873,
-      "standardized_price_hospitals": 5595,
-      "standardized_price_rows": 87942729,
+      "compliance_pct": 88.2,
+      "compliant": 4080,
+      "standardized_price_hospitals": 5597,
+      "standardized_price_rows": 88011025,
       "total_facilities": 5426
     },
     "unhashed_counts": {
@@ -37,11 +37,11 @@
     }
   },
   "wave": {
-    "generated_at": "2026-12-04T11:19:05Z",
+    "generated_at": "2026-12-07T11:15:29Z",
     "published_ccns": [
-      "450191",
-      "450340"
+      "452018",
+      "452060"
     ],
-    "wave": 83
+    "wave": 86
   }
 }
