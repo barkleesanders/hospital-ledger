@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { Bindings } from "../lib/data";
 
 /**
@@ -111,6 +111,16 @@ function envWith(files: Record<string, unknown>): Bindings {
 }
 
 const REQ = new Request("https://hospitalledger.com/");
+
+/**
+ * Pay the cold transform/import of faq-search once, in a hook with its own budget.
+ * vi.resetModules() clears the module registry but not vite's transform cache, so
+ * every later per-test import is warm (~6 ms). Measured 2026-12-11 on a loaded Mac
+ * mini: the first cold import took 18.8 s and timed out the first test at 15 s.
+ */
+beforeAll(async () => {
+	await import("./faq-search");
+}, 120_000);
 
 /** Fresh module per test: the live-index cache is module state. */
 async function search() {
