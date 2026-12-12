@@ -2,7 +2,7 @@
  * Data-access layer for the HospitalLedger MCP server + CLI.
  *
  * Reads the repo's bundled static datasets from ../public/data (refreshed by
- * the Tier-3 pipeline; see README-tier3-pipeline.md). Per-hospital price
+ * the Tier-3 pipeline; see ops/current-pipeline.md). Per-hospital price
  * payloads live in R2 and are NOT bundled, so get-hospital fetches them from
  * the site's public read-only JSON API — the same endpoint the homepage
  * client uses (GET /api/prices/:ccn).

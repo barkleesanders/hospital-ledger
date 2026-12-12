@@ -66,6 +66,8 @@ REQUIRED_VERIFY_STEPS = (
     ("scripts/check_gate_coverage.py", "check_gate_coverage.py (this check; it must gate itself)"),
     ("scripts/check_identity_invariants.py",
      "check_identity_invariants.py (identity lint, INVENTORY M2; batch-000 admitted wrong CCNs on name similarity)"),
+    ("scripts/check_doc_invariants.py",
+     "check_doc_invariants.py (the AGENTS.md/CLAUDE.md rules it replaced were deleted; dropping it un-enforces them)"),
 )
 REQUIRED_VERIFY_NPM = (
     ("lint:observability", "npm run lint:observability (was predeploy-only)"),

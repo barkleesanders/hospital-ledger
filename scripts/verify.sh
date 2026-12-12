@@ -18,6 +18,9 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 # ACCEPT verdict outside hl_admission. tests/test_admission.py (unittest discover below)
 # holds the frozen known-wrong pairs.
 "$VERIFY_PYTHON" scripts/check_identity_invariants.py
+# Prose -> enforcement (docs-audit pilot 2026-12-11): R2 no-delete, predeploy copy-truth,
+# Claim shape/anchoring, doc-router integrity. These were AGENTS.md/CLAUDE.md sentences.
+"$VERIFY_PYTHON" scripts/check_doc_invariants.py
 "$VERIFY_PYTHON" -m unittest discover -s tests -p 'test_*.py' -v
 "$VERIFY_PYTHON" ops/wave/test_hl_wave_fixes.py
 "$VERIFY_PYTHON" ops/wave/test_hl_wave_chunk.py
