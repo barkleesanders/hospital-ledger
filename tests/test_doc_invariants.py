@@ -96,6 +96,12 @@ class DocInvariants(unittest.TestCase):
         self.write("README.md", "| Gadgets | **1,000** |\n")
         self.assertProblem(self.problems(), "CLAIM_ANCHORED")
 
+    def test_postponed_annotations_dataclass_loads(self):
+        # The real predeploy_audit.py uses `from __future__ import annotations` + @dataclass,
+        # which needs the module registered in sys.modules on Python <=3.14.
+        self.write("scripts/predeploy_audit.py", "from __future__ import annotations\n" + AUDIT_PY)
+        self.assertEqual(self.problems(), [])
+
     def test_empty_claim_table_is_unmeasured_not_pass(self):
         self.write("scripts/predeploy_audit.py", "CLAIMS = []\n")
         with self.assertRaises(cdi.Unmeasured):

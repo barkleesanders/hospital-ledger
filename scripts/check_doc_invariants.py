@@ -122,10 +122,16 @@ def load_claims(root: Path):
     if spec is None or spec.loader is None:
         raise Unmeasured(f"cannot load {path}")
     mod = importlib.util.module_from_spec(spec)
+    # Register before exec: @dataclass under `from __future__ import annotations`
+    # resolves its module via sys.modules, and Python <=3.14 raises
+    # "'NoneType' object has no attribute '__dict__'" when it is missing.
+    sys.modules[spec.name] = mod
     try:
         spec.loader.exec_module(mod)
     except Exception as exc:  # noqa: BLE001 - any import failure means we cannot measure
         raise Unmeasured(f"cannot import {path}: {exc}") from exc
+    finally:
+        sys.modules.pop(spec.name, None)
     claims = getattr(mod, "CLAIMS", None)
     if not claims:
         raise Unmeasured("scripts/predeploy_audit.py has no CLAIMS (an empty claim table is not a pass)")
