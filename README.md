@@ -116,30 +116,7 @@ bundle: `npm run build:faq-island` (committed to `public/faq-island.js`).
 | `scripts/probe_mrf_urls.py` | Stage 2: async HTTP probe | this project |
 | `scripts/export_scoreboard.py` | Export CC0 scoreboard CSV | this project |
 
-## Database schema
-
-```sql
-CREATE TABLE hospitals (
-  ccn TEXT PRIMARY KEY,           -- CMS Certification Number
-  name, address, city, state, zip, county,
-  phone, hospital_type, ownership, emergency, cms_rating
-);
-
-CREATE TABLE mrf_seed (
-  ccn TEXT, entity_name_legal TEXT, entity_name_common TEXT,
-  entity_type TEXT, mrf_url TEXT, mrf_url_status TEXT,
-  mrf_page TEXT, file_name TEXT, file_format TEXT,
-  state TEXT, last_updated_date TEXT, entry_date TEXT,
-  PRIMARY KEY (ccn, mrf_url)
-);
-
-CREATE TABLE mrf_probe (
-  ccn TEXT, mrf_url TEXT, probed_at TEXT,
-  http_status INTEGER, content_type TEXT, content_length INTEGER,
-  final_url TEXT, alive INTEGER,
-  PRIMARY KEY (ccn, mrf_url, probed_at)
-);
-```
+Schema: `scripts/build_db.py` (the code is the source of truth).
 
 ## Reproduce
 

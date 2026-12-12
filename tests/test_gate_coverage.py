@@ -25,6 +25,7 @@ set -euo pipefail
 TREE_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh)"
 python3 scripts/check_gate_coverage.py
 python3 scripts/check_identity_invariants.py
+python3 scripts/check_doc_invariants.py
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 python3 scripts/test_extra.py
 python3 scripts/csp_audit.py
