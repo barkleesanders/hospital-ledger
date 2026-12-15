@@ -447,7 +447,11 @@ class HashReadBudget(unittest.TestCase):
             run.return_value.returncode = 0
             run.return_value.stdout = 'a' * 64
             self.assertEqual(hw.r2_get_sha256('prices/050025.json', {}), 'a' * 64)
-            self.assertGreater(run.call_args.kwargs['timeout'], timeout)
+            # Deterministic, not timing (2026-12-15): compares two source constants.
+            # A failure means the r2_put.py in THIS tree differs from the caller's budget.
+            self.assertGreater(run.call_args.kwargs['timeout'], timeout,
+                               f"hl_wave caller timeout {run.call_args.kwargs['timeout']}s must exceed "
+                               f"r2_put.get_sha256 read timeout {timeout}s in {HERE.parents[1] / 'scripts/r2_put.py'}")
 
     def test_timeout_uses_independent_byte_verification_and_logs_reason(self):
         body = b'complete CDN bytes'

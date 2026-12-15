@@ -29,6 +29,8 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 "$VERIFY_PYTHON" ops/wave/test_hl_wave_reparse.py
 "$VERIFY_PYTHON" ops/wave/test_lessons_gate.py
 "$VERIFY_PYTHON" ops/wave/test_gate_hook_integration.py
+"$VERIFY_PYTHON" ops/wave/test_hl_wave_status.py
+"$VERIFY_PYTHON" ops/wave/test_hl_wave_watchdog.py
 "$VERIFY_PYTHON" scripts/test_mrf_parse_charge_history.py
 # Regression tests that shipped with past fixes but ran in no gate until G0:
 # web-asset guard (8a45aaa, CCN 150042), parser layouts (c302ab1), short-body

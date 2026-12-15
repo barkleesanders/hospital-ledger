@@ -104,6 +104,13 @@ RETRY_MAX_ATTEMPTS = 20       # escalation threshold (signal, not a stop)
 # PUBLISH_STALL_HOURS, or past RETRY_MAX_ATTEMPTS, is publish_stalled=true and
 # writes one PUBLISH-STALLED record to hl_waves.jsonl per stall episode.
 STATUS_PATH = GOAL / "hl_wave_status.json"
+# Wave-mode runs ALSO mirror every status write to this sibling file. The
+# 20-min --retry-pending job rewrites STATUS_PATH (often with a benign
+# nothing-pending outcome); if the watchdog read only the shared file, a
+# retry overwrite after a daily wave died would hide the death or close its
+# episode as RECOVERED without a restart. hl_wave_watchdog.py reads the
+# wave mirror for wave incidents and the shared file for publish state.
+WAVE_STATUS_PATH = GOAL / "hl_wave_status_wave.json"
 PUBLISH_STALL_HOURS = 24
 # Route-health cooldowns: after N consecutive R2 failures the route is assumed
 # down and attempts fail fast (no burned timeouts) until the cooldown expires.
@@ -331,11 +338,96 @@ def note_publish_stall(context):
         return {"stalled": None}
 
 
+def _routes_block(now):
+    """Per-route health verdicts for the heartbeat (2026-12-15). Never raises."""
+    try:
+        _here = str(Path(__file__).resolve().parent)
+        if _here not in sys.path:
+            sys.path.insert(0, _here)
+        import hl_wave_health as _hh
+        summary = _hh.route_summary(load_route_health(), now=now)
+        return {"routes": summary, "dead_routes": _hh.dead_routes(summary)}
+    except Exception as exc:  # noqa: BLE001 - surfaced, not swallowed
+        return {"routes": None, "routes_error": f"{type(exc).__name__}: {exc}"[:200]}
+
+
+# Running heartbeat (2026-12-15, bead home-128ef): wave 94 died mid-run on
+# 2026-12-15 11:32Z and left NO trace until the 2-day freshness watch. The
+# process now writes outcome=running at start and refreshes heartbeat_at every
+# HEARTBEAT_SECS from a daemon thread; the final write_run_status() replaces it.
+# A SIGKILL / reboot therefore leaves outcome=running with a heartbeat that
+# stops aging forward -- exactly what hl_wave_watchdog.py detects.
+HEARTBEAT_SECS = 60
+_STATUS_LOCK = threading.Lock()
+
+
+def _mirror_wave_status(status_path, status):
+    """Mirror a wave-mode status write next to the shared status file as
+    hl_wave_status_wave.json (see WAVE_STATUS_PATH). Never raises."""
+    try:
+        wpath = Path(status_path).with_name(WAVE_STATUS_PATH.name)
+        tmp = wpath.with_suffix(wpath.suffix + ".tmp")
+        tmp.write_text(json.dumps(status, indent=1))
+        os.replace(tmp, wpath)
+    except Exception as exc:  # noqa: BLE001
+        log(f"_mirror_wave_status: {type(exc).__name__}: {exc}")
+
+
+def write_running_heartbeat(mode, path=None, now=None):
+    """Write/refresh the outcome=running status for this process. Never raises."""
+    path = Path(path or STATUS_PATH)
+    try:
+        now = now or datetime.now(timezone.utc)
+        _RUN.setdefault("started_at", now.isoformat())
+        try:
+            prev = json.loads(path.read_text())
+        except (OSError, ValueError):
+            prev = {}
+        status = {k: v for k, v in prev.items()
+                  if k in ("last_published_generated_at", "last_published_at",
+                           "publish_backlog", "publish_stalled")}
+        status.update({"ts": now.isoformat(), "mode": mode, "exit_code": None,
+                       "outcome": "running", "reason": "in progress",
+                       "pid": os.getpid(), "started_at": _RUN["started_at"],
+                       "heartbeat_at": now.isoformat(),
+                       "heartbeat_secs": HEARTBEAT_SECS,
+                       "previous_outcome": prev.get("outcome"),
+                       "previous_reason": prev.get("reason")})
+        status.update(_routes_block(now))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(json.dumps(status, indent=1))
+        os.replace(tmp, path)
+        if mode == "wave":
+            _mirror_wave_status(path, status)
+        return status
+    except Exception as exc:  # noqa: BLE001
+        log(f"write_running_heartbeat: {type(exc).__name__}: {exc}")
+        return None
+
+
+def start_heartbeat(mode, interval=HEARTBEAT_SECS):
+    """Write the running heartbeat now and refresh it from a daemon thread
+    until the process exits. Returns the stop Event."""
+    stop = threading.Event()
+    write_running_heartbeat(mode)
+
+    def _beat():
+        while not stop.wait(interval):
+            with _STATUS_LOCK:
+                if stop.is_set():  # final status already written; never clobber it
+                    return
+                write_running_heartbeat(mode)
+
+    threading.Thread(target=_beat, name="hl-heartbeat", daemon=True).start()
+    return stop
+
+
 def write_run_status(mode, exit_code, path=None, now=None):
     """Atomically rewrite the run-status heartbeat. Never raises."""
     path = Path(path or STATUS_PATH)
     try:
-        now = now or datetime.now(timezone.utc)
+        now = now or _parse_iso(now_iso())
         prev = {}
         try:
             prev = json.loads(path.read_text())
@@ -359,11 +451,19 @@ def write_run_status(mode, exit_code, path=None, now=None):
             "publish_stalled": bool(backlog.get("stalled")),
             "stall_threshold_hours": PUBLISH_STALL_HOURS,
             "retry_escalation_attempts": RETRY_MAX_ATTEMPTS,
+            "pid": os.getpid(),
+            "started_at": _RUN.get("started_at"),
+            "heartbeat_at": now.isoformat(),
         }
+        st = _parse_iso(_RUN.get("started_at"))
+        status["duration_s"] = round((now - st).total_seconds(), 1) if st else None
+        status.update(_routes_block(now))
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_text(json.dumps(status, indent=1))
         os.replace(tmp, path)
+        if mode == "wave":
+            _mirror_wave_status(path, status)
         return status
     except Exception as exc:  # noqa: BLE001
         log(f"write_run_status: {type(exc).__name__}: {exc}")
@@ -433,7 +533,14 @@ def note_route(h, op, ok, detail=""):
         rec["consec_fail"] = 0
         rec["cooldown_until"] = 0
         rec["last_ok"] = now_iso()
+        rec.pop("first_fail_at", None)
     else:
+        # 2026-12-15: keep the failure's cause and when the streak began, so a
+        # dead route shows WHY and SINCE WHEN (mrf_mini sat dead a month with
+        # neither recorded). hl_wave_health.route_summary() reads both.
+        if not rec.get("consec_fail"):
+            rec["first_fail_at"] = now_iso()
+        rec["last_error"] = str(detail or "")[:200]
         rec["consec_fail"] = rec.get("consec_fail", 0) + 1
         rec["last_fail"] = now_iso()
         n = rec["consec_fail"]
@@ -830,21 +937,36 @@ def detect_changes(client, wave, state, index_ccns, health=None):
                 yield self._body[i:i + chunk_size]
 
     def fetch_via_mini(url, via_proxy=True):
-        """Fetch URL via Mini over SSH. Returns MiniResponse or None."""
-        import subprocess, base64, json as js
-        script = os.path.join(os.path.dirname(__file__), "mini_fetch.py")
-        cmd = ["python3", script, url]
+        """Fetch URL via Mini over SSH. Returns MiniResponse; raises
+        RuntimeError carrying the real cause on any failure.
+
+        2026-12-15 (bead home-128ef): this used to return a bare None on
+        every failure -- a missing helper, an ssh refusal and a curl DNS
+        error were indistinguishable, and the route sat dead from
+        2026-11-16 with last_ok=null and no recorded cause. The helper is
+        now the tracked ops/wave/mini_fetch.py and the cause reaches the
+        route-health record (note_route last_error) via the caller.
+        """
+        import base64, json as js
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mini_fetch.py")
+        if not os.path.exists(script):
+            raise RuntimeError(f"mini_fetch.py missing beside hl_wave.py ({script})")
+        cmd = [sys.executable, script, url, "--timeout", "300"]
         if via_proxy:
             cmd.append("--via-proxy")
         try:
-            result = subprocess.run(cmd, capture_output=True, timeout=120, text=True)
+            result = subprocess.run(cmd, capture_output=True, timeout=420, text=True)
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f"mini_fetch timed out after {exc.timeout}s") from exc
+        try:
             data = js.loads(result.stdout)
-            if data.get("error") or not data.get("status"):
-                return None
-            body = base64.b64decode(data["body_b64"]) if data["body_b64"] else b""
-            return MiniResponse(data["status"], data["headers"], body)
-        except Exception:
-            return None
+        except ValueError as exc:
+            raise RuntimeError(f"mini_fetch rc={result.returncode} non-JSON: "
+                               f"{(result.stderr or result.stdout)[:160]}") from exc
+        if data.get("error") or not data.get("status"):
+            raise RuntimeError(f"mini: {data.get('error') or 'no status'}")
+        body = base64.b64decode(data["body_b64"]) if data.get("body_b64") else b""
+        return MiniResponse(data["status"], data.get("headers") or {}, body)
 
     def process_one(r):
         nonlocal resolved, proxy_fallbacks
@@ -2884,7 +3006,11 @@ def main():
         snapshot.unlink()
     except OSError:
         pass
+    _st = _parse_iso(_RUN.get("started_at"))
     rec = {"ts": now_iso(), "wave": state["waves_done"],
+           "started_at": _RUN.get("started_at"),
+           "duration_s": (round((_parse_iso(now_iso()) - _st).total_seconds(), 1)
+                          if _st else None),
            "checked": len(wave_urls), "resolved": resolved,
            "changed": len(changed), "dead": dead,
            "updated_ccns": updated_ccns,
@@ -2926,6 +3052,7 @@ def _run_mode(argv):
 
 if __name__ == "__main__":
     _rc = 1
+    _hb_stop = start_heartbeat(_run_mode(sys.argv[1:]))
     try:
         _rc = main()
     except SystemExit as _e:
@@ -2935,5 +3062,7 @@ if __name__ == "__main__":
         note_run("crashed", f"{type(_e).__name__}: {_e}")
         raise
     finally:
-        write_run_status(_run_mode(sys.argv[1:]), _rc)
+        with _STATUS_LOCK:
+            _hb_stop.set()
+            write_run_status(_run_mode(sys.argv[1:]), _rc)
     sys.exit(_rc)

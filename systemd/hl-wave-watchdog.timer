@@ -1,0 +1,11 @@
+# Every 10 min (WATCHDOG_INTERVAL_S=600 in hl_wave_watchdog.py), first run 2 min after boot.
+[Unit]
+Description=Run the Hospital Ledger wave stall watchdog every 10 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
