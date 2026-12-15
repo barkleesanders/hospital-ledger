@@ -93,6 +93,18 @@ REPARSE_PENDING_SENTINEL = "REPARSE-PENDING"              # forces re-detect nex
 RETRY_BASE_SECS = 300         # 5 min, doubled per attempt
 RETRY_MAX_DELAY_SECS = 1200   # 20 min cap = one retry-cron tick
 RETRY_MAX_ATTEMPTS = 20       # escalation threshold (signal, not a stop)
+# Publish-stall heartbeat (2026-12-11, freshness-watch STALE incident: live
+# generated_at stuck at 2026-12-09T11:19:24Z while every wave/retry run exited
+# 0). A transport deferral and a no-change wave both exit 0 and leave no
+# machine-readable trace, and the RETRY_MAX_ATTEMPTS escalation was a log line
+# only. Every run now rewrites STATUS_PATH (one JSON object: outcome, reason,
+# last verified publish, publish backlog age/attempts, publish_stalled) so the
+# freshness watch and the 10-minute progress job can read WHY the data is old
+# instead of only THAT it is old. A backlog parked longer than
+# PUBLISH_STALL_HOURS, or past RETRY_MAX_ATTEMPTS, is publish_stalled=true and
+# writes one PUBLISH-STALLED record to hl_waves.jsonl per stall episode.
+STATUS_PATH = GOAL / "hl_wave_status.json"
+PUBLISH_STALL_HOURS = 24
 # Route-health cooldowns: after N consecutive R2 failures the route is assumed
 # down and attempts fail fast (no burned timeouts) until the cooldown expires.
 ROUTE_COOLDOWN_SCHEDULE = {3: 1800, 4: 3600}  # consec fails -> cooldown secs
@@ -234,6 +246,7 @@ def record_failure(reason, code, std, extra=None):
     std["iter"] = int(std.get("iter", 0) or 0) + 1
     save_std_loop(std)
     log(f"FAILURE: {reason} (streak={p['no_progress_streak']}) -> exit {code}")
+    note_run("failed", reason)
     return code
 
 
@@ -242,6 +255,119 @@ def record_success(std):
     p["no_progress_streak"] = 0
     std["iter"] = int(std.get("iter", 0) or 0) + 1
     save_std_loop(std)
+
+
+# ---------------------------------------------------------------- run-status heartbeat (2026-12-11)
+# Outcome of THIS process, filled in by the code paths that decide it and
+# written to STATUS_PATH by write_run_status() on every exit (incl. crashes).
+_RUN = {"outcome": None, "reason": "", "published_generated_at": None}
+
+
+def note_run(outcome, reason="", published_generated_at=None):
+    """Record this run's outcome for the status heartbeat. Last writer wins,
+    except a recorded failure is never downgraded by a later generic note."""
+    if _RUN.get("outcome") == "failed" and outcome not in ("failed", "crashed"):
+        return
+    _RUN["outcome"] = outcome
+    _RUN["reason"] = (reason or "")[:300]
+    if published_generated_at:
+        _RUN["published_generated_at"] = published_generated_at
+
+
+def _parse_iso(s):
+    try:
+        d = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def publish_backlog_info(pending=None, now=None):
+    """Describe the pending-publish backlog. stalled=True when it has been
+    parked >= PUBLISH_STALL_HOURS or retried >= RETRY_MAX_ATTEMPTS times.
+    Age is measured from first_parked_at (kept across re-parks; older
+    manifests fall back to ts, which re-parks overwrite -- a lower bound)."""
+    pending = load_pending() if pending is None else pending
+    if not pending or not pending.get("publish_ccns"):
+        return {"pending_ccns": 0, "stalled": False}
+    now = now or datetime.now(timezone.utc)
+    since = pending.get("first_parked_at") or pending.get("ts")
+    d = _parse_iso(since)
+    hours = round((now - d).total_seconds() / 3600, 2) if d else None
+    attempts = int(pending.get("attempts", 0) or 0)
+    stalled = attempts >= RETRY_MAX_ATTEMPTS or (
+        hours is not None and hours >= PUBLISH_STALL_HOURS)
+    return {"pending_ccns": len(pending["publish_ccns"]),
+            "publish_ccns": list(pending["publish_ccns"])[:50],
+            "attempts": attempts, "first_parked_at": since,
+            "parked_hours": hours, "last_reason": pending.get("reason"),
+            "last_detail": (pending.get("detail") or "")[:300],
+            "stalled": stalled}
+
+
+def note_publish_stall(context):
+    """If the backlog is stalled, log it loudly and append ONE PUBLISH-STALLED
+    record to hl_waves.jsonl per stall episode (marked in the manifest).
+    Never raises."""
+    try:
+        pending = load_pending()
+        info = publish_backlog_info(pending)
+        if not info.get("stalled"):
+            return info
+        log(f"PUBLISH STALLED ({context}): {info['pending_ccns']} CCNs parked "
+            f"{info.get('parked_hours')}h, attempts={info['attempts']}, "
+            f"last reason={info.get('last_reason')}")
+        if pending is not None and not pending.get("stall_recorded_at"):
+            rec = {"ts": now_iso(), "wave": "publish-stall",
+                   "result": "PUBLISH-STALLED", "context": context,
+                   **{k: v for k, v in info.items() if k != "stalled"}}
+            with open(WAVE_LOG, "a") as fh:
+                fh.write(json.dumps(rec) + "\n")
+            pending["stall_recorded_at"] = rec["ts"]
+            save_pending(pending)
+        return info
+    except Exception as exc:  # noqa: BLE001 - a status signal never kills a run
+        log(f"note_publish_stall: {type(exc).__name__}: {exc}")
+        return {"stalled": None}
+
+
+def write_run_status(mode, exit_code, path=None, now=None):
+    """Atomically rewrite the run-status heartbeat. Never raises."""
+    path = Path(path or STATUS_PATH)
+    try:
+        now = now or datetime.now(timezone.utc)
+        prev = {}
+        try:
+            prev = json.loads(path.read_text())
+        except (OSError, ValueError):
+            prev = {}
+        last_gen = _RUN.get("published_generated_at") or prev.get(
+            "last_published_generated_at")
+        last_pub_at = (now.isoformat() if _RUN.get("published_generated_at")
+                       else prev.get("last_published_at"))
+        backlog = publish_backlog_info(now=now)
+        gen = _parse_iso(last_gen)
+        outcome = _RUN.get("outcome") or ("crashed" if exit_code else "unknown")
+        status = {
+            "ts": now.isoformat(), "mode": mode, "exit_code": exit_code,
+            "outcome": outcome, "reason": _RUN.get("reason", ""),
+            "last_published_generated_at": last_gen,
+            "last_published_at": last_pub_at,
+            "hours_since_publish": (round((now - gen).total_seconds() / 3600, 2)
+                                    if gen else None),
+            "publish_backlog": backlog,
+            "publish_stalled": bool(backlog.get("stalled")),
+            "stall_threshold_hours": PUBLISH_STALL_HOURS,
+            "retry_escalation_attempts": RETRY_MAX_ATTEMPTS,
+        }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(json.dumps(status, indent=1))
+        os.replace(tmp, path)
+        return status
+    except Exception as exc:  # noqa: BLE001
+        log(f"write_run_status: {type(exc).__name__}: {exc}")
+        return None
 
 
 # ---------------------------------------------------------------- self-recovering publish infrastructure
@@ -366,6 +492,7 @@ def record_deferred(reason, std, detail="", extra=None):
         fh.write(json.dumps(rec) + "\n")
     log(f"DEFERRED: {reason} ({streak} streak unchanged) -> "
         f"pending manifest, retry owns recovery")
+    note_run("deferred", reason)
     try:
         import hl_lessons_gate as _lg
         _lg.note_run(rec)
@@ -1689,7 +1816,14 @@ def park_for_retry(publish_ccns, wave_no, reason, detail, attempts):
             f"({reason}); pending manifest cleared")
         return
     delay = min(RETRY_BASE_SECS * (2 ** max(0, attempts)), RETRY_MAX_DELAY_SECS)
+    # 2026-12-11: keep the episode's first park time across re-parks (ts is
+    # overwritten on every park, which hid how long a backlog had been stuck)
+    # and carry the per-episode stall marker so PUBLISH-STALLED fires once.
+    _prev = load_pending() or {}
+    _first = _prev.get("first_parked_at") or _prev.get("ts") or now_iso()
+    _extra = {k: _prev[k] for k in ("stall_recorded_at",) if k in _prev}
     save_pending({
+        **_extra, "first_parked_at": _first,
         "ts": now_iso(), "wave": wave_no,
         "publish_ccns": list(dict.fromkeys(publish_ccns)),
         "attempts": attempts, "next_retry_at": _now_ts() + delay,
@@ -1867,11 +2001,14 @@ def retry_pending_publish(args, env, std):
     pending = load_pending()
     if not pending or not pending.get("publish_ccns"):
         log("retry-pending: nothing pending")
+        note_run("nothing-pending")
         return 0
     now = _now_ts()
     if pending.get("next_retry_at", 0) > now:
         wait = int(pending["next_retry_at"] - now)
         log(f"retry-pending: not due yet ({wait // 60}m left)")
+        note_run("not-due", f"{wait // 60}m left")
+        note_publish_stall("retry-pending not-due")
         return 0
     _vanished = [c for c in pending["publish_ccns"]
                  if not (ROOT / "public/data/prices" / f"{c}.json").exists()]
@@ -1885,11 +2022,13 @@ def retry_pending_publish(args, env, std):
     if not ccns:
         log("retry-pending: every pending CCN price file vanished; clearing manifest")
         clear_pending()
+        note_run("nothing-pending", "pending price files vanished; manifest cleared")
         return 0
     attempts = int(pending.get("attempts", 0))
     if attempts >= RETRY_MAX_ATTEMPTS:
         log(f"ESCALATION: publish retry attempts={attempts} for {len(ccns)} CCNs "
-            f"(parked since {pending.get('ts')}); transport still failing")
+            f"(parked since {pending.get('first_parked_at') or pending.get('ts')}); "
+            f"transport still failing")
     log(f"retry-pending: attempt {attempts + 1} for {len(ccns)} CCNs")
     # Bump the attempt count BEFORE the run so a deferral re-parks with
     # escalated backoff (run_publish_phase carries the file's count).
@@ -1916,6 +2055,8 @@ def retry_pending_publish(args, env, std):
         park_for_retry(ccns, state.get("waves_done", 0) + 1,
                        "publish-exception", detail, attempts + 1)
         save_route_health(health)
+        note_run("deferred", f"publish-exception: {detail}")
+        note_publish_stall("retry-pending publish-exception")
         return 0
     save_route_health(health)
     status = pub.get("status")
@@ -1923,12 +2064,16 @@ def retry_pending_publish(args, env, std):
         log(f"retry-pending: PUBLISHED {pub['publish_ccns']} "
             f"after {attempts + 1} attempt(s)")
         record_success(std)
+        note_run("published", f"retry drained {len(pub['publish_ccns'])} CCNs",
+                 pub.get("generated_at"))
         return 0
     if status == "deferred":
         p = load_pending() or {}
         delay = min(RETRY_BASE_SECS * (2 ** (attempts + 1)), RETRY_MAX_DELAY_SECS)
         log(f"retry-pending: still deferred ({pub.get('reason')}); "
             f"next attempt in ~{delay // 60}m")
+        note_run("deferred", f"{pub.get('reason')}: {pub.get('detail', '')}")
+        note_publish_stall("retry-pending deferred")
         return 0
     if status == "skipped":
         # Nothing publishable -- e.g. every pending CCN was an
@@ -1936,6 +2081,7 @@ def retry_pending_publish(args, env, std):
         # (which also stripped them from the manifest). Neither a
         # failure nor a deferral: the retry loop's work is done.
         log("retry-pending: nothing publishable (skipped); done")
+        note_run("nothing-pending", "nothing publishable (holds)")
         return 0
     # "failed": logic/validation/credential problem -- needs a human.
     return record_failure(pub.get("reason", "retry-failed"), 2, std,
@@ -2201,7 +2347,8 @@ def run_publish_phase(args, env, state, std, updated_ccns, unpublished,
         clear_pending()
     save_state(state)
     return {"status": "published", "out": out, "publish_ccns": publish_ccns,
-            "validation": validation, "pricing_validation": pricing_validation}
+            "validation": validation, "pricing_validation": pricing_validation,
+            "generated_at": want}
 
 
 # ---------------------------------------------------------------- chunk mode
@@ -2389,6 +2536,7 @@ def run_chunk(args, env, std):
         save_route_health(health)
         status = pub.get("status")
         if status == "published":
+            note_run("published", "chunk publish", pub.get("generated_at"))
             pub_list = pub.get("publish_ccns", [])
             for c in pub_list:
                 api_items[c] = verify_ccn_api(c)
@@ -2520,6 +2668,7 @@ def main():
     if reason:
         print(f"LOOP STOPPED by standard gate ({reason}). Manual review required.",
               file=sys.stderr)
+        note_run("stopped", f"standard gate: {reason}")
         return 3
 
     edge = load_edge()
@@ -2754,8 +2903,37 @@ def main():
         pass
     log(f"wave {state['waves_done']} done: updated={updated_ccns} "
         f"published={published} errors={len(errors)} deferred={len(still_deferred)}")
+    if published:
+        note_run("published", f"wave {state['waves_done']}: {len(publish_ccns)} CCNs",
+                 pub.get("generated_at"))
+    elif deferred_wave:
+        note_publish_stall(f"wave {state['waves_done']} deferred")
+    else:
+        # Healthy wave that had nothing to publish: live generated_at does
+        # NOT advance, which a bare age check cannot tell from a dead loop.
+        note_run("no-change", f"wave {state['waves_done']}: checked="
+                 f"{len(wave_urls)} changed={len(changed)} updated=0")
     return 0
 
 
+def _run_mode(argv):
+    if "--retry-pending" in argv:
+        return "retry-pending"
+    if any(a == "--chunk-ccns" or a.startswith("--chunk-ccns=") for a in argv):
+        return "chunk"
+    return "wave"
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    _rc = 1
+    try:
+        _rc = main()
+    except SystemExit as _e:
+        _rc = _e.code if isinstance(_e.code, int) else 1
+        raise
+    except BaseException as _e:
+        note_run("crashed", f"{type(_e).__name__}: {_e}")
+        raise
+    finally:
+        write_run_status(_run_mode(sys.argv[1:]), _rc)
+    sys.exit(_rc)
