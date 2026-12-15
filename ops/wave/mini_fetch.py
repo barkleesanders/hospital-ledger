@@ -87,6 +87,13 @@ def parse_output(text):
     if status is None:
         return {"status": None, "headers": {}, "body_b64": "",
                 "error": f"mini curl rc={rc} {err}".strip()[:300]}
+    if rc != "0":
+        # Headers can arrive (even a 200) before the transfer truncates or
+        # times out (curl rc=18 partial file, rc=28 timeout). A nonzero exit
+        # means the body is not the complete object: never let it satisfy
+        # the wave's probe gate or mark the route healthy.
+        return {"status": None, "headers": {}, "body_b64": "",
+                "error": f"mini curl rc={rc} after HTTP {status} {err}".strip()[:300]}
     return {"status": status, "headers": headers,
             "body_b64": "".join(body.split()), "error": None}
 

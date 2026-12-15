@@ -104,6 +104,13 @@ RETRY_MAX_ATTEMPTS = 20       # escalation threshold (signal, not a stop)
 # PUBLISH_STALL_HOURS, or past RETRY_MAX_ATTEMPTS, is publish_stalled=true and
 # writes one PUBLISH-STALLED record to hl_waves.jsonl per stall episode.
 STATUS_PATH = GOAL / "hl_wave_status.json"
+# Wave-mode runs ALSO mirror every status write to this sibling file. The
+# 20-min --retry-pending job rewrites STATUS_PATH (often with a benign
+# nothing-pending outcome); if the watchdog read only the shared file, a
+# retry overwrite after a daily wave died would hide the death or close its
+# episode as RECOVERED without a restart. hl_wave_watchdog.py reads the
+# wave mirror for wave incidents and the shared file for publish state.
+WAVE_STATUS_PATH = GOAL / "hl_wave_status_wave.json"
 PUBLISH_STALL_HOURS = 24
 # Route-health cooldowns: after N consecutive R2 failures the route is assumed
 # down and attempts fail fast (no burned timeouts) until the cooldown expires.
@@ -354,6 +361,18 @@ HEARTBEAT_SECS = 60
 _STATUS_LOCK = threading.Lock()
 
 
+def _mirror_wave_status(status_path, status):
+    """Mirror a wave-mode status write next to the shared status file as
+    hl_wave_status_wave.json (see WAVE_STATUS_PATH). Never raises."""
+    try:
+        wpath = Path(status_path).with_name(WAVE_STATUS_PATH.name)
+        tmp = wpath.with_suffix(wpath.suffix + ".tmp")
+        tmp.write_text(json.dumps(status, indent=1))
+        os.replace(tmp, wpath)
+    except Exception as exc:  # noqa: BLE001
+        log(f"_mirror_wave_status: {type(exc).__name__}: {exc}")
+
+
 def write_running_heartbeat(mode, path=None, now=None):
     """Write/refresh the outcome=running status for this process. Never raises."""
     path = Path(path or STATUS_PATH)
@@ -379,6 +398,8 @@ def write_running_heartbeat(mode, path=None, now=None):
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_text(json.dumps(status, indent=1))
         os.replace(tmp, path)
+        if mode == "wave":
+            _mirror_wave_status(path, status)
         return status
     except Exception as exc:  # noqa: BLE001
         log(f"write_running_heartbeat: {type(exc).__name__}: {exc}")
@@ -441,6 +462,8 @@ def write_run_status(mode, exit_code, path=None, now=None):
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_text(json.dumps(status, indent=1))
         os.replace(tmp, path)
+        if mode == "wave":
+            _mirror_wave_status(path, status)
         return status
     except Exception as exc:  # noqa: BLE001
         log(f"write_run_status: {type(exc).__name__}: {exc}")

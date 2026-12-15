@@ -101,6 +101,19 @@ class Heartbeat(unittest.TestCase):
         self.assertEqual(f["duration_s"], 420.0)
         self.assertEqual(f["routes"]["mrf_mini"]["state"], "dead")
 
+    def test_wave_mode_mirrors_to_wave_status_and_retry_does_not(self):
+        mirror = self.p.with_name("hl_wave_status_wave.json")
+        self.assertFalse(mirror.exists())
+        hw.write_running_heartbeat("wave", path=self.p, now=NOW)
+        self.assertTrue(mirror.exists())
+        m1 = mirror.read_text()
+        self.assertEqual(json.loads(m1)["mode"], "wave")
+        # A retry-pending run rewrites the shared file only; the mirror keeps
+        # the wave record the watchdog judges wave incidents by.
+        hw.write_running_heartbeat("retry-pending", path=self.p, now=NOW + timedelta(minutes=20))
+        self.assertEqual(mirror.read_text(), m1)
+        self.assertEqual(json.loads(self.p.read_text())["mode"], "retry-pending")
+
 
 class MiniFetch(unittest.TestCase):
     def test_parse_200_with_redirect_headers(self):
@@ -114,6 +127,19 @@ class MiniFetch(unittest.TestCase):
         r = mf.parse_output("000\n6\ncurl: (6) Could not resolve host: x\n\n" + mf.MARK + "\n")
         self.assertIsNone(r["status"])
         self.assertIn("rc=6", r["error"])
+
+    def test_partial_transfer_with_200_headers_is_an_error(self):
+        # curl rc=18 (partial file) / rc=28 (timeout) can follow a full set of
+        # 200 headers; the truncated body must never read as a success.
+        for rc, err in ((18, "curl: (18) transfer closed with outstanding read data remaining"),
+                        (28, "curl: (28) Operation timed out")):
+            out = (f"200\n{rc}\n{err}\nHTTP/2 200\nContent-Length: 99999\n\n"
+                   + mf.MARK + "\naGVsbG8=\n")
+            r = mf.parse_output(out)
+            self.assertIsNone(r["status"], f"rc={rc} must not yield a status")
+            self.assertEqual(r["body_b64"], "")
+            self.assertIn(f"rc={rc}", r["error"])
+            self.assertIn("HTTP 200", r["error"])
 
     def test_ssh_failure_carries_cause(self):
         def runner(cmd, **kw):
@@ -180,6 +206,29 @@ class Watchdog(unittest.TestCase):
         self.assertIn("resume 1/3 rc=0", r3["alerts"][0]["text"])
         log = self.P["log"].read_text()
         self.assertIn("AUTOFIX resume (wave-died) attempt 1/3", log)
+
+    def test_retry_overwrite_of_shared_status_cannot_hide_dead_wave(self):
+        # The daily wave died; its record lives in the wave mirror.
+        self.P["wave_status"].write_text(json.dumps(
+            {"outcome": "running", "mode": "wave", "pid": 999999,
+             "started_at": iso(NOW - timedelta(minutes=30)),
+             "heartbeat_at": iso(NOW - timedelta(minutes=15)),
+             "previous_outcome": "no-change", "previous_reason": "wave 93"}))
+        # The 20-min retry-pending job then rewrites the SHARED status with a
+        # benign outcome. That must neither hide the death nor close it.
+        self.status(outcome="nothing-pending", mode="retry-pending", reason="", ts=iso(NOW))
+        r1 = self.run_check(NOW)
+        self.assertEqual([a["type"] for a in r1["alerts"]], ["ALERT"])
+        self.assertIn("wave-died", r1["alerts"][0]["text"])
+        r2 = self.run_check(NOW + timedelta(minutes=10))
+        self.assertEqual(r2["alerts"], [])  # episode still open: no RECOVERED, no re-page
+        state = json.loads(self.P["state"].read_text())
+        self.assertIn("wave-died", state["episodes"])
+        # Only a real wave-mode outcome in the mirror closes the episode.
+        self.P["wave_status"].write_text(json.dumps(
+            {"outcome": "no-change", "mode": "wave", "reason": "wave 95", "ts": iso(NOW + timedelta(minutes=12))}))
+        r3 = self.run_check(NOW + timedelta(minutes=12))
+        self.assertEqual([a["type"] for a in r3["alerts"]], ["RECOVERED"])
 
     def test_resume_never_while_unit_active_and_capped_per_24h(self):
         self.status(outcome="crashed", mode="wave", reason="RemoteProtocolError", exit_code=1, ts=iso(NOW))

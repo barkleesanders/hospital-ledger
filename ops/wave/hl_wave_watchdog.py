@@ -9,6 +9,13 @@ by hl_boot_selfcheck.sh) and reads the wave's own records only:
 
   hl_wave_status.json      heartbeat written by hl_wave.py (outcome, reason,
                            pid, started_at, heartbeat_at, routes, ...)
+  hl_wave_status_wave.json wave-mode mirror of the same writes. Wave
+                           incidents (died / hung / crashed / failed) are
+                           detected from THIS file when it exists: the 20-min
+                           --retry-pending job rewrites the shared file and
+                           must not be able to hide a dead wave or close its
+                           episode. Publish state (publish_stalled) is read
+                           from the shared file, which the retry job owns.
   hl_waves.jsonl           per-wave records (duration_s since 2026-12-15)
   hl_r2_route_health.json  learned route health (via hl_wave_health)
 
@@ -85,7 +92,8 @@ RESUMABLE_MODES = ("wave",)          # chunk/retry-pending have their own driver
 
 def paths(goal=None):
     g = Path(goal or GOAL)
-    return {"status": g / "hl_wave_status.json", "waves": g / "hl_waves.jsonl",
+    return {"status": g / "hl_wave_status.json", "wave_status": g / "hl_wave_status_wave.json",
+            "waves": g / "hl_waves.jsonl",
             "routes": g / "hl_r2_route_health.json",
             "state": g / "hl_watchdog_state.json", "log": g / "hl_watchdog.log",
             "alerts": g / "hl_watchdog_alerts.jsonl"}
@@ -154,8 +162,12 @@ def unit_active(unit):
         return None  # unknown -> never resume blind
 
 
-def detect(status, route_summary, bound_s, now, alive=pid_alive):
-    """Return {kind: {"cause": str, "resumable": bool}} for current incidents."""
+def detect(status, route_summary, bound_s, now, alive=pid_alive, publish_status=None):
+    """Return {kind: {"cause": str, "resumable": bool}} for current incidents.
+
+    `status` is the wave record (hl_wave_status_wave.json when present);
+    `publish_status` is the shared hl_wave_status.json, which owns the
+    publish backlog state. publish_status=None falls back to `status`."""
     found = {}
     outcome = status.get("outcome")
     mode = status.get("mode")
@@ -186,8 +198,9 @@ def detect(status, route_summary, bound_s, now, alive=pid_alive):
         found["wave-failed"] = {
             "cause": f"last wave outcome=failed mode={mode} reason={status.get('reason')!r} at {status.get('ts')}",
             "resumable": False}
-    if status.get("publish_stalled"):
-        b = status.get("publish_backlog") or {}
+    pub = publish_status if publish_status is not None else status
+    if pub.get("publish_stalled"):
+        b = pub.get("publish_backlog") or {}
         found["publish-stalled"] = {
             "cause": (f"publish_stalled=true backlog {b.get('pending_ccns')} CCNs / "
                       f"{b.get('parked_hours')}h attempts={b.get('attempts')} "
@@ -245,16 +258,20 @@ def check(goal=None, now=None, dry_run=False, active=unit_active, runner=subproc
     now = now or datetime.now(hh.UTC)
     P = paths(goal)
     status = _read_json(P["status"], None)
+    wave_status = _read_json(P["wave_status"], None)
     state = _read_json(P["state"], {}) or {}
     state.setdefault("episodes", {})
     state.setdefault("resumes", [])
     bound_s, basis = run_bound(P["waves"])
     summary = hh.route_summary(_read_json(P["routes"], {}), now=now)
     out = []
-    if status is None:
+    if status is None and wave_status is None:
         found = {"status-missing": {"cause": f"{P['status']} missing or unreadable", "resumable": False}}
     else:
-        found = detect(status, summary, bound_s, now, alive=alive)
+        # Wave incidents from the wave mirror when it exists; publish state
+        # from the shared file (see module docstring).
+        found = detect(wave_status if wave_status is not None else status,
+                       summary, bound_s, now, alive=alive, publish_status=status)
     alerts = []
     for kind, info in found.items():
         ep = state["episodes"].get(kind)
@@ -277,7 +294,8 @@ def check(goal=None, now=None, dry_run=False, active=unit_active, runner=subproc
     for kind in [k for k in state["episodes"] if k not in found]:
         ep = state["episodes"].pop(kind)
         mins = int((now - (hh.parse_iso(ep["opened_at"]) or now)).total_seconds() // 60)
-        cur = (f"now outcome={status.get('outcome')} reason={status.get('reason')!r}" if status else "")
+        eff = wave_status if wave_status is not None else status
+        cur = (f"now outcome={eff.get('outcome')} reason={eff.get('reason')!r}" if eff else "")
         out.append(wlog(P, f"EPISODE CLOSE {ep['id']} after {mins} min", now))
         if ep.get("alerted"):
             alerts.append({"type": "RECOVERED", "episode": ep["id"], "kind": kind, "at": now.isoformat(),
