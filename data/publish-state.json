@@ -1,33 +1,33 @@
 {
-  "committed_at": "2026-12-16T13:03:34.078525+00:00",
+  "committed_at": "2026-12-17T11:48:39.795312+00:00",
   "manifest": {
     "artifacts": {
       "meta/hospitals.json": {
-        "bytes": 3242066,
-        "sha256": "18c661ac0c2cb49230a2a25782c55b98ad643373c8661d5bedaa152ff9c79f84"
+        "bytes": 3242329,
+        "sha256": "a83679ab4684d6d16db5cd171b80c0d1064de3e8c49d5ecab8c76ad316154525"
       },
       "meta/summary.json": {
-        "bytes": 7138,
-        "sha256": "3f7c90cb0ab65a8b53bf102849b557345f293d19ed3e56b4e04885901c5e0f45"
+        "bytes": 7122,
+        "sha256": "23f735a893fd00303f8c034b33f00c8baf49630b6b7679f51c65ff99dd533ff8"
       },
       "prices/index.json": {
-        "bytes": 2040640,
-        "sha256": "0caa5f2186a9d44b178a9eb8f16f6f5a1845b7c78f35bdade3afe38c47562c6e"
+        "bytes": 2041045,
+        "sha256": "d78d4a43af4e4c14fc723021c92f60b72cab86f836d60c0e6186316e5a754f88"
       }
     },
     "contract_version": "1",
-    "generated_at": "2026-12-16T12:53:28Z",
-    "git_commit": "c6866cd15ea722e30812e26d2407e11be5c288a2",
+    "generated_at": "2026-12-17T11:41:57Z",
+    "git_commit": "ae56dea6ecd4839e47bc7dbab42cceafaddfff4c",
     "git_repo": "https://github.com/barkleesanders/hospital-ledger",
-    "note": "wave 95 pricing updated_ccns=523028",
+    "note": "wave 96 pricing updated_ccns=555390",
     "producer": "muse.ai nova (wave-loop)",
     "refresh_tier": "counts",
     "summary": {
       "cms_required_total": 4625,
       "compliance_pct": 88.3,
-      "compliant": 4085,
-      "standardized_price_hospitals": 5603,
-      "standardized_price_rows": 88063955,
+      "compliant": 4086,
+      "standardized_price_hospitals": 5604,
+      "standardized_price_rows": 88075454,
       "total_facilities": 5426
     },
     "unhashed_counts": {
@@ -37,10 +37,10 @@
     }
   },
   "wave": {
-    "generated_at": "2026-12-16T12:53:28Z",
+    "generated_at": "2026-12-17T11:41:57Z",
     "published_ccns": [
-      "523028"
+      "555390"
     ],
-    "wave": 95
+    "wave": 96
   }
 }
