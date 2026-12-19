@@ -1,47 +1,48 @@
 {
-  "committed_at": "2026-12-18T11:41:39.723402+00:00",
+  "committed_at": "2026-12-19T01:46:19.328539+00:00",
   "manifest": {
     "artifacts": {
       "meta/hospitals.json": {
-        "bytes": 3244016,
-        "sha256": "12a61b5e88339da4307e227b443e9fbb423acd1356fa8a387c260cd92e01dac0"
+        "bytes": 3243988,
+        "sha256": "0d0c3046eec5968e77e732eeb0dee67f08497db9566ad7244416d0aae7b24332"
       },
       "meta/summary.json": {
         "bytes": 7122,
-        "sha256": "fbb3bb43a4e3d30ec254801a5e49713a96ee99a1bfcb34282b18b00f35d5c798"
+        "sha256": "2f8f3059040b2d8f08f7341da6c8435ee7a7a70321d4606a56c6c670f9eb2736"
       },
       "prices/index.json": {
-        "bytes": 2041788,
-        "sha256": "fe8d79b6d4927220bba7ed3b6c3955b6ef4ebc7cdc58b10c10d8297679dcc8d4"
+        "bytes": 2042891,
+        "sha256": "feaf937f411c8fa7cb73512bbb733ad760cddd8f539286d6a776873f3c1e9e86"
       }
     },
     "contract_version": "1",
-    "generated_at": "2026-12-18T11:38:44Z",
-    "git_commit": "63b6d917ee413459b5e17445b96331e796f8fb14",
+    "generated_at": "2026-12-19T01:42:19Z",
+    "git_commit": "0ab033b754e7a6905c16da6c2329fd2c2f4f4d17",
     "git_repo": "https://github.com/barkleesanders/hospital-ledger",
-    "note": "wave 97 pricing updated_ccns=670295,673030",
+    "note": "wave 98 pricing updated_ccns=673062,673076,673078",
     "producer": "muse.ai nova (wave-loop)",
     "refresh_tier": "counts",
     "summary": {
       "cms_required_total": 4625,
       "compliance_pct": 88.5,
       "compliant": 4093,
-      "standardized_price_hospitals": 5606,
-      "standardized_price_rows": 88107889,
+      "standardized_price_hospitals": 5609,
+      "standardized_price_rows": 88109384,
       "total_facilities": 5426
     },
     "unhashed_counts": {
       "cpt_detail_files": 0,
       "payer_files": 0,
-      "prices_files": 2
+      "prices_files": 3
     }
   },
   "wave": {
-    "generated_at": "2026-12-18T11:38:44Z",
+    "generated_at": "2026-12-19T01:42:19Z",
     "published_ccns": [
-      "670295",
-      "673030"
+      "673062",
+      "673076",
+      "673078"
     ],
-    "wave": 97
+    "wave": 98
   }
 }
