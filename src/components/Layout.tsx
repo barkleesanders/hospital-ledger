@@ -20,14 +20,15 @@ const n = (v: number | undefined) => (v ?? 0).toLocaleString("en-US");
  */
 function datasetDescription(D: Summary): string {
 	return (
-		`Compliance status for ${n(D.total_facilities)} U.S. hospitals under the federal hospital ` +
-		`price transparency rule (45 CFR Part 180), of which ${n(D.cms_required_total)} are required ` +
-		`to publish a machine-readable file; ${n(D.compliant)} have a verified live file ` +
-		`(${D.compliance_pct}%). Each record pairs CMS Hospital General Information with live ` +
-		`verification of the hospital's machine-readable file URL, plus CMS enforcement history ` +
-		`(${n(D.enforcement_actions_total)} actions). Includes ${n(D.standardized_price_rows)} ` +
-		`standardized price rows across ${n(D.standardized_price_hospitals)} hospitals and ` +
-		`${n(D.cpt_indexed_rows)} CPT-indexed rows. Public domain, no signup, no tracking.`
+		`Whether each U.S. hospital has posted the price file the federal price transparency ` +
+		`rule requires (45 CFR Part 180). CMS's published list names ${n(D.total_facilities)} ` +
+		`hospitals; ${n(D.cms_required_total)} of them must post a price file, and ` +
+		`${n(D.compliant)} have a verified live file (${D.compliance_pct}%). Each record pairs ` +
+		`CMS Hospital General Information with a live check of the hospital's own price-file ` +
+		`address, plus CMS enforcement history (${n(D.enforcement_actions_total)} actions). ` +
+		`Includes ${n(D.standardized_price_rows)} prices in one standard format across ` +
+		`${n(D.standardized_price_hospitals)} hospitals and ${n(D.cpt_indexed_rows)} ` +
+		`procedure-indexed rows. Public domain, no signup, no cookies.`
 	);
 }
 
@@ -81,6 +82,16 @@ export const Layout: FC<LayoutProps> = ({
 	children,
 }) => {
 	const DATA = summary ?? bundledSummary;
+	// WebMCP (/ship Phase 1.4w, Tier 1): every main route registers this site's
+	// tools. Definitions first (/webmcp-tools.js sets window.WEBMCP_TOOLS), then
+	// the canonical registrar (/webmcp.js), appended after the page's own scripts
+	// so page behaviour is unchanged where document.modelContext is absent.
+	const pageScripts = Array.isArray(scriptSrc)
+		? scriptSrc
+		: scriptSrc
+			? [scriptSrc]
+			: [];
+	const allScriptSrc = [...pageScripts, "/webmcp-tools.js", "/webmcp.js"];
 	const resolvedOgImage = ogImage ?? DEFAULT_OG_IMAGE;
 	const resolvedOgTitle = ogTitle ?? title;
 	return (
@@ -90,6 +101,12 @@ export const Layout: FC<LayoutProps> = ({
 				<meta name="viewport" content="width=device-width,initial-scale=1" />
 				<title>{title}</title>
 				<meta name="description" content={description} />
+				{/* Chrome WebMCP origin trial (ship Phase 1.4w): apex + www
+				    tokens, expiry 2027-03-29, Chrome 149-162. See WEBMCP.md. */}
+				<meta http-equiv="origin-trial" content="Ah0mUg5YXPhvW9VcECE5iW+22X73onmVZzU3rbCefvQbxJKghs7rZhaNqyuf4g2N3ZS7CIjflWcYJgU53RZeMg4AAABSeyJvcmlnaW4iOiJodHRwczovL2hvc3BpdGFsbGVkZ2VyLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwfQ==" />
+				<meta http-equiv="origin-trial" content="AmxyOVas8zzT0dsBDZEod3yggCYeuoUWBg6o2gFfNEciFiLzYxfGlrBgZXSp5glqaYY2D8Vr3BOUVs0l0/8ZZAUAAABWeyJvcmlnaW4iOiJodHRwczovL3d3dy5ob3NwaXRhbGxlZGdlci5jb206NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgwNjM2NDgwMH0=" />
+				{/* WebMCP discovery: one hop from any page to the tool catalogue. */}
+				<link rel="webmcp" href="/.well-known/webmcp.json" type="application/json" />
 				{url ? <link rel="canonical" href={url} /> : null}
 				{jsonLd ? (
 					<script type="application/ld+json">
@@ -276,7 +293,7 @@ export const Layout: FC<LayoutProps> = ({
 				<meta property="og:image:height" content="630" />
 				<meta
 					property="og:image:alt"
-					content="Hospital Ledger — what every U.S. hospital actually charges"
+					content="Hospital Ledger — what U.S. hospitals actually charge"
 				/>
 
 				{/* Twitter / X */}
@@ -365,16 +382,33 @@ export const Layout: FC<LayoutProps> = ({
 					</div>
 				</aside>
 				<footer class="border-t border-zinc-800 mt-10 sm:mt-12 py-6 text-center text-xs text-zinc-500">
-					<a href="/" class="hover:text-zinc-300">
-						Hospital Ledger
-					</a>{" "}
-					· © 2026 · CC0 data · No tracking
+					<p class="mx-auto max-w-2xl px-4 leading-relaxed">
+						Hospital Ledger collects the price files U.S. hospitals
+						must publish by law and makes them searchable — every
+						price straight from the hospital's own file.
+					</p>
+					<p class="mt-2">
+						<a href="/" class="hover:text-zinc-300">
+							Hospital Ledger
+						</a>{" "}
+						·{" "}
+						<a href="/about" class="hover:text-zinc-300">
+							About
+						</a>{" "}
+						·{" "}
+						<a href="/about-the-numbers" class="hover:text-zinc-300">
+							About the numbers
+						</a>{" "}
+						·{" "}
+						<a href="/submit" class="hover:text-zinc-300">
+							Submit a file
+						</a>{" "}
+						· © 2026 · CC0 data · No cookies, no accounts
+					</p>
 				</footer>
-				{Array.isArray(scriptSrc) ? (
-					scriptSrc.map((src) => <script src={src} defer />)
-				) : scriptSrc ? (
-					<script src={scriptSrc} defer />
-				) : null}
+				{allScriptSrc.map((src) => (
+					<script src={src} defer />
+				))}
 				{inlineScript ? (
 					<script dangerouslySetInnerHTML={{ __html: inlineScript }} />
 				) : null}

@@ -93,6 +93,25 @@ REPARSE_PENDING_SENTINEL = "REPARSE-PENDING"              # forces re-detect nex
 RETRY_BASE_SECS = 300         # 5 min, doubled per attempt
 RETRY_MAX_DELAY_SECS = 1200   # 20 min cap = one retry-cron tick
 RETRY_MAX_ATTEMPTS = 20       # escalation threshold (signal, not a stop)
+# Publish-stall heartbeat (2026-12-11, freshness-watch STALE incident: live
+# generated_at stuck at 2026-12-09T11:19:24Z while every wave/retry run exited
+# 0). A transport deferral and a no-change wave both exit 0 and leave no
+# machine-readable trace, and the RETRY_MAX_ATTEMPTS escalation was a log line
+# only. Every run now rewrites STATUS_PATH (one JSON object: outcome, reason,
+# last verified publish, publish backlog age/attempts, publish_stalled) so the
+# freshness watch and the 10-minute progress job can read WHY the data is old
+# instead of only THAT it is old. A backlog parked longer than
+# PUBLISH_STALL_HOURS, or past RETRY_MAX_ATTEMPTS, is publish_stalled=true and
+# writes one PUBLISH-STALLED record to hl_waves.jsonl per stall episode.
+STATUS_PATH = GOAL / "hl_wave_status.json"
+# Wave-mode runs ALSO mirror every status write to this sibling file. The
+# 20-min --retry-pending job rewrites STATUS_PATH (often with a benign
+# nothing-pending outcome); if the watchdog read only the shared file, a
+# retry overwrite after a daily wave died would hide the death or close its
+# episode as RECOVERED without a restart. hl_wave_watchdog.py reads the
+# wave mirror for wave incidents and the shared file for publish state.
+WAVE_STATUS_PATH = GOAL / "hl_wave_status_wave.json"
+PUBLISH_STALL_HOURS = 24
 # Route-health cooldowns: after N consecutive R2 failures the route is assumed
 # down and attempts fail fast (no burned timeouts) until the cooldown expires.
 ROUTE_COOLDOWN_SCHEDULE = {3: 1800, 4: 3600}  # consec fails -> cooldown secs
@@ -234,6 +253,7 @@ def record_failure(reason, code, std, extra=None):
     std["iter"] = int(std.get("iter", 0) or 0) + 1
     save_std_loop(std)
     log(f"FAILURE: {reason} (streak={p['no_progress_streak']}) -> exit {code}")
+    note_run("failed", reason)
     return code
 
 
@@ -242,6 +262,212 @@ def record_success(std):
     p["no_progress_streak"] = 0
     std["iter"] = int(std.get("iter", 0) or 0) + 1
     save_std_loop(std)
+
+
+# ---------------------------------------------------------------- run-status heartbeat (2026-12-11)
+# Outcome of THIS process, filled in by the code paths that decide it and
+# written to STATUS_PATH by write_run_status() on every exit (incl. crashes).
+_RUN = {"outcome": None, "reason": "", "published_generated_at": None}
+
+
+def note_run(outcome, reason="", published_generated_at=None):
+    """Record this run's outcome for the status heartbeat. Last writer wins,
+    except a recorded failure is never downgraded by a later generic note."""
+    if _RUN.get("outcome") == "failed" and outcome not in ("failed", "crashed"):
+        return
+    _RUN["outcome"] = outcome
+    _RUN["reason"] = (reason or "")[:300]
+    if published_generated_at:
+        _RUN["published_generated_at"] = published_generated_at
+
+
+def _parse_iso(s):
+    try:
+        d = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def publish_backlog_info(pending=None, now=None):
+    """Describe the pending-publish backlog. stalled=True when it has been
+    parked >= PUBLISH_STALL_HOURS or retried >= RETRY_MAX_ATTEMPTS times.
+    Age is measured from first_parked_at (kept across re-parks; older
+    manifests fall back to ts, which re-parks overwrite -- a lower bound)."""
+    pending = load_pending() if pending is None else pending
+    if not pending or not pending.get("publish_ccns"):
+        return {"pending_ccns": 0, "stalled": False}
+    now = now or datetime.now(timezone.utc)
+    since = pending.get("first_parked_at") or pending.get("ts")
+    d = _parse_iso(since)
+    hours = round((now - d).total_seconds() / 3600, 2) if d else None
+    attempts = int(pending.get("attempts", 0) or 0)
+    stalled = attempts >= RETRY_MAX_ATTEMPTS or (
+        hours is not None and hours >= PUBLISH_STALL_HOURS)
+    return {"pending_ccns": len(pending["publish_ccns"]),
+            "publish_ccns": list(pending["publish_ccns"])[:50],
+            "attempts": attempts, "first_parked_at": since,
+            "parked_hours": hours, "last_reason": pending.get("reason"),
+            "last_detail": (pending.get("detail") or "")[:300],
+            "stalled": stalled}
+
+
+def note_publish_stall(context):
+    """If the backlog is stalled, log it loudly and append ONE PUBLISH-STALLED
+    record to hl_waves.jsonl per stall episode (marked in the manifest).
+    Never raises."""
+    try:
+        pending = load_pending()
+        info = publish_backlog_info(pending)
+        if not info.get("stalled"):
+            return info
+        log(f"PUBLISH STALLED ({context}): {info['pending_ccns']} CCNs parked "
+            f"{info.get('parked_hours')}h, attempts={info['attempts']}, "
+            f"last reason={info.get('last_reason')}")
+        if pending is not None and not pending.get("stall_recorded_at"):
+            rec = {"ts": now_iso(), "wave": "publish-stall",
+                   "result": "PUBLISH-STALLED", "context": context,
+                   **{k: v for k, v in info.items() if k != "stalled"}}
+            with open(WAVE_LOG, "a") as fh:
+                fh.write(json.dumps(rec) + "\n")
+            pending["stall_recorded_at"] = rec["ts"]
+            save_pending(pending)
+        return info
+    except Exception as exc:  # noqa: BLE001 - a status signal never kills a run
+        log(f"note_publish_stall: {type(exc).__name__}: {exc}")
+        return {"stalled": None}
+
+
+def _routes_block(now):
+    """Per-route health verdicts for the heartbeat (2026-12-15). Never raises."""
+    try:
+        _here = str(Path(__file__).resolve().parent)
+        if _here not in sys.path:
+            sys.path.insert(0, _here)
+        import hl_wave_health as _hh
+        summary = _hh.route_summary(load_route_health(), now=now)
+        return {"routes": summary, "dead_routes": _hh.dead_routes(summary)}
+    except Exception as exc:  # noqa: BLE001 - surfaced, not swallowed
+        return {"routes": None, "routes_error": f"{type(exc).__name__}: {exc}"[:200]}
+
+
+# Running heartbeat (2026-12-15, bead home-128ef): wave 94 died mid-run on
+# 2026-12-15 11:32Z and left NO trace until the 2-day freshness watch. The
+# process now writes outcome=running at start and refreshes heartbeat_at every
+# HEARTBEAT_SECS from a daemon thread; the final write_run_status() replaces it.
+# A SIGKILL / reboot therefore leaves outcome=running with a heartbeat that
+# stops aging forward -- exactly what hl_wave_watchdog.py detects.
+HEARTBEAT_SECS = 60
+_STATUS_LOCK = threading.Lock()
+
+
+def _mirror_wave_status(status_path, status):
+    """Mirror a wave-mode status write next to the shared status file as
+    hl_wave_status_wave.json (see WAVE_STATUS_PATH). Never raises."""
+    try:
+        wpath = Path(status_path).with_name(WAVE_STATUS_PATH.name)
+        tmp = wpath.with_suffix(wpath.suffix + ".tmp")
+        tmp.write_text(json.dumps(status, indent=1))
+        os.replace(tmp, wpath)
+    except Exception as exc:  # noqa: BLE001
+        log(f"_mirror_wave_status: {type(exc).__name__}: {exc}")
+
+
+def write_running_heartbeat(mode, path=None, now=None):
+    """Write/refresh the outcome=running status for this process. Never raises."""
+    path = Path(path or STATUS_PATH)
+    try:
+        now = now or datetime.now(timezone.utc)
+        _RUN.setdefault("started_at", now.isoformat())
+        try:
+            prev = json.loads(path.read_text())
+        except (OSError, ValueError):
+            prev = {}
+        status = {k: v for k, v in prev.items()
+                  if k in ("last_published_generated_at", "last_published_at",
+                           "publish_backlog", "publish_stalled")}
+        status.update({"ts": now.isoformat(), "mode": mode, "exit_code": None,
+                       "outcome": "running", "reason": "in progress",
+                       "pid": os.getpid(), "started_at": _RUN["started_at"],
+                       "heartbeat_at": now.isoformat(),
+                       "heartbeat_secs": HEARTBEAT_SECS,
+                       "previous_outcome": prev.get("outcome"),
+                       "previous_reason": prev.get("reason")})
+        status.update(_routes_block(now))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(json.dumps(status, indent=1))
+        os.replace(tmp, path)
+        if mode == "wave":
+            _mirror_wave_status(path, status)
+        return status
+    except Exception as exc:  # noqa: BLE001
+        log(f"write_running_heartbeat: {type(exc).__name__}: {exc}")
+        return None
+
+
+def start_heartbeat(mode, interval=HEARTBEAT_SECS):
+    """Write the running heartbeat now and refresh it from a daemon thread
+    until the process exits. Returns the stop Event."""
+    stop = threading.Event()
+    write_running_heartbeat(mode)
+
+    def _beat():
+        while not stop.wait(interval):
+            with _STATUS_LOCK:
+                if stop.is_set():  # final status already written; never clobber it
+                    return
+                write_running_heartbeat(mode)
+
+    threading.Thread(target=_beat, name="hl-heartbeat", daemon=True).start()
+    return stop
+
+
+def write_run_status(mode, exit_code, path=None, now=None):
+    """Atomically rewrite the run-status heartbeat. Never raises."""
+    path = Path(path or STATUS_PATH)
+    try:
+        now = now or _parse_iso(now_iso())
+        prev = {}
+        try:
+            prev = json.loads(path.read_text())
+        except (OSError, ValueError):
+            prev = {}
+        last_gen = _RUN.get("published_generated_at") or prev.get(
+            "last_published_generated_at")
+        last_pub_at = (now.isoformat() if _RUN.get("published_generated_at")
+                       else prev.get("last_published_at"))
+        backlog = publish_backlog_info(now=now)
+        gen = _parse_iso(last_gen)
+        outcome = _RUN.get("outcome") or ("crashed" if exit_code else "unknown")
+        status = {
+            "ts": now.isoformat(), "mode": mode, "exit_code": exit_code,
+            "outcome": outcome, "reason": _RUN.get("reason", ""),
+            "last_published_generated_at": last_gen,
+            "last_published_at": last_pub_at,
+            "hours_since_publish": (round((now - gen).total_seconds() / 3600, 2)
+                                    if gen else None),
+            "publish_backlog": backlog,
+            "publish_stalled": bool(backlog.get("stalled")),
+            "stall_threshold_hours": PUBLISH_STALL_HOURS,
+            "retry_escalation_attempts": RETRY_MAX_ATTEMPTS,
+            "pid": os.getpid(),
+            "started_at": _RUN.get("started_at"),
+            "heartbeat_at": now.isoformat(),
+        }
+        st = _parse_iso(_RUN.get("started_at"))
+        status["duration_s"] = round((now - st).total_seconds(), 1) if st else None
+        status.update(_routes_block(now))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text(json.dumps(status, indent=1))
+        os.replace(tmp, path)
+        if mode == "wave":
+            _mirror_wave_status(path, status)
+        return status
+    except Exception as exc:  # noqa: BLE001
+        log(f"write_run_status: {type(exc).__name__}: {exc}")
+        return None
 
 
 # ---------------------------------------------------------------- self-recovering publish infrastructure
@@ -307,7 +533,14 @@ def note_route(h, op, ok, detail=""):
         rec["consec_fail"] = 0
         rec["cooldown_until"] = 0
         rec["last_ok"] = now_iso()
+        rec.pop("first_fail_at", None)
     else:
+        # 2026-12-15: keep the failure's cause and when the streak began, so a
+        # dead route shows WHY and SINCE WHEN (mrf_mini sat dead a month with
+        # neither recorded). hl_wave_health.route_summary() reads both.
+        if not rec.get("consec_fail"):
+            rec["first_fail_at"] = now_iso()
+        rec["last_error"] = str(detail or "")[:200]
         rec["consec_fail"] = rec.get("consec_fail", 0) + 1
         rec["last_fail"] = now_iso()
         n = rec["consec_fail"]
@@ -366,6 +599,12 @@ def record_deferred(reason, std, detail="", extra=None):
         fh.write(json.dumps(rec) + "\n")
     log(f"DEFERRED: {reason} ({streak} streak unchanged) -> "
         f"pending manifest, retry owns recovery")
+    note_run("deferred", reason)
+    try:
+        import hl_lessons_gate as _lg
+        _lg.note_run(rec)
+    except Exception:
+        pass
     return 0
 
 
@@ -374,7 +613,7 @@ def record_deferred(reason, std, detail="", extra=None):
 # the durable wave-log record carries only these fixed class tokens, so
 # the evidence trail never persists raw tool output.
 _PARK_CLASSES = ("not-in-queue", "index-unreadable", "index snapshot failed",
-                 "index-regression", "http", "transport", "parse", "slim",
+                 "index-regression", "http", "transport", "dns", "parse", "slim",
                  "too_large", "parse-failed", "publish-deferred",
                  "publish-failed-parked", "built-not-published")
 
@@ -417,6 +656,11 @@ def record_chunk(ccns, updated, published, parked, std, extra=None):
     log(f"CHUNK: {len(ccns)} CCNs -> updated={list(updated)} "
         f"published={list(published)} parked={len(parked)} "
         f"(streak unchanged at {streak})")
+    try:
+        import hl_lessons_gate as _lg
+        _lg.note_run(rec)
+    except Exception:
+        pass
     return rec
 
 
@@ -536,7 +780,125 @@ def load_index_ccns():
         return set(), 0
 
 
+def load_index_map():
+    """CCN -> priced item count (n) from the price index. {} on any read failure."""
+    try:
+        d = json.loads(INDEX_PATH.read_text())
+        return {h.get("ccn"): h.get("n") for h in d.get("hospitals", []) if h.get("ccn")}
+    except (OSError, json.JSONDecodeError) as e:
+        log(f"WARNING: could not read index ({e}); treating index as empty")
+        return {}
+
+
 # ---------------------------------------------------------------- change detection
+
+# DNS-failure classification (2026-11-01): a seed host that no longer
+# resolves (decommissioned hosting -- an sg-host subdomain, a netdna-ssl
+# CDN host) is source-rot, not a bot-wall. Before this, the direct leg's
+# DNS ConnectError was silently discarded whenever a later leg rendered
+# the failure as an HTTP status (the CORS proxy answers 403 for targets
+# it cannot resolve), so waves 48/49 recorded a phantom "19xxxx 403
+# cluster" for what were really NXDOMAIN seeds (AMG Specialty x3,
+# 192010's duplicate row). _is_dns_error walks the exception chain for
+# socket.gaierror, with resolver message markers as fallback (httpcore
+# may flatten the chain into its own message).
+_DNS_MSG_MARKERS = ("name or service not known",
+                    "temporary failure in name resolution",
+                    "no address associated with hostname",
+                    "nodename nor servname",
+                    "getaddrinfo failed",
+                    "[errno -2]", "[errno -3]", "[errno -5]",
+                    "[errno 8]", "[errno 11001]", "[errno 11004]")
+
+
+def _is_dns_error(e):
+    """True iff exception `e` (or anything in its cause/context chain) is
+    a DNS resolution failure."""
+    seen = set()
+    cur = e
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        if isinstance(cur, socket.gaierror):
+            return True
+        if any(m in str(cur).lower() for m in _DNS_MSG_MARKERS):
+            return True
+        cur = cur.__cause__ or cur.__context__
+    return False
+
+
+# DoH cross-check (2026-11-01): a local DNS failure is evidence about the
+# LOCAL resolver/egress path, not proof the host is gone -- during the
+# 2026-11-01 VM egress outage, local resolution and fetches failed for
+# healthy hosts. Before detect finalizes any "dns" verdict, the hostname
+# is cross-checked over DNS-over-HTTPS (plain HTTPS, independent of the
+# local resolver):
+#   alive     -- a provider answered NOERROR with an A/CNAME answer: the
+#                name resolves publicly, so the local failure was a
+#                resolver/egress artifact; the row must NOT be parked as
+#                dns-dead.
+#   nxdomain  -- a provider answered NXDOMAIN (Status 3) and none said
+#                alive: the name is publicly gone; dns stands.
+#   unverified-- providers unreachable / SERVFAIL / malformed: the local
+#                verdict stands unchanged. A DoH outage never changes a
+#                class by itself and never raises into detect.
+# Providers are asked in order (Cloudflare, then Google); an "alive"
+# answer ends the check (alive wins any disagreement -- a false "dead"
+# is worse than a retry). Each lookup is bounded at _DOH_TIMEOUT seconds
+# and the check runs ONLY on the dns-verdict path, so waves cannot stall
+# on it and successful/HTTP-error fetches never pay for it.
+_DOH_TIMEOUT = 5.0
+
+
+def _doh_provider_result(provider, host):
+    """One DoH lookup for `host`. Returns "alive" | "nxdomain" |
+    "unverified". Never raises."""
+    try:
+        if provider == "cloudflare":
+            url = ("https://cloudflare-dns.com/dns-query?name="
+                   + urllib.parse.quote(host) + "&type=A")
+            req = urllib.request.Request(
+                url, headers={"Accept": "application/dns-json"})
+        else:
+            url = ("https://dns.google/resolve?name="
+                   + urllib.parse.quote(host) + "&type=A")
+            req = urllib.request.Request(url)
+        with urllib.request.urlopen(req, timeout=_DOH_TIMEOUT) as resp:
+            payload = json.loads(resp.read().decode("utf-8", "replace"))
+    except Exception:
+        return "unverified"
+    if not isinstance(payload, dict):
+        return "unverified"
+    status = payload.get("Status")
+    if status == 3:
+        return "nxdomain"
+    if status != 0:
+        return "unverified"
+    for answer in payload.get("Answer") or []:
+        if isinstance(answer, dict) and answer.get("type") in (1, 5):
+            return "alive"
+    return "unverified"
+
+
+def _doh_check(host):
+    """Cross-check `host` via DoH. Returns "alive" | "nxdomain" |
+    "unverified". Never raises."""
+    if not host:
+        return "unverified"
+    results = []
+    for provider in ("cloudflare", "google"):
+        try:
+            result = _doh_provider_result(provider, host)
+        except Exception:
+            result = "unverified"
+        results.append(result)
+        if result == "alive":
+            break  # alive wins outright; skip the second provider
+    if "alive" in results:
+        return "alive"
+    if "nxdomain" in results:
+        return "nxdomain"
+    return "unverified"
+
 
 def detect_changes(client, wave, state, index_ccns, health=None):
     """Probe each URL in the wave (conditional GET); return (changed, errors,
@@ -575,21 +937,36 @@ def detect_changes(client, wave, state, index_ccns, health=None):
                 yield self._body[i:i + chunk_size]
 
     def fetch_via_mini(url, via_proxy=True):
-        """Fetch URL via Mini over SSH. Returns MiniResponse or None."""
-        import subprocess, base64, json as js
-        script = os.path.join(os.path.dirname(__file__), "mini_fetch.py")
-        cmd = ["python3", script, url]
+        """Fetch URL via Mini over SSH. Returns MiniResponse; raises
+        RuntimeError carrying the real cause on any failure.
+
+        2026-12-15 (bead home-128ef): this used to return a bare None on
+        every failure -- a missing helper, an ssh refusal and a curl DNS
+        error were indistinguishable, and the route sat dead from
+        2026-11-16 with last_ok=null and no recorded cause. The helper is
+        now the tracked ops/wave/mini_fetch.py and the cause reaches the
+        route-health record (note_route last_error) via the caller.
+        """
+        import base64, json as js
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mini_fetch.py")
+        if not os.path.exists(script):
+            raise RuntimeError(f"mini_fetch.py missing beside hl_wave.py ({script})")
+        cmd = [sys.executable, script, url, "--timeout", "300"]
         if via_proxy:
             cmd.append("--via-proxy")
         try:
-            result = subprocess.run(cmd, capture_output=True, timeout=120, text=True)
+            result = subprocess.run(cmd, capture_output=True, timeout=420, text=True)
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f"mini_fetch timed out after {exc.timeout}s") from exc
+        try:
             data = js.loads(result.stdout)
-            if data.get("error") or not data.get("status"):
-                return None
-            body = base64.b64decode(data["body_b64"]) if data["body_b64"] else b""
-            return MiniResponse(data["status"], data["headers"], body)
-        except Exception:
-            return None
+        except ValueError as exc:
+            raise RuntimeError(f"mini_fetch rc={result.returncode} non-JSON: "
+                               f"{(result.stderr or result.stdout)[:160]}") from exc
+        if data.get("error") or not data.get("status"):
+            raise RuntimeError(f"mini: {data.get('error') or 'no status'}")
+        body = base64.b64decode(data["body_b64"]) if data.get("body_b64") else b""
+        return MiniResponse(data["status"], data.get("headers") or {}, body)
 
     def process_one(r):
         nonlocal resolved, proxy_fallbacks
@@ -632,8 +1009,20 @@ def detect_changes(client, wave, state, index_ccns, health=None):
                     log(f"VIA-PROXY dead {r['ccn']} status={sc}")
                 return True
             if sc != 200:
-                errors.append({"ccn": r["ccn"], "class": "http",
-                               "detail": f"status={sc} via={via}"})
+                if dns_legs:
+                    # An earlier leg proved the host does not resolve
+                    # locally; this leg's HTTP status may be a proxy/edge
+                    # rendering of that DNS failure (e.g. the CORS proxy's
+                    # 403 for an unresolvable target), not the origin's
+                    # answer. Defer the verdict: finalize_pending_dns runs
+                    # the DoH cross-check outside the state lock before
+                    # the class is finalized.
+                    pending_dns.append({"ccn": r["ccn"], "status": sc,
+                                        "via": via,
+                                        "dns_legs": list(dns_legs)})
+                else:
+                    errors.append({"ccn": r["ccn"], "class": "http", "url": url,
+                                   "detail": f"status={sc} via={via}"})
                 return False
             # 200: stream, hash incrementally, enforce the byte cap mid-stream.
             h = hashlib.sha256()
@@ -692,23 +1081,50 @@ def detect_changes(client, wave, state, index_ccns, health=None):
             return
 
         detail_parts = []
+        dns_legs = []  # legs that failed on DNS resolution (2026-11-01)
+        pending_dns = []  # deferred dns verdict from handle() (2026-11-01)
+
+        def finalize_pending_dns():
+            """Finalize a deferred dns verdict with the DoH cross-check.
+
+            Runs outside the state lock (network I/O). doh=alive
+            reclassifies to "http": the name resolves publicly, so the
+            HTTP status this leg returned is a genuine HTTP-layer answer
+            and the local DNS failure was a resolver/egress artifact --
+            the row must not be parked as dns-dead.
+            """
+            if not pending_dns:
+                return
+            p = pending_dns.pop()
+            v = _doh_check(urllib.parse.urlparse(url).hostname)
+            detail = (f"status={p['status']} via={p['via']} "
+                      f"dns-fail={'+'.join(p['dns_legs'])} doh={v}")
+            cls = "http" if v == "alive" else "dns"
+            with state_lock:
+                errors.append({"ccn": p["ccn"], "class": cls, "url": url,
+                               "detail": detail})
+
+        def handle2(resp, via):
+            handle(resp, via)
+            finalize_pending_dns()
+
         for leg in legs:
             try:
                 if leg == "direct":
                     with client.stream("GET", url, headers=hdrs) as resp:
-                        handle(resp, "direct")
+                        handle2(resp, "direct")
                 elif leg == "proxy":
                     phdrs = dict(hdrs)
                     phdrs["x-cors-key"] = CORS_PROXY_KEY
                     log(f"VIA-PROXY retry {r['ccn']}")
                     with client.stream("GET", proxy_url(url), headers=phdrs) as resp:
-                        handle(resp, "proxy")
+                        handle2(resp, "proxy")
                 else:
                     log(f"VIA-MINI retry {r['ccn']}")
                     mini_resp = fetch_via_mini(url, via_proxy=True)
                     if mini_resp is None:
                         raise RuntimeError("mini fetch returned None")
-                    handle(mini_resp, "mini-proxy")
+                    handle2(mini_resp, "mini-proxy")
                     with state_lock:
                         proxy_fallbacks += 1
                 # A leg that produced ANY response (even an HTTP error status
@@ -718,19 +1134,45 @@ def detect_changes(client, wave, state, index_ccns, health=None):
                         note_route(health, f"mrf_{leg}", True)
                 return
             except (httpx.TransportError, httpx.TimeoutException) as e:
-                detail_parts.append(f"{leg}:{type(e).__name__}")
+                if _is_dns_error(e):
+                    dns_legs.append(leg)
+                    detail_parts.append(f"{leg}:dns:{type(e).__name__}")
+                else:
+                    detail_parts.append(f"{leg}:{type(e).__name__}")
                 if health is not None:
                     with health_lock:
                         note_route(health, f"mrf_{leg}", False, type(e).__name__)
             except Exception as e:
-                detail_parts.append(f"{leg}:{type(e).__name__}")
+                if _is_dns_error(e):
+                    dns_legs.append(leg)
+                    detail_parts.append(f"{leg}:dns:{type(e).__name__}")
+                else:
+                    detail_parts.append(f"{leg}:{type(e).__name__}")
                 if health is not None:
                     with health_lock:
                         note_route(health, f"mrf_{leg}", False,
                                    _scrub(str(e))[:80])
+        # DNS verdict (2026-11-01): if every httpx leg that failed did
+        # so on name resolution, the row's class is dns, not transport.
+        # The Mini leg's opaque failure (fetch returned None) carries
+        # no resolution signal and cannot veto a DNS verdict.
+        httpx_failed = [p.split(":", 1)[0] for p in detail_parts
+                        if not p.startswith("mini:")]
+        cls = "dns" if dns_legs and all(
+            leg in dns_legs for leg in httpx_failed) else "transport"
+        detail = " ".join(detail_parts)
+        if cls == "dns":
+            # DoH cross-check (2026-11-01): never finalize a host as
+            # dns-dead on local resolver evidence alone. Public proof
+            # the name resolves (doh=alive) demotes the row to transport
+            # (retry class); a confirmed public NXDOMAIN keeps dns.
+            v = _doh_check(urllib.parse.urlparse(url).hostname)
+            detail = f"{detail} doh={v}"
+            if v == "alive":
+                cls = "transport"
         with state_lock:
-            errors.append({"ccn": r["ccn"], "class": "transport",
-                           "detail": " ".join(detail_parts)[:160]})
+            errors.append({"ccn": r["ccn"], "class": cls,
+                           "detail": detail[:160]})
 
 # PARALLEL EXECUTION: 3 workers for I/O-bound fetches (see executor below)
     with ThreadPoolExecutor(max_workers=3) as executor:
@@ -823,17 +1265,54 @@ def reparse_changed(changed, max_reparse, errors, state):
     return updated, deferred
 
 
-def verify_index_complete(pre_count, pre_ccns, updated_ccns):
-    """The index must never shrink on a targeted wave. Returns (ok, count)."""
+def verify_index_complete(pre_count, pre_ccns, updated_ccns, pre_map=None):
+    """Concurrency-aware index verification (set membership, not raw counts).
+
+    The pre-2026-10-28 guard demanded count == pre_count + new updates
+    exactly. That false-failed wave 48 (2026-10-28): the wave's own update
+    was correct, but a campaign publish landed mid-wave and grew the index
+    4358 -> 4383, so the count compare read a healthy concurrent publish as
+    a regression and the wave failed closed on nothing. Count equality is
+    the wrong invariant when two publishers share one index.
+
+    Rules instead (still fail closed on any REAL regression):
+      a) every CCN this wave updated is present, priced (n > 0);
+      b) no pre-wave CCN is lost: every pre-wave entry is still present,
+         and every entry that was priced (n > 0) before the wave is still
+         priced -- a disappearance or a priced->zero flip is a regression;
+      c) extra CCNs beyond this wave's updates (concurrent campaign
+         growth) are ACCEPTED and logged as a concurrency note.
+    `pre_map` is the pre-wave CCN -> n map (load_index_map); when omitted,
+    rule (b) degrades to membership-only. Returns (ok, count) as before.
+    """
     ccns, count = load_index_ccns()
-    new_ccns = {c for c in updated_ccns if c not in pre_ccns}
-    expected = pre_count + len(new_ccns)
+    post_map = load_index_map() if pre_map is not None else {}
+    # (a) the wave's own updates must be in the index, priced
     missing_updated = [c for c in updated_ccns if c not in ccns]
-    ok = (count == expected) and not missing_updated
+    zeroed_updated = []
+    if pre_map is not None:
+        zeroed_updated = [c for c in updated_ccns
+                          if c in ccns and not (post_map.get(c) or 0) > 0]
+    # (b) nothing that was live before the wave may be lost or zeroed
+    lost = sorted(pre_ccns - ccns)
+    zeroed = []
+    if pre_map is not None:
+        zeroed = sorted(c for c in pre_ccns
+                        if (pre_map.get(c) or 0) > 0 and c in ccns
+                        and not (post_map.get(c) or 0) > 0)
+    ok = not missing_updated and not zeroed_updated and not lost and not zeroed
     if not ok:
-        log(f"INDEX REGRESSION: pre={pre_count} now={count} expected={expected} "
-            f"missing_updated={missing_updated}")
-    return ok, count
+        log(f"INDEX REGRESSION: pre={pre_count} now={count} "
+            f"missing_updated={missing_updated} "
+            f"zeroed_updated={zeroed_updated} "
+            f"lost={lost[:10]} zeroed={zeroed[:10]}")
+        return False, count
+    # (c) concurrent growth beyond this wave's updates is fine -- note it
+    extra = sorted(ccns - pre_ccns - set(updated_ccns))
+    if extra:
+        log(f"CONCURRENCY NOTE: index grew by {len(extra)} CCN(s) beyond "
+            f"this wave's updates (concurrent campaign publish): {extra[:10]}")
+    return True, count
 
 
 # ---------------------------------------------------------------- pricing-tier validation
@@ -892,19 +1371,25 @@ def load_r2_env():
 
 
 def r2_get_sha256(key, penv):
-    # Caller timeout must EXCEED r2_put.py's internal retry budget (300s
-    # here): a caller cap <= the callee budget kills the callee mid-resume
+    # Caller timeout must EXCEED r2_put.py get_sha256's 600-second read
+    # timeout: a shorter cap kills the callee mid-resume
     # on a stalled proxy (2026-10-23: a 2MB GET reached ~87% in 300s and
     # was SIGKILLed by the caller's own timeout, not by any network fault).
-    p = subprocess.run([VENV_PY, "scripts/r2_put.py", "--get-sha256", key],
-                       cwd=str(ROOT), env=penv, capture_output=True, text=True, timeout=360)
-    if p.returncode == 0 and p.stdout.strip():
+    try:
+        p = subprocess.run([VENV_PY, "scripts/r2_put.py", "--get-sha256", key],
+                           cwd=str(ROOT), env=penv, capture_output=True, text=True, timeout=660)
+    except subprocess.TimeoutExpired as error:
+        # A slow read is not a hash mismatch. Preserve the existing independent
+        # CDN verification leg; its bytes still have to match the caller's hash.
+        log(f"byte-verify {key}: S3 hash read timed out after {error.timeout}s; trying CDN")
+        p = None
+    if p is not None and p.returncode == 0 and p.stdout.strip():
         return p.stdout.strip()
     # S3 read path flapping (2026-10-01): verify against the CDN-served copy.
     # Fail-closed: a stale CDN copy yields a mismatch, never a false match.
     tmp = f"/tmp/hl-verify-{key.replace('/', '_')}"
     if _cdn_get(key, tmp):
-        digest = hashlib.sha256(open(tmp, "rb").read()).hexdigest()
+        digest = hashlib.sha256(Path(tmp).read_bytes()).hexdigest()
         try:
             os.unlink(tmp)
         except OSError:
@@ -1240,6 +1725,64 @@ class PublishLock:
         return False
 
 
+# ---------------------------------------------------------------------------
+# Adjudicated-holds gate (2026-11-15, wave-62 incident closure).
+#
+# Wave 62 (2026-11-12) published CCN 31001F -- a Gate-6 federal closure
+# REJECTed in batch b82 and listed in the shared holds file -- because
+# this lane never consulted the file. publish_mini enforces the same
+# file at its Gate 1; the fleet skill's Gate 3 binds EVERY publishing
+# lane. This is the mechanical half of that binding for the wave lane:
+#
+#   * The ONE source of truth is adjudicated_holds.txt (canonical VM
+#     copy ~/workspace/hl-fleet/, byte-identical Mini copy ~/hl-fleet/).
+#     No copy of the list lives in this file -- a copied list is a stale
+#     list by construction.
+#   * run_publish_phase drops held CCNs from the publish set and
+#     reports them (they are also stripped from the pending manifest so
+#     the retry loop does not re-offer them forever).
+#   * publish() itself refuses, fail-closed, if a held CCN reaches it
+#     by any other path, and refuses everything when the holds file is
+#     unreadable -- an unreadable adjudication is a stop, not a pass.
+# ---------------------------------------------------------------------------
+def _holds_candidates():
+    env = os.environ.get("HL_WAVE_HOLDS_FILE")
+    cands = [env] if env else []
+    home = Path.home()
+    cands += [str(home / "workspace" / "hl-fleet" / "adjudicated_holds.txt"),
+              str(home / "hl-fleet" / "adjudicated_holds.txt")]
+    return cands
+
+
+def load_adjudicated_holds(path=None):
+    """The adjudicated hold set, or None when no holds file is readable.
+
+    Format mirrors publish_mini.load_holds: one CCN per line, first
+    token wins, '#' comments and blank lines ignored.
+    """
+    for cand in ([path] if path else _holds_candidates()):
+        if not cand:
+            continue
+        try:
+            holds = set()
+            with open(cand) as f:
+                for line in f:
+                    line = line.strip()
+                    if line and not line.startswith("#"):
+                        holds.add(line.split()[0])
+            return holds
+        except OSError:
+            continue
+    return None
+
+
+def split_held(ccns, holds):
+    """(kept, held) partition of `ccns` against the adjudicated set."""
+    held = [c for c in ccns if c in holds]
+    kept = [c for c in ccns if c not in holds]
+    return kept, held
+
+
 def publish(out, updated_ccns, penv, lock_owner=None, lock_ttl=LOCK_TTL,
             lock_heartbeat_interval=LOCK_HEARTBEAT, lock_key=LOCK_KEY):
     """Upload per-CCN price files + index + meta (manifest LAST). Byte-verify each.
@@ -1249,6 +1792,20 @@ def publish(out, updated_ccns, penv, lock_owner=None, lock_ttl=LOCK_TTL,
     Returns (ok, message); published_ccns semantics: on ok=True the CCNs are
     exactly those byte-verified in R2 — no more, no fewer.
     """
+    # Adjudicated-holds backstop (2026-11-15): run_publish_phase filters
+    # held CCNs before assembly; if one reaches publish() by any other
+    # path, refuse the whole publish rather than upload it. Fail closed
+    # on an unreadable holds file.
+    _holds = load_adjudicated_holds()
+    if _holds is None:
+        return False, ("adjudicated holds file unreadable "
+                       "(HL_WAVE_HOLDS_FILE / ~/workspace/hl-fleet / "
+                       "~/hl-fleet) — failing closed, nothing published")
+    _held = [c for c in updated_ccns if c in _holds]
+    if _held:
+        return False, (f"refusing to publish adjudicated holds: {_held} "
+                       f"(adjudicated_holds.txt — wave-11d Gate 1 / fleet "
+                       f"Gate 3)")
     lock = PublishLock(penv, owner=lock_owner, ttl=lock_ttl,
                        heartbeat_interval=lock_heartbeat_interval, lock_key=lock_key)
     try:
@@ -1273,12 +1830,25 @@ def _publish_locked(out, updated_ccns, penv):
         local = out / k
         last_err = ""
         for attempt in range(3):
-            r = subprocess.run([VENV_PY, "scripts/r2_put.py", str(local), k],
-                               cwd=str(ROOT), env=penv, capture_output=True,
-                               text=True, timeout=600)
-            if r.returncode == 0:
+            try:
+                r = subprocess.run([VENV_PY, "scripts/r2_put.py", str(local), k],
+                                   cwd=str(ROOT), env=penv, capture_output=True,
+                                   text=True, timeout=600)
+            except subprocess.TimeoutExpired as e:
+                # 2026-11-03 (wave-36 audit): a hung PUT is a transport
+                # failure, not a crash. Before this catch, TimeoutExpired
+                # escaped _publish_locked -- publish()'s finally released
+                # the lock, but the exception then escaped run_publish_phase
+                # entirely, so the bookkeeping never completed (pending not
+                # re-parked, next_retry_at left stale). A timeout now counts
+                # as a failed attempt, exactly like a nonzero exit, so the
+                # caller parks through the normal path.
+                r = None
+                last_err = f"r2_put upload timed out after {e.timeout}s"
+            if r is not None and r.returncode == 0:
                 break
-            last_err = (r.stdout + r.stderr)[-300:]
+            if r is not None:
+                last_err = (r.stdout + r.stderr)[-300:]
             log(f"publish upload {k} failed (attempt {attempt + 1}/3): "
                 f"{last_err[-120:]}")
             if attempt < 2:
@@ -1327,6 +1897,33 @@ def _publish_with_retry(out, publish_ccns, penv, health, attempts=3):
     return False, last or "no publish attempt made"
 
 
+def drop_held(ccns, context):
+    """Partition out adjudicated holds, loudly. Returns the kept CCNs.
+
+    2026-11-15 (wave-65 incident): the publish-phase holds filter drops
+    held CCNs from the publish set, but exception paths parked the
+    wave's UNFILTERED updated set into the pending manifest -- wave 65
+    parked held federal closures 33016F/33019F after a lock-release
+    timeout that followed a successful publish of the filtered set.
+    Held CCNs must never enter the retry manifest at all: every park
+    path funnels through here. When the holds file is unreadable the
+    set passes through unchanged (parking is not publishing; the
+    publish-side guards fail closed) with a loud warning.
+    """
+    holds = load_adjudicated_holds()
+    if holds is None:
+        log(f"WARNING: adjudicated holds file unreadable while parking "
+            f"({context}) — set passes unfiltered; publish-side guards "
+            f"still fail closed")
+        return list(ccns)
+    kept, held = split_held(list(ccns), holds)
+    if held:
+        log(f"ADJUDICATED HOLDS: dropping {len(held)} held CCN(s) at "
+            f"park time ({context}): {held} "
+            f"(adjudicated_holds.txt — never parked for publish retry)")
+    return kept
+
+
 def park_for_retry(publish_ccns, wave_no, reason, detail, attempts):
     """Park CCNs in the pending manifest with bounded backoff.
 
@@ -1334,8 +1931,21 @@ def park_for_retry(publish_ccns, wave_no, reason, detail, attempts):
     is due in min(RETRY_BASE_SECS * 2**attempts, RETRY_MAX_DELAY_SECS) --
     capped at one retry-cron tick (2026-10-23: no long backoffs; fix and
     retry immediately). Atomic write (tmp + replace)."""
+    publish_ccns = drop_held(publish_ccns, f"park_for_retry:{reason}")
+    if not publish_ccns:
+        clear_pending()
+        log(f"park_for_retry: nothing parkable after holds filter "
+            f"({reason}); pending manifest cleared")
+        return
     delay = min(RETRY_BASE_SECS * (2 ** max(0, attempts)), RETRY_MAX_DELAY_SECS)
+    # 2026-12-11: keep the episode's first park time across re-parks (ts is
+    # overwritten on every park, which hid how long a backlog had been stuck)
+    # and carry the per-episode stall marker so PUBLISH-STALLED fires once.
+    _prev = load_pending() or {}
+    _first = _prev.get("first_parked_at") or _prev.get("ts") or now_iso()
+    _extra = {k: _prev[k] for k in ("stall_recorded_at",) if k in _prev}
     save_pending({
+        **_extra, "first_parked_at": _first,
         "ts": now_iso(), "wave": wave_no,
         "publish_ccns": list(dict.fromkeys(publish_ccns)),
         "attempts": attempts, "next_retry_at": _now_ts() + delay,
@@ -1513,11 +2123,14 @@ def retry_pending_publish(args, env, std):
     pending = load_pending()
     if not pending or not pending.get("publish_ccns"):
         log("retry-pending: nothing pending")
+        note_run("nothing-pending")
         return 0
     now = _now_ts()
     if pending.get("next_retry_at", 0) > now:
         wait = int(pending["next_retry_at"] - now)
         log(f"retry-pending: not due yet ({wait // 60}m left)")
+        note_run("not-due", f"{wait // 60}m left")
+        note_publish_stall("retry-pending not-due")
         return 0
     _vanished = [c for c in pending["publish_ccns"]
                  if not (ROOT / "public/data/prices" / f"{c}.json").exists()]
@@ -1531,11 +2144,13 @@ def retry_pending_publish(args, env, std):
     if not ccns:
         log("retry-pending: every pending CCN price file vanished; clearing manifest")
         clear_pending()
+        note_run("nothing-pending", "pending price files vanished; manifest cleared")
         return 0
     attempts = int(pending.get("attempts", 0))
     if attempts >= RETRY_MAX_ATTEMPTS:
         log(f"ESCALATION: publish retry attempts={attempts} for {len(ccns)} CCNs "
-            f"(parked since {pending.get('ts')}); transport still failing")
+            f"(parked since {pending.get('first_parked_at') or pending.get('ts')}); "
+            f"transport still failing")
     log(f"retry-pending: attempt {attempts + 1} for {len(ccns)} CCNs")
     # Bump the attempt count BEFORE the run so a deferral re-parks with
     # escalated backoff (run_publish_phase carries the file's count).
@@ -1545,21 +2160,50 @@ def retry_pending_publish(args, env, std):
     index_ccns, pre_count = load_index_ccns()
     health = load_route_health()
     retry_args = argparse.Namespace(dry_run=False, no_publish=False)
-    pub = run_publish_phase(retry_args, env, state, std, ccns, [],
-                            index_ccns, pre_count, [], health,
-                            state.get("waves_done", 0) + 1)
+    try:
+        pub = run_publish_phase(retry_args, env, state, std, ccns, [],
+                                index_ccns, pre_count, [], health,
+                                state.get("waves_done", 0) + 1)
+    except Exception as exc:
+        # 2026-11-03 (wave-36 audit): an exception escaping the publish
+        # phase used to crash this entry point AFTER the attempt count was
+        # bumped above but WITHOUT advancing next_retry_at -- the pending
+        # manifest stayed stale-due and the bookkeeping never ran. Convert
+        # it to the same re-park a returned deferral gets (advanced
+        # backoff, attempts preserved) and exit 0: transport owns
+        # recovery, no strike. Mirrors the chunk-mode guard.
+        detail = f"{type(exc).__name__}: {exc}"[:300]
+        log(f"retry-pending: publish phase raised {detail} -- re-parking")
+        park_for_retry(ccns, state.get("waves_done", 0) + 1,
+                       "publish-exception", detail, attempts + 1)
+        save_route_health(health)
+        note_run("deferred", f"publish-exception: {detail}")
+        note_publish_stall("retry-pending publish-exception")
+        return 0
     save_route_health(health)
     status = pub.get("status")
     if status == "published":
         log(f"retry-pending: PUBLISHED {pub['publish_ccns']} "
             f"after {attempts + 1} attempt(s)")
         record_success(std)
+        note_run("published", f"retry drained {len(pub['publish_ccns'])} CCNs",
+                 pub.get("generated_at"))
         return 0
     if status == "deferred":
         p = load_pending() or {}
         delay = min(RETRY_BASE_SECS * (2 ** (attempts + 1)), RETRY_MAX_DELAY_SECS)
         log(f"retry-pending: still deferred ({pub.get('reason')}); "
             f"next attempt in ~{delay // 60}m")
+        note_run("deferred", f"{pub.get('reason')}: {pub.get('detail', '')}")
+        note_publish_stall("retry-pending deferred")
+        return 0
+    if status == "skipped":
+        # Nothing publishable -- e.g. every pending CCN was an
+        # adjudicated hold, dropped by the publish-phase holds filter
+        # (which also stripped them from the manifest). Neither a
+        # failure nor a deferral: the retry loop's work is done.
+        log("retry-pending: nothing publishable (skipped); done")
+        note_run("nothing-pending", "nothing publishable (holds)")
         return 0
     # "failed": logic/validation/credential problem -- needs a human.
     return record_failure(pub.get("reason", "retry-failed"), 2, std,
@@ -1604,6 +2248,41 @@ def run_publish_phase(args, env, state, std, updated_ccns, unpublished,
     if not ((updated_ccns or unpublished) and not args.dry_run):
         return {"status": "skipped"}
     publish_ccns = list(dict.fromkeys(updated_ccns + unpublished))
+
+    # Adjudicated-holds filter (2026-11-15, wave-62 closure): a held CCN
+    # is never published, however clean its parse or header. Drop held
+    # CCNs here -- before the index patch step, which patches exactly
+    # publish_ccns into the index -- and report them loudly. Fail closed
+    # when the holds file is unreadable.
+    _holds = load_adjudicated_holds()
+    if _holds is None:
+        return {"status": "failed", "reason": "adjudicated-holds-unreadable",
+                "detail": "adjudicated holds file unreadable "
+                          "(HL_WAVE_HOLDS_FILE / ~/workspace/hl-fleet / "
+                          "~/hl-fleet) — failing closed, nothing published",
+                "publish_ccns": publish_ccns,
+                "extra": {"updated_ccns": publish_ccns,
+                          "detail": "holds file unreadable"}}
+    publish_ccns, _held_dropped = split_held(publish_ccns, _holds)
+    if _held_dropped:
+        log(f"ADJUDICATED HOLDS: dropping {len(_held_dropped)} held CCN(s) "
+            f"from the publish set: {_held_dropped} "
+            f"(adjudicated_holds.txt — never published by this lane)")
+        # Strip held CCNs from the pending manifest too, so the retry
+        # loop does not re-offer them on every pass.
+        _pend = load_pending()
+        if _pend and _pend.get("publish_ccns"):
+            _kept_pend = [c for c in _pend["publish_ccns"]
+                          if c not in _holds]
+            if len(_kept_pend) != len(_pend["publish_ccns"]):
+                if _kept_pend:
+                    _pend["publish_ccns"] = _kept_pend
+                    save_pending(_pend)
+                else:
+                    clear_pending()
+        if not publish_ccns:
+            return {"status": "skipped", "publish_ccns": [],
+                    "held_dropped": _held_dropped}
 
     def _park(reason, detail, attempts):
         state["unpublished"] = list(dict.fromkeys(
@@ -1732,14 +2411,26 @@ def run_publish_phase(args, env, state, std, updated_ccns, unpublished,
     # Pre-publish check: 403 = credential rejection (terminal, needs a human).
     # Any other check failure is treated as transport: the attempt loop below
     # (with backoff + health gate) makes the final call and defers on failure.
-    chk = subprocess.run([VENV_PY, "scripts/r2_put.py", "--check"],
-                         cwd=str(ROOT), env=penv,
-                         capture_output=True, text=True, timeout=60)
-    chk_out = (chk.stdout or "") + (chk.stderr or "")
-    if chk.returncode != 0 and "403" in chk_out:
-        return _fail("r2-credential-rejected", chk_out[-300:])
-    if chk.returncode != 0:
-        log("R2 pre-check failed (transport suspected); proceeding to publish attempts")
+    try:
+        chk = subprocess.run([VENV_PY, "scripts/r2_put.py", "--check"],
+                             cwd=str(ROOT), env=penv,
+                             capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        # 2026-11-03 (wave-36 audit): a hung pre-check is transport, not a
+        # credential verdict -- a timeout produced no output at all, so no
+        # 403 can hide in it. This exact TimeoutExpired escaped the publish
+        # phase on 2026-10-25 and lost the in-memory park. Treat it like
+        # any other non-403 check failure: the attempt loop below (with
+        # backoff + health gate) makes the final call.
+        chk = None
+        log("R2 pre-check timed out (transport suspected); "
+            "proceeding to publish attempts")
+    if chk is not None:
+        chk_out = (chk.stdout or "") + (chk.stderr or "")
+        if chk.returncode != 0 and "403" in chk_out:
+            return _fail("r2-credential-rejected", chk_out[-300:])
+        if chk.returncode != 0:
+            log("R2 pre-check failed (transport suspected); proceeding to publish attempts")
     ok, msg = _publish_with_retry(out, publish_ccns, penv, health)
     log(f"publish: {msg}")
     if not ok:
@@ -1778,7 +2469,8 @@ def run_publish_phase(args, env, state, std, updated_ccns, unpublished,
         clear_pending()
     save_state(state)
     return {"status": "published", "out": out, "publish_ccns": publish_ccns,
-            "validation": validation, "pricing_validation": pricing_validation}
+            "validation": validation, "pricing_validation": pricing_validation,
+            "generated_at": want}
 
 
 # ---------------------------------------------------------------- chunk mode
@@ -1856,6 +2548,7 @@ def run_chunk(args, env, std):
     state = load_state()
     health = load_route_health()
     index_ccns, pre_count = load_index_ccns()
+    pre_map = load_index_map()
     wave_no = int(state.get("waves_done", 0) or 0) + 1
     parked = []
 
@@ -1902,7 +2595,8 @@ def run_chunk(args, env, std):
         log(f"chunk dry run: {len(rows)} reparses skipped")
 
     if updated:
-        ok, _count = verify_index_complete(pre_count, index_ccns, updated)
+        ok, _count = verify_index_complete(pre_count, index_ccns, updated,
+                                           pre_map=pre_map)
         if not ok:
             # Fail closed on the DATA, not the loop: restore the index,
             # park the whole chunk, publish nothing.
@@ -1964,6 +2658,7 @@ def run_chunk(args, env, std):
         save_route_health(health)
         status = pub.get("status")
         if status == "published":
+            note_run("published", "chunk publish", pub.get("generated_at"))
             pub_list = pub.get("publish_ccns", [])
             for c in pub_list:
                 api_items[c] = verify_ccn_api(c)
@@ -2026,6 +2721,40 @@ def run_chunk(args, env, std):
 
 # ---------------------------------------------------------------- main
 
+def park_blocked_urls(blocked):
+    """Append HTTP-answered probe failures to hl_blocked_urls.tsv -- the
+    browser-verdict (fcdp) lane's worklist -- deduped by URL. These are URLs
+    where a fetch leg DID receive an HTTP response (usually a bot-shield 403
+    standing in for a stale/removed file; a real browser often sees the true
+    404), so they are target-side facts, not transport failures. Never
+    raises: parking must not fail a wave."""
+    try:
+        path = GOAL / "hl_blocked_urls.tsv"
+        seen = set()
+        new_file = True
+        if path.exists() and path.stat().st_size > 0:
+            new_file = False
+            for line in path.read_text().splitlines()[1:]:
+                parts = line.split("\t")
+                if len(parts) >= 3:
+                    seen.add(parts[2])
+        rows = []
+        for e in blocked:
+            u = e.get("url") or ""
+            if not u or u in seen:
+                continue
+            seen.add(u)
+            rows.append("\t".join([now_iso(), e.get("ccn", ""), u,
+                                   (e.get("detail") or "").replace("\t", " ")[:120]]))
+        if rows:
+            with path.open("a") as f:
+                if new_file:
+                    f.write("ts\tccn\turl\tdetail\n")
+                f.write("\n".join(rows) + "\n")
+    except OSError:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--wave-size", type=int, default=50)
@@ -2061,6 +2790,7 @@ def main():
     if reason:
         print(f"LOOP STOPPED by standard gate ({reason}). Manual review required.",
               file=sys.stderr)
+        note_run("stopped", f"standard gate: {reason}")
         return 3
 
     edge = load_edge()
@@ -2090,6 +2820,7 @@ def main():
 
     # Snapshot the index before any mutation (regression restore point).
     index_ccns, pre_count = load_index_ccns()
+    pre_map = load_index_map()
     # 2026-09-29: fail fast on unreadable/corrupt index. Treating it as empty
     # silently mis-baselines change detection (every URL looks new) and risks
     # publishing from a bad base. The Tier-3 index carries ~3,810 hospitals;
@@ -2126,12 +2857,33 @@ def main():
         f"errors={len(errors)} dead={len(dead)}")
 
     # Pervasive probe failure: do not advance the watermark; fail the wave.
-    if wave_urls and resolved / len(wave_urls) < 0.5:
+    # Taxonomy (2026-11-03, wave-51 debug): this guard exists to catch OUR
+    # transport collapsing, not targets answering badly. An "http" or
+    # "too_large" error means a leg DID receive an HTTP response -- the
+    # fleet reached the internet and the origin (or its bot shield)
+    # answered. Only transport/dns-class failures (no leg produced any
+    # response) count toward pervasive. Wave 51 died at resolved=20/50
+    # while answered was 50/50: the edge leg was flaky (502/EdgeBlocked),
+    # the proxy leg answered 403 for a window rich in stale 2021-era URLs,
+    # and a real-Chrome fetch proved the origin itself answers 404 for
+    # those paths -- the files are gone; the transport was never down.
+    # HTTP-answered failures are parked to hl_blocked_urls.tsv for the
+    # browser-verdict (fcdp) lane instead of burning the stop streak.
+    answered = resolved + sum(1 for e in errors
+                              if e.get("class") in ("http", "too_large"))
+    if wave_urls and answered / len(wave_urls) < 0.5:
         save_state(state)  # persist per-URL outcomes, but keep pos
         save_route_health(health)  # persist what the fetch legs just learned
         return record_failure("pervasive-probe-failure", 2, std,
                               {"checked": len(wave_urls), "resolved": resolved,
+                               "answered": answered,
                                "errors": [e["detail"] for e in errors[:5]]})
+    _blocked = [e for e in errors if e.get("class") == "http"]
+    if _blocked:
+        park_blocked_urls(_blocked)
+        log(f"answered={answered}/{len(wave_urls)}; {len(_blocked)} "
+            f"HTTP-answered failures parked to hl_blocked_urls.tsv "
+            f"(browser-verdict lane)")
 
     # Reparse: deferred first, then newly changed, then forced (forced always runs).
     to_parse = list(deferred) + changed
@@ -2140,7 +2892,8 @@ def main():
     updated_ccns, still_deferred = [], []
     if to_parse and not args.dry_run:
         updated_ccns, still_deferred = reparse_changed(to_parse, args.max_reparse, errors, state)
-        ok, count = verify_index_complete(pre_count, index_ccns, updated_ccns)
+        ok, count = verify_index_complete(pre_count, index_ccns, updated_ccns,
+                                          pre_map=pre_map)
         if not ok:
             try:
                 shutil.copy2(snapshot, INDEX_PATH)
@@ -2200,9 +2953,27 @@ def main():
             log(f"adopting {len(_add)} CCNs from pending publish manifest")
             unpublished = list(dict.fromkeys(unpublished + _add))
     env = dict(os.environ)
-    pub = run_publish_phase(args, env, state, std, updated_ccns, unpublished,
-                            index_ccns, pre_count, errors, health,
-                            state["waves_done"] + 1)
+    try:
+        pub = run_publish_phase(args, env, state, std, updated_ccns, unpublished,
+                                index_ccns, pre_count, errors, health,
+                                state["waves_done"] + 1)
+    except Exception as exc:
+        # 2026-11-03 (wave-36 audit): never let a publish-phase exception
+        # (e.g. a subprocess timeout on a sick egress) kill the wave
+        # mid-bookkeeping. Park the whole publish set with an advanced
+        # next_retry_at -- the same state the phase's own _park writes --
+        # and report the wave as deferred so the retry loop owns recovery.
+        detail = f"{type(exc).__name__}: {exc}"[:300]
+        log(f"wave: publish phase raised {detail} -- parking the publish set")
+        _set = drop_held(list(dict.fromkeys(updated_ccns + unpublished)),
+                         "wave publish-exception handler")
+        state["unpublished"] = list(dict.fromkeys(
+            (state.get("unpublished") or []) + _set))
+        save_state(state)
+        park_for_retry(_set, state["waves_done"] + 1, "publish-exception",
+                       detail, (load_pending() or {}).get("attempts", 0))
+        pub = {"status": "deferred", "reason": "publish-exception",
+               "detail": detail, "publish_ccns": _set}
     save_route_health(health)
     status = pub.get("status")
     if status == "failed":
@@ -2235,7 +3006,11 @@ def main():
         snapshot.unlink()
     except OSError:
         pass
+    _st = _parse_iso(_RUN.get("started_at"))
     rec = {"ts": now_iso(), "wave": state["waves_done"],
+           "started_at": _RUN.get("started_at"),
+           "duration_s": (round((_parse_iso(now_iso()) - _st).total_seconds(), 1)
+                          if _st else None),
            "checked": len(wave_urls), "resolved": resolved,
            "changed": len(changed), "dead": dead,
            "updated_ccns": updated_ccns,
@@ -2247,10 +3022,47 @@ def main():
            "no_publish": args.no_publish}
     with open(WAVE_LOG, "a") as f:
         f.write(json.dumps(rec) + "\n")
+    try:
+        import hl_lessons_gate as _lg
+        _lg.note_run(rec)
+    except Exception:
+        pass
     log(f"wave {state['waves_done']} done: updated={updated_ccns} "
         f"published={published} errors={len(errors)} deferred={len(still_deferred)}")
+    if published:
+        note_run("published", f"wave {state['waves_done']}: {len(publish_ccns)} CCNs",
+                 pub.get("generated_at"))
+    elif deferred_wave:
+        note_publish_stall(f"wave {state['waves_done']} deferred")
+    else:
+        # Healthy wave that had nothing to publish: live generated_at does
+        # NOT advance, which a bare age check cannot tell from a dead loop.
+        note_run("no-change", f"wave {state['waves_done']}: checked="
+                 f"{len(wave_urls)} changed={len(changed)} updated=0")
     return 0
 
 
+def _run_mode(argv):
+    if "--retry-pending" in argv:
+        return "retry-pending"
+    if any(a == "--chunk-ccns" or a.startswith("--chunk-ccns=") for a in argv):
+        return "chunk"
+    return "wave"
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    _rc = 1
+    _hb_stop = start_heartbeat(_run_mode(sys.argv[1:]))
+    try:
+        _rc = main()
+    except SystemExit as _e:
+        _rc = _e.code if isinstance(_e.code, int) else 1
+        raise
+    except BaseException as _e:
+        note_run("crashed", f"{type(_e).__name__}: {_e}")
+        raise
+    finally:
+        with _STATUS_LOCK:
+            _hb_stop.set()
+            write_run_status(_run_mode(sys.argv[1:]), _rc)
+    sys.exit(_rc)

@@ -34,7 +34,7 @@ Handles common variations:
  - XLSX (.xlsx, .xls)
  - ZIP archives (auto-extract + recurse)
 """
-import argparse, sys, os, json, re, csv, io, gzip, zipfile, datetime, subprocess, tempfile, html as html_lib, codecs, itertools, hashlib, difflib
+import argparse, sys, os, json, re, csv, io, gzip, zipfile, datetime, subprocess, tempfile, html as html_lib, codecs, itertools, hashlib, difflib, math
 from urllib.parse import urlparse, urljoin
 from pathlib import Path
 
@@ -89,6 +89,22 @@ FAST_JSON = os.environ.get('HPT_FAST_JSON', '1').lower() not in ('0', 'false', '
 FAST_CSV_ENGINE = os.environ.get('HPT_FAST_CSV_ENGINE', 'auto').lower()
 FAST_CSV_MIN_BYTES = int(os.environ.get('HPT_FAST_CSV_MIN_BYTES', str(2 * 1024 * 1024)))
 SIMDJSON_PARSER = simdjson.Parser() if simdjson is not None else None
+
+# The stdlib csv module caps a single field at 128 KiB by default, and
+# real MRF generators exceed it: a legitimately long notes field, or --
+# the case that forced this, CCN 231305 (Ascension Standish, 2026-11-02)
+# -- one unbalanced double-quote in the source file flips csv quote
+# parity and swallows thousands of ordinary rows into a single
+# 1,014,794-char "field" of plain chargemaster data. Under the default
+# limit the whole file is unparseable (_csv.Error: field larger than
+# field limit) and the hospital stays unpublished. Raise the cap to a
+# bounded 64 MiB: far above any real field, far below an unbounded
+# single-field memory blowup. csv.field_size_limit is process-global,
+# so setting it once here covers every csv.reader in this module --
+# delimited_rows (the tall/wide/dialect row source), the delimiter and
+# header sniffers, and stream_parse_large_csv.
+CSV_FIELD_SIZE_LIMIT = 64 * 1024 * 1024
+csv.field_size_limit(CSV_FIELD_SIZE_LIMIT)
 
 # Column name keywords → canonical field
 CODE_COL_HINTS = [
@@ -181,6 +197,14 @@ def sniff_delimiter(text):
         if '\t' not in line:
             continue
         cells = next(csv.reader([line], delimiter='\t'))
+        # CMS V3.0.0 CSV headers embed literal tabs inside comma-delimited
+        # field names (e.g. "license_number|<TAB>TX", trailing-tab column
+        # names). Tab-splitting such a line yields a few fat cells that are
+        # themselves comma-joined field lists -- not a TSV header. A real
+        # TSV header's cells do not contain runs of commas (2026-11-03,
+        # 454093 Sunrise Canyon: tab sniff collapsed a 65-row file to 2).
+        if any(cell.count(',') >= 2 for cell in cells):
+            continue
         non_empty = sum(1 for cell in cells if str(cell).strip())
         score = header_signal_count(cells)
         if non_empty >= 3 and score >= 2:
@@ -327,6 +351,12 @@ def first_col(cols, hints):
 
 
 def first_code_col(cols):
+    # In the dated DCH chargemaster layout, MNEMONIC is the service identity
+    # and historical CPT columns are sparse attributes. Other layouts keep
+    # the clinical-code priorities below so cross-hospital CPT indexing works.
+    mnemonic = next((i for i, c in enumerate(cols) if norm_col_name(c) == 'mnemonic'), None)
+    if mnemonic is not None and dated_standard_charge_columns(cols):
+        return mnemonic
     priority_hints = [
         'cpt hcpcs', 'cpt_hcpcs', 'hcpcs cpt', 'hcpcs_cpt',
         # Chargemaster extracts (Select Medical layout, 2026-10-25): the
@@ -350,10 +380,26 @@ def first_code_col(cols):
             continue
         if kw_match(col, CODE_COL_HINTS):
             return i
-    return None
+    return mnemonic
 
 
 def first_gross_col(cols):
+    dated = dated_standard_charge_columns(cols)
+    if dated:
+        # An explicitly named undated gross charge remains authoritative;
+        # the history family must not replace a current canonical measure.
+        dated_indexes = {entry[1] for entry in dated}
+        undated = next((i for i, c in enumerate(cols)
+                        if i not in dated_indexes
+                        and not re.search(r'\d{2}/\d{2}/\d{2}', str(c))
+                        and not kw_match(c, CASH_COL_HINTS + MIN_COL_HINTS + MAX_COL_HINTS
+                                         + NEGOTIATED_DOLLAR_HINTS + RATE_EXCLUDE_HINTS)
+                        and (kw_match(c, ['gross', 'charge_master', 'cdm_price', 'list_price'])
+                             or norm_col_name(c) in ('standard_charge', 'standard_charges',
+                                                    'charge', 'charges', 'total_charge', 'total_charges'))), None)
+        if undated is not None:
+            return undated
+        return dated[0][1]
     exact = next((i for i, c in enumerate(cols) if kw_match(c, ['gross', 'charge_master', 'cdm_price', 'list_price', 'price', 'amount'])), None)
     if exact is not None:
         return exact
@@ -377,6 +423,42 @@ def first_gross_col(cols):
 def norm_col_name(c):
     """Canonical header form for comparison: lowercase, underscore-joined."""
     return str(c or '').strip().lower().replace(' ', '_').replace('-', '_')
+
+
+def dated_standard_charge_columns(cols):
+    """Recognize only the explicit dated gross-charge family, newest first.
+
+    No payer RATE CHARGE, cash, setting-specific or percentile columns are
+    interchangeable with these fields. Invalid calendar dates are excluded.
+    """
+    dated = []
+    for index, header in enumerate(cols):
+        match = re.fullmatch(r'STD CHARGE (\d{2}/\d{2}/\d{2})', str(header).strip(), re.IGNORECASE)
+        if not match:
+            continue
+        try:
+            effective = datetime.datetime.strptime(match[1], '%m/%d/%y').date()
+        except ValueError:
+            continue
+        dated.append((effective, index, str(header).strip()))
+    return sorted(dated, key=lambda entry: entry[0], reverse=True)
+
+
+def csv_code_and_type(row, cols, code_col, type_col):
+    if code_col is not None and norm_col_name(cols[code_col]) == 'mnemonic':
+        return row_get(row, code_col), 'CDM'
+    return normalize_code_and_type(row_get(row, code_col), row_get(row, type_col))
+
+
+def gross_charge_fields(row, gross_col, dated):
+    if not dated or gross_col not in {entry[1] for entry in dated}:
+        return {'gross_charge': to_float(row_get(row, gross_col))}
+    for effective, index, header in dated:
+        amount = to_float(row_get(row, index))
+        if amount is not None and math.isfinite(amount) and amount >= 0:
+            return {'gross_charge': amount, 'gross_charge_source': {
+                'header': header, 'effective_date': effective.isoformat(), 'column_1based': index + 1}}
+    return {'gross_charge': None}
 
 
 def first_col_excluding(cols, hints, exclude=()):
@@ -497,7 +579,14 @@ def resolve_csv_columns(cols, sample_rows):
     if fp in aliases:
         notes.append('header-alias hit %s' % fp)
         COLUMN_MAP_NOTES = notes
-        return dict(aliases[fp]['mapping']), notes
+        mapping = dict(aliases[fp]['mapping'])
+        # Historical layouts may already have learned a sparse CPT/charge
+        # column. Explicit semantic fields take precedence over that cache.
+        if dated_standard_charge_columns(cols):
+            if any(norm_col_name(c) == 'mnemonic' for c in cols):
+                mapping['code'] = first_code_col(cols)
+            mapping['gross'] = first_gross_col(cols)
+        return mapping, notes
     code_col = first_code_col(cols)
     mapping = {
         'code': code_col,
@@ -662,6 +751,84 @@ def normalize_source_url(url):
     return html_lib.unescape(url)
 
 
+
+def _normalize_declared_date(value):
+    """Normalize a hospital-declared file date to YYYY-MM-DD, or None."""
+    if value is None:
+        return None
+    text = str(value).strip().strip('"').strip()
+    if not text:
+        return None
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", text)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    else:
+        m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})", text)
+        if not m:
+            return None
+        mo, d, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    try:
+        dt = datetime.date(y, mo, d)
+    except ValueError:
+        return None
+    if y < 2019 or y > 2031:
+        return None
+    return dt.isoformat()
+
+
+def extract_declared_updated(content_bytes):
+    """Best-effort extraction of the file's own declared updated date.
+
+    CMS templates declare it at the very top of the file: JSON files carry
+    a top-level "last_updated_on"; CSV files prepend a metadata header row
+    (hospital_name,last_updated_on,version,...) followed by a value row.
+    Returns YYYY-MM-DD or None. Never raises: this is display metadata for
+    the site's data-vintage stamp, not parse-critical data.
+    """
+    try:
+        head = content_bytes[:65536].decode("utf-8", errors="replace")
+    except Exception:
+        return None
+    try:
+        m = re.search(r'"(?:last_updated_on|last_updated|lastUpdatedOn)"\s*:\s*"([^"]+)"', head)
+        if m:
+            return _normalize_declared_date(m.group(1))
+        lines = [ln for ln in head.splitlines() if ln.strip()][:4]
+        if len(lines) >= 2:
+            delim = sniff_delimiter(lines[0])
+            header = [norm_col_name(c) for c in next(csv.reader([lines[0]], delimiter=delim))]
+            if "last_updated_on" in header:
+                idx = header.index("last_updated_on")
+                values = next(csv.reader([lines[1]], delimiter=delim))
+                if idx < len(values):
+                    return _normalize_declared_date(values[idx])
+    except Exception:
+        return None
+    return None
+
+
+def _probe_declared_updated(url):
+    """Head probe for the declared date of a streamed (unbuffered) file.
+
+    Reads only the first chunks of the body; never buffers the whole file.
+    Best-effort: returns None on any failure.
+    """
+    try:
+        client = httpx.Client(
+            headers={"User-Agent": UA}, follow_redirects=True,
+            timeout=30.0, verify=False, **hl_edge.httpx_kwargs())
+        with client:
+            with client.stream("GET", url) as resp:
+                buf = b""
+                for chunk in resp.iter_bytes(16384):
+                    buf += chunk
+                    if len(buf) >= 65536:
+                        break
+                return extract_declared_updated(buf)
+    except Exception:
+        return None
+
+
 def extract_nested_code(value):
     if isinstance(value, dict):
         for key, inner in value.items():
@@ -754,6 +921,7 @@ def parse_csv_tall(content_bytes, max_rows=200_000):
     code_type_col = mapping['code_type']
     desc_col = mapping['desc']
     gross_col = mapping['gross']
+    dated_gross = dated_standard_charge_columns(cols)
     cash_col = mapping['cash']
     min_col = mapping['min']
     max_col = mapping['max']
@@ -770,7 +938,7 @@ def parse_csv_tall(content_bytes, max_rows=200_000):
         if not row: continue
         code = row_get(row, code_col)
         desc = row_get(row, desc_col)
-        code, code_type = normalize_code_and_type(code, row_get(row, code_type_col))
+        code, code_type = csv_code_and_type(row, cols, code_col, code_type_col)
         key = (code, desc)
         if key not in items:
             items[key] = {
@@ -778,7 +946,7 @@ def parse_csv_tall(content_bytes, max_rows=200_000):
                 'description': desc[:300],
                 'setting': row_get(row, setting_col),
                 'billing_class': row_get(row, billing_col),
-                'gross_charge': to_float(row_get(row, gross_col)),
+                **gross_charge_fields(row, gross_col, dated_gross),
                 'cash_discount': to_float(row_get(row, cash_col)),
                 'min_negotiated': to_float(row_get(row, min_col)),
                 'max_negotiated': to_float(row_get(row, max_col)),
@@ -813,6 +981,7 @@ def parse_csv_wide(content_bytes, max_rows=200_000):
     code_type_col = mapping['code_type']
     desc_col = mapping['desc']
     gross_col = mapping['gross']
+    dated_gross = dated_standard_charge_columns(cols)
     cash_col = mapping['cash']
     min_col = mapping['min']
     max_col = mapping['max']
@@ -833,14 +1002,14 @@ def parse_csv_wide(content_bytes, max_rows=200_000):
         if not row or all(not c for c in row): continue
         code = row_get(row, code_col)
         desc = row_get(row, desc_col)
-        code, code_type = normalize_code_and_type(code, row_get(row, code_type_col))
+        code, code_type = csv_code_and_type(row, cols, code_col, code_type_col)
         if not code and not desc: continue
         item = {
             'code': code, 'code_type': code_type,
             'description': desc[:300],
             'setting': row_get(row, setting_col),
             'billing_class': row_get(row, billing_col),
-            'gross_charge': to_float(row_get(row, gross_col)),
+            **gross_charge_fields(row, gross_col, dated_gross),
             'cash_discount': to_float(row_get(row, cash_col)),
             'min_negotiated': to_float(row_get(row, min_col)),
             'max_negotiated': to_float(row_get(row, max_col)),
@@ -881,6 +1050,64 @@ def load_json_bytes(content_bytes):
         except (UnicodeDecodeError, json.JSONDecodeError):
             continue
     return None
+
+
+def load_json_bytes_multidoc(content_bytes):
+    """Merge a stream of concatenated complete CMS HPT JSON documents.
+
+    Some generators emit the MRF as many complete v2/v3 documents back to
+    back — one (or a few) standard_charge_information entries per document,
+    each repeating the hospital metadata — instead of a single document
+    holding the whole array (SIH's v3.0.0 export for Harrisburg Medical
+    Center, 2026-11-02: 134,920 concatenated documents, one entry each).
+    Single-document loaders reject the trailing documents ('Extra data'),
+    so such a file parses to zero items. Merge them: metadata from the
+    first document, standard_charge_information concatenated across all.
+
+    Returns None unless the ENTIRE byte stream decodes as >= 2 top-level
+    documents, every document is an object, and >= 2 of them carry charge
+    entries — so a valid document followed by garbage, a truncated stream,
+    or an NDJSON flat-row stream keeps failing exactly as before.
+    """
+    text = None
+    for encoding in ('utf-8-sig', 'utf-8', 'cp1252', 'latin-1'):
+        try:
+            text = content_bytes.decode(encoding)
+            break
+        except (UnicodeDecodeError, ValueError):
+            continue
+    if text is None:
+        return None
+    decoder = json.JSONDecoder()
+    docs = []
+    idx = 0
+    length = len(text)
+    while True:
+        while idx < length and text[idx] in ' \t\r\n':
+            idx += 1
+        if idx >= length:
+            break
+        try:
+            doc, idx = decoder.raw_decode(text, idx)
+        except json.JSONDecodeError:
+            return None
+        if not isinstance(doc, dict):
+            return None
+        docs.append(doc)
+    if len(docs) < 2:
+        return None
+    merged_charges = []
+    contributing = 0
+    for doc in docs:
+        charges = doc.get('standard_charge_information', []) or doc.get('standard_charges', [])
+        if isinstance(charges, list) and charges:
+            contributing += 1
+            merged_charges.extend(charges)
+    if contributing < 2 or not merged_charges:
+        return None
+    merged = dict(docs[0])
+    merged['standard_charge_information'] = merged_charges
+    return merged
 
 
 def normalize_code_records(value):
@@ -1037,6 +1264,10 @@ def parse_json_list_variant(data, max_items=200_000):
 def parse_json_v2(content_bytes, max_items=200_000):
     """CMS HPT v2.0 JSON schema."""
     data = load_json_bytes(content_bytes)
+    if data is None:
+        # A stream of concatenated complete HPT documents is not loadable
+        # as a single document; try the merging multi-document decode.
+        data = load_json_bytes_multidoc(content_bytes)
     if data is None:
         return []
     if isinstance(data, list):
@@ -2306,6 +2537,7 @@ def stream_parse_large_csv(url, max_rows=200_000):
         # Rows after the header inside the window, then the live stream.
         tail_rows = window[header_idx + 1:]
         data_iter = itertools.chain(tail_rows, reader)
+        dated_gross = dated_standard_charge_columns(cols)
 
         if tall:
             code_col = first_code_col(cols)
@@ -2333,8 +2565,7 @@ def stream_parse_large_csv(url, max_rows=200_000):
                     continue
                 code = row_get(row, code_col)
                 desc = row_get(row, desc_col)
-                code, code_type = normalize_code_and_type(
-                    code, row_get(row, code_type_col))
+                code, code_type = csv_code_and_type(row, cols, code_col, code_type_col)
                 key = (code, desc)
                 if key not in items:
                     items[key] = {
@@ -2342,7 +2573,7 @@ def stream_parse_large_csv(url, max_rows=200_000):
                         'description': desc[:300],
                         'setting': row_get(row, setting_col),
                         'billing_class': row_get(row, billing_col),
-                        'gross_charge': to_float(row_get(row, gross_col)),
+                        **gross_charge_fields(row, gross_col, dated_gross),
                         'cash_discount': to_float(row_get(row, cash_col)),
                         'min_negotiated': to_float(row_get(row, min_col)),
                         'max_negotiated': to_float(row_get(row, max_col)),
@@ -2388,8 +2619,7 @@ def stream_parse_large_csv(url, max_rows=200_000):
                     continue
                 code = row_get(row, code_col)
                 desc = row_get(row, desc_col)
-                code, code_type = normalize_code_and_type(
-                    code, row_get(row, code_type_col))
+                code, code_type = csv_code_and_type(row, cols, code_col, code_type_col)
                 if not code and not desc:
                     continue
                 item = {
@@ -2397,7 +2627,7 @@ def stream_parse_large_csv(url, max_rows=200_000):
                     'description': desc[:300],
                     'setting': row_get(row, setting_col),
                     'billing_class': row_get(row, billing_col),
-                    'gross_charge': to_float(row_get(row, gross_col)),
+                    **gross_charge_fields(row, gross_col, dated_gross),
                     'cash_discount': to_float(row_get(row, cash_col)),
                     'min_negotiated': to_float(row_get(row, min_col)),
                     'max_negotiated': to_float(row_get(row, max_col)),
@@ -2488,6 +2718,9 @@ def ingest_one(ccn, name, url, save_raw=False):
                 'format_detected': 'json-stream', 'row_count': len(items),
                 'items': items,
             }
+            _declared = _probe_declared_updated(streamed_final_url)
+            if _declared:
+                record['source_updated'] = _declared
             with open(out_path, 'w') as f:
                 json.dump(record, f, separators=(',', ':'))
             return True, len(items), 'json-stream', ''
@@ -2513,6 +2746,9 @@ def ingest_one(ccn, name, url, save_raw=False):
                 'format_detected': 'csv-stream', 'row_count': len(items),
                 'items': items,
             }
+            _declared = _probe_declared_updated(streamed_final_url)
+            if _declared:
+                record['source_updated'] = _declared
             with open(out_path, 'w') as f:
                 json.dump(record, f, separators=(',', ':'))
             return True, len(items), 'csv-stream', ''
@@ -2540,6 +2776,9 @@ def ingest_one(ccn, name, url, save_raw=False):
         'column_notes': list(COLUMN_MAP_NOTES),
         'items': items,
     }
+    _declared = extract_declared_updated(raw)
+    if _declared:
+        record['source_updated'] = _declared
     with open(out_path, 'w') as f:
         json.dump(record, f, separators=(',', ':'))
     return True, len(items), fmt, ''

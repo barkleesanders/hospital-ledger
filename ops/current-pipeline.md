@@ -1,9 +1,9 @@
 # The refresh pipeline as it runs today
 
 This is the current operating setup for keeping hospitalledger.com's price
-data fresh, with operational updates through 2026-10-25. It supersedes the older runbooks where they
-disagree (`ops/hl-refresh-runbook.md` describes the retired Mac launchd
-full-tier refresh; `README-tier3-pipeline.md` is historical). The agent
+data fresh, with operational updates through 2026-10-25. The retired Mac
+launchd refresh and Tier-3 runbooks were removed 2026-12-11 (git history
+keeps them). The agent
 skills that operate this pipeline live in `skills/` and are part of the
 setup: they carry the lessons, the waves run them, and every wave writes
 its new lessons back the same day.
@@ -207,15 +207,6 @@ Regression commands are wired into `scripts/verify.sh`, including chunk
 streak isolation, per-row timeout/empty-preview handling, and separate
 count populations. Bundle-owned fixes must be packaged from this source
 tree for release; an isolated continuation is not proof of VM installation.
-
-## Historical publish receipt (2026-10-14)
-
-- Producer: `muse.ai nova (wave-loop)`
-- `generated_at`: `2026-10-14T00:56:57Z`
-- `prices/index.json`: 1,389,589 bytes, sha256
-  `007e52651400fc843b3017484e0a67ff2c4f30fbd7dc64c678f676a9be692629`,
-  **3,831 hospitals** (canonical 3,823 + 8 staged reparses)
-- Verify anytime: `curl -s https://hospitalledger.com/api/manifest`
 
 ## Failure modes learned (each cost a real incident)
 

@@ -9,12 +9,22 @@ import type { Context } from "hono";
 // rarely, so a bundled snapshot is safe; hospital names/prices always come
 // from live R2.
 import HOSPITAL_GEO from "../../public/data/hospital-geo.json";
+import { Breadcrumbs } from "../components/Breadcrumbs";
 import { Layout, PageHeader } from "../components/Layout";
 import { FaqAskRow } from "../faq/faq-section";
 import type { Env } from "../index";
+import { complianceElementStatus, complianceRating } from "../lib/compliance";
 import { type HospitalData, loadHospital } from "../lib/data";
+import {
+	breadcrumbListNode,
+	type Crumb,
+	fitTitle,
+	graphJsonLd,
+} from "../lib/seo";
+import { loadSummary } from "../lib/site-data";
 import { fmtMoney } from "../lib/format";
 import { HOSPITAL_ID_PATTERN } from "../lib/hospital-id";
+import { grossChargeDate } from "../lib/price-provenance";
 
 /** "City, ST" for a CCN, or null when the CCN is not in the CMS snapshot. */
 const GEO: Record<string, string[]> = HOSPITAL_GEO;
@@ -67,18 +77,22 @@ function notFoundPage(ccn: string, url: string) {
 /** One sentence on the score band; shared with the "Ask anything" corpus (src/faq/faq-corpus.ts). */
 export function complianceExplainer(score: number): string {
 	return score >= 80
-		? "This hospital published most of what § 180 requires."
+		? "This hospital's published file contains most of what § 180 requires."
 		: score >= 60
-			? "This hospital published part of what § 180 requires."
-			: "This hospital published little of what § 180 requires.";
+			? "This hospital's published file contains part of what § 180 requires."
+			: "This hospital's published file contains little of what § 180 requires.";
 }
 
-function hospitalPage(ccn: string, data: HospitalData, url: string) {
+function hospitalPage(
+	ccn: string,
+	data: HospitalData,
+	url: string,
+	refreshedAt: string,
+) {
 	const name = data.hospital_name || `Hospital ${ccn}`;
 	const compliance = data.compliance ?? {};
-	const grade = (compliance.grade ?? "F").toUpperCase();
-	const score = Number(compliance.score ?? 0);
-	const colorClass = GRADE_COLOR[grade] ?? GRADE_COLOR.F ?? "";
+	const rating = complianceRating(compliance);
+	const colorClass = rating ? GRADE_COLOR[rating.grade] : "text-zinc-400";
 	const elements = compliance.elements ?? {};
 	const items = data.items ?? [];
 	const cptCount = items.filter(
@@ -91,7 +105,20 @@ function hospitalPage(ccn: string, data: HospitalData, url: string) {
 		}
 	}
 	const top = items.slice(0, 50);
-	const explainer = complianceExplainer(score);
+	const hasDatedCharges = items.some((it) =>
+		grossChargeDate(it.gross_charge_source),
+	);
+	const chargeDates = items
+		.map((it) => grossChargeDate(it.gross_charge_source))
+		.filter((d): d is string => !!d)
+		.sort();
+	const newestChargeDate = chargeDates.length
+		? chargeDates[chargeDates.length - 1]
+		: null;
+	const retrievedDate = data.fetched_at ? data.fetched_at.slice(0, 10) : null;
+	const explainer = rating
+		? complianceExplainer(rating.score)
+		: "No grade or score is available for this record. Missing assessment data does not mean the hospital failed to comply.";
 	const geo = geoFor(ccn);
 	const where = geo ? ` (${geo})` : "";
 	const priceCount = items.length;
@@ -101,28 +128,42 @@ function hospitalPage(ccn: string, data: HospitalData, url: string) {
 			: "";
 	const description =
 		`${name}${where}: ${priceCount.toLocaleString("en-US")} published prices ` +
-		`${procPhrase}price-transparency compliance grade ${grade}. Free, no signup.`;
-	const jsonLd = {
-		"@context": "https://schema.org",
-		"@type": "Hospital",
-		name,
-		url,
-		identifier: ccn,
-		...(geo
-			? {
-					address: {
-						"@type": "PostalAddress",
-						addressLocality: geo.split(",")[0].trim(),
-						addressRegion: GEO[ccn]?.[1],
-						addressCountry: "US",
-					},
-				}
-			: {}),
-	};
+		`${procPhrase}price-file publication grade ${rating?.grade ?? "unavailable"}. Free, no signup.`;
+	const stateCode = GEO[ccn]?.[1];
+	const crumbs: Crumb[] = [
+		{ name: "Home", path: "/" },
+		{ name: "Hospitals", path: "/hospitals" },
+		...(stateCode
+			? [{ name: stateCode, path: `/hospitals/${stateCode}` }]
+			: []),
+		{ name, path: `/hospital/${ccn}` },
+	];
+	// dateModified: this hospital's own retrieval stamp when the record
+	// carries one, else the pipeline refresh stamp (audit #30).
+	const jsonLd = graphJsonLd(
+		{
+			"@type": "Hospital",
+			name,
+			url,
+			identifier: ccn,
+			dateModified: data.fetched_at ?? refreshedAt,
+			...(geo
+				? {
+						address: {
+							"@type": "PostalAddress",
+							addressLocality: geo.split(",")[0].trim(),
+							addressRegion: GEO[ccn]?.[1],
+							addressCountry: "US",
+						},
+					}
+				: {}),
+		},
+		breadcrumbListNode(crumbs),
+	);
 
 	return (
 		<Layout
-			title={`${name}${where} prices — Hospital Ledger`}
+			title={fitTitle(`${name}${where} prices`)}
 			description={description}
 			url={url}
 			jsonLd={jsonLd}
@@ -147,29 +188,33 @@ function hospitalPage(ccn: string, data: HospitalData, url: string) {
 			</header>
 
 			<main class="mx-auto max-w-6xl px-4 sm:px-6 py-8">
+				<Breadcrumbs items={crumbs} />
 				<section class="rounded-lg border border-zinc-800 bg-zinc-900/40 p-4 sm:p-6 mb-6">
 					<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 						<div>
-							<div class="text-xs uppercase tracking-wider text-zinc-500 mb-1">
-								45 CFR § 180 compliance
+							<div class="text-xs uppercase tracking-wider text-zinc-400 mb-1">
+								Price-file publication check · 45 CFR § 180
 							</div>
 							<div
-								class={`text-3xl sm:text-4xl md:text-5xl font-semibold tab-num ${colorClass}`}
+								class={`${rating ? "text-3xl sm:text-4xl md:text-5xl" : "text-xl sm:text-2xl"} break-words font-semibold tab-num ${colorClass}`}
 							>
-								{grade} · {score}
+								{rating
+									? `${rating.grade} · ${rating.score}`
+									: "Grade unavailable"}
 							</div>
 							<div class="text-sm text-zinc-400 mt-1">{explainer}</div>
 						</div>
 						<div class="flex flex-col gap-2 text-sm">
 							{Object.entries(ELEMENT_LABELS).map(([k, label]) => {
-								const ok = !!elements[k];
+								const status = complianceElementStatus(elements[k]);
+								const ok = status === "assessment threshold met";
 								return (
 									<div class="flex items-center gap-2">
-										<span class={ok ? "text-emerald-400" : "text-zinc-600"}>
-											{ok ? "●" : "○"}
+										<span class={ok ? "text-emerald-400" : "text-zinc-400"}>
+											{ok ? "●" : status === "unknown" ? "—" : "○"}
 										</span>
-										<span class={ok ? "text-zinc-200" : "text-zinc-500"}>
-											{label}
+										<span class={ok ? "text-zinc-200" : "text-zinc-400"}>
+											{label}: {status}
 										</span>
 									</div>
 								);
@@ -185,9 +230,9 @@ function hospitalPage(ccn: string, data: HospitalData, url: string) {
 					/>
 				</div>
 
-				<section class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+				<section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-6">
 					<div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
-						<div class="text-xs uppercase tracking-wider text-zinc-500">
+						<div class="text-xs uppercase tracking-wider text-zinc-400">
 							Procedures listed
 						</div>
 						<div class="mt-1 text-2xl font-semibold tab-num text-zinc-100">
@@ -195,7 +240,7 @@ function hospitalPage(ccn: string, data: HospitalData, url: string) {
 						</div>
 					</div>
 					<div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
-						<div class="text-xs uppercase tracking-wider text-zinc-500">
+						<div class="text-xs uppercase tracking-wider text-zinc-400">
 							Insurances with rates
 						</div>
 						<div class="mt-1 text-2xl font-semibold tab-num text-emerald-300">
@@ -203,7 +248,7 @@ function hospitalPage(ccn: string, data: HospitalData, url: string) {
 						</div>
 					</div>
 					<div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
-						<div class="text-xs uppercase tracking-wider text-zinc-500">
+						<div class="text-xs uppercase tracking-wider text-zinc-400">
 							CPT / HCPCS codes
 						</div>
 						<div class="mt-1 text-2xl font-semibold tab-num text-zinc-100">
@@ -211,7 +256,7 @@ function hospitalPage(ccn: string, data: HospitalData, url: string) {
 						</div>
 					</div>
 					<div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
-						<div class="text-xs uppercase tracking-wider text-zinc-500">
+						<div class="text-xs uppercase tracking-wider text-zinc-400">
 							Source MRF
 						</div>
 						<div class="mt-1 text-sm">
@@ -228,41 +273,69 @@ function hospitalPage(ccn: string, data: HospitalData, url: string) {
 								"—"
 							)}
 						</div>
+						<div id="source-vintage" class="mt-1 text-xs text-zinc-400">
+							{data.source_updated ? (
+								<div>
+									File last updated: {data.source_updated} (per the
+									hospital's file)
+								</div>
+							) : newestChargeDate ? (
+								<div>Newest charge date in file: {newestChargeDate}</div>
+							) : null}
+							{retrievedDate ? <div>Retrieved: {retrievedDate}</div> : null}
+						</div>
 					</div>
 				</section>
 
-				<section class="mb-8">
+				<section id="hospital-prices" class="mb-8">
 					<h2 class="text-lg font-semibold mb-2">
 						Most expensive procedures (gross)
 					</h2>
+					{hasDatedCharges ? (
+						<p id="historical-price-notice" class="text-sm text-amber-200 mb-3">
+							Historical charges: dates below come from the source's dated
+							charge columns. These amounts are not verified current prices.
+							Downloading a file today does not update its price effective
+							dates.
+						</p>
+					) : null}
 					{/* Mobile: card-stacked list (visible 0-767px) */}
 					<div class="md:hidden space-y-2">
-						{top.map((it) => (
-							<a
-								href={`/procedure/${it.code}`}
-								class="block rounded-lg border border-zinc-800 bg-zinc-900/40 p-3 hover:border-emerald-700/50 transition"
-							>
-								<div class="flex items-baseline justify-between gap-2 mb-2 min-w-0">
-									<div class="mono text-emerald-300 text-sm shrink-0">
-										{it.code}
+						{top.map((it) => {
+							const Item =
+								it.type === "CPT" || it.type === "HCPCS" ? "a" : "div";
+							return (
+								<Item
+									{...(Item === "a" ? { href: `/procedure/${it.code}` } : {})}
+									class="block rounded-lg border border-zinc-800 bg-zinc-900/40 p-3 hover:border-emerald-700/50 transition"
+								>
+									<div class="flex items-baseline justify-between gap-2 mb-2 min-w-0">
+										<div class="mono text-emerald-300 text-sm min-w-0 break-words">
+											{it.code}
+										</div>
+										<div class="text-right tab-num text-base font-medium text-emerald-300 shrink-0">
+											{fmtMoney(it.cash)}
+										</div>
 									</div>
-									<div class="text-right tab-num text-base font-medium text-emerald-300">
-										{fmtMoney(it.cash)}
+									{it.desc ? (
+										<div class="text-xs text-zinc-300 mb-2 line-clamp-2">
+											{it.desc}
+										</div>
+									) : null}
+									<div class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+										<div class="text-zinc-400">Gross</div>
+										<div class="text-right tab-num text-zinc-400">
+											{fmtMoney(it.gross)}
+										</div>
 									</div>
-								</div>
-								{it.desc ? (
-									<div class="text-xs text-zinc-300 mb-2 line-clamp-2">
-										{it.desc}
-									</div>
-								) : null}
-								<div class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
-									<div class="text-zinc-500">Gross</div>
-									<div class="text-right tab-num text-zinc-400">
-										{fmtMoney(it.gross)}
-									</div>
-								</div>
-							</a>
-						))}
+									{grossChargeDate(it.gross_charge_source) ? (
+										<div class="mt-2 text-xs text-amber-200">
+											Source date: {grossChargeDate(it.gross_charge_source)}
+										</div>
+									) : null}
+								</Item>
+							);
+						})}
 					</div>
 					{/* Desktop: table (visible 768px+) */}
 					<div class="hidden md:block overflow-x-auto rounded-lg border border-zinc-800">
@@ -285,6 +358,11 @@ function hospitalPage(ccn: string, data: HospitalData, url: string) {
 										<td class="px-3 py-2 text-zinc-200">{it.desc ?? ""}</td>
 										<td class="px-3 py-2 text-right tab-num text-zinc-300">
 											{fmtMoney(it.gross)}
+											{grossChargeDate(it.gross_charge_source) ? (
+												<div class="text-xs text-amber-200">
+													Source date: {grossChargeDate(it.gross_charge_source)}
+												</div>
+											) : null}
 										</td>
 										<td class="px-3 py-2 text-right tab-num text-emerald-300">
 											{fmtMoney(it.cash)}
@@ -303,18 +381,18 @@ function hospitalPage(ccn: string, data: HospitalData, url: string) {
 							</tbody>
 						</table>
 					</div>
-					<div class="mt-2 text-xs text-zinc-500">
+					<div class="mt-2 text-xs text-zinc-400">
 						Showing top {Math.min(50, items.length)} of{" "}
 						{items.length.toLocaleString("en-US")} priced procedures, sorted by
 						gross charge.
 					</div>
 				</section>
 
-				<p class="text-xs text-zinc-500">
-					Data straight from this hospital's federally-mandated machine-readable
-					file (45 CFR § 180). The compliance grade reflects how completely the
-					hospital published the six required data elements, not the quality of
-					care.
+				<p class="text-xs text-zinc-400">
+					Data straight from this hospital's own published price file (45 CFR
+					§ 180). The grade scores how completely the file contains the six
+					required data elements. It is a check of the file — not a CMS
+					compliance ruling, and not a measure of quality of care.
 				</p>
 			</main>
 		</Layout>
@@ -331,7 +409,8 @@ export async function hospitalPageHandler(c: Context<Env>): Promise<Response> {
 	if (!data) {
 		return c.html(notFoundPage(ccn, canonicalUrl), 404);
 	}
-	return c.html(hospitalPage(ccn, data, canonicalUrl), 200, {
+	const { summary } = await loadSummary(c.env);
+	return c.html(hospitalPage(ccn, data, canonicalUrl, summary.generated_at), 200, {
 		"cache-control": "public, max-age=300",
 		"x-hl-template": "hospital-ssr",
 	});

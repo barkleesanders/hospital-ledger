@@ -17,9 +17,14 @@ import {
 	type FaqRateLimiter,
 	mountInfiniteFaq,
 } from "./faq/faq-route";
+import { agentProfileBackend } from "./faq/faq-ai";
+import { askSearchDoc } from "./faq/faq-search";
 import { r2Passthrough, readR2Json } from "./lib/r2";
+import { wideEvent } from "./lib/wide-event";
 import { aboutNumbersPageHandler } from "./routes/about-the-numbers";
+import { aboutPageHandler } from "./routes/about";
 import { complianceRankingHandler } from "./routes/api/compliance-ranking";
+import { coverageHandler } from "./routes/api/coverage";
 import { cptIndexHandler } from "./routes/api/cpt-index";
 import { manifestHandler } from "./routes/api/manifest";
 import { payerHandler } from "./routes/api/payer";
@@ -27,6 +32,16 @@ import { payersIndexHandler } from "./routes/api/payers-index";
 import { pricesHandler } from "./routes/api/prices";
 import { pricesIndexHandler } from "./routes/api/prices-index";
 import { procedureHandler } from "./routes/api/procedure";
+import {
+	abortSubmission,
+	completeSubmission,
+	initSubmission,
+	submissionNormalized,
+	submissionReport,
+	submissionStatus,
+	uploadPart,
+	verifySite,
+} from "./routes/api/submissions";
 import { homePageHandler } from "./routes/home";
 import { hospitalPageHandler } from "./routes/hospital";
 import {
@@ -35,6 +50,7 @@ import {
 } from "./routes/hospitals";
 import { payerPageHandler } from "./routes/payer";
 import { procedurePageHandler } from "./routes/procedure";
+import { submitPageHandler, submitStatusPageHandler } from "./routes/submit";
 
 export type Env = {
 	Bindings: {
@@ -42,16 +58,30 @@ export type Env = {
 		HL_MRF_RAW: R2Bucket;
 		ASSETS: Fetcher;
 		SITE_NAME: string;
-		/** Workers AI (wrangler.jsonc `ai`) — the "Ask anything" row's model. */
+		/** Workers AI (wrangler.jsonc `ai`) — the "Ask anything" row's fallback model. */
 		AI: FaqAi;
+		/** Agentprofile front-door token (secret) — when set, the ask row is
+		 * answered by gpt-6.2-astra via the front door (src/faq/faq-ai.ts). */
+		AGENTPROFILE_TOKEN?: string;
 		/** Cloudflare Rate Limiting (wrangler.jsonc `ratelimits`) for /api/faq/ask: per IP. */
 		FAQ_RATE_LIMITER?: FaqRateLimiter;
 		/** The account-wide budget for /api/faq/ask, one shared key. */
 		FAQ_RATE_LIMITER_GLOBAL?: FaqRateLimiter;
+		/** Cloudflare Rate Limiting for the submission write endpoints
+		 * (init + verify-site): per IP. Floors follow the ship skill's
+		 * rate-limit rule — see wrangler.jsonc. */
+		SUBMIT_RATE_LIMITER?: FaqRateLimiter;
+		/** The account-wide budget for submission writes, one shared key. */
+		SUBMIT_RATE_LIMITER_GLOBAL?: FaqRateLimiter;
 	};
 };
 
 const app = new Hono<Env>();
+
+// Wide-event logging (native observability): exactly one structured
+// "http_request" JSON event per request, emitted from a finally — see
+// src/lib/wide-event.ts. Registered first so it wraps every handler.
+app.use("*", wideEvent);
 
 // Security headers — ports site/_headers (defense-in-depth at the edge).
 app.use("*", async (c, next) => {
@@ -142,9 +172,12 @@ app.use("*", async (c, next) => {
 	return next();
 });
 
-// "Ask anything" — POST /api/faq/ask streams a Workers AI answer grounded in the
-// site's own pages (src/faq/faq-corpus.ts) and, on a detail page, in the record on
-// screen. Registered with the API routes, above every SSR handler. The rules below
+// "Ask anything" — POST /api/faq/ask streams a model answer grounded in the
+// site's own pages (src/faq/faq-corpus.ts), in a live search of the site's price
+// data run for the question itself (src/faq/faq-search.ts), and, on a detail page,
+// in the record on screen. The model is gpt-6.2-astra via the agentprofile front
+// door when its token is configured, else Workers AI (src/faq/faq-ai.ts).
+// Registered with the API routes, above every SSR handler. The rules below
 // are the site's anti-fabrication contract: this is a price database, so a number the
 // model "completes" is worse than no answer.
 mountInfiniteFaq(app, {
@@ -152,6 +185,8 @@ mountInfiniteFaq(app, {
 	fallbackUrl: `${SITE_ORIGIN}/about-the-numbers`,
 	corpus: loadFaqCorpus,
 	contextDoc: recordContextDoc,
+	searchDoc: askSearchDoc,
+	backend: (env) => agentProfileBackend(env),
 	rateLimiter: (env) => env.FAQ_RATE_LIMITER,
 	globalRateLimiter: (env) => env.FAQ_RATE_LIMITER_GLOBAL,
 	extraRules: [
@@ -164,6 +199,7 @@ mountInfiniteFaq(app, {
 
 // API routes (preserve byte-similar shapes with the legacy Pages Functions).
 app.get("/api/prices-index", pricesIndexHandler);
+app.get("/api/coverage", coverageHandler);
 app.get("/api/manifest", manifestHandler);
 app.get("/api/cpt-index", cptIndexHandler);
 app.get("/api/payers-index", payersIndexHandler);
@@ -171,6 +207,64 @@ app.get("/api/compliance-ranking", complianceRankingHandler);
 app.get("/api/prices/:ccn", pricesHandler);
 app.get("/api/payer/:slug", payerHandler);
 app.get("/api/procedure/:code", procedureHandler);
+
+// WebMCP usage beacon (ship skill shared/webmcp.md, "Usage beacon"): the
+// registrar in public/webmcp.js POSTs one anonymous event per tool
+// registration and per tool execution so real agent usage is measurable —
+// tool execution happens in the visitor's browser and is otherwise
+// invisible in server logs. Whitelisted fields only, never argument
+// values; always 204, bad input is dropped silently. Events land as
+// per-event objects under webmcp-beacon/ in HL_MRF_PARSED (read-back in
+// WEBMCP.md).
+app.post("/api/webmcp-beacon", async (c) => {
+	try {
+		const ct = c.req.header("content-type") ?? "";
+		if (ct.includes("application/json")) {
+			const raw = await c.req.text();
+			if (raw.length <= 2048) {
+				const b = JSON.parse(raw) as Record<string, unknown>;
+				const event =
+					b.event === "register" || b.event === "execute" ? b.event : null;
+				if (event) {
+					const str = (v: unknown, n: number) =>
+						typeof v === "string" ? v.slice(0, n) : null;
+					const strArr = (v: unknown) =>
+						Array.isArray(v)
+							? v
+									.filter((x) => typeof x === "string")
+									.slice(0, 32)
+									.map((x) => (x as string).slice(0, 128))
+							: [];
+					const tool = str(b.tool, 128);
+					if (event === "register" || tool) {
+						const ts = new Date().toISOString();
+						const payload = {
+							ts,
+							event,
+							tool,
+							tools: strArr(b.tools),
+							argKeys: strArr(b.argKeys),
+							path: str(b.path, 512),
+							ua: (c.req.header("user-agent") ?? "").slice(0, 512),
+						};
+						const rand = Math.random().toString(36).slice(2, 10);
+						const key = `webmcp-beacon/${ts.slice(0, 10)}/${ts.replace(/[:.]/g, "-")}-${event}-${tool ?? "register"}-${rand}.json`;
+						c.executionCtx.waitUntil(
+							c.env.HL_MRF_PARSED.put(key, JSON.stringify(payload), {
+								httpMetadata: { contentType: "application/json" },
+							})
+								.then(() => {})
+								.catch(() => {}),
+						);
+					}
+				}
+			}
+		}
+	} catch {
+		/* the beacon endpoint never surfaces an error */
+	}
+	return new Response(null, { status: 204 });
+});
 
 // Legacy /api/{hospitals,summary}.json shorthands → /data fallback.
 app.get("/api/hospitals.json", (c) => c.redirect("/data/hospitals.json", 301));
@@ -297,6 +391,8 @@ app.get("/sitemap.xml", async (c) => {
 	const urls: string[] = [
 		`<url><loc>${SITE}/</loc><lastmod>${lastmod}</lastmod><priority>1.0</priority></url>`,
 		`<url><loc>${SITE}/about-the-numbers</loc><lastmod>${lastmod}</lastmod><priority>0.8</priority></url>`,
+		`<url><loc>${SITE}/about</loc><lastmod>${lastmod}</lastmod><priority>0.8</priority></url>`,
+		`<url><loc>${SITE}/submit</loc><lastmod>${lastmod}</lastmod><priority>0.6</priority></url>`,
 		`<url><loc>${SITE}/hospitals</loc><lastmod>${lastmod}</lastmod><priority>0.9</priority></url>`,
 	];
 	for (const st of [...states].sort()) {
@@ -346,6 +442,24 @@ app.get("/", homePageHandler);
 // SSR methodology page explaining the gap between CMS-required, live MRF,
 // and standardized-price counts. Linked from the home-page hero + Section 03.
 app.get("/about-the-numbers", aboutNumbersPageHandler);
+
+// SSR story page: what the site is, how to use it, why it matters, and how
+// it was built. Linked from the site footer.
+app.get("/about", aboutPageHandler);
+
+// Hospital file submissions: the form + status pages, and the multipart
+// upload API behind them (processing itself runs in the fleet — see
+// src/routes/api/submissions.ts).
+app.get("/submit", submitPageHandler);
+app.get("/submit/status/:id", submitStatusPageHandler);
+app.post("/api/submissions/init", initSubmission);
+app.post("/api/submissions/:id/parts/:n", uploadPart);
+app.post("/api/submissions/:id/complete", completeSubmission);
+app.post("/api/submissions/:id/abort", abortSubmission);
+app.get("/api/submissions/:id/status", submissionStatus);
+app.get("/api/submissions/:id/report", submissionReport);
+app.get("/api/submissions/:id/normalized", submissionNormalized);
+app.post("/api/submissions/:id/verify-site", verifySite);
 app.get("/security.txt", (c) => c.redirect("/.well-known/security.txt", 301));
 
 export default app;

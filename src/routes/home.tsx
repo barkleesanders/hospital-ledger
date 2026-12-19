@@ -16,7 +16,13 @@ import { Layout } from "../components/Layout";
 import { ProcedureCarousel } from "../components/ProcedureCarousel";
 import { FaqAskRow } from "../faq/faq-section";
 import type { Env } from "../index";
-import { bundledSummary, loadSummary, type Summary } from "../lib/site-data";
+import { priceCoverage } from "../lib/price-coverage";
+import {
+	bundledSummary,
+	loadSummary,
+	REGISTRY_TRACKED_FACILITIES,
+	type Summary,
+} from "../lib/site-data";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -28,16 +34,21 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 	const standardizedPriceHospitals =
 		SITE_COUNTS.standardized_price_hospitals ??
 		SITE_COUNTS.standardized_price_index_hospitals ??
-		3654;
+		4358;
+	const coverage = priceCoverage(SITE_COUNTS);
 	const parsedMrfOutputs =
-		SITE_COUNTS.standardized_price_index_hospitals ?? 3768;
-	const standardizedPriceRows = SITE_COUNTS.standardized_price_rows ?? 62577586;
-	const cptIndexedRows = SITE_COUNTS.cpt_indexed_rows ?? 14247687;
+		SITE_COUNTS.standardized_price_index_hospitals ?? 4427;
+	const parseHours = Math.round((parsedMrfOutputs * 77) / 60);
+	const findHours = Math.round((cmsRequiredTotal * 5) / 60);
+	const totalHours =
+		parseHours + findHours + 120 + 250 + 50 + 30 + 10 + 40 + 300;
+	const standardizedPriceRows = SITE_COUNTS.standardized_price_rows ?? 75126977;
+	const cptIndexedRows = SITE_COUNTS.cpt_indexed_rows ?? 15830405;
 	const updatedDate = SITE_COUNTS.generated_at.slice(0, 10);
 	return (
 		<Layout
-			title="Hospital Ledger — what the law required, what hospitals delivered"
-			description="A free public database of every U.S. hospital's federally-mandated price transparency machine-readable file. Built from CMS data + live verification. CC0 licensed."
+			title="Hospital Ledger — what the law required hospitals to charge"
+			description={`Search U.S. hospital prices for free. Every price comes from the hospital's own published price file, checked against the hospital that posted it: ${fmt(standardizedPriceHospitals)} hospitals with searchable prices. Prices aren't quotes — what you pay depends on your plan. CC0 data, no signup.`}
 			ogTitle="Hospital Ledger"
 			url={url}
 			scriptSrc={["/cpt-names.js", "/home-client.js", "/procedure-carousel.js"]}
@@ -52,7 +63,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						<span>Hospital Ledger</span>
 						<span class="text-zinc-600">·</span>
 						<span class="text-zinc-500">
-							Free forever · No signup · No tracking
+							Free forever · No signup · No cookies
 						</span>
 					</div>
 
@@ -61,29 +72,87 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						charge?
 					</h1>
 					<p class="mt-5 text-base sm:text-lg md:text-xl text-zinc-300 max-w-2xl leading-snug">
-						Compare standardized price rows from{" "}
+						Compare prices from{" "}
 						<span
 							id="hero-hospital-count"
 							class="font-semibold text-white tab-num"
 						>
 							{fmt(standardizedPriceHospitals)}
 						</span>{" "}
-						U.S. hospitals — straight from each hospital's own
-						federally-mandated price file. We separately verified{" "}
-						<span
-							id="hero-live-mrf-count"
-							class="font-semibold text-white tab-num"
-						>
-							{fmt(liveMrfRequired)}
-						</span>{" "}
-						of{" "}
+						U.S. hospitals. Every price comes straight from that hospital's
+						own published price file — the file federal law requires it to
+						post.
+					</p>
+					<p class="mt-4 text-base sm:text-lg md:text-xl text-zinc-400 max-w-2xl leading-snug">
+						How it works: CMS makes hospitals post their prices, but it
+						doesn't collect them in one place — each file sits on its own
+						hospital's website, in its own format. We find each hospital's
+						file, verify it is the live one, and convert it into one
+						standard format you can search.
+					</p>
+					<p
+						id="coverage-gap"
+						class="mt-4 text-base sm:text-lg md:text-xl text-zinc-400 max-w-2xl leading-snug"
+					>
+						The law covers{" "}
 						<span
 							id="hero-required-visible"
 							class="font-semibold text-white tab-num"
 						>
 							{fmt(cmsRequiredTotal)}
 						</span>{" "}
-						CMS-required hospitals have a live machine-readable file.
+						hospitals, and we have verified a live file for{" "}
+						<span
+							id="hero-live-mrf-count"
+							class="font-semibold text-white tab-num"
+						>
+							{fmt(liveMrfRequired)}
+						</span>{" "}
+						of them.
+						{coverage ? (
+							<>
+								{" "}
+								<span class="font-semibold text-white tab-num">
+									{fmt(coverage.required_live_price_hospitals)}
+								</span>{" "}
+								of those have prices you can search here — the other{" "}
+								<span class="font-semibold text-white tab-num">
+									{fmt(
+										coverage.required_live_zero_price_hospitals +
+											coverage.required_live_unindexed_hospitals,
+									)}
+								</span>{" "}
+								are in the index without prices yet, or not yet indexed.
+								Another{" "}
+								<span class="font-semibold text-white tab-num">
+									{fmt(coverage.price_hospitals_outside_required_live)}
+								</span>{" "}
+								hospitals post a file even though they aren't on CMS's
+								required list:{" "}
+								<span class="font-semibold text-white tab-num">
+									{fmt(coverage.required_live_price_hospitals)}
+								</span>{" "}
+								+{" "}
+								<span class="font-semibold text-white tab-num">
+									{fmt(coverage.price_hospitals_outside_required_live)}
+								</span>{" "}
+								is the{" "}
+								<span class="font-semibold text-white tab-num">
+									{fmt(standardizedPriceHospitals)}
+								</span>{" "}
+								in the headline.
+							</>
+						) : null}{" "}
+						Our registry tracks{" "}
+						<span class="font-semibold text-white tab-num">
+							{fmt(REGISTRY_TRACKED_FACILITIES)}
+						</span>{" "}
+						facilities in all — more than the{" "}
+						<span class="font-semibold text-white tab-num">
+							{fmt(totalFacilities)}
+						</span>{" "}
+						on CMS's list — and the ones not here yet are still being
+						found and checked.
 					</p>
 					{/* "Ask anything" — the first interactive control on the page, in the
 					    same column as the lead paragraph (max-w-2xl). The hero's own CTA
@@ -94,9 +163,15 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 					</div>
 					<p class="mt-5 text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
 						<span class="font-semibold text-zinc-200">How we count:</span> the
-						headline counts only hospitals with{" "}
-						<code class="mono text-zinc-200">n &gt; 0</code> price rows. Every
-						number is mirrored in{" "}
+						headline number counts only hospitals whose file gave us at least
+						one usable price, and an entry with no prices doesn't mean the
+						hospital broke the rule — its file may have failed to download
+						or parse, and those are still being investigated. The index
+						holds{" "}
+						<span class="tab-num text-zinc-200">
+							{fmt(standardizedPriceRows)}
+						</span>{" "}
+						prices. The full counts are in{" "}
 						<a
 							href="/data/summary.json"
 							class="underline hover:text-emerald-300"
@@ -110,54 +185,36 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						>
 							/api/prices-index
 						</a>
-						.
+						{coverage ? (
+							<>
+								; the method and the hospital-by-hospital breakdown are
+								in{" "}
+								<a
+									href="/about-the-numbers"
+									class="underline hover:text-emerald-300"
+								>
+									/about-the-numbers
+								</a>{" "}
+								and{" "}
+								<a
+									href="/api/coverage"
+									class="underline hover:text-emerald-300"
+								>
+									/api/coverage
+								</a>
+							</>
+						) : (
+							<>
+								{" "}
+								— a consistent hospital-by-hospital breakdown isn't
+								available yet
+							</>
+						)}
+						. For scale, the American Hospital Association counts 6,100 U.S.
+						hospitals, and CMS says the rule reaches over 7,000 licensed
+						facilities.
 					</p>
-					<div class="mt-5 text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
-						<p class="font-semibold text-zinc-200">
-							Why isn't every hospital here?
-						</p>
-						<p class="mt-1.5">
-							<span class="tab-num text-zinc-200">{fmt(liveMrfRequired)}</span>{" "}
-							hospitals have a live price file, but{" "}
-							<span class="tab-num text-zinc-200">
-								{fmt(liveMrfRequired - standardizedPriceHospitals)}
-							</span>{" "}
-							of them aren't in the{" "}
-							<span class="tab-num text-zinc-200">
-								{fmt(standardizedPriceHospitals)}
-							</span>{" "}
-							headline — for two reasons:
-						</p>
-						<ul class="mt-2.5 space-y-2.5 list-disc pl-6 marker:text-emerald-400">
-							<li>
-								<span class="tab-num font-semibold text-zinc-100">
-									{fmt(parsedMrfOutputs - standardizedPriceHospitals)}
-								</span>{" "}
-								published a file that is empty or a placeholder — zero usable
-								price rows. That is a gap in the hospital's own compliance, not
-								a parsing failure on our side.
-							</li>
-							<li>
-								<span class="tab-num font-semibold text-zinc-100">
-									{fmt(liveMrfRequired - parsedMrfOutputs)}
-								</span>{" "}
-								publish a file we cannot retrieve — blocked by the hospital's
-								CDN, password-protected, or locked behind a vendor download
-								portal.
-							</li>
-						</ul>
-						<p class="mt-2.5">
-							Every CMS-required hospital with a live file is now accounted for.
-							Full breakdown at{" "}
-							<a
-								href="/about-the-numbers"
-								class="underline hover:text-emerald-300"
-							>
-								/about-the-numbers
-							</a>
-							.
-						</p>
-					</div>
+					
 					<p class="mt-6 max-w-2xl border-t border-zinc-800 pt-4 text-sm text-zinc-400 leading-relaxed">
 						<span class="font-semibold text-zinc-200">Disclaimer:</span> prices
 						are reproduced as published in each hospital's machine-readable file
@@ -205,7 +262,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 									stroke-linejoin="round"
 								/>
 							</svg>
-							<span>We don't track or store anything</span>
+							<span>Cookieless analytics — no ad trackers</span>
 						</div>
 						<div class="flex items-start gap-2">
 							<svg
@@ -243,7 +300,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						</div>
 					</div>
 
-					<div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3">
+					<div class="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
 						<div class="rounded-lg bg-zinc-900 border border-zinc-800 p-4">
 							<div class="text-xs uppercase tracking-wider text-zinc-500">
 								Hospitals · with prices
@@ -255,7 +312,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 								{fmt(standardizedPriceHospitals)}
 							</div>
 							<div class="text-xs text-zinc-500 mt-1">
-								standardized price rows
+								with searchable prices
 							</div>
 						</div>
 						<div class="rounded-lg bg-zinc-900 border border-zinc-800 p-4">
@@ -283,7 +340,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 								200+
 							</div>
 							<div class="text-xs text-zinc-500 mt-1">
-								canonical brands · 21,803 raw
+								canonical brands · 21,600+ raw plan names
 							</div>
 						</div>
 						<div class="rounded-lg bg-zinc-900 border border-zinc-800 p-4">
@@ -325,6 +382,12 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						>
 							Where this data comes from
 						</a>
+						<a
+							href="/submit"
+							class="rounded-md border border-emerald-700 px-5 py-2.5 text-emerald-200 hover:bg-emerald-950 transition"
+						>
+							For hospitals: submit your file →
+						</a>
 					</div>
 				</div>
 			</header>
@@ -347,7 +410,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						going to. Every price is straight from that hospital's own published
 						file.
 					</p>
-					<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+					<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 						<form
 							id="by-proc-form"
 							class="rounded-lg border border-zinc-800 bg-zinc-950/60 p-4 lift min-w-0"
@@ -471,10 +534,10 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						</form>
 					</div>
 					<p class="mt-4 text-xs text-zinc-500">
-						Every price comes straight from the hospital's federally-mandated
-						machine-readable file. The "cash price" is the self-pay discount
-						they're required to publish. Your actual bill depends on your plan,
-						deductible, and copay.
+						Every price comes straight from the hospital's own published
+						price file. The "cash price" is the discount for paying yourself
+						that the law makes them publish. What you actually pay depends on
+						your plan, your deductible, and your copay.
 					</p>
 				</section>
 
@@ -487,15 +550,16 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 					<h2 class="serif text-2xl sm:text-3xl md:text-4xl mb-6">
 						Three steps. No fees, no signup.
 					</h2>
-					<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+					<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
 						<div>
 							<div class="num-step text-2xl mb-2">01</div>
 							<h3 class="serif text-2xl mb-2">Search</h3>
 							<p class="text-zinc-400">
 								Type a procedure name (<em>"MRI knee"</em>), a CPT code (
 								<code class="mono text-emerald-300">73721</code>), an insurer,
-								or a hospital. We match it against every U.S. hospital's
-								published price file.
+								or a hospital. We match it against{" "}
+								{fmt(standardizedPriceHospitals)} U.S. hospitals' published
+								price files.
 							</p>
 						</div>
 						<div>
@@ -521,7 +585,10 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 					</div>
 				</section>
 
-				<section id="why" class="grid md:grid-cols-3 gap-4 md:gap-6">
+				<section
+					id="why"
+					class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6"
+				>
 					<div class="md:col-span-2">
 						<div class="section-rule">
 							<span class="num">03</span>
@@ -542,36 +609,30 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 									>
 										45 CFR § 180
 									</a>
-									, every U.S. hospital must publish a machine-readable price
-									file — gross charges, cash prices, negotiated rates, and
-									min/max — free, public, no signup.
+									, every hospital the rule covers must publish a
+									price file — gross charges, cash prices,
+									negotiated rates, and min/max — free, public, no signup.
 								</span>
 							</li>
 							<li class="flex gap-3">
 								<span class="text-emerald-400 mt-1">▸</span>
 								<span>
-									Most hospitals technically comply by uploading a giant
-									unreadable file. We verified live MRFs for{" "}
-									<span class="tab-num">{fmt(liveMrfRequired)}</span> of{" "}
+									Hospitals publish files in many different formats. We have
+									verified a live file for{" "}
+									<span class="tab-num">{fmt(liveMrfRequired)}</span> of the{" "}
 									<span class="tab-num">{fmt(cmsRequiredTotal)}</span>{" "}
-									CMS-required hospitals and standardized price rows for{" "}
+									hospitals the law covers. Separately, prices are live here
+									for{" "}
 									<span class="tab-num">{fmt(standardizedPriceHospitals)}</span>{" "}
-									of them.
+									hospitals.
 								</span>
 							</li>
 							<li class="flex gap-3">
 								<span class="text-emerald-400 mt-1">▸</span>
 								<span>
-									The{" "}
-									<span class="tab-num">
-										{fmt(liveMrfRequired - standardizedPriceHospitals)}
-									</span>
-									-hospital gap between "live MRF" and "standardized prices" is
-									the parser's coverage hole — files we can download but haven't
-									fully extracted usable rows from yet (
-									{fmt(parsedMrfOutputs - standardizedPriceHospitals)} parsed to
-									zero rows, {fmt(liveMrfRequired - parsedMrfOutputs)} still in
-									the parse queue). Closing it is in progress; see{" "}
+									A working file link and a searchable price are two different
+									things. We measure the gap hospital by hospital, not by
+									subtracting totals that count different groups. See{" "}
 									<a
 										href="/about-the-numbers"
 										class="text-emerald-300 underline"
@@ -634,8 +695,10 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 					</div>
 					<h2 class="serif text-2xl sm:text-3xl md:text-4xl mb-3">
 						Three days to launch. Rebuilt deeper.{" "}
-						<em class="text-emerald-300">~3 person-years</em> of human work —
-						updated daily.
+						<em class="text-emerald-300">
+							~{Math.round(totalHours / 2080)} person-years
+						</em>{" "}
+						of human work — updated daily.
 					</h2>
 					<p class="text-zinc-300 max-w-3xl leading-relaxed">
 						Hospital Ledger launched in May 2026 from a three-day build by two
@@ -693,7 +756,9 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 										<td class="py-2 pr-3">
 											~77 min avg (90% × 66 min clean + 10% × 180 min hard)
 										</td>
-										<td class="py-2 pr-3 text-right text-emerald-300">4,747</td>
+										<td class="py-2 pr-3 text-right text-emerald-300">
+											{fmt(parseHours)}
+										</td>
 									</tr>
 									<tr>
 										<td class="py-2 pr-3">
@@ -701,7 +766,9 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 										</td>
 										<td class="py-2 pr-3">{fmt(cmsRequiredTotal)} hospitals</td>
 										<td class="py-2 pr-3">~5 min / hospital</td>
-										<td class="py-2 pr-3 text-right text-emerald-300">385</td>
+										<td class="py-2 pr-3 text-right text-emerald-300">
+											{fmt(findHours)}
+										</td>
 									</tr>
 									<tr>
 										<td class="py-2 pr-3">
@@ -765,7 +832,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 										<td class="py-2 pr-3">
 											Design + build the SSR site, API, search, charts
 										</td>
-										<td class="py-2 pr-3">11 pages, 8 endpoints</td>
+										<td class="py-2 pr-3">7 page types, 10 API endpoints</td>
 										<td class="py-2 pr-3">solo full-stack dev</td>
 										<td class="py-2 pr-3 text-right text-emerald-300">300</td>
 									</tr>
@@ -776,19 +843,25 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 											≈ 2,080 hr / person-year (full-time)
 										</td>
 										<td class="py-2 pr-3 text-right text-emerald-300">
-											~5,930
+											~{fmt(totalHours)}
 										</td>
 									</tr>
 								</tbody>
 							</table>
 						</div>
 						<p class="mt-3 text-xs text-zinc-500">
-							≈ <span class="text-emerald-300">2.85 person-years</span> at 40
-							hr/week fully-utilized, or roughly{" "}
-							<span class="text-emerald-300">5–6 calendar years</span> for one
-							analyst working a sustainable 20 hr/week on the side. And that is
-							just the build — keeping it current never ends: the pipeline
-							re-checks dozens of hospitals every night and re-verifies
+							≈{" "}
+							<span class="text-emerald-300">
+								{(totalHours / 2080).toFixed(2)} person-years
+							</span>{" "}
+							at 40 hr/week fully-utilized, or roughly{" "}
+							<span class="text-emerald-300">
+								{Math.floor(totalHours / 1040)}–{Math.ceil(totalHours / 1040)}{" "}
+								calendar years
+							</span>{" "}
+							for one analyst working a sustainable 20 hr/week on the side. And
+							that is just the build — keeping it current never ends: the
+							pipeline re-checks dozens of hospitals every night and re-verifies
 							compliance weekly, work a human team would have to staff forever.
 							The 99 GB of raw MRF data is too large to retype — nobody types
 							it; they normalize. The cost is mapping, not keystrokes. Reading
@@ -802,17 +875,17 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						<div class="text-xs uppercase tracking-wider text-emerald-400 mb-3">
 							What this would cost if I charged for it
 						</div>
-						<div class="grid sm:grid-cols-3 gap-3">
+						<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
 							<div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
 								<div class="text-xs uppercase tracking-wider text-zinc-500">
 									If a contracting firm built it
 								</div>
-								<div class="mt-2 text-3xl font-semibold tab-num text-zinc-100">
-									~$593,000
+								<div class="mt-2 text-xl sm:text-3xl font-semibold tab-num text-zinc-100">
+									~${fmt(Math.round((totalHours * 100) / 1000) * 1000)}
 								</div>
 								<div class="text-xs text-zinc-500 mt-2 leading-relaxed">
-									5,930 hr × $100/hr — the midpoint of published US healthcare
-									data-analyst freelance rates ($93–$160/hr per{" "}
+									{fmt(totalHours)} hr × $100/hr — the midpoint of published US
+									healthcare data-analyst freelance rates ($93–$160/hr per{" "}
 									<a
 										class="underline hover:text-zinc-300"
 										href="https://www.ziprecruiter.com/Salaries/Healthcare-Data-Analytics-Salary"
@@ -826,15 +899,15 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 									>
 										goLance 2026
 									</a>
-									). Senior healthcare specialists quote ~$200/hr — that's a
-									$1.18M build.
+									). Senior healthcare specialists quote ~$200/hr — that's a $
+									{((totalHours * 200) / 1000000).toFixed(2)}M build.
 								</div>
 							</div>
 							<div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
 								<div class="text-xs uppercase tracking-wider text-zinc-500">
 									Commercial alternative
 								</div>
-								<div class="mt-2 text-3xl font-semibold tab-num text-zinc-100">
+								<div class="mt-2 text-xl sm:text-3xl font-semibold tab-num text-zinc-100">
 									"Contact sales"
 								</div>
 								<div class="text-xs text-zinc-500 mt-2 leading-relaxed">
@@ -861,7 +934,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 								<div class="text-xs uppercase tracking-wider text-emerald-300">
 									What we charge
 								</div>
-								<div class="mt-2 text-3xl font-semibold tab-num text-emerald-300">
+								<div class="mt-2 text-xl sm:text-3xl font-semibold tab-num text-emerald-300">
 									$0
 								</div>
 								<div class="text-xs text-zinc-400 mt-2 leading-relaxed">
@@ -885,7 +958,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						</p>
 					</div>
 
-					<div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+					<div class="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-sm">
 						<div class="rounded-lg bg-zinc-950/50 border border-zinc-800 p-4">
 							<div class="text-xs uppercase tracking-wider text-zinc-500">
 								Raw data processed
@@ -894,7 +967,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 								99 GB
 							</div>
 							<div class="text-xs text-zinc-500 mt-1">
-								MRFs downloaded, parsed, normalized
+								MRF data processed for the September 2026 rebuild
 							</div>
 						</div>
 						<div class="rounded-lg bg-zinc-950/50 border border-zinc-800 p-4">
@@ -905,7 +978,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 								{fmt(parsedMrfOutputs)}
 							</div>
 							<div class="text-xs text-zinc-500 mt-1">
-								{fmt(standardizedPriceHospitals)} produced standardized rows
+								{fmt(standardizedPriceHospitals)} of them have prices live here
 							</div>
 						</div>
 						<div class="rounded-lg bg-zinc-950/50 border border-zinc-800 p-4">
@@ -932,7 +1005,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						</div>
 					</div>
 
-					<div class="mt-6 grid md:grid-cols-2 gap-4">
+					<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
 						<div class="rounded-lg border border-zinc-800 bg-zinc-950/50 p-4">
 							<div class="text-xs uppercase tracking-wider text-emerald-400 mb-3">
 								The 11-stage pipeline
@@ -955,7 +1028,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 								</li>
 								<li>Ingest CMS enforcement (warning / CAP / CMP / closure)</li>
 								<li>Build cross-hospital CPT / HCPCS price index</li>
-								<li>SSR site + Cloudflare Pages + JSON API</li>
+								<li>SSR site on a Cloudflare Worker + R2 data + JSON API</li>
 							</ol>
 						</div>
 						<div class="rounded-lg border border-zinc-800 bg-zinc-950/50 p-4">
@@ -987,7 +1060,8 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 								<li class="flex gap-2">
 									<span class="text-emerald-400 mt-0.5">▸</span>
 									<span>
-										13.8% of files sit behind bot defenses; "compliance" ≠
+										At the September 2026 rebuild, 13.8% of files sat behind
+										bot defenses; "compliance" ≠
 										"reachable".
 									</span>
 								</li>
@@ -1008,15 +1082,52 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						<a
 							class="text-emerald-300 underline"
 							href="https://github.com/barkleesanders/hospital-ledger"
+							style="overflow-wrap:anywhere"
 						>
 							github.com/barkleesanders/hospital-ledger
 						</a>{" "}
-						— 34 pipeline scripts, ~10,700 lines of Python, ~3,400 lines of
-						TypeScript. AGPLv3 code, CC0 data.{" "}
+						— ~80 pipeline scripts, ~27,800 lines of Python, ~12,900 lines
+						of TypeScript. AGPLv3 code, CC0 data.{" "}
 						<span class="text-zinc-500">
-							No tracking. No signup. Free forever.
+							No cookies. No signup. Free forever.
 						</span>
 					</p>
+				</section>
+
+				<section
+					id="for-hospitals"
+					class="rounded-xl border border-emerald-700/30 bg-gradient-to-br from-emerald-950/30 to-zinc-900/40 p-4 sm:p-6 fade-in"
+				>
+					<div class="section-rule">
+						<span class="num">05</span>
+						<span class="label">For hospitals</span>
+						<span class="line" />
+					</div>
+					<h2 class="serif text-2xl sm:text-3xl md:text-4xl mb-2">
+						Run a hospital? Send us your file directly.
+					</h2>
+					<p class="text-zinc-400 mb-4 max-w-2xl">
+						Most files reach this database when our harvester finds them on a
+						hospital's own website. If yours is hard to find, in a format
+						patients can't use, or not posted yet, submit it here instead: free
+						processing, a plain-language validation report against the CMS
+						template requirements, and a clean CMS-template file built from your
+						own data, ready to post.
+					</p>
+					<p class="text-zinc-400 mb-5 max-w-2xl">
+						One thing we won't claim: submitting here does not by itself meet
+						the CMS requirement — the file has to live on your hospital's own
+						website. The file we hand back is built for exactly that. And if you
+						want to be listed from your submission, you can verify your website
+						and opt in; the same identity and completeness gates every harvested
+						file passes still apply.
+					</p>
+					<a
+						href="/submit"
+						class="inline-block rounded-md bg-emerald-500 px-5 py-2.5 font-medium text-zinc-950 hover:bg-emerald-400 transition"
+					>
+						Submit your price file →
+					</a>
 				</section>
 
 				<section id="search">
@@ -1032,20 +1143,20 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 							price rows.
 						</span>
 					</p>
-					<div class="mt-4 grid md:grid-cols-[1fr_180px_160px] gap-3">
+					<div class="mt-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px_280px] gap-3">
 						<input
 							id="q"
 							type="search"
 							placeholder="Hospital name, city, or CCN…"
-							class="rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 placeholder-zinc-500 px-4 py-3 text-base focus:border-emerald-500 focus:outline-none"
+							class="min-w-0 w-full rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 placeholder-zinc-500 px-4 py-3 text-base focus:border-emerald-500 focus:outline-none"
 						/>
 						<select
 							id="state"
-							class="rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 px-3 py-3"
+							class="min-w-0 w-full rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 px-3 py-3"
 						/>
 						<select
 							id="status"
-							class="rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 px-3 py-3"
+							class="min-w-0 w-full rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 px-3 py-3"
 						>
 							<option value="">All statuses</option>
 							<option value="compliant">✓ Compliant (live MRF)</option>
@@ -1081,7 +1192,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 					</div>
 				</section>
 
-				<section id="states" class="grid md:grid-cols-2 gap-8">
+				<section id="states" class="grid grid-cols-1 md:grid-cols-2 gap-8">
 					<div>
 						<h2 class="text-2xl font-semibold tracking-tight">Worst states</h2>
 						<p class="text-sm text-zinc-400 mt-1">
@@ -1136,7 +1247,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 							Open the current summary JSON
 						</a>
 					</div>
-					<div class="mt-6 grid gap-4 md:grid-cols-3">
+					<div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
 						<div class="rounded-lg border border-zinc-800 bg-zinc-950/50 p-4">
 							<div class="text-xs uppercase tracking-wider text-emerald-400">
 								Primary sources
@@ -1205,21 +1316,21 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 								</li>
 							</ol>
 							<p class="mt-3 text-xs text-zinc-500">
-								Current on-site preview coverage:{" "}
+								Prices are live on this site for{" "}
 								<span
 									id="methodology-price-count"
 									class="tab-num text-zinc-300"
 								>
 									{fmt(standardizedPriceHospitals)}
 								</span>{" "}
-								hospitals with standardized price rows, out of{" "}
+								hospitals; we have verified a live price file for{" "}
 								<span
 									id="methodology-live-mrf-count"
 									class="tab-num text-zinc-300"
 								>
 									{fmt(liveMrfRequired)}
 								</span>{" "}
-								CMS-required hospitals with a verified live MRF.
+								of the hospitals the law covers.
 							</p>
 						</div>
 						<div class="rounded-lg border border-zinc-800 bg-zinc-950/50 p-4">
@@ -1228,8 +1339,9 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 							</div>
 							<ul class="mt-3 space-y-2 text-sm text-zinc-300">
 								<li>
-									<strong>Compliant</strong> means a live machine-readable file
-									was found and verified.
+									<strong>Verified live file</strong> (the API's legacy{" "}
+									<code>compliant</code> field) means a file URL was found and
+									verified, not that CMS has determined legal compliance.
 								</li>
 								<li>
 									<strong>Missing</strong> means no live public MRF was found
@@ -1247,9 +1359,10 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 								</li>
 							</ul>
 							<p class="mt-3 text-xs text-zinc-500">
-								Current limits: some hospitals are behind bot-defense or publish
-								malformed files. Missing rows can mean non-compliance, anti-bot
-								blocking, or broken vendor output.
+								Current limits: missing rows can reflect retrieval problems,
+								discovery mistakes, unsupported formats, filtering, or
+								source-file problems. A missing price alone does not identify
+								the cause.
 							</p>
 						</div>
 					</div>
@@ -1301,16 +1414,16 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 							</div>
 						</div>
 					</div>
-					<div class="mt-4 grid md:grid-cols-[1fr_180px] gap-3">
+					<div class="mt-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px] gap-3">
 						<input
 							id="cpt-q"
 							type="search"
 							placeholder="CPT/HCPCS code or procedure (e.g. 99213, MRI, colonoscopy)…"
-							class="rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 placeholder-zinc-500 px-4 py-3 text-base focus:border-emerald-500 focus:outline-none"
+							class="min-w-0 w-full rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 placeholder-zinc-500 px-4 py-3 text-base focus:border-emerald-500 focus:outline-none"
 						/>
 						<select
 							id="cpt-sort"
-							class="rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 px-3 py-3"
+							class="min-w-0 w-full rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 px-3 py-3"
 						>
 							<option value="coverage">Most hospitals</option>
 							<option value="code">By code</option>
@@ -1323,13 +1436,14 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 				<section
 					id="api"
 					class="rounded-lg border border-zinc-800 bg-zinc-900 p-4 sm:p-6"
+					style="overflow-wrap:anywhere"
 				>
 					<h2 class="text-2xl font-semibold tracking-tight">Use it</h2>
 					<p class="text-zinc-300 mt-2">
 						Everything here is <strong>CC0 / public domain</strong>. No
 						attribution required. Build whatever you want on top.
 					</p>
-					<div class="mt-4 grid md:grid-cols-2 gap-3 text-sm">
+					<div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
 						<a
 							href="/data/hospitals.json"
 							class="rounded-md border border-zinc-700 hover:bg-zinc-800 p-3"
@@ -1378,18 +1492,18 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 						Activities.
 					</p>
 					<p>
-						<strong>Method:</strong> 11 stages (TPAFS seed → page parsing → Exa
-						search → Claude agents → CMS-HPT marker files → email-domain
-						expansion → Wayback fallback). {SITE_COUNTS.compliance_pct}% live
-						MRFs found via automated probing; {fmt(standardizedPriceHospitals)}{" "}
-						hospitals have standardized price rows. Updated from generated data
-						on {updatedDate}.
+						<strong>Method:</strong> we find each hospital's price file in 11
+						steps — public hospital lists first, then each hospital's own
+						posted pointer file, with search and archive fallbacks. Automated
+						checks found {SITE_COUNTS.compliance_pct}% of the live files;
+						prices are live here for {fmt(standardizedPriceHospitals)}{" "}
+						hospitals. Updated {updatedDate}.
 					</p>
 					<p>
-						<strong>Limits:</strong> Some MRFs require browser bot-bypass
-						(Akamai-walled hospitals). We don't claim 100% — and the 13.8% gap
-						IS the policy artifact: federally-required, federally-cited, still
-						not public.
+						<strong>Limits:</strong> Some hospitals' files sit behind bot
+						walls we can't always get past, and some of our collection and
+						parsing paths still need repair. If a hospital's prices are
+						missing here, that is not proof the hospital never posted a file.
 					</p>
 					<p class="text-zinc-600">
 						© 2026 Hospital Ledger. Not affiliated with CMS, HHS, Cost Plus

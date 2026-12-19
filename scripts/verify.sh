@@ -1,12 +1,49 @@
 #!/usr/bin/env bash
 # Source-only checks. No refresh, hospital fetch, model call or publication.
+#
+# THIS IS THE ONE GATE BATTERY (INVENTORY G0). `npm run predeploy` runs the
+# network copy-truth audit and then this script, so the deploy path cannot pass
+# while verify is red and the two lists cannot drift apart. There is no GitHub
+# Actions CI (fa6142a), so nothing else runs these. A test file that is not
+# reached from here is an orphan; scripts/check_gate_coverage.py (first step
+# below) fails the battery when one exists.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 VERIFY_PYTHON="${HOSPITAL_LEDGER_TEST_PYTHON:-python3}"
+# Fingerprint tracked files now; compared again at the end of the battery.
+TREE_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh)"
+TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
+"$VERIFY_PYTHON" scripts/check_gate_coverage.py
+# Identity admission (INVENTORY M2): no similarity matching in identity paths, no raw
+# ACCEPT verdict outside hl_admission. tests/test_admission.py (unittest discover below)
+# holds the frozen known-wrong pairs.
+"$VERIFY_PYTHON" scripts/check_identity_invariants.py
+# Prose -> enforcement (docs-audit pilot 2026-12-11): R2 no-delete, predeploy copy-truth,
+# Claim shape/anchoring, doc-router integrity. These were AGENTS.md/CLAUDE.md sentences.
+"$VERIFY_PYTHON" scripts/check_doc_invariants.py
 "$VERIFY_PYTHON" -m unittest discover -s tests -p 'test_*.py' -v
 "$VERIFY_PYTHON" ops/wave/test_hl_wave_fixes.py
 "$VERIFY_PYTHON" ops/wave/test_hl_wave_chunk.py
+"$VERIFY_PYTHON" ops/wave/test_hl_wave_concurrency.py
+"$VERIFY_PYTHON" ops/wave/test_hl_wave_holds.py
 "$VERIFY_PYTHON" ops/wave/test_hl_wave_reparse.py
+"$VERIFY_PYTHON" ops/wave/test_lessons_gate.py
+"$VERIFY_PYTHON" ops/wave/test_gate_hook_integration.py
+"$VERIFY_PYTHON" ops/wave/test_hl_wave_status.py
+"$VERIFY_PYTHON" ops/wave/test_hl_wave_watchdog.py
+"$VERIFY_PYTHON" scripts/test_mrf_parse_charge_history.py
+# Regression tests that shipped with past fixes but ran in no gate until G0:
+# web-asset guard (8a45aaa, CCN 150042), parser layouts (c302ab1), short-body
+# resume (e25340d / 3169846), edge fetch, source-updated, self-heal.
+"$VERIFY_PYTHON" scripts/test_mrf_parse_guard.py
+"$VERIFY_PYTHON" scripts/test_mrf_parse_decompile.py
+"$VERIFY_PYTHON" scripts/test_r2_put_get.py
+"$VERIFY_PYTHON" scripts/test_hl_edge.py
+"$VERIFY_PYTHON" scripts/test_source_updated.py
+"$VERIFY_PYTHON" scripts/test_hl_self_heal.py
+# Was predeploy-only: red on pristine HEAD for weeks before anyone deployed (d930135).
+"$VERIFY_PYTHON" scripts/csp_audit.py
+npm run lint:observability
 "$VERIFY_PYTHON" -m py_compile scripts/tune_ingest_workers.py scripts/ingest_capacity.py \
   scripts/coverage_closeout.py scripts/full_standardize.py scripts/batch_ingest.py scripts/retry_failed_ingest.py
 shasum -a 256 ops/wave/vm_wave.py pipeline/vm_wave.py
@@ -15,7 +52,67 @@ npm run typecheck
 npm run test:site-data
 npm run test:faq
 npm run test:fetch-proxy
+npm run test:submissions
 node --test tests/client-ux.test.js
 npm run build
 npm run build:faq-island
-npm audit --audit-level=low
+# Dependency audit gate (replaces the bare `npm audit --audit-level=low`).
+#
+# Tolerated advisory — exactly one, named, with reason:
+#   GHSA-fc5q-39xc-vjpf (picomatch, high, ReDoS via repeated extglobs).
+#   GitHub's advisory record: affects picomatch <= 4.0.7 — every released
+#   version (4.0.7 is the latest) — with NO patched version in existence.
+#   picomatch is a build-time-only transitive dependency (vite/vitest
+#   file globbing); it is never shipped to or executed by the site, and
+#   the flaw needs attacker-supplied glob patterns, which this build
+#   never accepts. Tolerance approved by Barklee 2026-11-17 to unblock
+#   CI. REMOVE it as soon as a patched picomatch ships and the lockfile
+#   is bumped past it.
+# Every other advisory, at any severity, fails the gate — the same
+# strictness --audit-level=low enforced. The gate fails closed when the
+# audit report cannot be produced or parsed.
+AUDIT_JSON="$(mktemp)"
+trap 'rm -f "$AUDIT_JSON"' EXIT
+npm audit --json > "$AUDIT_JSON" || true
+"$VERIFY_PYTHON" - "$AUDIT_JSON" <<'PYEOF'
+import json, sys
+try:
+    with open(sys.argv[1]) as fh:
+        report = json.load(fh)
+except Exception as exc:
+    print(f"audit gate: cannot parse npm audit report: {exc}", file=sys.stderr)
+    sys.exit(1)
+vulns = report.get("vulnerabilities")
+if not isinstance(vulns, dict):
+    print("audit gate: npm audit report has no vulnerabilities map; failing closed",
+          file=sys.stderr)
+    sys.exit(1)
+TOLERATED = {"GHSA-fc5q-39xc-vjpf"}
+found, tolerated = {}, {}
+for pkg, entry in vulns.items():
+    for via in entry.get("via", []):
+        if isinstance(via, dict):
+            url = via.get("url", "")
+            ghsa = url.rstrip("/").rsplit("/", 1)[-1] if url else "?"
+            bucket = tolerated if ghsa in TOLERATED else found
+            bucket[ghsa] = (pkg, via.get("severity", "?"), via.get("title", ""))
+for ghsa, (pkg, sev, title) in sorted(tolerated.items()):
+    print(f"audit gate: TOLERATED {ghsa} in {pkg} ({sev}): {title}"
+          " — see the note above this gate in verify.sh")
+if found:
+    for ghsa, (pkg, sev, title) in sorted(found.items()):
+        print(f"audit gate: FAIL {ghsa} in {pkg} ({sev}): {title}", file=sys.stderr)
+    sys.exit(1)
+print("audit gate: no non-tolerated advisories")
+PYEOF
+# Hermeticity: the battery must leave tracked files exactly as it found them.
+TREE_AFTER="$(bash scripts/tracked_tree_fingerprint.sh)"
+if [ "$TREE_BEFORE" = "UNMEASURED" ]; then
+  echo "tree check: UNMEASURED (not a git work tree) - not counted as a pass" >&2
+elif [ "$TREE_BEFORE" != "$TREE_AFTER" ]; then
+  echo "tree check: FAIL - the battery changed tracked files (a test is writing to the repo):" >&2
+  diff <(echo "$TREE_FILES_BEFORE") <(bash scripts/tracked_tree_fingerprint.sh --files) >&2 || true
+  exit 1
+else
+  echo "tree check: PASS - tracked files unchanged by the battery"
+fi

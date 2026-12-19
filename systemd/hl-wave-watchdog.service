@@ -1,0 +1,15 @@
+# Hospital Ledger wave stall watchdog (2026-12-15, bead home-128ef).
+# Installed into /etc/systemd/system by hl_boot_selfcheck.sh (the VM's /etc is
+# ephemeral; the durable copy lives in the goal hidden_files/systemd/).
+[Unit]
+Description=Hospital Ledger wave stall watchdog (detect, bounded auto-resume, alert)
+
+[Service]
+Type=oneshot
+# This host has no hatch user: every HL unit runs as root (the wave unit is
+# User=root) and the goal hidden_files are root-owned, so the watchdog must
+# run as root to write its state/log/alerts beside them.
+User=root
+Environment=HL_GOAL_DIR=/home/hatch/workspace/goals/hospital-ledger-weekly-refresh-counts-tier/hidden_files
+ExecStart=/usr/bin/python3 /home/hatch/workspace/goals/hospital-ledger-weekly-refresh-counts-tier/hidden_files/hl_wave_watchdog.py check
+TimeoutStartSec=300

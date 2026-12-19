@@ -21,22 +21,22 @@ and queryable via JSON API.
 ## What's in the data right now
 
 The price-preview hospital count and standardized row count below were checked
-against the live R2-backed `/data/summary.json` on 2026-10-25. Other figures retain
+against the live R2-backed `/data/summary.json` on 2026-10-28. Other figures retain
 their 2026-05-19 snapshot; re-derive them with the queries in [Verify](#verify).
 
 | Metric | Value | Source |
 |---|---|---|
 | Hospitals in the CMS universe | **5,426** | `hospitals` table |
 | CMS-required hospitals (the denominator for compliance) | **4,625** | `summary.json#cms_required_total` |
-| CMS-required hospitals with a verified live MRF | **3,986 (86.2%)** | `summary.json#compliant` / `#compliance_pct` |
-| Hospitals with a standardized on-site price preview | **3,875** (3,986 index entries, including 111 zero-row entries) | live `/data/summary.json#standardized_price_hospitals` |
-| Standardized price rows across those hospitals | **69,338,509** | live `/data/summary.json#standardized_price_rows` |
-| CPT- / HCPCS-coded rows (patient-comparable) | **14.3 M** | sum of `cpt_indexed` in prices index |
+| CMS-required hospitals with a verified live MRF | **3,985 (86.2%)** | `summary.json#compliant` / `#compliance_pct` |
+| Hospitals with a standardized on-site price preview | **5,582** (5,567 index entries, including 3 zero-row entries) | live `/data/summary.json#standardized_price_hospitals` |
+| Standardized price rows across those hospitals | **87,713,970** | live `/data/summary.json#standardized_price_rows` |
+| CPT- / HCPCS-coded rows (patient-comparable) | **19.7 M** | sum of `cpt_indexed` in prices index |
 | Distinct CPT / HCPCS codes in the cross-hospital index | **5,000** | `/api/cpt-index` keys |
 | Payer-negotiated rate cells | **147.1 M** | sum of `n_rates` in `data/_payer_raw.jsonl` |
 | Hospitals with at least one payer-rate row | **2,923** | distinct CCN in `_payer_raw.jsonl` |
 | CCN × raw-payer-string rows | **72,951** | line count of `_payer_raw.jsonl` |
-| Canonical payer brands surfaced on site | **200 featured** (21,803 raw) | `/api/payers-index` |
+| Canonical payer brands surfaced on site | **200 featured** (21,668 raw) | `/api/payers-index` |
 | CMS enforcement records loaded | **11,440** | `cms_enforcement` table |
 | Enforcement actions linked to required hospitals | **8,642** | `summary.json#enforcement_actions_total` |
 | Raw MRF data downloaded & parsed | **~5.8 GB gzipped** (originally ~107 GB raw) | `data/parsed/*.json.gz` |
@@ -53,7 +53,7 @@ under `public/data/`.
 | 1 | Seed CMS hospital universe (5,426 facilities) | done |
 | 2 | Load MRF URL seeds (7,191 from TPAFS) + probe liveness | done (in `mrf_probe`) |
 | 3 | URL rediscovery crawler for dead URLs | done (in `mrf_rediscovered`) |
-| 4 | Fetch + parse alive MRFs (CSV-tall/wide, JSON v2/v3, XLSX) | live (3,875 nonempty on-site price previews; R2 summary checked 2026-10-25) |
+| 4 | Fetch + parse alive MRFs (CSV-tall/wide, JSON v2/v3, XLSX) | live (5,582 nonempty on-site price previews; R2 summary checked 2026-11-06) |
 | 5 | Public API + UI (SSR on Cloudflare Workers + R2) | live at hospitalledger.com |
 | 6 | Compliance watchdog + CMS enforcement ingestion | live (`cms_enforcement` + `cms_enforcement_match`) |
 | 7 | Cross-hospital CPT / HCPCS price index | live (5,000 codes, R2-backed `/api/cpt-index`) |
@@ -116,30 +116,7 @@ bundle: `npm run build:faq-island` (committed to `public/faq-island.js`).
 | `scripts/probe_mrf_urls.py` | Stage 2: async HTTP probe | this project |
 | `scripts/export_scoreboard.py` | Export CC0 scoreboard CSV | this project |
 
-## Database schema
-
-```sql
-CREATE TABLE hospitals (
-  ccn TEXT PRIMARY KEY,           -- CMS Certification Number
-  name, address, city, state, zip, county,
-  phone, hospital_type, ownership, emergency, cms_rating
-);
-
-CREATE TABLE mrf_seed (
-  ccn TEXT, entity_name_legal TEXT, entity_name_common TEXT,
-  entity_type TEXT, mrf_url TEXT, mrf_url_status TEXT,
-  mrf_page TEXT, file_name TEXT, file_format TEXT,
-  state TEXT, last_updated_date TEXT, entry_date TEXT,
-  PRIMARY KEY (ccn, mrf_url)
-);
-
-CREATE TABLE mrf_probe (
-  ccn TEXT, mrf_url TEXT, probed_at TEXT,
-  http_status INTEGER, content_type TEXT, content_length INTEGER,
-  final_url TEXT, alive INTEGER,
-  PRIMARY KEY (ccn, mrf_url, probed_at)
-);
-```
+Schema: `scripts/build_db.py` (the code is the source of truth).
 
 ## Reproduce
 
@@ -222,5 +199,5 @@ Neither this command nor the tuner is a read-only check. No scheduler is activat
 - Not affiliated with CMS, HHS, or any commercial transparency vendor.
 
 > Previously this section also said "Not a chargemaster aggregator (yet — Stage
-> 4)." That is now false: Stage 4 is live, and 3,986 hospitals' MRFs have been
+> 4)." That is now false: Stage 4 is live, and 5,585 hospitals' MRFs have been
 > parsed into a unified schema and indexed by CPT / HCPCS.

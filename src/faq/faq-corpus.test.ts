@@ -179,9 +179,9 @@ describe("buildSiteCorpus / budget", () => {
 		// The grade explainer carries the six elements and the three score bands.
 		expect(site[3].text).toContain("- Min / max negotiated charges");
 		expect(site[3].text).toContain(
-			"Score 80 or above: This hospital published most of what § 180 requires.",
+			"Score 80 or above: This hospital's published file contains most of what § 180 requires.",
 		);
-		expect(site[3].text).toContain("not the quality of care");
+		expect(site[3].text).toContain("not a measure of quality of care");
 		// Layout chrome is not content.
 		expect(site[0].text).not.toContain("Preparing a VA disability claim?");
 		expect(site[0].text).not.toContain("© 2026");
@@ -197,7 +197,7 @@ describe("buildSiteCorpus / budget", () => {
 		// prompt fails here, not silently in production.
 		const total = site.reduce((n, d) => n + d.text.length, 0);
 		expect(total).toBeGreaterThan(10_000); // the pages really rendered
-		expect(total).toBeLessThan(20_000); // measured 16,767 on 2026-09-18
+		expect(total).toBeLessThan(26_500); // measured 25,123 on 2026-11-10 after the universe-framing copy (21,868 on 2026-11-09 after the CMS-gap copy; 16,767 on 2026-09-18)
 
 		for (const record of [
 			hospitalDoc(CCN, HOSPITAL),
@@ -260,10 +260,14 @@ describe("hospitalDoc", () => {
 		expect(doc.text).toContain("45 CFR Part 180");
 		expect(doc.text).toContain("Compliance grade: B, score 83 out of 100.");
 		expect(doc.text).toContain(
-			"This hospital published most of what § 180 requires.",
+			"This hospital's published file contains most of what § 180 requires.",
 		);
-		expect(doc.text).toContain("- Machine-readable file published: published");
-		expect(doc.text).toContain("- Min / max negotiated charges: NOT published");
+		expect(doc.text).toContain(
+			"- Machine-readable file published: assessment threshold met",
+		);
+		expect(doc.text).toContain(
+			"- Min / max negotiated charges: below assessment threshold",
+		);
 		expect(doc.text).toContain("Procedures listed: 3");
 		expect(doc.text).toContain("Insurances with rates: 2");
 		expect(doc.text).toContain("CPT / HCPCS codes: 2");

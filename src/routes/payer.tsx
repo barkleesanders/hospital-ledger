@@ -4,11 +4,21 @@
  */
 
 import type { Context } from "hono";
+import { Breadcrumbs } from "../components/Breadcrumbs";
 import { GradeBadge } from "../components/ComplianceBar";
 import { Layout, PageHeader } from "../components/Layout";
 import { FaqAskRow } from "../faq/faq-section";
 import type { Env } from "../index";
 import { loadPayer, type PayerData } from "../lib/data";
+import {
+	breadcrumbListNode,
+	type Crumb,
+	graphJsonLd,
+	itemListNode,
+	SITE_ORIGIN,
+	webPageNode,
+} from "../lib/seo";
+import { loadSummary } from "../lib/site-data";
 import { fmtMoney } from "../lib/format";
 
 const VALID_SLUG = /^[a-z0-9][a-z0-9-]{0,80}$/;
@@ -29,7 +39,12 @@ function notFoundPage(slug: string, url: string) {
 	);
 }
 
-function payerPage(slug: string, data: PayerData, url: string) {
+function payerPage(
+	slug: string,
+	data: PayerData,
+	url: string,
+	refreshedAt: string,
+) {
 	const p = data.payer ?? { slug, display: slug };
 	const display = p.display ?? slug;
 	const hospitalCount = data.hospital_count ?? data.hospitals.length;
@@ -44,11 +59,37 @@ function payerPage(slug: string, data: PayerData, url: string) {
 
 	const aliases = (p.raw_aliases ?? []).slice(0, 5);
 
+	const crumbs: Crumb[] = [
+		{ name: "Home", path: "/" },
+		{ name: display, path: `/payer/${slug}` },
+	];
+	const description = `Hospitals that have negotiated rates with ${display}.`;
+	const jsonLd = graphJsonLd(
+		webPageNode({
+			name: `${display} prices`,
+			url,
+			description,
+			dateModified: refreshedAt,
+		}),
+		itemListNode({
+			name: `Hospitals with negotiated rates with ${display}`,
+			numberOfItems: hospitalCount,
+			items: rows
+				.slice(0, 50)
+				.map((h) => ({
+					name: h.name,
+					url: `${SITE_ORIGIN}/hospital/${h.ccn}`,
+				})),
+		}),
+		breadcrumbListNode(crumbs),
+	);
+
 	return (
 		<Layout
 			title={`${display} prices — Hospital Ledger`}
-			description={`Hospitals that have negotiated rates with ${display}.`}
+			description={description}
 			url={url}
+			jsonLd={jsonLd}
 			stylesheets={["/faq.css"]}
 			moduleScripts={["/faq-island.js"]}
 		>
@@ -73,9 +114,10 @@ function payerPage(slug: string, data: PayerData, url: string) {
 			</header>
 
 			<main class="mx-auto max-w-6xl px-4 sm:px-6 py-8">
+				<Breadcrumbs items={crumbs} />
 				<section class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
 					<div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
-						<div class="text-xs uppercase tracking-wider text-zinc-500">
+						<div class="text-xs uppercase tracking-wider text-zinc-400">
 							Hospitals with this insurance
 						</div>
 						<div class="mt-1 text-2xl font-semibold tab-num text-emerald-300">
@@ -83,7 +125,7 @@ function payerPage(slug: string, data: PayerData, url: string) {
 						</div>
 					</div>
 					<div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
-						<div class="text-xs uppercase tracking-wider text-zinc-500">
+						<div class="text-xs uppercase tracking-wider text-zinc-400">
 							Median negotiated rate
 						</div>
 						<div class="mt-1 text-2xl font-semibold tab-num text-zinc-100">
@@ -91,7 +133,7 @@ function payerPage(slug: string, data: PayerData, url: string) {
 						</div>
 					</div>
 					<div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
-						<div class="text-xs uppercase tracking-wider text-zinc-500">
+						<div class="text-xs uppercase tracking-wider text-zinc-400">
 							Plan name aliases on MRFs
 						</div>
 						<div class="mt-1 text-sm text-zinc-300 leading-snug">
@@ -115,7 +157,7 @@ function payerPage(slug: string, data: PayerData, url: string) {
 					<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
 						<div>
 							<label
-								class="text-xs uppercase tracking-wider text-zinc-500"
+								class="text-xs uppercase tracking-wider text-zinc-400"
 								for="filter-state"
 							>
 								Filter hospitals by state
@@ -132,7 +174,7 @@ function payerPage(slug: string, data: PayerData, url: string) {
 						</div>
 						<div>
 							<label
-								class="text-xs uppercase tracking-wider text-zinc-500"
+								class="text-xs uppercase tracking-wider text-zinc-400"
 								for="sort-by"
 							>
 								Sort
@@ -167,18 +209,18 @@ function payerPage(slug: string, data: PayerData, url: string) {
 									<div class="font-medium text-emerald-300 truncate text-sm">
 										{h.name}
 									</div>
-									<div class="text-xs text-zinc-500 shrink-0">{h.state}</div>
+									<div class="text-xs text-zinc-400 shrink-0">{h.state}</div>
 								</div>
 								<div class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
-									<div class="text-zinc-500">Median rate</div>
+									<div class="text-zinc-400">Median rate</div>
 									<div class="text-right tab-num text-base font-medium text-emerald-300">
 										{fmtMoney(h.median_rate)}
 									</div>
-									<div class="text-zinc-500">Procedures w/ rate</div>
+									<div class="text-zinc-400">Procedures w/ rate</div>
 									<div class="text-right tab-num text-zinc-300">
 										{(h.n_items_with_payer ?? 0).toLocaleString("en-US")}
 									</div>
-									<div class="text-zinc-500">Compliance</div>
+									<div class="text-zinc-400">Compliance</div>
 									<div class="text-right">
 										<GradeBadge
 											grade={h.compliance_grade}
@@ -232,7 +274,7 @@ function payerPage(slug: string, data: PayerData, url: string) {
 					</div>
 				</section>
 
-				<p class="mt-6 text-xs text-zinc-500">
+				<p class="mt-6 text-xs text-zinc-400">
 					"Negotiated rate" is what each hospital agreed to accept from this
 					insurance for a specific procedure. Your actual cost depends on your
 					plan's deductible, copay, coinsurance, and out-of-network rules. Some
@@ -254,7 +296,8 @@ export async function payerPageHandler(c: Context<Env>): Promise<Response> {
 	if (!data) {
 		return c.html(notFoundPage(slug, canonicalUrl), 404);
 	}
-	return c.html(payerPage(slug, data, canonicalUrl), 200, {
+	const { summary } = await loadSummary(c.env);
+	return c.html(payerPage(slug, data, canonicalUrl, summary.generated_at), 200, {
 		"cache-control": "public, max-age=300",
 		"x-hl-template": "payer-ssr",
 	});
