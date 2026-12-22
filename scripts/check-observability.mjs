@@ -25,7 +25,7 @@ const obs = obsMatch?.[1] ?? "";
 if (!obs) {
 	failures.push("wrangler.jsonc: top-level observability block not found");
 } else {
-	for (const section of ["logs", "traces"]) {
+	for (const section of ["logs"]) {
 		const block =
 			new RegExp(`"${section}"\\s*:\\s*\\{([^}]*)\\}`).exec(obs)?.[1] ?? "";
 		// The FIRST enabled value in the block governs (a false followed by a
@@ -42,10 +42,16 @@ if (!obs) {
 			);
 		}
 	}
-	if (!/"invocation_logs"\s*:\s*true/.test(obs)) {
+	// Errors-only fleet policy (2026-12-22, Barklee-approved; lane H): invocation logs + traces OFF.
+	if (!/"invocation_logs"\s*:\s*false/.test(obs)) {
 		failures.push(
-			"wrangler.jsonc: [observability.logs] must set invocation_logs = true",
+			"wrangler.jsonc: [observability.logs] must set invocation_logs = false (errors-only)",
 		);
+	}
+	const tracesBlock =
+		/"traces"\s*:\s*\{([^}]*)\}/.exec(obs)?.[1] ?? "";
+	if (/"enabled"\s*:\s*true/.test(tracesBlock)) {
+		failures.push("wrangler.jsonc: [observability.traces] must not be enabled (errors-only)");
 	}
 }
 
@@ -69,7 +75,7 @@ const fetchObs =
 if (!fetchObs) {
 	failures.push("wrangler.fetch.jsonc: top-level observability block not found");
 } else {
-	for (const section of ["logs", "traces"]) {
+	for (const section of ["logs"]) {
 		const block =
 			new RegExp(`"${section}"\\s*:\\s*\\{([^}]*)\\}`).exec(fetchObs)?.[1] ?? "";
 		const enabledValue = /"enabled"\s*:\s*(true|false)/.exec(block)?.[1];
@@ -84,9 +90,16 @@ if (!fetchObs) {
 			);
 		}
 	}
-	if (!/"invocation_logs"\s*:\s*true/.test(fetchObs)) {
+	if (!/"invocation_logs"\s*:\s*false/.test(fetchObs)) {
 		failures.push(
-			"wrangler.fetch.jsonc: [observability.logs] must set invocation_logs = true",
+			"wrangler.fetch.jsonc: [observability.logs] must set invocation_logs = false (errors-only)",
+		);
+	}
+	const fetchTraces =
+		/"traces"\s*:\s*\{([^}]*)\}/.exec(fetchObs)?.[1] ?? "";
+	if (/"enabled"\s*:\s*true/.test(fetchTraces)) {
+		failures.push(
+			"wrangler.fetch.jsonc: [observability.traces] must not be enabled (errors-only)",
 		);
 	}
 }
@@ -109,5 +122,5 @@ if (failures.length > 0) {
 	process.exit(1);
 }
 console.log(
-	"observability check passed: logs + traces enabled and persisted, wideEvent wired",
+	"observability check passed: errors-only (logs on + persisted, invocation logs + traces off), wideEvent wired",
 );
