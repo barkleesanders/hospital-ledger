@@ -1,0 +1,878 @@
+{
+ "generated_at": "2026-12-21T23:54:04Z",
+ "universe": {
+  "hospitals": 5612,
+  "source": "live /data/prices/index.json"
+ },
+ "layers": {
+  "quality": {
+   "sources": [
+    {
+     "name": "CMS Care Compare — Hospital General Information (overall star rating)",
+     "vintage": "file modified 2026-10-26",
+     "url": "https://data.cms.gov/provider-data/dataset/xubh-q36u"
+    },
+    {
+     "name": "CMS Hospital-Acquired Condition Reduction Program, FY 2026",
+     "vintage": "file modified 2026-01-26",
+     "url": "https://data.cms.gov/provider-data/dataset/yq43-i98g"
+    }
+   ]
+  },
+  "cmp": {
+   "sources": [
+    {
+     "name": "CMS Hospital Price Transparency — enforcement actions (civil monetary penalty notices)",
+     "vintage": "page retrieved 2026-12-21",
+     "url": "https://www.cms.gov/hospital-price-transparency/enforcement-actions"
+    }
+   ],
+   "totals": {
+    "notices": 29,
+    "mapped": 21
+   }
+  },
+  "finance": {
+   "sources": [
+    {
+     "name": "CMS Hospital Provider Cost Report (Form 2552-10 / HCRIS), FY 2024 final file",
+     "vintage": "data.cms.gov file of 2026-10 (CostReport_2024_Final.csv)",
+     "url": "https://data.cms.gov/provider-compliance/cost-report/hospital-provider-cost-report"
+    },
+    {
+     "name": "CMS HCRIS raw 2552-10 data files, HOSP10FY2023–FY2025 (cross-check)",
+     "vintage": "downloaded 2026-12-21",
+     "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports/cost-reports-fiscal-year"
+    },
+    {
+     "name": "Openpipe Health hospitals table (cross-check)",
+     "vintage": "release f0a0ecc0 (2026-12-21)",
+     "url": "https://openpipe.health/docs/data/bulk-downloads/"
+    }
+   ],
+   "verified_fields": [
+    "bad_debt",
+    "ccr",
+    "charity",
+    "net_income",
+    "npr",
+    "op_income",
+    "total_costs",
+    "uncomp"
+   ]
+  },
+  "drg": {
+   "sources": [
+    {
+     "name": "CMS Medicare Inpatient Hospitals — by Provider and Service, data year 2024",
+     "vintage": "RY26 P03 V10 (released 2026-04)",
+     "url": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider-and-service"
+    }
+   ]
+  },
+  "owner": {
+   "sources": [
+    {
+     "name": "CMS Medicare FFS Public Provider Enrollment — Hospital All Owners",
+     "vintage": "2026-11-12",
+     "url": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/hospital-all-owners"
+    },
+    {
+     "name": "CMS Medicare FFS Public Provider Enrollment — Hospital Enrollments",
+     "vintage": "2026-11-12",
+     "url": "https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/hospital-enrollments"
+    },
+    {
+     "name": "CMS HCRIS 2552-10 Worksheet S-2 home office (chain) name, HOSP10FY2024",
+     "vintage": "downloaded 2026-12-21",
+     "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports/cost-reports-fiscal-year"
+    }
+   ]
+  },
+  "nearby": {
+   "sources": [
+    {
+     "name": "HRSA Health Center Service Delivery and Look-Alike Sites",
+     "vintage": "pulled 2026-12-21",
+     "url": "https://data.hrsa.gov/data/download"
+    },
+    {
+     "name": "U.S. Census Bureau Geocoder (hospital addresses) + 2026 ZCTA Gazetteer (ZIP fallback)",
+     "vintage": "2026-12-21",
+     "url": "https://geocoding.geo.census.gov/geocoder/"
+    }
+   ]
+  },
+  "charity": {
+   "sources": [
+    {
+     "name": "IRS Form 990 Schedule H facility list (EIN ↔ hospital), via Openpipe Health's extraction of IRS e-file",
+     "vintage": "TEOS batches through 2026_TEOS_XML_10A",
+     "url": "https://www.irs.gov/charities-non-profits/form-990-series-downloads"
+    },
+    {
+     "name": "CMS Care Compare hospital address (independent re-check of every EIN ↔ CCN join: same state and same ZIP or street number)",
+     "vintage": "file modified 2026-10-26",
+     "url": "https://data.cms.gov/provider-data/dataset/xubh-q36u"
+    },
+    {
+     "name": "ProPublica Nonprofit Explorer (filing link-out)",
+     "vintage": "live",
+     "url": "https://projects.propublica.org/nonprofits/"
+    }
+   ]
+  }
+ },
+ "coverage": {
+  "quality": {
+   "hospitals": 5033,
+   "match_rate_vs_universe": 0.8968,
+   "field_completeness": {
+    "star": 0.6026,
+    "hac_penalty": 0.5879
+   }
+  },
+  "cmp": {
+   "notices_on_cms_page": 29,
+   "hospitals_mapped_in_universe": 20,
+   "notices_mapped": 21
+  },
+  "finance": {
+   "hospitals": 5376,
+   "match_rate_vs_universe": 0.9579,
+   "field_completeness": {
+    "npr": 0.9767,
+    "op_margin": 0.9753,
+    "markup": 0.817,
+    "charity_cost": 0.7688,
+    "bad_debt": 0.7984,
+    "uncomp_cost": 0.8095,
+    "control": 1.0
+   }
+  },
+  "drg": {
+   "hospitals": 2857,
+   "match_rate_vs_universe": 0.5091,
+   "field_completeness": {
+    "charge_to_payment": 1.0,
+    "top": 1.0
+   }
+  },
+  "owner": {
+   "hospitals": 5409,
+   "match_rate_vs_universe": 0.9638,
+   "field_completeness": {
+    "top_orgs": 0.6314,
+    "system": 0.9839,
+    "private_equity": 1.0
+   }
+  },
+  "nearby": {
+   "hospitals": 5389,
+   "match_rate_vs_universe": 0.9603,
+   "field_completeness": {
+    "sites": 0.7937
+   }
+  },
+  "charity": {
+   "hospitals": 2938,
+   "match_rate_vs_universe": 0.5235,
+   "field_completeness": {
+    "ein": 1.0,
+    "propublica": 1.0
+   }
+  }
+ },
+ "state_medians": {
+  "IA": {
+   "op_margin": -0.0019,
+   "markup": 1.98,
+   "charity_pct": 0.008,
+   "charge_to_payment": 3.315,
+   "n": {
+    "op_margin": 114,
+    "markup": 111,
+    "charity_pct": 109,
+    "charge_to_payment": 30
+   }
+  },
+  "AK": {
+   "op_margin": 0.0038,
+   "markup": 1.88,
+   "charity_pct": 0.012,
+   "charge_to_payment": 3.195,
+   "n": {
+    "op_margin": 17,
+    "markup": 15,
+    "charity_pct": 15,
+    "charge_to_payment": 8
+   }
+  },
+  "NC": {
+   "op_margin": 0.0488,
+   "markup": 4.19,
+   "charity_pct": 0.0299,
+   "charge_to_payment": 3.54,
+   "n": {
+    "op_margin": 113,
+    "markup": 99,
+    "charity_pct": 98,
+    "charge_to_payment": 77
+   }
+  },
+  "OK": {
+   "op_margin": -0.0398,
+   "markup": 4.04,
+   "charity_pct": 0.0152,
+   "charge_to_payment": 3.97,
+   "n": {
+    "op_margin": 111,
+    "markup": 101,
+    "charity_pct": 95,
+    "charge_to_payment": 61
+   }
+  },
+  "FL": {
+   "op_margin": 0.0829,
+   "markup": 7.04,
+   "charity_pct": 0.0561,
+   "charge_to_payment": 7.06,
+   "n": {
+    "op_margin": 210,
+    "markup": 165,
+    "charity_pct": 164,
+    "charge_to_payment": 162
+   }
+  },
+  "GA": {
+   "op_margin": 0.0073,
+   "markup": 4.84,
+   "charity_pct": 0.0658,
+   "charge_to_payment": 4.25,
+   "n": {
+    "op_margin": 142,
+    "markup": 122,
+    "charity_pct": 119,
+    "charge_to_payment": 87
+   }
+  },
+  "CA": {
+   "op_margin": -0.0262,
+   "markup": 4.81,
+   "charity_pct": 0.0134,
+   "charge_to_payment": 4.96,
+   "n": {
+    "op_margin": 349,
+    "markup": 301,
+    "charity_pct": 281,
+    "charge_to_payment": 271
+   }
+  },
+  "TX": {
+   "op_margin": 0.0561,
+   "markup": 5.11,
+   "charity_pct": 0.0779,
+   "charge_to_payment": 4.84,
+   "n": {
+    "op_margin": 453,
+    "markup": 341,
+    "charity_pct": 322,
+    "charge_to_payment": 239
+   }
+  },
+  "LA": {
+   "op_margin": -0.0278,
+   "markup": 3.81,
+   "charity_pct": 0.0155,
+   "charge_to_payment": 3.775,
+   "n": {
+    "op_margin": 162,
+    "markup": 105,
+    "charity_pct": 70,
+    "charge_to_payment": 74
+   }
+  },
+  "MN": {
+   "op_margin": -0.029,
+   "markup": 2.105,
+   "charity_pct": 0.0099,
+   "charge_to_payment": 2.9,
+   "n": {
+    "op_margin": 122,
+    "markup": 118,
+    "charity_pct": 116,
+    "charge_to_payment": 45
+   }
+  },
+  "WI": {
+   "op_margin": 0.0331,
+   "markup": 2.95,
+   "charity_pct": 0.0122,
+   "charge_to_payment": 3.46,
+   "n": {
+    "op_margin": 133,
+    "markup": 120,
+    "charity_pct": 118,
+    "charge_to_payment": 63
+   }
+  },
+  "PA": {
+   "op_margin": 0.0077,
+   "markup": 5.04,
+   "charity_pct": 0.0139,
+   "charge_to_payment": 4.15,
+   "n": {
+    "op_margin": 180,
+    "markup": 150,
+    "charity_pct": 138,
+    "charge_to_payment": 126
+   }
+  },
+  "MI": {
+   "op_margin": 0.0029,
+   "markup": 3.4,
+   "charity_pct": 0.0115,
+   "charge_to_payment": 2.995,
+   "n": {
+    "op_margin": 146,
+    "markup": 124,
+    "charity_pct": 117,
+    "charge_to_payment": 86
+   }
+  },
+  "MS": {
+   "op_margin": -0.0331,
+   "markup": 2.905,
+   "charity_pct": 0.0307,
+   "charge_to_payment": 3.075,
+   "n": {
+    "op_margin": 88,
+    "markup": 84,
+    "charity_pct": 81,
+    "charge_to_payment": 50
+   }
+  },
+  "AL": {
+   "op_margin": -0.08,
+   "markup": 4.065,
+   "charity_pct": 0.0226,
+   "charge_to_payment": 3.11,
+   "n": {
+    "op_margin": 93,
+    "markup": 76,
+    "charity_pct": 72,
+    "charge_to_payment": 67
+   }
+  },
+  "OR": {
+   "op_margin": -0.0662,
+   "markup": 2.66,
+   "charity_pct": 0.0284,
+   "charge_to_payment": 2.94,
+   "n": {
+    "op_margin": 55,
+    "markup": 53,
+    "charity_pct": 52,
+    "charge_to_payment": 31
+   }
+  },
+  "CO": {
+   "op_margin": -0.0113,
+   "markup": 3.865,
+   "charity_pct": 0.0254,
+   "charge_to_payment": 5.39,
+   "n": {
+    "op_margin": 95,
+    "markup": 82,
+    "charity_pct": 79,
+    "charge_to_payment": 47
+   }
+  },
+  "TN": {
+   "op_margin": 0.0292,
+   "markup": 5.16,
+   "charity_pct": 0.043,
+   "charge_to_payment": 4.215,
+   "n": {
+    "op_margin": 117,
+    "markup": 93,
+    "charity_pct": 86,
+    "charge_to_payment": 72
+   }
+  },
+  "NV": {
+   "op_margin": 0.0585,
+   "markup": 4.91,
+   "charity_pct": 0.0176,
+   "charge_to_payment": 8.21,
+   "n": {
+    "op_margin": 43,
+    "markup": 35,
+    "charity_pct": 32,
+    "charge_to_payment": 20
+   }
+  },
+  "MO": {
+   "op_margin": -0.032,
+   "markup": 3.85,
+   "charity_pct": 0.0212,
+   "charge_to_payment": 3.83,
+   "n": {
+    "op_margin": 111,
+    "markup": 97,
+    "charity_pct": 92,
+    "charge_to_payment": 60
+   }
+  },
+  "CT": {
+   "op_margin": -0.0894,
+   "markup": 3.8,
+   "charity_pct": 0.0135,
+   "charge_to_payment": 3.43,
+   "n": {
+    "op_margin": 32,
+    "markup": 26,
+    "charity_pct": 25,
+    "charge_to_payment": 25
+   }
+  },
+  "SD": {
+   "op_margin": -0.0093,
+   "markup": 2.41,
+   "charity_pct": 0.0076,
+   "charge_to_payment": 3.53,
+   "n": {
+    "op_margin": 55,
+    "markup": 54,
+    "charity_pct": 53,
+    "charge_to_payment": 14
+   }
+  },
+  "AZ": {
+   "op_margin": 0.0467,
+   "markup": 5.55,
+   "charity_pct": 0.0184,
+   "charge_to_payment": 5.23,
+   "n": {
+    "op_margin": 95,
+    "markup": 68,
+    "charity_pct": 62,
+    "charge_to_payment": 54
+   }
+  },
+  "IL": {
+   "op_margin": -0.0086,
+   "markup": 4.1,
+   "charity_pct": 0.0177,
+   "charge_to_payment": 3.98,
+   "n": {
+    "op_margin": 172,
+    "markup": 157,
+    "charity_pct": 151,
+    "charge_to_payment": 112
+   }
+  },
+  "ND": {
+   "op_margin": -0.0907,
+   "markup": 1.32,
+   "charity_pct": 0.0039,
+   "charge_to_payment": 3.165,
+   "n": {
+    "op_margin": 41,
+    "markup": 37,
+    "charity_pct": 36,
+    "charge_to_payment": 6
+   }
+  },
+  "SC": {
+   "op_margin": 0.0954,
+   "markup": 5.18,
+   "charity_pct": 0.0409,
+   "charge_to_payment": 4.105,
+   "n": {
+    "op_margin": 68,
+    "markup": 50,
+    "charity_pct": 49,
+    "charge_to_payment": 50
+   }
+  },
+  "NJ": {
+   "op_margin": -0.0025,
+   "markup": 5.72,
+   "charity_pct": 0.0289,
+   "charge_to_payment": 6.26,
+   "n": {
+    "op_margin": 72,
+    "markup": 59,
+    "charity_pct": 59,
+    "charge_to_payment": 61
+   }
+  },
+  "NM": {
+   "op_margin": 0.0437,
+   "markup": 3.425,
+   "charity_pct": 0.0188,
+   "charge_to_payment": 3.57,
+   "n": {
+    "op_margin": 43,
+    "markup": 34,
+    "charity_pct": 33,
+    "charge_to_payment": 21
+   }
+  },
+  "IN": {
+   "op_margin": 0.0116,
+   "markup": 4.57,
+   "charity_pct": 0.0163,
+   "charge_to_payment": 4.025,
+   "n": {
+    "op_margin": 145,
+    "markup": 113,
+    "charity_pct": 110,
+    "charge_to_payment": 78
+   }
+  },
+  "NY": {
+   "op_margin": -0.1278,
+   "markup": 3.03,
+   "charity_pct": 0.0119,
+   "charge_to_payment": 2.725,
+   "n": {
+    "op_margin": 153,
+    "markup": 145,
+    "charity_pct": 143,
+    "charge_to_payment": 122
+   }
+  },
+  "KS": {
+   "op_margin": -0.13,
+   "markup": 1.86,
+   "charity_pct": 0.0073,
+   "charge_to_payment": 3.355,
+   "n": {
+    "op_margin": 123,
+    "markup": 114,
+    "charity_pct": 105,
+    "charge_to_payment": 42
+   }
+  },
+  "MA": {
+   "op_margin": -0.086,
+   "markup": 2.69,
+   "charity_pct": 0.0072,
+   "charge_to_payment": 2.005,
+   "n": {
+    "op_margin": 73,
+    "markup": 46,
+    "charity_pct": 44,
+    "charge_to_payment": 52
+   }
+  },
+  "MT": {
+   "op_margin": -0.0581,
+   "markup": 1.425,
+   "charity_pct": 0.0117,
+   "charge_to_payment": 3.385,
+   "n": {
+    "op_margin": 59,
+    "markup": 58,
+    "charity_pct": 51,
+    "charge_to_payment": 10
+   }
+  },
+  "VA": {
+   "op_margin": 0.0765,
+   "markup": 4.48,
+   "charity_pct": 0.0247,
+   "charge_to_payment": 3.565,
+   "n": {
+    "op_margin": 84,
+    "markup": 71,
+    "charity_pct": 71,
+    "charge_to_payment": 70
+   }
+  },
+  "VT": {
+   "op_margin": -0.207,
+   "markup": 2.47,
+   "charity_pct": 0.0098,
+   "charge_to_payment": 3.83,
+   "n": {
+    "op_margin": 15,
+    "markup": 14,
+    "charity_pct": 13,
+    "charge_to_payment": 6
+   }
+  },
+  "WA": {
+   "op_margin": -0.0475,
+   "markup": 3.11,
+   "charity_pct": 0.0246,
+   "charge_to_payment": 4.365,
+   "n": {
+    "op_margin": 91,
+    "markup": 81,
+    "charity_pct": 78,
+    "charge_to_payment": 44
+   }
+  },
+  "NH": {
+   "op_margin": -0.0046,
+   "markup": 3.195,
+   "charity_pct": 0.0185,
+   "charge_to_payment": 3.54,
+   "n": {
+    "op_margin": 28,
+    "markup": 26,
+    "charity_pct": 26,
+    "charge_to_payment": 13
+   }
+  },
+  "MD": {
+   "op_margin": -0.035,
+   "markup": 1.44,
+   "charity_pct": 0.0218,
+   "charge_to_payment": 1.12,
+   "n": {
+    "op_margin": 50,
+    "markup": 43,
+    "charity_pct": 28,
+    "charge_to_payment": 43
+   }
+  },
+  "KY": {
+   "op_margin": 0.0402,
+   "markup": 3.95,
+   "charity_pct": 0.0141,
+   "charge_to_payment": 4.22,
+   "n": {
+    "op_margin": 101,
+    "markup": 85,
+    "charity_pct": 85,
+    "charge_to_payment": 57
+   }
+  },
+  "PR": {
+   "op_margin": -0.0581,
+   "markup": 1.84,
+   "charity_pct": null,
+   "n": {
+    "op_margin": 47,
+    "markup": 41,
+    "charity_pct": 0
+   }
+  },
+  "RI": {
+   "op_margin": -0.1467,
+   "markup": 3.55,
+   "charity_pct": 0.0118,
+   "charge_to_payment": 2.81,
+   "n": {
+    "op_margin": 12,
+    "markup": 11,
+    "charity_pct": 10,
+    "charge_to_payment": 9
+   }
+  },
+  "OH": {
+   "op_margin": 0.027,
+   "markup": 4.345,
+   "charity_pct": 0.0168,
+   "charge_to_payment": 3.99,
+   "n": {
+    "op_margin": 184,
+    "markup": 146,
+    "charity_pct": 142,
+    "charge_to_payment": 109
+   }
+  },
+  "DE": {
+   "op_margin": 0.053,
+   "markup": 3.73,
+   "charity_pct": 0.0248,
+   "charge_to_payment": 3.495,
+   "n": {
+    "op_margin": 12,
+    "markup": 6,
+    "charity_pct": 6,
+    "charge_to_payment": 6
+   }
+  },
+  "UT": {
+   "op_margin": 0.0932,
+   "markup": 3.75,
+   "charity_pct": 0.0381,
+   "charge_to_payment": 3.6,
+   "n": {
+    "op_margin": 48,
+    "markup": 43,
+    "charity_pct": 42,
+    "charge_to_payment": 28
+   }
+  },
+  "AR": {
+   "op_margin": -0.088,
+   "markup": 3.53,
+   "charity_pct": 0.0312,
+   "charge_to_payment": 3.365,
+   "n": {
+    "op_margin": 86,
+    "markup": 71,
+    "charity_pct": 62,
+    "charge_to_payment": 40
+   }
+  },
+  "ME": {
+   "op_margin": -0.0321,
+   "markup": 2.41,
+   "charity_pct": 0.0057,
+   "charge_to_payment": 3.155,
+   "n": {
+    "op_margin": 33,
+    "markup": 31,
+    "charity_pct": 31,
+    "charge_to_payment": 16
+   }
+  },
+  "NE": {
+   "op_margin": -0.044,
+   "markup": 1.55,
+   "charity_pct": 0.0063,
+   "charge_to_payment": 3.81,
+   "n": {
+    "op_margin": 84,
+    "markup": 81,
+    "charity_pct": 78,
+    "charge_to_payment": 24
+   }
+  },
+  "ID": {
+   "op_margin": -0.0296,
+   "markup": 1.915,
+   "charity_pct": 0.0072,
+   "charge_to_payment": 3.97,
+   "n": {
+    "op_margin": 49,
+    "markup": 42,
+    "charity_pct": 40,
+    "charge_to_payment": 15
+   }
+  },
+  "WV": {
+   "op_margin": -0.0041,
+   "markup": 3.09,
+   "charity_pct": 0.0086,
+   "charge_to_payment": 3.66,
+   "n": {
+    "op_margin": 51,
+    "markup": 44,
+    "charity_pct": 44,
+    "charge_to_payment": 23
+   }
+  },
+  "WY": {
+   "op_margin": -0.0593,
+   "markup": 1.76,
+   "charity_pct": 0.0117,
+   "charge_to_payment": 2.09,
+   "n": {
+    "op_margin": 26,
+    "markup": 24,
+    "charity_pct": 23,
+    "charge_to_payment": 7
+   }
+  },
+  "DC": {
+   "op_margin": 0.0106,
+   "markup": 3.945,
+   "charity_pct": 0.0156,
+   "charge_to_payment": 3.83,
+   "n": {
+    "op_margin": 10,
+    "markup": 6,
+    "charity_pct": 6,
+    "charge_to_payment": 6
+   }
+  },
+  "HI": {
+   "op_margin": -0.1066,
+   "markup": 2.435,
+   "charity_pct": 0.0054,
+   "charge_to_payment": 2.84,
+   "n": {
+    "op_margin": 22,
+    "markup": 20,
+    "charity_pct": 18,
+    "charge_to_payment": 11
+   }
+  },
+  "VI": {
+   "op_margin": -0.4527,
+   "markup": 1.71,
+   "charity_pct": null,
+   "n": {
+    "op_margin": 1,
+    "markup": 1,
+    "charity_pct": 0
+   }
+  }
+ },
+ "shards": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+  "21",
+  "22",
+  "23",
+  "24",
+  "25",
+  "26",
+  "27",
+  "28",
+  "29",
+  "30",
+  "31",
+  "32",
+  "33",
+  "34",
+  "35",
+  "36",
+  "37",
+  "38",
+  "39",
+  "40",
+  "41",
+  "42",
+  "43",
+  "44",
+  "45",
+  "46",
+  "47",
+  "48",
+  "49",
+  "50",
+  "51",
+  "52",
+  "53",
+  "64",
+  "67",
+  "71"
+ ]
+}

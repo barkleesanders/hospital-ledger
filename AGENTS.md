@@ -38,3 +38,6 @@ deploy target. Track work in `bd` (`bd prime` for the workflow).
 - `skills/README.md` — operating skills; public editions synced from the
   maintainer's registry, so change them upstream, not here.
 - `README.md` (public front door; its numbers are gated) and `CHANGELOG.md`.
+- `ARTIFACTS-PRIMARY.md` — git transport: Cloudflare Artifacts is primary, GitHub a mirror.
+- `scripts/fairness/build_fairness.py` — builds the fairness-layer shards
+  (`public/data/fairness/`) from federal sources; `/fairness-methodology` reads its meta.

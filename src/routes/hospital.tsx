@@ -25,6 +25,8 @@ import { loadSummary } from "../lib/site-data";
 import { fmtMoney } from "../lib/format";
 import { HOSPITAL_ID_PATTERN } from "../lib/hospital-id";
 import { grossChargeDate } from "../lib/price-provenance";
+import { FairnessSection } from "../components/FairnessSection";
+import { type FairnessMeta, type FairnessRecord, loadFairness } from "../lib/fairness";
 
 /** "City, ST" for a CCN, or null when the CCN is not in the CMS snapshot. */
 const GEO: Record<string, string[]> = HOSPITAL_GEO;
@@ -88,6 +90,7 @@ function hospitalPage(
 	data: HospitalData,
 	url: string,
 	refreshedAt: string,
+	fairness: { record: FairnessRecord; meta: FairnessMeta | null } | null = null,
 ) {
 	const name = data.hospital_name || `Hospital ${ccn}`;
 	const compliance = data.compliance ?? {};
@@ -388,6 +391,11 @@ function hospitalPage(
 					</div>
 				</section>
 
+				<FairnessSection
+					record={fairness?.record ?? null}
+					meta={fairness?.meta ?? null}
+				/>
+
 				<p class="text-xs text-zinc-400">
 					Data straight from this hospital's own published price file (45 CFR
 					§ 180). The grade scores how completely the file contains the six
@@ -409,8 +417,12 @@ export async function hospitalPageHandler(c: Context<Env>): Promise<Response> {
 	if (!data) {
 		return c.html(notFoundPage(ccn, canonicalUrl), 404);
 	}
-	const { summary } = await loadSummary(c.env);
-	return c.html(hospitalPage(ccn, data, canonicalUrl, summary.generated_at), 200, {
+	// Fairness data is optional: any failure renders the page exactly as before.
+	const [{ summary }, fairness] = await Promise.all([
+		loadSummary(c.env),
+		loadFairness(c.env, c.req.raw, ccn).catch(() => null),
+	]);
+	return c.html(hospitalPage(ccn, data, canonicalUrl, summary.generated_at, fairness), 200, {
 		"cache-control": "public, max-age=300",
 		"x-hl-template": "hospital-ssr",
 	});
