@@ -7,10 +7,10 @@ with zero or two groups silently compares the wrong text; duplicate labels
 make the report and the label lookups in test_predeploy_claims.py ambiguous.
 """
 import importlib.util
-from pathlib import Path
 import re
 import sys
 import unittest
+from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
     'predeploy_audit', Path(__file__).resolve().parents[1] / 'scripts/predeploy_audit.py')
