@@ -5,6 +5,7 @@
 	// (developers.cloudflare.com/workers/configuration/routing/custom-domains/,
 	// "Interaction with Routes", read 2026-10-13).
 	"name": "hospital-ledger-fetch",
+	"logpush": true,
 	"main": "src/edge-fetch-worker.ts",
 	"compatibility_date": "2025-11-01",
 	"workers_dev": false,

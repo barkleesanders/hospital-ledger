@@ -1,6 +1,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "hospital-ledger",
+	"logpush": true,
 	"main": "dist/index.js",
 	"build": { "command": "npm run test:site-data && npm run test:harness" },
 	"compatibility_date": "2025-11-01",
