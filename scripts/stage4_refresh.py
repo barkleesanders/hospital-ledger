@@ -26,7 +26,7 @@ SITE_PRICE_DIR = ROOT / "public" / "data" / "prices"
 CPT_INDEX = ROOT / "public" / "data" / "cpt-index.json"
 WRANGLER_PUT_LIMIT_BYTES = 300 * 1024 * 1024
 DEFAULT_R2_MANIFEST = ROOT / "data" / "r2_upload_manifest.json"
-CF_GLOBAL_KEY_FILE = Path.home() / ".cloudflared" / "cf-global-api-key.json"
+CF_ACCOUNT_ID = "370916317cb5ba9f1162c8e420fa86b4"
 
 
 def env_bool(name: str, default: bool = False) -> bool:
@@ -81,23 +81,26 @@ def run_retry(cmd: list[str], *, dry_run: bool = False, retries: int = 4, base_d
 
 
 def load_cloudflare_env() -> None:
-    if os.environ.get("CLOUDFLARE_API_TOKEN") or os.environ.get("CLOUDFLARE_API_KEY"):
+    """Cloudflare auth for wrangler: CLOUDFLARE_API_TOKEN only (Global API Key retired 2026-12-22).
+
+    If no token is set on the Mac mini, mint a short-lived scoped child token (Pages Write, Workers R2
+    Storage Write, Account Settings Read) from ~/.cloudflared/cf-api-token.txt via
+    ~/tools/cf-wrapper/cfscoped.py; it is deleted when this process exits. Never the Global API Key.
+    """
+    os.environ.pop("CLOUDFLARE_API_KEY", None)
+    os.environ.pop("CLOUDFLARE_EMAIL", None)
+    os.environ.setdefault("CLOUDFLARE_ACCOUNT_ID", CF_ACCOUNT_ID)
+    if os.environ.get("CLOUDFLARE_API_TOKEN"):
         return
-    if not CF_GLOBAL_KEY_FILE.exists():
+    helper = Path.home() / "tools" / "cf-wrapper"
+    if not (helper / "cfscoped.py").exists():
         return
-    try:
-        with CF_GLOBAL_KEY_FILE.open() as handle:
-            payload = json.load(handle)
-    except (OSError, json.JSONDecodeError):
-        return
-    email = str(payload.get("email") or "").strip()
-    global_api_key = str(payload.get("global_api_key") or "").strip()
-    account_id = str(payload.get("account_id") or "").strip()
-    if email and global_api_key:
-        os.environ.setdefault("CLOUDFLARE_EMAIL", email)
-        os.environ.setdefault("CLOUDFLARE_API_KEY", global_api_key)
-    if account_id:
-        os.environ.setdefault("CLOUDFLARE_ACCOUNT_ID", account_id)
+    sys.path.insert(0, str(helper))
+    import cfscoped  # noqa: PLC0415
+
+    os.environ["CLOUDFLARE_API_TOKEN"] = cfscoped.child_token(
+        "hospital-ledger", ["Pages Write", "Workers R2 Storage Write", "Account Settings Read"], ttl_min=720
+    )
 
 
 def load_manifest(path: Path) -> dict:
