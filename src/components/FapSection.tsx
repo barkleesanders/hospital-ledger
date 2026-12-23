@@ -606,7 +606,7 @@ function ApplyBlock(props: {
 					<button
 						type="button"
 						data-fap-copy="fap-ai-prompt"
-						class="rounded-md bg-emerald-600 hover:bg-emerald-500 px-4 py-2 text-sm font-medium text-white"
+						class="rounded-md bg-emerald-700 hover:bg-emerald-600 px-4 py-2 text-sm font-medium text-white"
 					>
 						Copy prompt
 					</button>

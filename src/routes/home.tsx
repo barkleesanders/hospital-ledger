@@ -652,7 +652,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 					<p class="mt-5">
 						<a
 							href="#search"
-							class="inline-block rounded-md bg-emerald-600 hover:bg-emerald-500 px-4 py-2 text-sm font-medium text-white"
+							class="inline-block rounded-md bg-emerald-700 hover:bg-emerald-600 px-4 py-2 text-sm font-medium text-white"
 						>
 							Search for your hospital →
 						</a>
