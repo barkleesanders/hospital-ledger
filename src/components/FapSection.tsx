@@ -330,7 +330,7 @@ function ApplyBlock(props: {
 		}
 	}
 	return (
-		<div class="mt-3 rounded-lg border border-emerald-900/60 bg-emerald-950/10 p-4">
+		<div class="mt-3 min-w-0 max-w-full break-words rounded-lg border border-emerald-900/60 bg-emerald-950/10 p-4 [overflow-wrap:anywhere]">
 			<div class="text-xs uppercase tracking-wider text-emerald-300">
 				How to apply
 			</div>
@@ -598,7 +598,7 @@ function ApplyBlock(props: {
 					id="fap-ai-prompt"
 					readonly
 					rows={16}
-					class="mt-2 w-full rounded-md border border-zinc-700 bg-zinc-950 p-3 text-sm text-zinc-200"
+					class="mt-2 box-border w-full min-w-0 max-w-full rounded-md border border-zinc-700 bg-zinc-950 p-3 text-sm text-zinc-200"
 				>
 					{prompt}
 				</textarea>
