@@ -115,7 +115,7 @@ function StateBlock(props: { law: StateLaw }) {
 					{law.future_note}
 				</p>
 			) : null}
-			<p class="mt-2 text-xs text-zinc-500 leading-relaxed">
+			<p class="mt-2 text-xs text-zinc-400 leading-relaxed">
 				Who this covers: {law.scope_note}{" "}
 				<a
 					href={law.source_url}
@@ -213,7 +213,7 @@ function PilotBlock(props: { pilot: PilotTerms | null; meta: FapMeta | null }) {
 				</p>
 			)}
 			{coverage && built ? (
-				<p class="mt-2 text-xs text-zinc-500">
+				<p class="mt-2 text-xs text-zinc-400">
 					Pilot dataset: reported thresholds for{" "}
 					{coverage.toLocaleString("en-US")} hospitals, built {built}. Method
 					and coverage on the{" "}
@@ -305,7 +305,7 @@ export function FapSection(props: {
 			</div>
 			<PilotBlock pilot={props.pilot} meta={props.meta} />
 			<ComplaintBlock tier={tier} law={law} />
-			<p class="mt-3 text-xs text-zinc-500 leading-relaxed">
+			<p class="mt-3 text-xs text-zinc-400 leading-relaxed">
 				Policies change, and the hospital's determination controls — verify with
 				the hospital's financial counselor before relying on this page. Where
 				federal 501(r) rules apply, the application window runs at least 240
