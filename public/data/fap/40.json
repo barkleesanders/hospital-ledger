@@ -1,4 +1,28 @@
 {
+ "400001": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "660177824",
+   "facility": "PRESBYTERIAN COMMUNITY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349314538",
+   "state": "PR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "400010": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",

@@ -1,4 +1,28 @@
 {
+ "260001": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "270814858",
+   "facility": "MERCY HOSPITAL JOPLIN",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349301988",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "260005": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -57,9 +81,12 @@
  },
  "260020": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "430653493",
@@ -69,11 +96,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/430653493",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611279349301886",
    "state": "MO",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "260025": {
@@ -130,11 +157,114 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "260048": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.UNIVERSITYHEALTHKC.ORG/PATIENTS-VISITORS/BILLING-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "440661018",
+   "facility": "UNIVERSITY HEALTH TRUMAN MED CTR",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.UNIVERSITYHEALTHKC.ORG/PATIENTS-VISITORS/BILLING-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349301885",
+   "state": "MO",
+   "summary_url": "HTTPS://WWW.UNIVERSITYHEALTHKC.ORG/PATIENTS-VISITORS/BILLING-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "260052": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "430653493",
+   "facility": "MERCY HOSPITAL WASHINGTON",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349301886",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "260059": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "431767432",
+   "facility": "MERCY HOSPITAL LEBANON",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641289349303274",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "260062": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.saintlukeskc.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "440565393",
+   "facility": "SAINT LUKES NORTH HOSPITAL-SMV",
+   "fap_site": null,
+   "fap_url": "https://www.saintlukeskc.org/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202423199349315232",
+   "state": "MO",
+   "summary_url": "https://www.saintlukeskc.org/financial-assistance",
+   "tax_year": 2023,
+   "tax_year_end": "2023-12-31"
+  }
+ },
  "260065": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "440552485",
@@ -144,11 +274,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/440552485",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601289349303275",
    "state": "MO",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "260068": {
@@ -180,9 +310,12 @@
  },
  "260077": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "430980256",
@@ -192,11 +325,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/430980256",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621279349301932",
    "state": "MO",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "260078": {
@@ -283,6 +416,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "260102": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.UNIVERSITYHEALTHKC.ORG/PATIENTS-VISITORS/BILLING-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "440661018",
+   "facility": "UNIVERSITY HEALTH LAKEWOOD MED CTR",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.UNIVERSITYHEALTHKC.ORG/PATIENTS-VISITORS/BILLING-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349301885",
+   "state": "MO",
+   "summary_url": "HTTPS://WWW.UNIVERSITYHEALTHKC.ORG/PATIENTS-VISITORS/BILLING-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "260104": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -313,23 +473,30 @@
  },
  "260105": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "474196634",
    "facility": "SSM HEALTH ST LOUIS UNIVERSITY HOSPITAL",
    "fap_site": "https://WWW.SSMHEALTH.COM/LOCATIONS/ST-LOUIS/S",
-   "fap_url": null,
+   "fap_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/474196634",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202533219349324558",
    "state": "MO",
-   "summary_url": null,
+   "summary_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "260108": {
@@ -355,6 +522,30 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "260110": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "430654874",
+   "facility": "SOUTHEAST HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349302815",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "260137": {
@@ -432,6 +623,30 @@
    "tax_year_end": "2025-04-30"
   }
  },
+ "260160": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "430654874",
+   "facility": "SOUTHEAST HEALTH OF STODDARD COUNTY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349302815",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "260162": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -484,9 +699,13 @@
  },
  "260179": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "430652680",
@@ -496,11 +715,34 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/430652680",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601339349305540",
    "state": "MO",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "260183": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SFMC.NET",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "237246265",
+   "facility": "SAINT FRANCIS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.SFMC.NET",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349311254",
+   "state": "MO",
+   "summary_url": "https://WWW.SFMC.NET",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "260186": {
@@ -683,6 +925,54 @@
    "tax_year_end": "2025-06-30"
   }
  },
+ "261317": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "431936699",
+   "facility": "MERCY HOSPITAL CASSVILLE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349304557",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "261319": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "472219204",
+   "facility": "MERCY HOSPITAL LINCOLN",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349304497",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "261321": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -706,6 +996,30 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "261328": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "440580870",
+   "facility": "Northwest Medical Center (Mosaic-Albany)",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349304550",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "261329": {
@@ -761,6 +1075,248 @@
    "tax_year_end": "2025-03-31"
   }
  },
+ "261332": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "440629397",
+   "facility": "Carroll County Memorial Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611219349302071",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "261335": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "440607149",
+   "facility": "MERCY ST FRANCIS HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349304558",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "261338": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "453808607",
+   "facility": "MERCY HOSPITAL CARTHAGE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349309825",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "261340": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "832249459",
+   "facility": "Mosaic Medical Center-Maryville",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349304500",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "262019": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "261972987",
+   "facility": "HEARTLAND LONG TERM ACUTE CARE HOSPITAL (HLTACH)",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631319349303848",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "263028": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "431617558",
+   "facility": "REHABILITATION INST OF ST LOUIS",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533219349325208",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "263029": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "430653493",
+   "facility": "MERCY REHABILITATION HOSPITAL ST LOUIS",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349301886",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "263030": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "430652680",
+   "facility": "ST LUKE'S REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349305540",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "263032": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "440552485",
+   "facility": "MERCY REHABILITATION HOSPITAL SPRINGFIELD",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349303275",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "263034": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "430980256",
+   "facility": "MERCY REHABILTATION HOSPITAL SOUTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349301932",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "263301": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -788,23 +1344,55 @@
  },
  "263302": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
    "discount_tier": "none",
    "ein": "440605373",
    "facility": "The Childrens Mercy Hospital",
    "fap_site": "http://www.childrensmercy.org/",
-   "fap_url": null,
+   "fap_url": "https://www.childrensmercy.org/financialcounseling/",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/440605373",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601319349305760",
    "state": "MO",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "263303": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://RANKENJORDAN.ORG/FAMILY-RESOURCES/FINANCIAL-INFORMATION-AND-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "430666765",
+   "facility": "THE RANKEN-JORDAN HOME FOR CONVALESCENT CRIPPLED CHILDREN",
+   "fap_site": null,
+   "fap_url": "HTTPS://RANKENJORDAN.ORG/FAMILY-RESOURCES/FINANCIAL-INFORMATION-AND-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349312671",
+   "state": "MO",
+   "summary_url": "HTTPS://RANKENJORDAN.ORG/FAMILY-RESOURCES/FINANCIAL-INFORMATION-AND-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "264020": {
@@ -835,6 +1423,30 @@
    "tax_year_end": "2026-06-30"
   }
  },
+ "264034": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "430654874",
+   "facility": "SOUTHEAST BEHAVIORAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349302815",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "26S057": {
   "terms": {
    "agb_method": "look_back_medicare",
@@ -860,6 +1472,30 @@
    "summary_url": "HTTPS://WWW.CAMERONREGIONAL.ORG/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "26T006": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "440545289",
+   "facility": "Heartland Regional Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349303920",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "26T113": {
@@ -937,6 +1573,54 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "26Z311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "923065473",
+   "facility": "MERCY HOSPITAL PERRY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349304708",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "26Z316": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "431936696",
+   "facility": "MERCY HOSPITAL AURORA",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349303317",
+   "state": "MO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "26Z325": {

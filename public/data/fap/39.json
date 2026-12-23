@@ -1,23 +1,110 @@
 {
+ "390001": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.GEISINGER.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "240862246",
+   "facility": "COMMUNITY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.GEISINGER.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543219349310649",
+   "state": "PA",
+   "summary_url": "https://WWW.GEISINGER.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "390003": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.GEISINGER.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "232193572",
+   "facility": "GEISINGER-BLOOMSBURG HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.GEISINGER.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543219349323509",
+   "state": "PA",
+   "summary_url": "https://WWW.GEISINGER.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "390004": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "231512747",
+   "facility": "1 PENN STATE HEALTH HOLY SPIRIT MEDICAL CENT",
+   "fap_site": null,
+   "fap_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349310634",
+   "state": "PA",
+   "summary_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "390006": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.GEISINGER.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": null,
    "discount_tier": "none",
    "ein": "240795959",
    "facility": "GEISINGER MEDICAL CENTER",
    "fap_site": "https://WWW.GEISINGER.ORG",
-   "fap_url": null,
+   "fap_url": "https://WWW.GEISINGER.ORG",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/240795959",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202543219349319044",
    "state": "PA",
-   "summary_url": null,
+   "summary_url": "https://WWW.GEISINGER.ORG",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "390009": {
@@ -48,6 +135,34 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "390012": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.JEFFERSONHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "263359979",
+   "facility": "LANSDALE HOSPITAL CORPORATION",
+   "fap_site": null,
+   "fap_url": "https://WWW.JEFFERSONHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349306554",
+   "state": "PA",
+   "summary_url": "https://WWW.JEFFERSONHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "390025": {
   "terms": {
    "agb_method": null,
@@ -71,25 +186,58 @@
    "tax_year_end": "2025-06-30"
   }
  },
+ "390026": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "883577015",
+   "facility": "Chestnut Hill Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349303810",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "390027": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.templehealth.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "232825878",
    "facility": "Temple University Hospital Inc",
    "fap_site": "http://tuh.templehealth.org",
-   "fap_url": null,
+   "fap_url": "https://www.templehealth.org",
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/232825878",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601319349302245",
    "state": "PA",
-   "summary_url": null,
+   "summary_url": "https://www.templehealth.org",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "390028": {
@@ -113,11 +261,63 @@
    "tax_year_end": null
   }
  },
+ "390035": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SLHN.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 301,
+   "discount_tier": "reported",
+   "ein": "231352203",
+   "facility": "ST LUKE'S QUAKERTOWN CAMPUS",
+   "fap_site": null,
+   "fap_url": "https://WWW.SLHN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349308107",
+   "state": "PA",
+   "summary_url": "https://WWW.SLHN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390037": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.HERITAGEVALLEY.ORG/PATIENT-VISITOR-RESOURCES/BILLING-PAYMENTS/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "251801532",
+   "facility": "HERITAGE VALLEY SEWICKLEY",
+   "fap_site": null,
+   "fap_url": "https://WWW.HERITAGEVALLEY.ORG/FINANCIAL-ASSISTANCE-POLICY/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349310045",
+   "state": "PA",
+   "summary_url": "https://WWW.HERITAGEVALLEY.ORG/PATIENT-VISITOR-RESOURCES/BILLING-PAYMENTS/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "390044": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "prospective_medicare_medicaid",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "231352204",
@@ -127,32 +327,39 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231352204",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621359349304657",
    "state": "PA",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "390046": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.WELLSPAN.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 350,
    "discount_tier": "reported",
    "ein": "231352222",
    "facility": "YORK HOSPITAL",
    "fap_site": "https://WWW.WELLSPAN.ORG",
-   "fap_url": null,
+   "fap_url": "https://WWW.WELLSPAN.ORG",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231352222",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611289349300136",
    "state": "PA",
-   "summary_url": null,
+   "summary_url": "https://WWW.WELLSPAN.ORG",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "390048": {
@@ -180,6 +387,32 @@
    "summary_url": "https://WWW.GEISINGER.ORG",
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "390049": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SLHN.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 301,
+   "discount_tier": "reported",
+   "ein": "231352213",
+   "facility": "ST LUKE'S HOSPITAL-BETHLEHEM CAMPUS",
+   "fap_site": null,
+   "fap_url": "https://WWW.SLHN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349305574",
+   "state": "PA",
+   "summary_url": "https://WWW.SLHN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "390050": {
@@ -231,6 +464,62 @@
    "tax_year_end": null
   }
  },
+ "390065": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.WELLSPAN.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "231352220",
+   "facility": "GETTYSBURG HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.WELLSPAN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621289349301302",
+   "state": "PA",
+   "summary_url": "https://WWW.WELLSPAN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390066": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.WELLSPAN.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "230794160",
+   "facility": "THE GOOD SAMARITAN HOSPITAL OF LEBANON PENNSYLVANIA",
+   "fap_site": null,
+   "fap_url": "https://WWW.WELLSPAN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621289349301857",
+   "state": "PA",
+   "summary_url": "https://WWW.WELLSPAN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "390073": {
   "terms": {
    "agb_method": null,
@@ -250,6 +539,34 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": null
+  }
+ },
+ "390079": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.GUTHRIE.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "240795463",
+   "facility": "ROBERT PACKER HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.GUTHRIE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641319349302734",
+   "state": "PA",
+   "summary_url": "https://WWW.GUTHRIE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "390090": {
@@ -280,11 +597,91 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "390093": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "251010039",
+   "facility": "CLARION HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349315045",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390096": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "231352211",
+   "facility": "ST JOSEPH MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349310632",
+   "state": "PA",
+   "summary_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390097": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "231534300",
+   "facility": "HOLY REDEEMER HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 500,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349311357",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "390100": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "231365353",
@@ -294,11 +691,11 @@
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231365353",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601349349309360",
    "state": "PA",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "390107": {
@@ -324,9 +721,14 @@
  },
  "390111": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicaid_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "231352685",
@@ -336,11 +738,63 @@
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231352685",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611349349308646",
    "state": "PA",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390112": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "https://WWW.WINDBERCARE.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "251244202",
+   "facility": "WINDBER HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.WINDBERCARE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349301801",
+   "state": "PA",
+   "summary_url": "https://WWW.WINDBERCARE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390113": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MMCHS.ORG/RESOURCES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "251512436",
+   "facility": "MEADVILLE MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MMCHS.ORG/RESOURCES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349304154",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.MMCHS.ORG/RESOURCES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "390114": {
@@ -364,25 +818,106 @@
    "tax_year_end": null
   }
  },
+ "390123": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "232201344",
+   "facility": "POTTSTOWN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349304479",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390127": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "232201344",
+   "facility": "PHOENIXVILLE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349304479",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "390133": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "231689692",
    "facility": "LEHIGH VALLEY HOSPITAL",
    "fap_site": "https://WWW.LVHN.ORG",
-   "fap_url": null,
+   "fap_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231689692",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601329349303385",
    "state": "PA",
-   "summary_url": null,
+   "summary_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390138": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.WELLSPAN.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "231360854",
+   "facility": "WAYNESBORO HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.WELLSPAN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631289349300138",
+   "state": "PA",
+   "summary_url": "https://WWW.WELLSPAN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "390142": {
@@ -404,6 +939,61 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": null
+  }
+ },
+ "390147": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "237218917",
+   "facility": "PENN HIGHLANDS MON VALLEY",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611369349300101",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390151": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.WELLSPAN.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "230465970",
+   "facility": "CHAMBERSBURG HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.WELLSPAN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349300030",
+   "state": "PA",
+   "summary_url": "https://WWW.WELLSPAN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "390160": {
@@ -434,6 +1024,58 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "390162": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SLHN.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 301,
+   "discount_tier": "reported",
+   "ein": "844475996",
+   "facility": "ST LUKE'S HOSPITAL EASTON CAMPUS",
+   "fap_site": null,
+   "fap_url": "https://WWW.SLHN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349305900",
+   "state": "PA",
+   "summary_url": "https://WWW.SLHN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390163": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://ACMH.ORG/BILLING-AND-INSURANCE#FINANCIALASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "250965237",
+   "facility": "ARMSTRONG COUNTY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTP://ACMH.ORG/BILLING-AND-INSURANCE#FINANCIALASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641319349303604",
+   "state": "PA",
+   "summary_url": "HTTP://ACMH.ORG/BILLING-AND-INSURANCE#FINANCIALASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "390164": {
   "terms": {
    "agb_method": null,
@@ -455,11 +1097,276 @@
    "tax_year_end": null
   }
  },
+ "390174": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.JEFFERSONHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "232829095",
+   "facility": "THOMAS JEFFERSON UNIVERSITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.JEFFERSONHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349301439",
+   "state": "PA",
+   "summary_url": "https://WWW.JEFFERSONHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390179": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "230469150",
+   "facility": "CHESTER COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349306233",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390183": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SLHN.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 301,
+   "discount_tier": "reported",
+   "ein": "251550350",
+   "facility": "ST LUKE'S MINERS CAMPUS",
+   "fap_site": null,
+   "fap_url": "https://WWW.SLHN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349305050",
+   "state": "PA",
+   "summary_url": "https://WWW.SLHN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390184": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "251494705",
+   "facility": "HIGHLANDS HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349316919",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390185": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "232421970",
+   "facility": "LEHIGH VALLEY HOSPITAL - HAZLETON",
+   "fap_site": null,
+   "fap_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349303383",
+   "state": "PA",
+   "summary_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390196": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "231352156",
+   "facility": "The American Oncologic Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641289349303809",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390199": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.PAH.ORG/ABOUT/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "250965210",
+   "facility": "PUNXSUTAWNEY AREA HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.PAH.ORG/ABOUT/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349303322",
+   "state": "PA",
+   "summary_url": "https://WWW.PAH.ORG/ABOUT/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390201": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "240795623",
+   "facility": "LEHIGH VALLEY HOSPITAL - POCONO",
+   "fap_site": null,
+   "fap_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349303417",
+   "state": "PA",
+   "summary_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390203": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "231352174",
+   "facility": "DOYLESTOWN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349311615",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390222": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "231529076",
+   "facility": "RIDDLE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349306854",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "390223": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicaid_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "232810852",
@@ -469,18 +1376,23 @@
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/232810852",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631349349310558",
    "state": "PA",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "390226": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicaid_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "311538725",
@@ -490,81 +1402,106 @@
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/311538725",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621349349310777",
    "state": "PA",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "390228": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "611663540",
    "facility": "St Clair Memorial Hospital",
    "fap_site": "https://www.stclair.org",
-   "fap_url": null,
+   "fap_url": "https://www.stclair.org/billing-insurance/financial-assistance/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/611663540",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641359349315539",
    "state": "PA",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "390231": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.JEFFERSONHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
    "discount_tier": "reported",
    "ein": "231352152",
    "facility": "ABINGTON MEMORIAL HOSPITAL",
    "fap_site": "https://WWW.JEFFERSONHEALTH.ORG",
-   "fap_url": null,
+   "fap_url": "https://WWW.JEFFERSONHEALTH.ORG",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231352152",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601339349306555",
    "state": "PA",
-   "summary_url": null,
+   "summary_url": "https://WWW.JEFFERSONHEALTH.ORG",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "390256": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "251854772",
    "facility": "THE MILTON S HERSHEY MEDICAL CENTER",
    "fap_site": "https://WWW.PENNSTATEHEALTH.ORG/LOCATIONS",
-   "fap_url": null,
+   "fap_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/251854772",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601349349311125",
    "state": "PA",
-   "summary_url": null,
+   "summary_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "390258": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "231913910",
@@ -574,11 +1511,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231913910",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601349349302055",
    "state": "PA",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "390265": {
@@ -664,6 +1601,162 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "390322": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.JEFFERSONHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "232829095",
+   "facility": "ROTHMAN ORTHO SPECIALTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTP://ROTHMANORTHOHOSPITAL.COM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349301439",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390324": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "https://WWW.PHYCAREHOSPITAL.COM",
+   "criteria": [
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "232829095",
+   "facility": "PHYSICIANS CARE SURGICAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.PHYCAREHOSPITAL.COM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349301439",
+   "state": "PA",
+   "summary_url": "https://WWW.PHYCAREHOSPITAL.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390329": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.JEFFERSONHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "465338502",
+   "facility": "EINSTEIN MEDICAL CENTER MONTGOMERY",
+   "fap_site": null,
+   "fap_url": "https://WWW.JEFFERSONHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349308571",
+   "state": "PA",
+   "summary_url": "https://WWW.JEFFERSONHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390330": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SLHN.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 301,
+   "discount_tier": "reported",
+   "ein": "465143606",
+   "facility": "ST LUKE'S HOSPITAL MONROE CAMPUS",
+   "fap_site": null,
+   "fap_url": "https://WWW.SLHN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349305611",
+   "state": "PA",
+   "summary_url": "https://WWW.SLHN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390331": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "236000204",
+   "facility": "WILLS EYE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349315934",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390332": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.GEISINGERSTLUKES.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 301,
+   "discount_tier": "reported",
+   "ein": "824432109",
+   "facility": "GEISINGER ST LUKE'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.GEISINGERSTLUKES.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349305051",
+   "state": "PA",
+   "summary_url": "https://WWW.GEISINGERSTLUKES.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "390333": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -720,6 +1813,327 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "390335": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SLHN.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 301,
+   "discount_tier": "reported",
+   "ein": "861248931",
+   "facility": "ST LUKE'S HOSPITAL CARBON CAMPUS",
+   "fap_site": null,
+   "fap_url": "https://WWW.SLHN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349305269",
+   "state": "PA",
+   "summary_url": "https://WWW.SLHN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390336": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "851608328",
+   "facility": "PENN STATE HEALTH HAMPDEN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349311062",
+   "state": "PA",
+   "summary_url": "https://www.pennstatehealth.org/patients-visitors/billing-medical-records/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "390338": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "240795623",
+   "facility": "LEHIGH VALLEY HOSPITAL - DICKSON CITY",
+   "fap_site": null,
+   "fap_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349303417",
+   "state": "PA",
+   "summary_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "391304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://BUCKTAILMEDICALCENTER.ORG/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 399,
+   "discount_tier": "reported",
+   "ein": "240701920",
+   "facility": "BUCKTAIL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://BUCKTAILMEDICALCENTER.ORG/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349307912",
+   "state": "PA",
+   "summary_url": "HTTPS://BUCKTAILMEDICALCENTER.ORG/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "391305": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.GUTHRIE.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "240800337",
+   "facility": "TROY COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.GUTHRIE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349303675",
+   "state": "PA",
+   "summary_url": "https://WWW.GUTHRIE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "391307": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "231440116",
+   "facility": "TYRONE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601379349300355",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "391312": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.phhealthcare.org/patients-visitors/applying-for-financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "250984595",
+   "facility": "BROOKVILLE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349315742",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.PHHEALTHCARE.ORG/DOWNLOAD/?ID=7090",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "391315": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "250585280",
+   "facility": "ELK REGIONAL HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349317256",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "393038": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "231476328",
+   "facility": "MAGEE REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349306595",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "393047": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.GEISINGER.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "240795959",
+   "facility": "GEISINGER ENCOMPASS HEALTH LLC",
+   "fap_site": null,
+   "fap_url": "https://WWW.GEISINGER.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543219349319044",
+   "state": "PA",
+   "summary_url": "https://WWW.GEISINGER.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "393054": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "204943109",
+   "facility": "LANCASTER REHABILITATION HOSPITALLLP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349301422",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "393055": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "231913910",
+   "facility": "ST MARY REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349302055",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "393302": {
   "terms": {
    "agb_method": null,
@@ -745,7 +2159,11 @@
   "terms": {
    "agb_method": null,
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
    "discount_tier": "none",
    "ein": "231352166",
@@ -755,11 +2173,178 @@
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231352166",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631279349303503",
    "state": "PA",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "393304": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "250965292",
+   "facility": "THE CHILDREN'S HOME OF PITTSBURGH",
+   "fap_site": null,
+   "fap_url": "https://WWW.CHILDRENSHOMEPGH.ORG",
+   "free_fpg_pct": 185,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349302582",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "393307": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "843467958",
+   "facility": "STC OPCO LLC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349308439",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "394033": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.COMPASS.STATE.PA.US",
+   "criteria": [
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "231894907",
+   "facility": "MONTGOMERY COUNTY EMERGENCY SERVICE",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.MCES.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349316458",
+   "state": "PA",
+   "summary_url": "HTTP://WWW.MCES.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "394047": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "232654910",
+   "facility": "KIDSPEACE CHILDREN'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202542879349300714",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "394055": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "204943109",
+   "facility": "LANCASTER BEHAVIORAL HEALTH HOSPLLC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349301422",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39S030": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "231352202",
+   "facility": "LEHIGH VALLEY HOSPITAL - SCHUYLKILL",
+   "fap_site": null,
+   "fap_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349303416",
+   "state": "PA",
+   "summary_url": "https://WWW.LVHN.ORG/GET-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39S036": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.HERITAGEVALLEY.ORG/PATIENT-VISITOR-RESOURCES/BILLING-PAYMENTS/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "251801532",
+   "facility": "HERITAGE VALLEY BEAVER",
+   "fap_site": null,
+   "fap_url": "https://WWW.HERITAGEVALLEY.ORG/FINANCIAL-ASSISTANCE-POLICY/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349310045",
+   "state": "PA",
+   "summary_url": "https://WWW.HERITAGEVALLEY.ORG/PATIENT-VISITOR-RESOURCES/BILLING-PAYMENTS/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "39S070": {
@@ -788,6 +2373,80 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "39S168": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "250965274",
+   "facility": "BUTLER MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349316469",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39S225": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.WELLSPAN.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "231370484",
+   "facility": "EPHRATA COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.WELLSPAN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641289349301904",
+   "state": "PA",
+   "summary_url": "https://WWW.WELLSPAN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39S268": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "240795682",
+   "facility": "MOUNT NITTANY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349311203",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "39S304": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -812,6 +2471,29 @@
    "summary_url": "HTTPS://ROXBOROUGHMEMORIAL.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "39T013": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "240795411",
+   "facility": "EVANGELICAL COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611289349301426",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "39T032": {
@@ -869,6 +2551,220 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "39T079": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.GUTHRIE.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "240795463",
+   "facility": "ROBERT PACKER HOSPITAL TOWANDA CAMPUS",
+   "fap_site": null,
+   "fap_url": "https://WWW.GUTHRIE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641319349302734",
+   "state": "PA",
+   "summary_url": "https://WWW.GUTHRIE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39T086": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "251490707",
+   "facility": "DUBOIS REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349316147",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39T156": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "231352191",
+   "facility": "MERCY CATHOLIC MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349302056",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39T173": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.IRMC.ORG/PATIENTS-AND-VISITORS/FINANCIAL-SERVICES/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "250965404",
+   "facility": "INDIANA REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.IRMC.ORG/PATIENTS-AND-VISITORS/FINANCIAL-SERVICES/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349303901",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.IRMC.ORG/PATIENTS-AND-VISITORS/FINANCIAL-SERVICES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39T198": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "251002937",
+   "facility": "MILLCREEK COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349302417",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39T327": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.WELLSPAN.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "232899911",
+   "facility": "WELLSPAN SURGERY & REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.WELLSPAN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611289349302006",
+   "state": "PA",
+   "summary_url": "https://WWW.WELLSPAN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39U056": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "231352159",
+   "facility": "JC BLAIR MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349316796",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.PHHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39U125": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.WMH.ORG/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "240798839",
+   "facility": "WAYNE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.WMH.ORG/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349310352",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.WMH.ORG/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "39Z300": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -896,6 +2792,34 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "39Z303": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.fcmcpa.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "231401561",
+   "facility": "Fulton County Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.fcmcpa.org/getpage.php?name=Financial_Assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349304152",
+   "state": "PA",
+   "summary_url": "https://www.fcmcpa.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "39Z306": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -917,6 +2841,111 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "39Z308": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "250987222",
+   "facility": "CORRY MEMORIAL HOSPITAL ASSOCATION",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349302028",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39Z309": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.BARNES-KASSON.ORG/INDEX.PHP/RESOURCES/INSURANCE-AND-PAYMENT",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "240798681",
+   "facility": "BARNES-KASSON COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.BARNES-KASSON.ORG/INDEX.PHP/RESOURCES/INSURANCE-AND-PAYMENT",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349309309",
+   "state": "PA",
+   "summary_url": "HTTP://WWW.BARNES-KASSON.ORG/INDEX.PHP/RESOURCES/INSURANCE-AND-PAYMENT",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39Z314": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.TITUSVILLEHOSPITAL.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "250965579",
+   "facility": "TITUSVILLE AREA HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.TITUSVILLEHOSPITAL.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349302574",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.TITUSVILLEHOSPITAL.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "39Z319": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.WGH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "250965598",
+   "facility": "WARREN GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.WGH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349303903",
+   "state": "PA",
+   "summary_url": "https://WWW.WGH.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

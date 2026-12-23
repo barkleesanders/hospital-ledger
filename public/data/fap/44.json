@@ -51,6 +51,33 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "440012": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "621636465",
+   "facility": "Bristol Regional Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349300216",
+   "state": "TN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "440015": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -108,9 +135,15 @@
  },
  "440017": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 450,
    "discount_tier": "reported",
    "ein": "621636465",
@@ -120,11 +153,38 @@
    "free_fpg_pct": 225,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/621636465",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611339349300216",
    "state": "TN",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "440018": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "620476282",
+   "facility": "Sycamore Shoals Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349302256",
+   "state": "TN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "440030": {
@@ -177,6 +237,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "440032": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "621816368",
+   "facility": "Wellmont Hawkins Co Memorial Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349306549",
+   "state": "TN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "440034": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -200,6 +287,33 @@
    "summary_url": "https://www.covenanthealth.com/patients-visitors/financial-assistance/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "440035": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.vanderbilthealth.com/information/Clarksville-finance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "352528741",
+   "facility": "Tennova Healthcare - Clarksville",
+   "fap_site": null,
+   "fap_url": "https://www.vanderbilthealth.com/information/Clarksville-finance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349301822",
+   "state": "TN",
+   "summary_url": "https://www.vanderbilthealth.com/information/Clarksville-finance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "440039": {
@@ -276,25 +390,58 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "440050": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "510603966",
+   "facility": "Greeneville Community Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349302420",
+   "state": "TN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "440053": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "620475842",
    "facility": "Ascension Saint Thomas Rutherford Hospital",
    "fap_site": "https://healthcare.ascension.org/locations/tennessee/tnnas/murfreesboro-ascension-saint-thomas-ruthe",
-   "fap_url": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/620475842",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621329349307182",
    "state": "TN",
-   "summary_url": null,
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "440057": {
@@ -322,11 +469,41 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "440058": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.highpointhealthsystem.com/patient-financial-assistance",
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "581509251",
+   "facility": "Highpoint Health-Winchester with Ascension Saint Thomas",
+   "fap_site": null,
+   "fap_url": "https://www.highpointhealthsystem.com/patient-financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349307169",
+   "state": "TN",
+   "summary_url": "https://www.highpointhealthsystem.com/patient-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "440063": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 450,
    "discount_tier": "reported",
    "ein": "620476282",
@@ -336,32 +513,61 @@
    "free_fpg_pct": 225,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/620476282",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611339349302256",
    "state": "TN",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "440082": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "620347580",
    "facility": "Saint Thomas West Hospital",
    "fap_site": "https://healthcare.ascension.org/locations/tennessee/tnnas/nashville-ascension-saint-thomas-hospital",
-   "fap_url": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/620347580",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631329349307183",
    "state": "TN",
-   "summary_url": null,
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "440084": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 100,
+   "discount_tier": "reported",
+   "ein": "620544855",
+   "facility": "SWEETWATER HOSPITAL ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://SWEETWATERHOSPITAL.ORG/FINANCIAL-POLICY/",
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349302013",
+   "state": "TN",
+   "summary_url": "HTTPS://SWEETWATERHOSPITAL.ORG/FINANCIAL-POLICY/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "440091": {
@@ -387,44 +593,76 @@
  },
  "440104": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.ERLANGER.ORG/FAP",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
    "discount_fpg_pct": null,
    "discount_tier": "none",
    "ein": "883616696",
    "facility": "ERLANGER MEDICAL CENTER",
    "fap_site": "HTTPS://WWW.ERLANGER.ORG/",
-   "fap_url": null,
+   "fap_url": "https://WWW.ERLANGER.ORG/FAP",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/883616696",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601359349310545",
    "state": "TN",
-   "summary_url": null,
+   "summary_url": "https://WWW.ERLANGER.ORG/FAP",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "440110": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.covenanthealth.com/patients-visitors/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "621373691",
+   "facility": "Fort Loudoun Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.covenanthealth.com/patients-visitors/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533169349302953",
+   "state": "TN",
+   "summary_url": "https://www.covenanthealth.com/patients-visitors/financial-assistance/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "440125": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.covenanthealth.com/patients-visitors/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "620528340",
    "facility": "Fort Sanders Regional Medical Center",
    "fap_site": "https://www.covenanthealth.com/fort-sanders-re",
-   "fap_url": null,
+   "fap_url": "https://www.covenanthealth.com/patients-visitors/financial-assistance/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/620528340",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202533159349303428",
    "state": "TN",
-   "summary_url": null,
+   "summary_url": "https://www.covenanthealth.com/patients-visitors/financial-assistance/",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "440130": {
@@ -481,6 +719,133 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "440137": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "352528741",
+   "facility": "Vanderbilt Bedford Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349301822",
+   "state": "TN",
+   "summary_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "440144": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "352528741",
+   "facility": "Vanderbilt Tullahoma-Harton Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349301822",
+   "state": "TN",
+   "summary_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "440148": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "474063046",
+   "facility": "ASCENSION Saint Thomas DeKalb Hospital LLC",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601329349307040",
+   "state": "TN",
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "440151": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "474063046",
+   "facility": "Ascension Saint Thomas River Park Hospital LLC",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601329349307040",
+   "state": "TN",
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "440152": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.regionalonehealth.org/financial-assistance-policy/",
+   "criteria": [],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "621113169",
+   "facility": "Regional One Health",
+   "fap_site": null,
+   "fap_url": "https://www.regionalonehealth.org/financial-assistance-policy/",
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621259349302667",
+   "state": "TN",
+   "summary_url": "https://www.regionalonehealth.org/financial-assistance-policy/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "440173": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -504,6 +869,60 @@
    "summary_url": "https://www.covenanthealth.com/patients-visitors/financial-assistance/",
    "tax_year": 2024,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "440176": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "620476282",
+   "facility": "Indian Path Community Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349302256",
+   "state": "TN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "440184": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "620476282",
+   "facility": "Franklin Woods Community Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349302256",
+   "state": "TN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "440185": {
@@ -531,6 +950,139 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "440193": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "352528741",
+   "facility": "Vanderbilt Wilson County Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349301822",
+   "state": "TN",
+   "summary_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "440218": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "581509251",
+   "facility": "Saint Thomas Hospital for Specialty Surgery",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349307169",
+   "state": "TN",
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "441300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "581737573",
+   "facility": "Saint Thomas Hickman Hospital",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349307426",
+   "state": "TN",
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "441303": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/tennessee",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "261861676",
+   "facility": "Ascension Saint Thomas Three Rivers",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/tennessee",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601329349307170",
+   "state": "TN",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/tennessee",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "441304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "620476282",
+   "facility": "Johnson County Community Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349302256",
+   "state": "TN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "441305": {
   "terms": {
    "agb_method": null,
@@ -556,6 +1108,179 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "441313": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "621636465",
+   "facility": "Hancock County Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349300216",
+   "state": "TN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "442011": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.SELECTSPECIALTYHOSPITALS.COM/LOCATIONS-AND-TOURS/TN/NASHVILLE/NASHVILLE-WEST/#ANCHORFAP",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "581716804",
+   "facility": "SELECT SPECIALTY HOSPITAL - NASHVILLE",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.SELECTSPECIALTYHOSPITALS.COM/LOCATIONS-AND-TOURS/TN/NASHVILLE/NASHVILLE-WEST/#ANCHORFAP",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349307429",
+   "state": "TN",
+   "summary_url": "HTTPS://WWW.SELECTSPECIALTYHOSPITALS.COM/LOCATIONS-AND-TOURS/TN/NASHVILLE/NASHVILLE-WEST/#ANCHORFAP",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "442017": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.regionalonehealth.org/financial-assistance-policy/",
+   "criteria": [],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "621113169",
+   "facility": "Regional Medical Extd Care Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.regionalonehealth.org/financial-assistance-policy/",
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621259349302667",
+   "state": "TN",
+   "summary_url": "https://www.regionalonehealth.org/financial-assistance-policy/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "443025": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SISKINREHAB.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "621220402",
+   "facility": "SISKIN HOSPITAL FOR PHYSICAL REHABILITATION",
+   "fap_site": null,
+   "fap_url": "https://WWW.SISKINREHAB.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349301732",
+   "state": "TN",
+   "summary_url": "https://WWW.SISKINREHAB.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "443028": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.encompasshealth.com/locations/vanderbilt-stallworth/financial-information",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "352528741",
+   "facility": "Vanderbilt Stallworth Rehabilitation Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.encompasshealth.com/locations/vanderbilt-stallworth/financial-information",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349301822",
+   "state": "TN",
+   "summary_url": "https://www.encompasshealth.com/locations/vanderbilt-stallworth/financial-information",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "443038": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.ascensionsaintthomasrehabhospital.com/patient-experience/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "581716804",
+   "facility": "ASCENSION SAINT THOMAS REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.ascensionsaintthomasrehabhospital.com/patient-experience/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349307429",
+   "state": "TN",
+   "summary_url": "https://www.ascensionsaintthomasrehabhospital.com/patient-experience/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "443302": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "620646012",
+   "facility": "ST JUDE CHILDREN'S RESEARCH HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349308855",
+   "state": "TN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "444003": {
   "terms": {
    "agb_method": "look_back_medicare",
@@ -573,6 +1298,83 @@
    "schedule_h_object_id": "202630869349300638",
    "state": "TN",
    "summary_url": "HTTPS://WWW.RIDGEVIEW.COM/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE-PROGRAM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "444026": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.ERLANGER.ORG/FAP",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "883616696",
+   "facility": "ERLANGER BEHAVIORAL HEALTH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ERLANGER.ORG/FAP",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349310545",
+   "state": "TN",
+   "summary_url": "https://WWW.ERLANGER.ORG/FAP",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "444030": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "581716804",
+   "facility": "ASCENSION SAINT THOMAS BEHAVIORAL HEALTH HOsPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349307429",
+   "state": "TN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "44S039": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "352528741",
+   "facility": "Vanderbilt University Medical Center Hospitals",
+   "fap_site": null,
+   "fap_url": "https://www.vanderbilthealth.com/information/financial-assistance",
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349301822",
+   "state": "TN",
+   "summary_url": "https://www.vanderbilthealth.com/information/financial-assistance",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }
@@ -601,6 +1403,60 @@
    "summary_url": "https://WWW.METHODISTHEALTH.ORG/FINANCIAL-ASSISTANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "44S192": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "474063046",
+   "facility": "ASCENSION Saint Thomas Highlands LLC",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601329349307040",
+   "state": "TN",
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "44S200": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "474063046",
+   "facility": "ASCENSION Saint Thomas Stones River Hospital LLC",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601329349307040",
+   "state": "TN",
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "44U007": {
@@ -654,6 +1510,30 @@
    "summary_url": "https://www.covenanthealth.com/patients-visitors/financial-assistance",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "44Z306": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.ERLANGER.ORG/FAP",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "883616696",
+   "facility": "ERLANGER BLEDSOE",
+   "fap_site": null,
+   "fap_url": "https://WWW.ERLANGER.ORG/FAP",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349310545",
+   "state": "TN",
+   "summary_url": "https://WWW.ERLANGER.ORG/FAP",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

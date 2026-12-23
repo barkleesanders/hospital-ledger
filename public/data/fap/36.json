@@ -29,23 +29,53 @@
  },
  "360003": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.UCHEALTH.COM/FINANCIAL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "273850988",
    "facility": "UNIVERSITY OF CINCINNATI MEDICAL CENTER LLC",
    "fap_site": "https://UCHEALTH.COM/UNIVERSITY-OF-CINCINNATI-",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.UCHEALTH.COM/FINANCIAL/FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 150,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/273850988",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601349349303140",
    "state": "OH",
-   "summary_url": null,
+   "summary_url": "HTTPS://WWW.UCHEALTH.COM/FINANCIAL/FINANCIAL-ASSISTANCE/",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "360008": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.SOMC.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "310678022",
+   "facility": "SOUTHERN OHIO MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.SOMC.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349303275",
+   "state": "OH",
+   "summary_url": "HTTPS://WWW.SOMC.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "360009": {
@@ -100,6 +130,33 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "360012": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "311439334",
+   "facility": "MOUNT CARMEL ST ANN'S",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349301547",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "360013": {
@@ -179,11 +236,40 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "360029": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.WOODCOUNTYHOSPITAL.ORG/PATIENTS-VISITORS/BILLING-AND-INSURANCE/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "344440884",
+   "facility": "WOOD COUNTY HOSPITAL ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.WOODCOUNTYHOSPITAL.ORG/PATIENTS-VISITORS/BILLING-AND-INSURANCE/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349309353",
+   "state": "OH",
+   "summary_url": "HTTPS://WWW.WOODCOUNTYHOSPITAL.ORG/PATIENTS-VISITORS/BILLING-AND-INSURANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "360035": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "311439334",
@@ -193,11 +279,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/311439334",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621339349301547",
    "state": "OH",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "360041": {
@@ -228,6 +314,32 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "360046": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.TRIHEALTH.COM/TOOLS/PAY-YOUR-BILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "310650283",
+   "facility": "MCCULLOUGH-HYDE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.TRIHEALTH.COM/TOOLS/PAY-YOUR-BILL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349301761",
+   "state": "OH",
+   "summary_url": "HTTPS://WWW.TRIHEALTH.COM/TOOLS/PAY-YOUR-BILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "360051": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -253,6 +365,33 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "360054": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/29U8XBFK",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "314379491",
+   "facility": "HOLZER HOSPITAL FOUNDATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/29U8XBFK",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349302613",
+   "state": "OH",
+   "summary_url": "HTTPS://TINYURL.COM/29U8XBFK",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "360065": {
@@ -580,6 +719,34 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "360121": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "341048666",
+   "facility": "PARKVIEW BRYAN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533109349304188",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "360123": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -713,23 +880,28 @@
  },
  "360134": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.TRIHEALTH.COM/TOOLS/PAY-YOUR-BILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "310537486",
    "facility": "GOOD SAMARITAN HOSPITAL",
    "fap_site": "https://WWW.TRIHEALTH.COM",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.TRIHEALTH.COM/TOOLS/PAY-YOUR-BILL/FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 150,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/310537486",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631339349302948",
    "state": "OH",
-   "summary_url": null,
+   "summary_url": "HTTP://WWW.TRIHEALTH.COM/TOOLS/PAY-YOUR-BILL/FINANCIAL-ASSISTANCE/",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "360137": {
@@ -867,6 +1039,32 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "360156": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "344430849",
+   "facility": "MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202542879349302119",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "360159": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -896,23 +1094,29 @@
  },
  "360163": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.thechristhospital.com/patient-resources/patient-financial-services/financial-resources",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "310538525",
    "facility": "THE CHRIST HOSPITAL",
    "fap_site": "https://WWW.THECHRISTHOSPITAL.COM",
-   "fap_url": null,
+   "fap_url": "https://www.thechristhospital.com/patient-resources/patient-financial-services/financial-resources",
    "free_fpg_pct": 150,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/310538525",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621349349311897",
    "state": "OH",
-   "summary_url": null,
+   "summary_url": "https://www.thechristhospital.com/patient-resources/patient-financial-services/financial-resources",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "360174": {
@@ -944,23 +1148,28 @@
  },
  "360179": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.TRIHEALTH.COM/TOOLS/PAY-YOUR-BILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "310537122",
    "facility": "BETHESDA NORTH HOSPITAL",
    "fap_site": "https://WWW.TRIHEALTH.COM",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.TRIHEALTH.COM/TOOLS/PAY-YOUR-BILL/FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 150,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/310537122",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611339349303156",
    "state": "OH",
-   "summary_url": null,
+   "summary_url": "HTTP://WWW.TRIHEALTH.COM/TOOLS/PAY-YOUR-BILL/FINANCIAL-ASSISTANCE/",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "360180": {
@@ -988,6 +1197,30 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "360185": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "341041385",
+   "facility": "Salem Community Hospital",
+   "fap_site": null,
+   "fap_url": "http://www.salemregional.com",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349302152",
+   "state": "OH",
+   "summary_url": "http://www.salemregional.com",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "360189": {
@@ -1041,6 +1274,34 @@
    "summary_url": "HTTPS://WWW.MARYRUTAN.ORG/PATIENT-RESOURCES/BILLING/FINANCIALASSISTANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "360211": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "300752920",
+   "facility": "TRINITY MEDICAL CENTER WEST",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349305608",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "360230": {
@@ -1120,6 +1381,61 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "360266": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "311439334",
+   "facility": "MOUNT CARMEL NEW ALBANY SURGICAL HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349301547",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "360354": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.UCHEALTH.COM/FINANCIAL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "273850988",
+   "facility": "WEST CHESTER HOSPITAL LLC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.UCHEALTH.COM/FINANCIAL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349303140",
+   "state": "OH",
+   "summary_url": "HTTPS://WWW.UCHEALTH.COM/FINANCIAL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "360355": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -1145,6 +1461,33 @@
    "summary_url": "HTTPS://WWW.OVSURGICAL.COM/PATIENTS-VISITORS/BILLING-INSURANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "360358": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "342032340",
+   "facility": "DILEY RIDGE MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349301437",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "360359": {
@@ -1199,6 +1542,33 @@
    "summary_url": "https://ketteringhealth.org/billing-insurance/financial-assistance/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "360361": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "453215312",
+   "facility": "PORTSMOUTH HOSPITAL CORPORATION",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349309042",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "360364": {
@@ -1282,6 +1652,61 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "360375": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "311439334",
+   "facility": "MOUNT CARMEL DUBLIN",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349301547",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "361302": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "275401105",
+   "facility": "TRINITY HOSPITAL TWIN CITY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349305811",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "361303": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -1307,6 +1732,33 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "361304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://tinyurl.com/2s2a5wmw",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "310993422",
+   "facility": "GREENFIELD AREA MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://tinyurl.com/2s2a5wmw",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533189349314088",
+   "state": "OH",
+   "summary_url": "https://tinyurl.com/2s2a5wmw",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "361307": {
@@ -1551,6 +2003,34 @@
    "summary_url": "HTTPS://ACRMC.COM/PATIENT-FINANCIAL-SERVICES/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "361327": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "341048666",
+   "facility": "PARKVIEW MONTPELIER HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533109349304188",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "361333": {
@@ -1842,6 +2322,135 @@
    "tax_year_end": null
   }
  },
+ "363306": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "310672132",
+   "facility": "DAYTON CHILDREN'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349304635",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "364040": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "310787073",
+   "facility": "MENTAL HEALTH SERVICES",
+   "fap_site": null,
+   "fap_url": "https://WWW.MHSCC.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610299349301516",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "364044": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "134343743",
+   "facility": "THE CRAIG AND FRANCES LINDNER CENTER OF HOPE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349301520",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "364067": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "834569993",
+   "facility": "BLUESTONE CHILD AND ADOLESCENT PSYCHIATRIC HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601329349300530",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "36R325": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/YY6URMKJ",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "344451872",
+   "facility": "GALION COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/JYMW2437",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601219349300410",
+   "state": "OH",
+   "summary_url": "HTTPS://TINYURL.COM/W75EW664",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "36S082": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -2028,6 +2637,34 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "36T211": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "300752920",
+   "facility": "TRINITY MEDICAL CENTER EAST",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349305608",
+   "state": "OH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "36T218": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -2155,6 +2792,33 @@
    "summary_url": "https://www.promedica.org/pay-my-bill/financial-assistance",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "36Z320": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/29U8XBFK",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "311724085",
+   "facility": "HOLZER MEDICAL CENTER - JACKSON",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/29U8XBFK",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349304841",
+   "state": "OH",
+   "summary_url": "HTTPS://TINYURL.COM/29U8XBFK",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "36Z328": {

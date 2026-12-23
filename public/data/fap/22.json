@@ -465,6 +465,33 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "220066": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "043398280",
+   "facility": "MERCY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349301780",
+   "state": "MA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "220071": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -882,6 +909,30 @@
    "schedule_h_object_id": "202642299349301584",
    "state": "MA",
    "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "220162": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.dana-farber.org/patient-family/support-services/patient-financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "042263040",
+   "facility": "DANA-FARBER CANCER INSTITUTE INC",
+   "fap_site": null,
+   "fap_url": "https://www.dana-farber.org/patient-family/support-services/patient-financial-assistance",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602099349300935",
+   "state": "MA",
+   "summary_url": "https://www.dana-farber.org/patient-family/support-services/patient-financial-assistance",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
   }

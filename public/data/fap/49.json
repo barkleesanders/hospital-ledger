@@ -1,4 +1,31 @@
 {
+ "490002": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "620476282",
+   "facility": "Russell County Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349302256",
+   "state": "VA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "490004": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -102,6 +129,31 @@
    "summary_url": "https://WWW.SENTARA.COM/BILLING/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "490019": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "540622371",
+   "facility": "UVACMC DBA UVA CULPEPER MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349305874",
+   "state": "VA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "490021": {
@@ -344,6 +396,31 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "490045": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "540696355",
+   "facility": "UVAPWMC DBA UVA HEALTH PRINCE WILLIAM MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349305046",
+   "state": "VA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "490046": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -390,6 +467,33 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": null
+  }
+ },
+ "490053": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "540544705",
+   "facility": "Johnston Memorial Hospital Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349303941",
+   "state": "VA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "490059": {
@@ -486,6 +590,32 @@
    "summary_url": "https://WWW.SENTARA.COM/BILLING/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "490084": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.vcuhealth.org/locations/vcu-medical-center/billing-and-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "541489410",
+   "facility": "TAPPAHANNOCK HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.vcuhealth.org/locations/vcu-medical-center/billing-and-insurance/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202401359349310740",
+   "state": "VA",
+   "summary_url": "https://www.vcuhealth.org/locations/vcu-medical-center/billing-and-insurance/financial-assistance",
+   "tax_year": 2023,
+   "tax_year_end": "2023-06-30"
   }
  },
  "490088": {
@@ -596,6 +726,32 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "490098": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.vcuhealth.org/-/media/media/file/221121_financial_application_rev_1_.ashx",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "540551711",
+   "facility": "COMMUNITY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.vcuhealth.org/-/media/media/file/2023financialassistancepolicy_vcuhealth_final.ashx",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202441359349309879",
+   "state": "VA",
+   "summary_url": "https://www.vcuhealth.org/-/media/media/file/221121_financial_application_rev_1_.ashx",
+   "tax_year": 2023,
+   "tax_year_end": "2023-06-30"
+  }
+ },
  "490101": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -648,6 +804,33 @@
    "summary_url": "https://WWW.SENTARA.COM/BILLING/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "490114": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "621636465",
+   "facility": "Lonesome Pine Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349300216",
+   "state": "VA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "490115": {
@@ -805,6 +988,31 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "490144": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "540696355",
+   "facility": "UVAHMC DBA UVA HEALTH HAYMARKET MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349305046",
+   "state": "VA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "491300": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -858,6 +1066,33 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "491303": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "770599553",
+   "facility": "Dickenson Community Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349304484",
+   "state": "VA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "491304": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -909,6 +1144,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "491309": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "620476282",
+   "facility": "Lee County Community Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349302256",
+   "state": "VA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "492007": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -957,6 +1219,60 @@
    "summary_url": "https://www.centrahealth.com/financial-policy/financial-assistance-discount-programs",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "493036": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "814446403",
+   "facility": "SHELTERING ARMS INSTITUTE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622269349301432",
+   "state": "VA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "493301": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.CHKD.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "540506321",
+   "facility": "CHILDREN'S HOSPITAL OF THE KING'S DAUGHTERS",
+   "fap_site": null,
+   "fap_url": "https://WWW.CHKD.ORG",
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349302344",
+   "state": "VA",
+   "summary_url": "https://WWW.CHKD.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "49S057": {
@@ -1066,6 +1382,60 @@
    "summary_url": "https://WWW.SENTARA.COM/BILLING/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "49T114": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "621636465",
+   "facility": "Norton Community Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349300216",
+   "state": "VA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "49U038": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "540794913",
+   "facility": "Smyth County Community Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349305566",
+   "state": "VA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

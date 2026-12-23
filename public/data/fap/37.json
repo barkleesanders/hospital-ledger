@@ -1,9 +1,64 @@
 {
+ "370004": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "731444504",
+   "facility": "INTEGRIS MIAMI HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349300222",
+   "state": "OK",
+   "summary_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "370006": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "932949739",
+   "facility": "INTEGRIS HEALTH PONCA CITY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349311697",
+   "state": "OK",
+   "summary_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "370013": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "730579285",
@@ -13,32 +68,89 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/730579285",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631329349303863",
    "state": "OK",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "370016": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "731444504",
+   "facility": "INTEGRIS BASS BAPTIST HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349300222",
+   "state": "OK",
+   "summary_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "370025": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "814322087",
+   "facility": "SAINT FRANCIS HOSPITAL MUSKOGEE INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611319349305621",
+   "state": "OK",
+   "summary_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "370028": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://INTEGRISHEALTH.ORG/PATIENT-INFORMATION/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "731034824",
    "facility": "INTEGRIS HEALTH BAPTIST MEDICAL CENTER",
    "fap_site": "https://WWW.BAPTIST.INTEGRISHEALTHPORTLAND.ORG",
-   "fap_url": null,
+   "fap_url": "HTTPS://INTEGRISHEALTH.ORG/PATIENT-INFORMATION/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 150,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/731034824",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621359349300902",
    "state": "OK",
-   "summary_url": null,
+   "summary_url": "HTTPS://INTEGRISHEALTH.ORG/PATIENT-INFORMATION/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "370037": {
@@ -71,23 +183,28 @@
  },
  "370091": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "730700090",
    "facility": "SAINT FRANCIS HOSPITAL INC",
    "fap_site": "https://WWW.SAINTFRANCIS.COM",
-   "fap_url": null,
+   "fap_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/730700090",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631329349307843",
    "state": "OK",
-   "summary_url": null,
+   "summary_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "370094": {
@@ -118,25 +235,83 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "370106": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://INTEGRISHEALTH.ORG/PATIENT-INFORMATION/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "731089149",
+   "facility": "Integris Southwest Medical Center",
+   "fap_site": null,
+   "fap_url": "HTTPS://INTEGRISHEALTH.ORG/PATIENT-INFORMATION/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349313736",
+   "state": "OK",
+   "summary_url": "HTTPS://INTEGRISHEALTH.ORG/PATIENT-INFORMATION/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "370113": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "731444504",
+   "facility": "INTEGRIS GROVE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349300222",
+   "state": "OK",
+   "summary_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "370114": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "730579286",
    "facility": "St John Medical Center",
    "fap_site": "https://healthcare.ascension.org/locations/oklahoma/oktul/tulsa-ascension-st-john-medical-center",
-   "fap_url": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/730579286",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621329349307357",
    "state": "OK",
-   "summary_url": null,
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "370149": {
@@ -167,6 +342,188 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "370211": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "731444504",
+   "facility": "INTEGRIS CANADIAN VALLEY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349300222",
+   "state": "OK",
+   "summary_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "370218": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "010603214",
+   "facility": "SAINT FRANCIS HOSPITAL SOUTH LLC",
+   "fap_site": null,
+   "fap_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349306647",
+   "state": "OK",
+   "summary_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "370227": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "203700131",
+   "facility": "Owasso Medical Facility",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349307404",
+   "state": "OK",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "370235": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "383833117",
+   "facility": "St John Broken Arrow",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349300412",
+   "state": "OK",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "370237": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "813747248",
+   "facility": "SAINT FRANCIS HOSPITAL VINITA INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349302490",
+   "state": "OK",
+   "summary_url": "https://WWW.SAINTFRANCIS.COM/PATIENTS-AND-GUESTS/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "370785": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "730977997",
+   "facility": "MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349316862",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "371302": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "455199762",
+   "facility": "MERCY HOSPITAL WATONGA INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349304556",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "371309": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -193,6 +550,434 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "371310": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "263173902",
+   "facility": "MERCY HOSPITAL HEALDTON",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349304607",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "371311": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.DUNCANREGIONAL.COM/PATIENTS-VISITORS/BILLING-FINANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "731008550",
+   "facility": "JEFFERSON COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.DUNCANREGIONAL.COM/PATIENTS-VISITORS/BILLING-FINANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349304017",
+   "state": "OK",
+   "summary_url": "HTTPS://WWW.DUNCANREGIONAL.COM/PATIENTS-VISITORS/BILLING-FINANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "371312": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "730662663",
+   "facility": "St John Sapulpa",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349307359",
+   "state": "OK",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "371317": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "452998842",
+   "facility": "MERCY HOSPITAL LOGAN COUNTY INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349304606",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "371342": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "736617937",
+   "facility": "MCCURTAIN MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.MMHOK.NET/BILLING",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349308956",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "373033": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "730579285",
+   "facility": "MERCY REHABILITATION HOSPITAL OKLAHOMA CITY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349303863",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "373036": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "730579285",
+   "facility": "MERCY REHABILITATION HOSPITAL OKLAHOMA CITY SOUTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349303863",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "374020": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.saintfrancis.com/patients-and-guests/billing-and-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "731308273",
+   "facility": "LAUREATE PSYCHIATRIC CLINIC & HOSP",
+   "fap_site": null,
+   "fap_url": "https://www.saintfrancis.com/patients-and-guests/billing-and-insurance/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349302480",
+   "state": "OK",
+   "summary_url": "https://www.saintfrancis.com/patients-and-guests/billing-and-insurance/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "37S023": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.DUNCANREGIONAL.COM/PATIENTS-VISITORS/BILLING-FINANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "731008550",
+   "facility": "DUNCAN REGIONAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.DUNCANREGIONAL.COM/PATIENTS-VISITORS/BILLING-FINANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349304017",
+   "state": "OK",
+   "summary_url": "HTTPS://WWW.DUNCANREGIONAL.COM/PATIENTS-VISITORS/BILLING-FINANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "37S047": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "731500629",
+   "facility": "MERCY HOSPITAL ARDMORE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349302592",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "37T019": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://gprmc-ok.com/patient/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "730579295",
+   "facility": "Great Plains Regional Medical Center",
+   "fap_site": null,
+   "fap_url": "https://gprmc-ok.com/patient/financial-assistance/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631319349304713",
+   "state": "OK",
+   "summary_url": "https://gprmc-ok.com/patient/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "37T020": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "462288155",
+   "facility": "MERCY HOSPITAL ADA INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349303336",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "37T236": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://integrisok.com/patient-information/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "451027361",
+   "facility": "Integris Health Edmond Inc",
+   "fap_site": null,
+   "fap_url": "https://integrisok.com/patient-information/financial-assistance",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349300000",
+   "state": "OK",
+   "summary_url": "https://integrisok.com/patient-information/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "37U002": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "932826081",
+   "facility": "INTEGRIS HEALTH WOODWARD HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349311705",
+   "state": "OK",
+   "summary_url": "https://integrishealth.org/patient-information/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "37U018": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "730606129",
+   "facility": "Jane Phillips Memorial Medical Center",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349307356",
+   "state": "OK",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/oklahoma",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "37Z304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "274433830",
+   "facility": "MERCY HOSPITAL TISHOMINGO",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349304605",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "37Z313": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "463433074",
+   "facility": "MERCY HOSPITAL KINGFISHER INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349303145",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "37Z336": {

@@ -1,4 +1,31 @@
 {
+ "230002": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "382113393",
+   "facility": "TRINITY HEALTH LIVONIA HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349302291",
+   "state": "MI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "230003": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -105,23 +132,30 @@
  },
  "230019": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "381358212",
    "facility": "HENRY FORD PROVIDENCE SOUTHFIELD HOSPITAL",
    "fap_site": null,
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/381358212",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641339349307449",
    "state": "MI",
-   "summary_url": null,
+   "summary_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "230020": {
@@ -202,9 +236,15 @@
  },
  "230029": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "382113393",
@@ -214,11 +254,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/382113393",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611339349302291",
    "state": "MI",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "230035": {
@@ -320,25 +360,138 @@
    "tax_year_end": null
   }
  },
+ "230058": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "471161992",
+   "facility": "MUNSON HEALTHCARE GRAYLING",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349305891",
+   "state": "MI",
+   "summary_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "230059": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "382113393",
+   "facility": "TRINITY HEALTH GRAND RAPIDS HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349302291",
+   "state": "MI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "230066": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "382589966",
+   "facility": "TRINITY HEALTH MUSKEGON HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349302852",
+   "state": "MI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "230069": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "382113393",
+   "facility": "TRINITY HEALTH LIVINGSTON HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349302291",
+   "state": "MI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "230070": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.COVENANTHEALTHCARE.COM/MAIN/FINANCIALASSISTANCEPOLICY.ASPX",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "383369438",
    "facility": "COVENANT MEDICAL CENTER INC (HARRISON)",
    "fap_site": "HTTP://WWW.COVENANTHEALTHCARE.COM/MAIN",
-   "fap_url": null,
+   "fap_url": "HTTP://WWW.COVENANTHEALTHCARE.COM/MAIN/FINANCIALASSISTANCEPOLICY.ASPX",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/383369438",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621349349309817",
    "state": "MI",
-   "summary_url": null,
+   "summary_url": "HTTP://WWW.COVENANTHEALTHCARE.COM/MAIN/FINANCIALASSISTANCEPOLICY.ASPX",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "230071": {
@@ -418,6 +571,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "230077": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "380997730",
+   "facility": "MYMICHIGAN MEDICAL CENTER SAGINAW",
+   "fap_site": null,
+   "fap_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349303424",
+   "state": "MI",
+   "summary_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "230080": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -441,6 +621,33 @@
    "summary_url": "HTTPS://TINYURL.COM/YYA9C5OC",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "230081": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "471156297",
+   "facility": "MUNSON HEALTHCARE CADILLAC",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349305285",
+   "state": "MI",
+   "summary_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "230089": {
@@ -519,6 +726,33 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "230095": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "464088182",
+   "facility": "MYMICHIGAN MEDICAL CENTER WEST BRANCH",
+   "fap_site": null,
+   "fap_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349302853",
+   "state": "MI",
+   "summary_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "230097": {
@@ -670,6 +904,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "230133": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "381303843",
+   "facility": "MUNSON HEALTHCARE OTSEGO MEMORIAL H",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349304996",
+   "state": "MI",
+   "summary_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "230141": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -775,9 +1036,15 @@
  },
  "230156": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "382113393",
@@ -787,32 +1054,39 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/382113393",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611339349302291",
    "state": "MI",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "230165": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "381359063",
    "facility": "HENRY FORD ST JOHN HOSPITAL",
    "fap_site": "https://WWW.HENRYFORD.COM/LOCATIONS/ST-JOHN-HO",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/381359063",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601339349308355",
    "state": "MI",
-   "summary_url": null,
+   "summary_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "230167": {
@@ -840,6 +1114,33 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "230174": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "383330803",
+   "facility": "TRINITY HEALTH GRAND HAVEN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349301323",
+   "state": "MI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "230176": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -863,6 +1164,33 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "230180": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "381518643",
+   "facility": "MYMICHIGAN MEDICAL CENTER CLARE",
+   "fap_site": null,
+   "fap_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349301896",
+   "state": "MI",
+   "summary_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "230193": {
@@ -892,44 +1220,58 @@
  },
  "230195": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "383322109",
    "facility": "HENRY FORD WARREN HOSPITAL",
    "fap_site": "HTTPS://WWW.HENRYFORD.COM/LOCATIONS/WA",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/383322109",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611339349307591",
    "state": "MI",
-   "summary_url": null,
+   "summary_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "230197": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "382377821",
    "facility": "HENRY FORD GENESYS HOSPITAL",
    "fap_site": "https://WWW.HENRYFORD.COM/LOCATIONS/GENESYS-HO",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/382377821",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601339349307640",
    "state": "MI",
-   "summary_url": null,
+   "summary_url": "HTTPS://WWW.HENRYFORD.COM/VISITORS/BILLING/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "230207": {
@@ -955,6 +1297,31 @@
    "summary_url": "HTTPS://TINYURL.COM/YYA9C5OC",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "230208": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "381490180",
+   "facility": "SPARROW CARSON HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349313237",
+   "state": "MI",
+   "summary_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "230217": {
@@ -983,6 +1350,115 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-03-31"
+  }
+ },
+ "230222": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "380833014",
+   "facility": "MYMICHIGAN MEDICAL CENTER MIDLAND",
+   "fap_site": null,
+   "fap_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349302258",
+   "state": "MI",
+   "summary_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "230236": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "380593405",
+   "facility": "METROPOLITAN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641319349303889",
+   "state": "MI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "230239": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "382602147",
+   "facility": "MYMICHIGAN MEDICAL CENTER SAULT",
+   "fap_site": null,
+   "fap_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349303452",
+   "state": "MI",
+   "summary_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "230259": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "824757260",
+   "facility": "CHELSEA HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349304358",
+   "state": "MI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "230269": {
@@ -1033,6 +1509,34 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "230279": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "381576680",
+   "facility": "HENRY FORD BRIGHTON CENTER FOR RECOVERY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349308356",
+   "state": "MI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "230297": {
@@ -1088,6 +1592,60 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "230303": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "380350304",
+   "facility": "MUNSON HEALTHCARE MANISTEE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349306313",
+   "state": "MI",
+   "summary_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "231300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "381415623",
+   "facility": "PAUL OLIVER MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349306569",
+   "state": "MI",
+   "summary_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "231303": {
   "terms": {
    "agb_method": "look_back_medicare",
@@ -1111,6 +1669,33 @@
    "summary_url": "https://scmh.org/financial-assistance-policy/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "231305": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "381671120",
+   "facility": "MYMICHIGAN MEDICAL CENTER STANDISH",
+   "fap_site": null,
+   "fap_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349303565",
+   "state": "MI",
+   "summary_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "231306": {
@@ -1218,6 +1803,61 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "231319": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "381443361",
+   "facility": "ASPIRUS KEWEENAW HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349301924",
+   "state": "MI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "231320": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "382589966",
+   "facility": "TRINITY HEALTH SHELBY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349302852",
+   "state": "MI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "231324": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1238,6 +1878,60 @@
    "schedule_h_object_id": "202600859349300135",
    "state": "MI",
    "summary_url": "https://www.eatonrapidsmedicalcenter.org/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "231325": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "386020434",
+   "facility": "MYMICHIGAN MEDICAL CENTER GLADWIN",
+   "fap_site": null,
+   "fap_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349302371",
+   "state": "MI",
+   "summary_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "231327": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "382007629",
+   "facility": "SPARROW EATON HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349313238",
+   "state": "MI",
+   "summary_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }
@@ -1265,6 +1959,31 @@
    "summary_url": "HTTPS://TINYURL.COM/YYA9C5OC",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "231331": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.UOFMHEALTHSPARROW.ORG/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "383218134",
+   "facility": "SPARROW IONIA HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.UOFMHEALTHSPARROW.ORG/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349313065",
+   "state": "MI",
+   "summary_url": "https://WWW.UOFMHEALTHSPARROW.ORG/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "231339": {
@@ -1345,6 +2064,31 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "232037": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "141885340",
+   "facility": "SPARROW SPECIALTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349305707",
+   "state": "MI",
+   "summary_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "233026": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1371,6 +2115,27 @@
    "summary_url": "https://www.maryfreebed.com/financial-services/financial-assistance/",
    "tax_year": 2025,
    "tax_year_end": "2025-03-31"
+  }
+ },
+ "234006": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.pinerest.org/community-services-outreach/financial-assistance/",
+   "criteria": [],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "381368360",
+   "facility": "Pine Rest Christian Mental Health Services",
+   "fap_site": null,
+   "fap_url": "https://www.pinerest.org/community-services-outreach/financial-assistance/",
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349303262",
+   "state": "MI",
+   "summary_url": "https://www.pinerest.org/community-services-outreach/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "234040": {
@@ -1419,6 +2184,61 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "23S030": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "381437919",
+   "facility": "MYMICHIGAN MEDICAL CENTER ALMA",
+   "fap_site": null,
+   "fap_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349302296",
+   "state": "MI",
+   "summary_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "23S037": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.hillsdalehospital.com",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "386005550",
+   "facility": "Hillsdale Community Health Center",
+   "fap_site": null,
+   "fap_url": "https://www.hillsdalehospital.com",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631249349301428",
+   "state": "MI",
+   "summary_url": "https://www.hillsdalehospital.com",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "23S041": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1442,6 +2262,33 @@
    "summary_url": "https://www.mclaren.org/main/financial-services",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "23S066": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "382589966",
+   "facility": "TRINITY HEALTH BEHAVIORAL HEALTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349302852",
+   "state": "MI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "23S216": {
@@ -1469,6 +2316,33 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "23T036": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "386000029",
+   "facility": "MYMICHIGAN MEDICAL CENTER ALPENA",
+   "fap_site": null,
+   "fap_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349301892",
+   "state": "MI",
+   "summary_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "23T041": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1492,6 +2366,32 @@
    "summary_url": "HTTPS://TINYURL.COM/YYA9C5OC",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "23T070": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.COVENANTHEALTHCARE.COM/MAIN/FINANCIALASSISTANCEPOLICY.ASPX",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "383369438",
+   "facility": "COVENANT MEDICAL CENTER INC (COOPER)",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.COVENANTHEALTHCARE.COM/MAIN/FINANCIALASSISTANCEPOLICY.ASPX",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349309817",
+   "state": "MI",
+   "summary_url": "HTTP://WWW.COVENANTHEALTHCARE.COM/MAIN/FINANCIALASSISTANCEPOLICY.ASPX",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "23T078": {
@@ -1519,6 +2419,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "23T097": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "381362830",
+   "facility": "MUNSON MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349304936",
+   "state": "MI",
+   "summary_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "23T227": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1542,6 +2469,34 @@
    "summary_url": "HTTPS://TINYURL.COM/YYA9C5OC",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "23U085": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://tinyurl.com/yxa75shf",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "381676780",
+   "facility": "BRONSON SOUTH HAVEN HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.bronsonhealth.com/services/medical-financial-assistance/financial-assistance-policy/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533089349304103",
+   "state": "MI",
+   "summary_url": "https://www.bronsonhealth.com/services/medical-financial-assistance/plain-language-policy-summary/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "23Z304": {
@@ -1569,6 +2524,31 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "23Z310": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "381456056",
+   "facility": "SCHEURER HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349312334",
+   "state": "MI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "23Z313": {
@@ -1651,6 +2631,61 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "23Z318": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "383236977",
+   "facility": "ASPIRUS IRON RIVER HOSPITAL & CLINICS INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349301633",
+   "state": "MI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "23Z322": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "381459366",
+   "facility": "MUNSON HEALTHCARE CHARLEVOIX HOSPIT",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349304970",
+   "state": "MI",
+   "summary_url": "HTTPS://TINYURL.COM/2TNSZ8PS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "23Z323": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1674,6 +2709,31 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "23Z326": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "381358172",
+   "facility": "SPARROW CLINTON HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349305753",
+   "state": "MI",
+   "summary_url": "https://WWW.UOFMHEALTHSPARROW.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "23Z328": {
@@ -1757,6 +2817,34 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "23Z333": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "382908586",
+   "facility": "ASPIRUS IRONWOOD HOSPITAL & CLINICS",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349301035",
+   "state": "MI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "23Z337": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1782,6 +2870,33 @@
    "summary_url": "https://www.osfhealthcare.org/patients-visitors/billing-insurance/financial-assistance",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "23Z343": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "381443395",
+   "facility": "MYMICHIGAN MEDICAL CENTER TAWAS",
+   "fap_site": null,
+   "fap_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349302590",
+   "state": "MI",
+   "summary_url": "https://WWW.MYMICHIGAN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

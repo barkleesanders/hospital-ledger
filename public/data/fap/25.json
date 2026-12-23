@@ -55,6 +55,30 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "250027": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.WINSTONMEDICAL.ORG",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "646010402",
+   "facility": "WINSTON COUNTY MEDICAL FOUNDATION",
+   "fap_site": null,
+   "fap_url": "https://WWW.WINSTONMEDICAL.ORG",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503039349301595",
+   "state": "MS",
+   "summary_url": "https://WWW.WINSTONMEDICAL.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "250044": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -84,23 +108,29 @@
  },
  "250048": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.FMOLHS.ORG/PATIENTS-GUESTS/PATIENTS-RESOURCES/FINANCIAL-ASSISTANCE-POLICY",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": null,
    "discount_tier": "none",
    "ein": "640303091",
    "facility": "ST DOMINIC-JACKSON MEMORIAL HOSPITAL",
    "fap_site": "HTTP://WWW.STDOM.COM/14-031",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.FMOLHS.ORG/PATIENTS-GUESTS/PATIENTS-RESOURCES/FINANCIAL-ASSISTANCE-POLICY",
    "free_fpg_pct": 275,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/640303091",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601359349303145",
    "state": "MS",
-   "summary_url": null,
+   "summary_url": "HTTPS://WWW.FMOLHS.ORG/PATIENTS-GUESTS/PATIENTS-RESOURCES/FINANCIAL-ASSISTANCE-POLICY",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "250067": {
@@ -236,6 +266,34 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "250123": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://singingriverhealthsystem.com/patients-and-visitors/billing-and-records/financial-services/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "851538878",
+   "facility": "SINGING RIVER GULFPORT",
+   "fap_site": null,
+   "fap_url": "https://singingriverhealthsystem.com/patients-and-visitors/billing-and-records/financial-services/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349301848",
+   "state": "MS",
+   "summary_url": "https://singingriverhealthsystem.com/patients-and-visitors/billing-and-records/financial-services/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
  "250124": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -287,6 +345,34 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "250152": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://METHODISTREHAB.ORG/WP-CONTENT/UPLOADS/2026/03/FINANCIAL20ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "237067206",
+   "facility": "MISSISSIPPI METHODIST REHAB CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://METHODISTREHAB.ORG/WP-CONTENT/UPLOADS/2026/03/FINANCIAL-ASSISTANCE_",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349305736",
+   "state": "MS",
+   "summary_url": "HTTPS://METHODISTREHAB.ORG/PATIENTS-FAMILY/FINANCIAL-SERVICES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "250162": {

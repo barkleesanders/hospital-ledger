@@ -20,6 +20,89 @@
    "tax_year_end": null
   }
  },
+ "030006": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "860137567",
+   "facility": "TUCSON MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543219349312209",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "030007": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.NAHEALTH.COM/BILLING-INSURANCE/NORTHERN-ARIZONA-HEALTHCARES-FINANCIAL-ASSISTANCE-PROGRAM/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "860100882",
+   "facility": "VERDE VALLEY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.NAHEALTH.COM/BILLING-INSURANCE/NORTHERN-ARIZONA-HEALTHCARES-FINANCIAL-ASSISTANCE-PROGRAM/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349305693",
+   "state": "AZ",
+   "summary_url": "https://WWW.NAHEALTH.COM/BILLING-INSURANCE/NORTHERN-ARIZONA-HEALTHCARES-FINANCIAL-ASSISTANCE-PROGRAM/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "030012": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.YRMC.ORG/PATIENT-FINANCIAL-SERVICES/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "860098923",
+   "facility": "YAVAPAI REGIONAL MEDICAL CENTER WEST",
+   "fap_site": null,
+   "fap_url": "https://WWW.YRMC.ORG/PATIENT-FINANCIAL-SERVICES/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349309736",
+   "state": "AZ",
+   "summary_url": "https://WWW.YRMC.ORG/PATIENT-FINANCIAL-SERVICES/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "030013": {
   "terms": {
    "agb_method": null,
@@ -41,11 +124,45 @@
    "tax_year_end": null
   }
  },
+ "030023": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.NAHEALTH.COM/BILLING-INSURANCE/NORTHERN-ARIZONA-HEALTHCARES-FINANCIAL-ASSISTANCE-PROGRAM/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "860110232",
+   "facility": "FLAGSTAFF MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.NAHEALTH.COM/BILLING-INSURANCE/NORTHERN-ARIZONA-HEALTHCARES-FINANCIAL-ASSISTANCE-PROGRAM/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349305484",
+   "state": "AZ",
+   "summary_url": "https://WWW.NAHEALTH.COM/BILLING-INSURANCE/NORTHERN-ARIZONA-HEALTHCARES-FINANCIAL-ASSISTANCE-PROGRAM/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "030024": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "941196203",
@@ -55,18 +172,25 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941196203",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601349349301000",
    "state": "AZ",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "030036": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "815009488",
@@ -76,11 +200,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/815009488",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601339349309970",
    "state": "AZ",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "030038": {
@@ -102,6 +226,33 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": null
+  }
+ },
+ "030055": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.AZKRMC.COM/PATIENTS-VISITORS/KRMC-PRICING-FINANCIAL-SERVICES",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "942916102",
+   "facility": "KINGMAN REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.AZKRMC.COM/PATIENTS-VISITORS/KRMC-PRICING-FINANCIAL-SERVICES",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349304150",
+   "state": "AZ",
+   "summary_url": "HTTPS://WWW.AZKRMC.COM/PATIENTS-VISITORS/KRMC-PRICING-FINANCIAL-SERVICES",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "030061": {
@@ -144,6 +295,29 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": null
+  }
+ },
+ "030073": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "043651340",
+   "facility": "TUBA CITY REGIONAL HEALTH CARE CORP INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622309349301427",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "030087": {
@@ -258,6 +432,62 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "030107": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "815009488",
+   "facility": "ARIZONA SPINE AND JOINT HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349309970",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "030112": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "815009488",
+   "facility": "ARIZONA SPECIALTY HOSPITAL (FKA OASIS AND AOSH)",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349309970",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "030115": {
   "terms": {
    "agb_method": null,
@@ -279,6 +509,34 @@
    "tax_year_end": null
   }
  },
+ "030119": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "941196203",
+   "facility": "MERCY GILBERT MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349301000",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "030122": {
   "terms": {
    "agb_method": null,
@@ -298,6 +556,34 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": null
+  }
+ },
+ "030136": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "815009488",
+   "facility": "AGH LAVEEN LLC DBA DIGNITY HEALTH ARIZONA GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349309970",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "030138": {
@@ -324,6 +610,34 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "030139": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "815009488",
+   "facility": "AGH MESA LLC DBA DIGNITY HEALTH ARIZONA GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349309970",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "031315": {
@@ -434,6 +748,62 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "033040": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "815009488",
+   "facility": "DIGNITY HEALTH EAST VALLEY REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349309970",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "033044": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "815009488",
+   "facility": "DIGNITY HEALTH EAST VALLEY REHABILITATION HOSPITAL-GILBERT",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349309970",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "033302": {
   "terms": {
    "agb_method": null,
@@ -453,6 +823,29 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": null
+  }
+ },
+ "034023": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TGCAZ.ORG/RESOURCES.PHP",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "860223720",
+   "facility": "THE GUIDANCE CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://TGCAZ.ORG/RESOURCES.PHP",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632259349301013",
+   "state": "AZ",
+   "summary_url": "HTTPS://TGCAZ.ORG/RESOURCES.PHP",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "03S062": {
@@ -581,6 +974,82 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "03Z311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://LCMCWMH.COM/PATIENTS-AND-VISITORS/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "860107344",
+   "facility": "LITTLE COLORADO MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://LCMCWMH.COM/PATIENTS-AND-VISITORS/",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631279349303598",
+   "state": "AZ",
+   "summary_url": "HTTPS://LCMCWMH.COM/PATIENTS-AND-VISITORS/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "03Z312": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CQCH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "860334996",
+   "facility": "BISBEE HOSPITAL ASSOCIATION INC DBA COPPER QUEEN COMMUNITY",
+   "fap_site": null,
+   "fap_url": "https://WWW.CQCH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349305808",
+   "state": "AZ",
+   "summary_url": "https://WWW.CQCH.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "03Z314": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "860732836",
+   "facility": "Cobre Valley Regional Medical",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543219349313129",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  }
 }

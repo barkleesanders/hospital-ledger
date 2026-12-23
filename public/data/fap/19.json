@@ -100,6 +100,31 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "190011": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.OCHSNERLSUHS.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "831605004",
+   "facility": "OCHSNER LSU HEALTH MONROE",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.OCHSNERLSUHS.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349304887",
+   "state": "LA",
+   "summary_url": "HTTPS://WWW.OCHSNERLSUHS.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "190025": {
   "terms": {
    "agb_method": "look_back_medicare",
@@ -208,6 +233,31 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "190053": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "383646817",
+   "facility": "OCHSNER AMERICAN LEGION HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543189349315524",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "190060": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -236,25 +286,56 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "190098": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.OCHSNERLSUHS.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "831605004",
+   "facility": "OCHSNER LSU HEALTH SHREVEPORT",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.OCHSNERLSUHS.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349304887",
+   "state": "LA",
+   "summary_url": "HTTPS://WWW.OCHSNERLSUHS.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "190102": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.fmolhs.org/patients-guests/patients-resources/financial-assistance-policy",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": null,
    "discount_tier": "none",
    "ein": "720423635",
    "facility": "OUR LADY OF LOURDES RMC",
    "fap_site": "https://WWW.LOURDESRMC.COM",
-   "fap_url": null,
+   "fap_url": "https://www.fmolhs.org/patients-guests/patients-resources/financial-assistance-policy",
    "free_fpg_pct": 275,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/720423635",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601359349303560",
    "state": "LA",
-   "summary_url": null,
+   "summary_url": "https://www.fmolhs.org/patients-guests/patients-resources/financial-assistance-policy",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "190111": {
@@ -359,6 +440,166 @@
    "summary_url": "HTTPS://WWW.LCMCHEALTH.ORG/EAST-JEFFERSON-GENERAL-HOSPITAL/PATIENTS-VISITOR",
    "tax_year": 2024,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "190201": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "720411322",
+   "facility": "CHRISTUS OCHSNER LAKE AREA HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PLAN-CARE/BILL-PAY/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349302217",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "190251": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.sscbr.com/financial-assistance/#pricing",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "720423651",
+   "facility": "SURGICAL SPECIALTY CTR OF BATON ROUGE",
+   "fap_site": null,
+   "fap_url": "https://www.sscbr.com/financial-assistance/#pricing",
+   "free_fpg_pct": 138,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349302782",
+   "state": "LA",
+   "summary_url": "https://www.sscbr.com/financial-assistance/#pricing",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "190255": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://parkplacesurgery.com/FOR-PATIENTS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "720423635",
+   "facility": "PARK PLACE SURGICAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://parkplacesurgery.com/FOR-PATIENTS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349303560",
+   "state": "LA",
+   "summary_url": "https://parkplacesurgery.com/FOR-PATIENTS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "190270": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://ololsh.com/for-patients",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "720423651",
+   "facility": "LAKE SURGICAL HOSPITAL (SLIDELL) LLC",
+   "fap_site": null,
+   "fap_url": "https://ololsh.com/for-patients",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349302782",
+   "state": "LA",
+   "summary_url": "https://ololsh.com/for-patients",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "190317": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.OCHSNERLSUHS.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "831605004",
+   "facility": "OCHSNER LSU HEALTH SHREVEPORT- ST MARY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.OCHSNERLSUHS.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349304887",
+   "state": "LA",
+   "summary_url": "HTTPS://WWW.OCHSNERLSUHS.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "190779": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://FMOLHS.ORG/FINANCIAL-ASSISTANCE-POLICY/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "721495500",
+   "facility": "ASSUMPTION COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://FMOLHS.ORG/FINANCIAL-ASSISTANCE-POLICY/",
+   "free_fpg_pct": 275,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349302689",
+   "state": "LA",
+   "summary_url": "HTTPS://FMOLHS.ORG/FINANCIAL-ASSISTANCE-POLICY/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "191302": {
@@ -488,6 +729,83 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "194007": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "https://WWW.NORTHLAKEBH.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "474572658",
+   "facility": "NORTHLAKE BEHAVIORAL HEALTH SYSTEM",
+   "fap_site": null,
+   "fap_url": "https://WWW.NORTHLAKEBH.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633229349301558",
+   "state": "LA",
+   "summary_url": "https://WWW.NORTHLAKEBH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "19S027": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "720411322",
+   "facility": "CHRISTUS OCHSNER ST PATRICK HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PLAN-CARE/BILL-PAY/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349302217",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "19S064": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.fmolhs.org/patients-guests/patients-resources/financial-assistance-policy",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "720423651",
+   "facility": "OUR LADY OF THE LAKE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.fmolhs.org/patients-guests/patients-resources/financial-assistance-policy",
+   "free_fpg_pct": 275,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349302782",
+   "state": "LA",
+   "summary_url": "https://www.fmolhs.org/patients-guests/patients-resources/financial-assistance-policy",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "19T002": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -511,6 +829,33 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "19T019": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "720408984",
+   "facility": "CHRISTUS ST FRANCES CABRINI HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PLAN-CARE/BILL-PAY/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621289349303672",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "19T046": {
@@ -565,6 +910,82 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "19Z301": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.uniongen.org/patient-info/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "720995809",
+   "facility": "UNION GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.uniongen.org/patient-info/financial-assistance/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349304781",
+   "state": "LA",
+   "summary_url": "https://www.uniongen.org/patient-info/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "19Z312": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "720408984",
+   "facility": "CHRISTUS COUSHATTA HEALTH CARE CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PLAN-CARE/BILL-PAY/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621289349303672",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "19Z325": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.LOSGH.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "726012041",
+   "facility": "LADY OF THE SEA GENERAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.LOSGH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349304205",
+   "state": "LA",
+   "summary_url": "https://WWW.LOSGH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

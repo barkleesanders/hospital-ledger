@@ -26,9 +26,16 @@
  },
  "140007": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 600,
    "discount_tier": "reported",
    "ein": "364195126",
@@ -38,11 +45,11 @@
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/364195126",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601349349309240",
    "state": "IL",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "140010": {
@@ -120,6 +127,55 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "140013": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "370681540",
+   "facility": "CARLE HEALTH PROCTOR HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533199349302858",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "140029": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.rush.edu/patients-visitors/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362170840",
+   "facility": "COPLEY MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.rush.edu/patients-visitors/financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349311382",
+   "state": "IL",
+   "summary_url": "https://www.rush.edu/patients-visitors/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "140030": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -145,6 +201,34 @@
    "summary_url": "https://WWW.ADVOCATEHEALTH.COM/FINANCIALASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "140032": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "370661233",
+   "facility": "ST ANTHONY'S MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641279349303209",
+   "state": "IL",
+   "summary_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "140052": {
@@ -176,23 +260,30 @@
  },
  "140053": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/about-us/patient-financial-services/illinois-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 600,
    "discount_tier": "reported",
    "ein": "370661238",
    "facility": "ST JOHN'S HOSPITAL",
    "fap_site": "https://www.hshs.org/st-johns/",
-   "fap_url": null,
+   "fap_url": "https://www.hshs.org/about-us/patient-financial-services/illinois-financial-assistance",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/370661238",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601279349302635",
    "state": "IL",
-   "summary_url": null,
+   "summary_url": "https://www.hshs.org/about-us/patient-financial-services/illinois-financial-assistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "140062": {
@@ -223,6 +314,33 @@
    "tax_year_end": "2025-08-31"
   }
  },
+ "140063": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.rush.edu/financial-assistance-application",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362183812",
+   "facility": "Rush Oak Park Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.rush.edu/patient-billing-policy",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349312024",
+   "state": "IL",
+   "summary_url": "https://www.rush.edu/financial-assistance-policy",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "140064": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -248,6 +366,61 @@
    "summary_url": "https://www.osfhealthcare.org/patients-visitors/billing-insurance/financial-assistance",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "140065": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362276984",
+   "facility": "UCHICAGO MEDICINE ADVENTHEALTH LA GRANGE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349313255",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "140068": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.ROSELANDHOSPITALTALKS.ORG/PATIENTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "361703630",
+   "facility": "ROSELAND COMMUNITY HOSPITAL ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ROSELANDHOSPITALTALKS.ORG/PATIENTS",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349306140",
+   "state": "IL",
+   "summary_url": "HTTPS://WWW.ROSELANDHOSPITALTALKS.ORG/PATIENTS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "140080": {
@@ -277,25 +450,58 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "140083": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.LORETTOHOSPITAL.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362200248",
+   "facility": "LORETTO HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.LORETTOHOSPITAL.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349304968",
+   "state": "IL",
+   "summary_url": "https://WWW.LORETTOHOSPITAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "140088": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://tinyurl.com/UCMC-FAP-APP",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 600,
    "discount_tier": "reported",
    "ein": "363488183",
    "facility": "THE UNIV OF CHICAGO MEDICAL CENTER",
    "fap_site": "https://WWW.UCHICAGOMEDICINE.ORG",
-   "fap_url": null,
+   "fap_url": "https://tinyurl.com/UCMC-FAP",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/363488183",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601349349304525",
    "state": "IL",
-   "summary_url": null,
+   "summary_url": "https://tinyurl.com/UCMC-PLAIN",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "140091": {
@@ -349,6 +555,29 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "140095": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "510217097",
+   "facility": "Saint Anthony Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349312814",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "140100": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -373,6 +602,34 @@
    "summary_url": "HTTPS://WWW.CITYOFHOPE.ORG/LOCATIONS/CHICAGO/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "140101": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362170155",
+   "facility": "Morris Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543169349303714",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "140103": {
@@ -479,25 +736,59 @@
    "tax_year_end": "2025-08-31"
   }
  },
+ "140117": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362235165",
+   "facility": "PRESENCE RESURRECTION MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349309474",
+   "state": "IL",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "140119": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.rush.edu/financial-assistance-application",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 600,
    "discount_tier": "reported",
    "ein": "362174823",
    "facility": "Rush University Medical Center",
    "fap_site": "https://www.rush.edu",
-   "fap_url": null,
+   "fap_url": "https://www.rush.edu/patient-billing-policy",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/362174823",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631349349312808",
    "state": "IL",
-   "summary_url": null,
+   "summary_url": "https://www.rush.edu/financial-assistance-policy",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "140120": {
@@ -522,6 +813,34 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "140122": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362276984",
+   "facility": "UCHICAGO MEDICINE ADVENTHEALTH HINSDALE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349313255",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "140130": {
@@ -552,6 +871,31 @@
    "tax_year_end": "2025-08-31"
   }
  },
+ "140133": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.sinaichicago.org/en/patients-visitors/insurance/",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362170133",
+   "facility": "HOLY CROSS HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.sinaichicago.org/en/patients-visitors/insurance/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349312420",
+   "state": "IL",
+   "summary_url": "https://www.sinaichicago.org/en/patients-visitors/insurance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "140135": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -577,6 +921,61 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "140143": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.aboutsmh.org/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "362167884",
+   "facility": "St Margaret's Health-Spring Valley",
+   "fap_site": null,
+   "fap_url": "https://www.aboutsmh.org/financial-assistance/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202442269349302559",
+   "state": "IL",
+   "summary_url": "https://www.aboutsmh.org/financial-assistance/",
+   "tax_year": 2023,
+   "tax_year_end": "2023-09-30"
+  }
+ },
+ "140145": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "371208459",
+   "facility": "ST JOSEPH'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641269349301954",
+   "state": "IL",
+   "summary_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "140148": {
@@ -743,6 +1142,34 @@
    "tax_year_end": "2025-03-31"
   }
  },
+ "140174": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "364195126",
+   "facility": "PRESENCE MERCY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349309240",
+   "state": "IL",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "140177": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -795,23 +1222,57 @@
  },
  "140180": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 600,
    "discount_tier": "reported",
    "ein": "362235165",
    "facility": "SAINT MARY OF NAZARETH HOSPITAL",
    "fap_site": "https://healthcare.ascension.org/locations/illinois/ilchi/chicago-ascension-saint-mary",
-   "fap_url": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/illinois",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/362235165",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641349349309474",
+   "state": "IL",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "tax_year": 2024,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "140184": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "810693478",
+   "facility": "Deaconess Illinois Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622259349301047",
    "state": "IL",
    "summary_url": null,
-   "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "140185": {
@@ -837,6 +1298,62 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "140187": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "370663567",
+   "facility": "ST ELIZABETH'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631269349301393",
+   "state": "IL",
+   "summary_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "140189": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "237098532",
+   "facility": "SARAH BUSH LINCOLN HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 190,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641269349300639",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "140197": {
@@ -1044,25 +1561,60 @@
    "tax_year_end": null
   }
  },
+ "140224": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362235165",
+   "facility": "PRESENCE SAINT JOSEPH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349309474",
+   "state": "IL",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "140228": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.uwhealth.org/billing-insurance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 600,
    "discount_tier": "reported",
    "ein": "362222696",
    "facility": "UW Health SwedishAmerican Hospital (SAH)",
    "fap_site": "https://www.uwhealth.org",
-   "fap_url": null,
+   "fap_url": "https://www.uwhealth.org/billing-insurance",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/362222696",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611279349302151",
    "state": "IL",
-   "summary_url": null,
+   "summary_url": "https://www.uwhealth.org/billing-insurance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "140231": {
@@ -1119,6 +1671,34 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "140239": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "362167847",
+   "facility": "JAVON BEA HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349315251",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "140242": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1172,6 +1752,61 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "140258": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362596381",
+   "facility": "Alexian Brothers Medical Center",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349303783",
+   "state": "IL",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "140275": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "363616314",
+   "facility": "MERCYONE GENESIS SILVIS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349312956",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "140280": {
@@ -1315,23 +1950,58 @@
  },
  "140290": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 600,
    "discount_tier": "reported",
    "ein": "364251846",
    "facility": "ST ALEXIUS MEDICAL CENTER",
    "fap_site": "https://healthcare.ascension.org/locations/illinois/ilchi/hoffman-estates-ascension-saint-alexius",
-   "fap_url": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/illinois",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/364251846",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611339349304206",
+   "state": "IL",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "tax_year": 2024,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "140292": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "363208390",
+   "facility": "Adventist GlenOaks Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349313302",
    "state": "IL",
    "summary_url": null,
-   "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "140294": {
@@ -1359,6 +2029,59 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "140308": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "201673011",
+   "facility": "MERCY CRYSTAL LAKE HOSPITAL AND MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349310365",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "141300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "370673461",
+   "facility": "THOMAS H BOYD MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349304318",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
   }
  },
  "141302": {
@@ -1593,6 +2316,32 @@
    "tax_year_end": "2025-03-31"
   }
  },
+ "141330": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "370808925",
+   "facility": "HOPEDALE MEDICAL FOUNDATION",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349310136",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "141334": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1618,6 +2367,62 @@
    "summary_url": "https://www.sih.net/patients-and-visitors/financial-resources/healthcare-assistance-program",
    "tax_year": 2025,
    "tax_year_end": "2025-03-31"
+  }
+ },
+ "141335": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "311551871",
+   "facility": "MERCY HARVARD HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349310364",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "141336": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "370663568",
+   "facility": "ST JOSEPH'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611269349301391",
+   "state": "IL",
+   "summary_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "141337": {
@@ -1696,6 +2501,62 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "141344": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.LCMHOSP.ORG/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "800618988",
+   "facility": "LAWRENCE COUNTY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.LCMHOSP.ORG/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349303062",
+   "state": "IL",
+   "summary_url": "https://WWW.LCMHOSP.ORG/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "141346": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "237098532",
+   "facility": "FAYETTE COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 190,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641269349300639",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "141347": {
@@ -1851,6 +2712,34 @@
    "tax_year_end": "2025-05-31"
   }
  },
+ "142011": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362235165",
+   "facility": "PRESENCE HOLY FAMILY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349309474",
+   "state": "IL",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "143026": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1907,6 +2796,32 @@
    "tax_year_end": "2025-08-31"
   }
  },
+ "143030": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "431617558",
+   "facility": "REHABILITATION INST OF SO ILLINOIS",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533219349325208",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "143300": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1932,6 +2847,62 @@
    "summary_url": "https://WWW.LURIECHILDRENS.ORG/EN/PATIENTS-VISITORS/BILLING-FINANCIAL-ASSISTANCE/",
    "tax_year": 2024,
    "tax_year_end": "2025-08-31"
+  }
+ },
+ "143301": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://larabida.org/wp-content/uploads/2018/05/FA-Application-IP-1.pdf",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "362170143",
+   "facility": "La Rabida Children's Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349312968",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "144031": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "364251848",
+   "facility": "Alexian Brothers Behavioral Health Hospital",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349303881",
+   "state": "IL",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/illinois",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "149807": {
@@ -1987,6 +2958,33 @@
    "summary_url": "HTTPS://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "14S054": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "363332852",
+   "facility": "MACNEAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631319349301858",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "14S077": {
@@ -2095,6 +3093,61 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "14S304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "651219504",
+   "facility": "ADVENTIST BOLINGBROOK HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349313256",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "14T008": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "362379649",
+   "facility": "GOTTLIEB MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349302002",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "14T046": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -2121,6 +3174,57 @@
    "summary_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "14T127": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "850682363",
+   "facility": "CARLE BROMENN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543199349302609",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "14T166": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "370661244",
+   "facility": "ST MARY'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349302237",
+   "state": "IL",
+   "summary_url": "https://www.hshs.org/about-us/patient-financial-services/illinois-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "14T182": {
@@ -2150,6 +3254,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "14T191": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://tinyurl.com/IMH-FAP-APP",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "362170866",
+   "facility": "INGALLS MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://tinyurl.com/Ingalls-FAP",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349300726",
+   "state": "IL",
+   "summary_url": "https://tinyurl.com/IMH-PLAIN",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "14TA13": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -2175,6 +3306,89 @@
    "summary_url": "https://www.osfhealthcare.org/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "14U137": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "370792770",
+   "facility": "HSHS Holy Family Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611269349301741",
+   "state": "IL",
+   "summary_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "14Z301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "370661215",
+   "facility": "KIRBY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641189349300514",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "14Z304": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "454475683",
+   "facility": "GENESIS MEDICAL CENTER ALEDO",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349312471",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "14Z305": {
@@ -2223,6 +3437,31 @@
    "summary_url": "HTTPS://WWW.STAUNTONHOSPITAL.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "14Z311": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.FAIRFIELDMEMORIAL.ORG/ASSISTANCE/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "370661202",
+   "facility": "FAIRFIELD MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.FAIRFIELDMEMORIAL.ORG/ASSISTANCE/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349310095",
+   "state": "IL",
+   "summary_url": "https://WWW.FAIRFIELDMEMORIAL.ORG/ASSISTANCE/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "14Z315": {
@@ -2306,6 +3545,57 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "14Z331": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MARSHALLBROWNINGHOSPITAL.COM/DOCS/FAPMARSHALL.PDF",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "370661218",
+   "facility": "MARSHALL BROWNING HOSPITAL ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MARSHALLBROWNINGHOSPITAL.COM/DOCS/FAPMARSHALL.PDF",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631199349302218",
+   "state": "IL",
+   "summary_url": "HTTPS://WWW.MARSHALLBROWNINGHOSPITAL.COM/DOCS/FAP_PLAIN_LANGUAGE_SUMMARY_08",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "14Z332": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "370661208",
+   "facility": "HILLSBORO AREA HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349303498",
+   "state": "IL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "14Z339": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -2360,6 +3650,34 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "14Z350": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "370661236",
+   "facility": "St Francis Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349304612",
+   "state": "IL",
+   "summary_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "14Z353": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -2381,6 +3699,34 @@
    "summary_url": "HTTPS://IROQUOISMEMORIAL.COM/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "14Z354": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "370512290",
+   "facility": "HSHS Good Shepherd Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349302637",
+   "state": "IL",
+   "summary_url": "HTTPS://WWW.HSHS.ORG/ABOUT-US/PATIENT-FINANCIAL-SERVICES/ILLINOIS-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

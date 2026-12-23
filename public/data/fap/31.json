@@ -74,6 +74,34 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "310010": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "210635009",
+   "facility": "PENN MEDICINE PRINCETON MEDICAL CTR",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349310536",
+   "state": "NJ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "310011": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -103,23 +131,28 @@
  },
  "310012": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.VALLEYHEALTH.COM/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
    "discount_tier": "reported",
    "ein": "221487307",
    "facility": "THE VALLEY HOSPITAL",
    "fap_site": null,
-   "fap_url": null,
+   "fap_url": "https://WWW.VALLEYHEALTH.COM/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/221487307",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202533179349305463",
    "state": "NJ",
-   "summary_url": null,
+   "summary_url": "https://WWW.VALLEYHEALTH.COM/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "310014": {
@@ -407,6 +440,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "310060": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SLHN.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "221494454",
+   "facility": "ST LUKE'S WARREN HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.SLHN.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349308108",
+   "state": "NJ",
+   "summary_url": "https://WWW.SLHN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "310069": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -553,6 +613,57 @@
    "tax_year_end": null
   }
  },
+ "310111": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.CENTRASTATE.COM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "221750190",
+   "facility": "CENTRASTATE MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.CENTRASTATE.COM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533169349302283",
+   "state": "NJ",
+   "summary_url": "https://WWW.CENTRASTATE.COM",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "312014": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "221482276",
+   "facility": "THE MATHENY SCHOOL & HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349311262",
+   "state": "NJ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "314019": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -606,6 +717,33 @@
    "summary_url": "https://WWW.ENGLEWOODHEALTH.ORG",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "31S061": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.VIRTUA.ORG/PATIENT-TOOLS/FINANCIAL-ASSISTANCE-POLICY",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "223612265",
+   "facility": "VIRTUA WILLINGBORO HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.VIRTUA.ORG/PATIENT-TOOLS/FINANCIAL-ASSISTANCE-POLICY",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533219349323633",
+   "state": "NJ",
+   "summary_url": "https://WWW.VIRTUA.ORG/PATIENT-TOOLS/FINANCIAL-ASSISTANCE-POLICY",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "31T019": {

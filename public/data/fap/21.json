@@ -1,30 +1,96 @@
 {
+ "210001": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.MERITUSHEALTH.COM/ABOUT/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520607949",
+   "facility": "MERITUS MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MERITUSHEALTH.COM/ABOUT/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349303263",
+   "state": "MD",
+   "summary_url": "HTTPS://WWW.MERITUSHEALTH.COM/ABOUT/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "210002": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.umms.org/ummc/patients-visitors/for-patients/financial-assistance-billing",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "521362793",
    "facility": "UNIVERSITY OF MARYLAND MEDICAL CENTER",
    "fap_site": "https://WWW.UMMS.ORG",
-   "fap_url": null,
+   "fap_url": "https://www.umms.org/ummc/patients-visitors/for-patients/financial-assistance-billing",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/521362793",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641339349306859",
    "state": "MD",
-   "summary_url": null,
+   "summary_url": "https://www.umms.org/ummc/patients-visitors/for-patients/financial-assistance-billing",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210003": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.umms.org/capital/patients-visitors/for-patients/financial-assistance-and-billing",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "521289729",
+   "facility": "UM Capital Region Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.umms.org/capital/patients-visitors/for-patients/financial-assistance-and-billing",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349305128",
+   "state": "MD",
+   "summary_url": "https://www.umms.org/capital/patients-visitors/for-patients/financial-assistance-and-billing",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "210004": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "prospective_medicare_medicaid",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "520738041",
@@ -34,11 +100,36 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/520738041",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631349349301818",
    "state": "MD",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210005": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.FREDERICKHEALTH.ORG/ABOUT/BILLING-FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "520591612",
+   "facility": "FREDERICK HEALTH HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.FREDERICKHEALTH.ORG/ABOUT/BILLING-FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349308817",
+   "state": "MD",
+   "summary_url": "HTTPS://WWW.FREDERICKHEALTH.ORG/ABOUT/BILLING-FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "210008": {
@@ -69,9 +160,13 @@
  },
  "210009": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
    "discount_fpg_pct": 500,
    "discount_tier": "reported",
    "ein": "520591656",
@@ -81,53 +176,92 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/520591656",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641349349308029",
    "state": "MD",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210011": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520591657",
+   "facility": "St Agnes Healthcare",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601329349307405",
+   "state": "MD",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "210012": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.lifebridgehealth.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
    "discount_tier": "reported",
    "ein": "520486540",
    "facility": "SINAI HOSPITAL OF BALTIMORE INC",
    "fap_site": "https://WWW.LIFEBRIDGEHEALTH.ORG",
-   "fap_url": null,
+   "fap_url": "https://WWW.LIFEBRIDGEHEALTH.ORG/SINAI/BILLINGANDFINANCIALCONSIDERATIONS.ASPX",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/520486540",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641359349310279",
    "state": "MD",
-   "summary_url": null,
+   "summary_url": "https://www.lifebridgehealth.org",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "210015": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTP://WWW.MEDSTARFRANKLINSQUARE.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "520608007",
    "facility": "FRANKLIN SQUARE HOSPITAL CENTER",
    "fap_site": "https://WWW.FRANKLINSQUARE.ORG",
-   "fap_url": null,
+   "fap_url": "HTTP://WWW.MEDSTARFRANKLINSQUARE.ORG",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/520608007",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631289349303273",
    "state": "MD",
-   "summary_url": null,
+   "summary_url": "HTTP://WWW.MEDSTARFRANKLINSQUARE.ORG",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "210017": {
@@ -157,11 +291,92 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "210018": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTP://WWW.MEDSTARMONTGOMERY.ORG/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520646893",
+   "facility": "MONTGOMERY GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.MEDSTARMONTGOMERY.ORG/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631319349300943",
+   "state": "MD",
+   "summary_url": "HTTP://WWW.MEDSTARMONTGOMERY.ORG/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210019": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "520591628",
+   "facility": "TIDALHEALTH PENINSULA REGIONAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349309343",
+   "state": "MD",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210022": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "520610545",
+   "facility": "SUBURBAN HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349301131",
+   "state": "MD",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "210023": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "prospective_medicare_medicaid",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income"
+   ],
    "discount_fpg_pct": 350,
    "discount_tier": "reported",
    "ein": "521169362",
@@ -171,18 +386,104 @@
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/521169362",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601349349312685",
    "state": "MD",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210024": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.MEDSTARUNIONMEMORIAL.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520591685",
+   "facility": "UNION MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.MEDSTARUNIONMEMORIAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349300407",
+   "state": "MD",
+   "summary_url": "https://WWW.MEDSTARUNIONMEMORIAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210027": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.UPMC.COM/LOCATIONS/HOSPITALS/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520591531",
+   "facility": "UPMC WESTERN MARYLAND CORPORATION",
+   "fap_site": null,
+   "fap_url": "https://WWW.UPMC.COM/LOCATIONS/HOSPITALS/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349304718",
+   "state": "MD",
+   "summary_url": "https://WWW.UPMC.COM/LOCATIONS/HOSPITALS/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210028": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTP://WWW.MEDSTARSTMARYS.ORG/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520619006",
+   "facility": "ST MARYS HOSPITAL OF ST MARYS COUNTY",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.MEDSTARSTMARYS.ORG/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641289349301714",
+   "state": "MD",
+   "summary_url": "HTTP://WWW.MEDSTARSTMARYS.ORG/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "210029": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
    "discount_tier": "reported",
    "ein": "521341890",
@@ -192,32 +493,413 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/521341890",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601359349301130",
    "state": "MD",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210030": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.umms.org/patients-visitors/umms-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "520679694",
+   "facility": "UM SHORE MEDICAL CENTER AT CHESTERTOWN",
+   "fap_site": null,
+   "fap_url": "https://www.umms.org/patients-visitors/umms-financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349304149",
+   "state": "MD",
+   "summary_url": "https://www.umms.org/patients-visitors/umms-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210032": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520607945",
+   "facility": "UNION HOSPITAL OF CECIL COUNTY INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349306361",
+   "state": "MD",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210033": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "521452024",
+   "facility": "CARROLL HOSPITAL CENTER INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349301530",
+   "state": "MD",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210034": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTP://WWW.MEDSTARHARBOR.ORG/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520491660",
+   "facility": "HARBOR HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.MEDSTARHARBOR.ORG/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641319349301109",
+   "state": "MD",
+   "summary_url": "HTTP://WWW.MEDSTARHARBOR.ORG/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210035": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.umms.org/charles/patients-visitors/for-patients/financial-assistance-and-billing",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "520445374",
+   "facility": "CIVISTA MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "https://www.umms.org/charles/patients-visitors/for-patients/financial-assistance-and-billing",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349305131",
+   "state": "MD",
+   "summary_url": "https://www.umms.org/charles/patients-visitors/for-patients/financial-assistance-and-billing",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210038": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.umms.org/midtown/patients-visitors/for-patients/financial-assistance-and-billing",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "520591667",
+   "facility": "MARYLAND GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.umms.org/midtown/patients-visitors/for-patients/financial-assistance-and-billing",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349307554",
+   "state": "MD",
+   "summary_url": "https://www.umms.org/midtown/patients-visitors/for-patients/financial-assistance-and-billing",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210039": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CALVERTHEALTHMEDICINE.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "520619000",
+   "facility": "Calverthealth Medical Center Inc",
+   "fap_site": null,
+   "fap_url": "https://WWW.CALVERTHEALTHMEDICINE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349304528",
+   "state": "MD",
+   "summary_url": "https://WWW.CALVERTHEALTHMEDICINE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210040": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.LIFEBRIDGEHEALTH.ORG/MAIN/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "521372665",
+   "facility": "NORTHWEST HOSPITAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.LIFEBRIDGEHEALTH.ORG/MAIN/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349300319",
+   "state": "MD",
+   "summary_url": "HTTPS://WWW.LIFEBRIDGEHEALTH.ORG/MAIN/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "210043": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.umms.org/bwmc/patients-visitors/for-patients/financial-assistance-and-billing",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "520689917",
    "facility": "BALTIMORE WASHINGTON MEDICAL CENTER",
    "fap_site": "https://www.umms.org/bwmc",
-   "fap_url": null,
+   "fap_url": "https://www.umms.org/bwmc/patients-visitors/for-patients/financial-assistance-and-billing",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/520689917",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611329349306561",
+   "state": "MD",
+   "summary_url": "https://www.umms.org/bwmc/patients-visitors/for-patients/financial-assistance-and-billing",
+   "tax_year": 2024,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210044": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "526049658",
+   "facility": "GREATER BALTIMORE MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349304127",
    "state": "MD",
    "summary_url": null,
-   "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210048": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "522093120",
+   "facility": "JOHNS HOPKINS HOWARD COUNTY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349308182",
+   "state": "MD",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210049": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.umms.org/uch/patients-visitors/for-patients/financial-assistance-and-billing",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "521253920",
+   "facility": "UPPER CHESAPEAKE MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "https://www.umms.org/uch/patients-visitors/for-patients/financial-assistance-and-billing",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349306008",
+   "state": "MD",
+   "summary_url": "https://www.umms.org/uch/patients-visitors/for-patients/financial-assistance-and-billing",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210051": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "521638026",
+   "facility": "LUMINIS HEALTH DOCTORS COMMUNITY MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349313161",
+   "state": "MD",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210056": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.GOODSAM-MD.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520591607",
+   "facility": "GOOD SAMARITAN HOSPITAL OF MARYLAND",
+   "fap_site": null,
+   "fap_url": "https://WWW.GOODSAM-MD.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641319349300334",
+   "state": "MD",
+   "summary_url": "https://WWW.GOODSAM-MD.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210058": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.umms.org/rehab/patients-visitors/for-patients/financial-assistance-and-billing",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "520591639",
+   "facility": "UM Rehabilitation thopaedic Institute",
+   "fap_site": null,
+   "fap_url": "https://www.umms.org/rehab/patients-visitors/for-patients/financial-assistance-and-billing",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349305151",
+   "state": "MD",
+   "summary_url": "https://www.umms.org/rehab/patients-visitors/for-patients/financial-assistance-and-billing",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "210060": {
@@ -245,6 +927,114 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "210062": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.MEDSTARHEALTH.ORG/MSMHC",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "460726303",
+   "facility": "MEDSTAR SOUTHERN MD HOSPITAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.MEDSTARHEALTH.ORG/MSMHC",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631289349301713",
+   "state": "MD",
+   "summary_url": "https://WWW.MEDSTARHEALTH.ORG/MSMHC",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210063": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.umms.org/sjmc/patients-visitors/for-patients/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "462097818",
+   "facility": "UM ST JOSEPH MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.umms.org/sjmc/patients-visitors/for-patients/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349303275",
+   "state": "MD",
+   "summary_url": "https://www.umms.org/sjmc/patients-visitors/for-patients/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210064": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.LIFEBRIDGEHEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "520607913",
+   "facility": "LEVINDALE HEBREW GERIATRIC CNTR & HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.LIFEBRIDGEHEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349302067",
+   "state": "MD",
+   "summary_url": "HTTPS://WWW.LIFEBRIDGEHEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "210065": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520738041",
+   "facility": "HOLY CROSS GERMANTOWN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349301818",
+   "state": "MD",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "213029": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -270,11 +1060,68 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "213300": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.mwph.org/patients-and-guests/financial/assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "520591483",
+   "facility": "MT WASHINGTON PEDIATRIC HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.mwph.org/patients-and-guests/financial/assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349304787",
+   "state": "MD",
+   "summary_url": "https://www.mwph.org/patients-and-guests/financial/assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "213301": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTP://WWW.KENNEDYKRIEGER.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520607971",
+   "facility": "KENNEDY KRIEGER CHILDREN'S HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.KENNEDYKRIEGER.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349305783",
+   "state": "MD",
+   "summary_url": "HTTP://WWW.KENNEDYKRIEGER.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "214000": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "prospective_medicare_medicaid",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
    "discount_fpg_pct": 500,
    "discount_tier": "reported",
    "ein": "520591684",
@@ -284,11 +1131,61 @@
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/520591684",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621329349305102",
    "state": "MD",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "214003": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.MERITUSHEALTH.COM/ABOUT/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "520698850",
+   "facility": "BROOK LANE HEALTH SERVICES INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MERITUSHEALTH.COM/ABOUT/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349303409",
+   "state": "MD",
+   "summary_url": "HTTPS://WWW.MERITUSHEALTH.COM/ABOUT/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "214020": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "833856917",
+   "facility": "LUMINIS HEALTH J MCNEW FAMILY MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349312237",
+   "state": "MD",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

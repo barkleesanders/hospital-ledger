@@ -131,6 +131,34 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "380021": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TUALITY.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930430029",
+   "facility": "HILLSBORO MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://TUALITY.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349309684",
+   "state": "OR",
+   "summary_url": "HTTPS://TUALITY.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "380022": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -182,6 +210,34 @@
    "summary_url": "https://www.legacyhealth.org",
    "tax_year": 2025,
    "tax_year_end": "2025-03-31"
+  }
+ },
+ "380027": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://CHIMERCYHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930386868",
+   "facility": "MERCY MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://CHIMERCYHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349308059",
+   "state": "OR",
+   "summary_url": "HTTPS://CHIMERCYHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "380029": {
@@ -239,9 +295,15 @@
  },
  "380051": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "930579722",
@@ -251,11 +313,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/930579722",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621269349303082",
    "state": "OR",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "380052": {
@@ -381,6 +443,60 @@
    "tax_year_end": null
   }
  },
+ "381301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910939479",
+   "facility": "PH COTTAGE GROVE COMMUNITY MED CTR",
+   "fap_site": null,
+   "fap_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349302947",
+   "state": "OR",
+   "summary_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "381308": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "431960221",
+   "facility": "SALEM HEALTH WEST VALLEY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601269349303640",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "381317": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -404,6 +520,62 @@
    "schedule_h_object_id": "202623199349302692",
    "state": "OR",
    "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "381319": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.SAHPENDLETON.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930386868",
+   "facility": "ST ANTHONY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.SAHPENDLETON.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349308059",
+   "state": "OR",
+   "summary_url": "HTTPS://WWW.SAHPENDLETON.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "381320": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.COLUMBIAMEMORIAL.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930583856",
+   "facility": "COLUMBIA MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.COLUMBIAMEMORIAL.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632819349301248",
+   "state": "OR",
+   "summary_url": "https://WWW.COLUMBIAMEMORIAL.ORG",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
   }
@@ -459,6 +631,31 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "381325": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930425580",
+   "facility": "GOOD SHEPHERD HEALTH CARE SYSTEM",
+   "fap_site": null,
+   "fap_url": "https://WWW.GSHEALTH.ORG/PAYING-FOR-YOUR-CARE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631259349300038",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "381326": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -487,6 +684,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "38T102": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910939479",
+   "facility": "PH SACRED HEART MED CTR AT RIVERBEND",
+   "fap_site": null,
+   "fap_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349302947",
+   "state": "OR",
+   "summary_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "38U005": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -511,6 +735,32 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "38U056": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930415219",
+   "facility": "SANTIAM MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533189349315668",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "38Z302": {
@@ -539,6 +789,32 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "38Z314": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "931329784",
+   "facility": "SAMARITAN PACIFIC HEALTH SERVICES",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533179349307593",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "38Z315": {
   "terms": {
    "agb_method": "look_back_medicare",
@@ -562,6 +838,33 @@
    "schedule_h_object_id": "202621429349300632",
    "state": "OR",
    "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "38Z316": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910939479",
+   "facility": "PH PEACE HARBOR MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349302947",
+   "state": "OR",
+   "summary_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }

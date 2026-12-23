@@ -1,9 +1,14 @@
 {
  "080001": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
    "discount_tier": "none",
    "ein": "510103684",
@@ -13,11 +18,138 @@
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/510103684",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601349349304980",
    "state": "DE",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "080003": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "510064326",
+   "facility": "SAINT FRANCIS HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349301819",
+   "state": "DE",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "080004": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.BAYHEALTH.ORG/PATIENTS/BILLING",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "510064318",
+   "facility": "BAYHEALTH KENT CAMPUS",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.BAYHEALTH.ORG/PATIENTS/BILLING",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349307788",
+   "state": "DE",
+   "summary_url": "HTTPS://WWW.BAYHEALTH.ORG/PATIENTS/BILLING",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "080006": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "510069243",
+   "facility": "TIDALHEALTH NANTICOKE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349309909",
+   "state": "DE",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "080007": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.BEEBEHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "510067938",
+   "facility": "BEEBE MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.BEEBEHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349312823",
+   "state": "DE",
+   "summary_url": "HTTPS://WWW.BEEBEHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "080009": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.BAYHEALTH.ORG/PATIENTS/BILLING",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "510064318",
+   "facility": "BAYHEALTH SUSSEX CAMPUS",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.BAYHEALTH.ORG/PATIENTS/BILLING",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349307788",
+   "state": "DE",
+   "summary_url": "HTTPS://WWW.BAYHEALTH.ORG/PATIENTS/BILLING",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "083300": {

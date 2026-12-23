@@ -1,51 +1,123 @@
 {
+ "090003": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "873454381",
+   "facility": "HOWARD UNIVERSITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349314312",
+   "state": "DC",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "090004": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.MEDSTARGEORGETOWN.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "522218584",
    "facility": "DBA GEORGETOWN UNIVERSITY HOSPITAL",
    "fap_site": "https://WWW.GEORGETOWNUNIVERSITYHOSPITAL.ORG",
-   "fap_url": null,
+   "fap_url": "https://WWW.MEDSTARGEORGETOWN.ORG",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/522218584",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611319349300406",
    "state": "DC",
-   "summary_url": null,
+   "summary_url": "https://WWW.MEDSTARGEORGETOWN.ORG",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "090011": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.MEDSTARWASHINGTON.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "521272129",
    "facility": "MEDSTAR WASHINGTON HOSPITAL CENTER",
    "fap_site": "https://WWW.MEDSTARWASHINGTON.ORG",
-   "fap_url": null,
+   "fap_url": "https://WWW.MEDSTARWASHINGTON.ORG",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/521272129",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611319349300141",
    "state": "DC",
-   "summary_url": null,
+   "summary_url": "https://WWW.MEDSTARWASHINGTON.ORG",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "093025": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.MEDSTARNRH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "521369749",
+   "facility": "NATIONAL REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.MEDSTARNRH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349301715",
+   "state": "DC",
+   "summary_url": "https://WWW.MEDSTARNRH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "093300": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicaid_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "530196580",
@@ -55,11 +127,37 @@
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/530196580",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621359349312282",
    "state": "DC",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "09S005": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "530196602",
+   "facility": "SIBLEY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349308410",
+   "state": "DC",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

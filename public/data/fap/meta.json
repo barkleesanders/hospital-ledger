@@ -20,11 +20,11 @@
    "match_rate_vs_universe": 0.2855
   },
   "terms": {
-   "hospitals": 1796,
-   "match_rate_vs_universe": 0.32
+   "hospitals": 2681,
+   "match_rate_vs_universe": 0.4777
   }
  },
- "generated_at": "2026-12-23T19:30:00Z",
+ "generated_at": "2026-12-23T20:12:00Z",
  "layers": {
   "badge": {
    "sources": [
@@ -73,13 +73,13 @@
   "withheld": 63
  },
  "schedule_h_detail": {
-  "discount_below_free_omitted": 4,
+  "discount_below_free_omitted": 8,
   "discount_quarantined_omitted": 0,
-  "displayable_records": 1580,
+  "displayable_records": 2612,
   "free_quarantined_omitted": 0,
-  "matched_ccns": 1830,
-  "non_routable_ccn_dropped": 14,
-  "nothing_displayable_dropped": 236
+  "matched_ccns": 2988,
+  "non_routable_ccn_dropped": 19,
+  "nothing_displayable_dropped": 357
  },
  "shards": [
   "01",
@@ -176,20 +176,20 @@
   ]
  },
  "terms_detail": {
-  "agb_method": 1558,
-  "application_links": 846,
-  "criteria": 1576,
-  "discount_not_reported": 207,
-  "discount_reported": 1568,
-  "fap_links": 854,
-  "free_reported": 1780,
+  "agb_method": 2576,
+  "application_links": 1417,
+  "criteria": 2604,
+  "discount_not_reported": 289,
+  "discount_reported": 2378,
+  "fap_links": 1452,
+  "free_reported": 2660,
   "none_tier": 37,
-  "pilot_enriched_with_schedule_h": 205,
+  "pilot_enriched_with_schedule_h": 345,
   "pilot_records": 437,
-  "records": 1812,
-  "schedule_h_only_records": 1375,
-  "summary_links": 832,
-  "with_thresholds": 1796
+  "records": 2704,
+  "schedule_h_only_records": 2267,
+  "summary_links": 1399,
+  "with_thresholds": 2681
  },
  "universe": {
   "hospitals": 5612,

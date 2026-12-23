@@ -370,6 +370,30 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "510062": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "520795508",
+   "facility": "BECKLEY ARH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349303381",
+   "state": "WV",
+   "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "510072": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -419,6 +443,33 @@
    "summary_url": "HTTPS://WWW.CAMC.ORG/PATIENTS-AND-VISITORS/BILLING-INSURANCE-AND-FINANCIAL-",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "510093": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MONHEALTH.COM/MAIN/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "853994078",
+   "facility": "MON HEALTH MARION NEIGHBORHOOD HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MONHEALTH.COM/MAIN/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533219349325663",
+   "state": "WV",
+   "summary_url": "HTTPS://WWW.MONHEALTH.COM/MAIN/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "511301": {
@@ -573,6 +624,60 @@
    "summary_url": "https://www.valleyhealthlink.com/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "511312": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MONHEALTH.COM/PRESTON-MEMORIAL/PATIENT-PAYMENTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "311097818",
+   "facility": "PRESTON MEMORIAL HOSPITAL CORPORATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MONHEALTH.COM/PRESTON-MEMORIAL/PATIENT-PAYMENTS",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533219349317418",
+   "state": "WV",
+   "summary_url": "HTTPS://WWW.MONHEALTH.COM/PRESTON-MEMORIAL/PATIENT-PAYMENTS",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "511313": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.bmh.org/financial-services/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 240,
+   "discount_tier": "reported",
+   "ein": "550477361",
+   "facility": "Boone Memorial Hospital Inc",
+   "fap_site": null,
+   "fap_url": "https://www.bmh.org/financial-services/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349301854",
+   "state": "WV",
+   "summary_url": "https://www.bmh.org/financial-services/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "511315": {
@@ -841,6 +946,30 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "51Z310": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "520795508",
+   "facility": "SUMMERS COUNTY ARH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349303381",
+   "state": "WV",
+   "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "51Z318": {

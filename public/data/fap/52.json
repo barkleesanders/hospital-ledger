@@ -1,4 +1,113 @@
 {
+ "520002": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390808443",
+   "facility": "ASPIRUS STEVENS POINT HOSPITAL & CLINICS",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349303836",
+   "state": "WI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "520009": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390816818",
+   "facility": "ASCENSION NE WISCONSIN - ST ELIZABETH CAMPUS",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349307387",
+   "state": "WI",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "520011": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390837206",
+   "facility": "MARSHFIELD MEDICAL CENTER - RICE LAKE",
+   "fap_site": null,
+   "fap_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533089349302728",
+   "state": "WI",
+   "summary_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "520019": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "391390638",
+   "facility": "ASPIRUS RHINELANDER HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349304319",
+   "state": "WI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "520028": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -29,23 +138,58 @@
  },
  "520030": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "391138241",
    "facility": "ASPIRUS WAUSAU HOSPITAL INC",
    "fap_site": "https://WWW.ASPIRUS.ORG/FIND-A-LOCATION/ASPIRU",
-   "fap_url": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/391138241",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601349349304470",
    "state": "WI",
-   "summary_url": null,
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "520033": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390868982",
+   "facility": "ASPIRUS RIVERVIEW HOSPITAL & CLINICS INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349303834",
+   "state": "WI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "520034": {
@@ -151,6 +295,89 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "520041": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390806250",
+   "facility": "DIVINE SAVIOR HEALTHCARE INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349303835",
+   "state": "WI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "520044": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390808480",
+   "facility": "ST NICHOLAS HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641269349303094",
+   "state": "WI",
+   "summary_url": "HTTPS://WWW.HSHS.ORG/PATIENTS/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "520045": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://THEDACARE.ORG/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/PAYMENT-OPTIONS/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390830664",
+   "facility": "THEDACARE REGIONAL MEDICAL CENTER - NEENAH",
+   "fap_site": null,
+   "fap_url": "HTTPS://THEDACARE.ORG/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/PAYMENT-OPTIONS/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349310321",
+   "state": "WI",
+   "summary_url": "HTTPS://THEDACARE.ORG/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/PAYMENT-OPTIONS/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "520051": {
   "terms": {
    "agb_method": null,
@@ -253,6 +480,34 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "520063": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.froedtert.com/financial-services",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390806302",
+   "facility": "ST JOSEPH'S COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.froedtert.com/financial-services",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349306568",
+   "state": "WI",
+   "summary_url": "https://www.froedtert.com/financial-services",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "520070": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -304,6 +559,34 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "520075": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390817529",
+   "facility": "ST VINCENT HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631269349302993",
+   "state": "WI",
+   "summary_url": "HTTPS://WWW.HSHS.ORG/PATIENTS/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "520076": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -330,6 +613,33 @@
    "summary_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "520078": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390907740",
+   "facility": "ASCENSION ST FRANCIS HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349306287",
+   "state": "WI",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "520083": {
@@ -416,6 +726,34 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "520091": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390873606",
+   "facility": "THE HOWARD YOUNG MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349304141",
+   "state": "WI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "520095": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -442,6 +780,34 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "520097": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "390818682",
+   "facility": "ST MARY'S HOSPITAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601269349303850",
+   "state": "WI",
+   "summary_url": "HTTPS://WWW.HSHS.ORG/PATIENTS/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "520100": {
@@ -495,6 +861,62 @@
    "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "520103": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.froedtert.com/financial-services",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390987025",
+   "facility": "COMMUNITY MEMORIAL HOSPITAL DBA FROEDTERT MENOMONEE FALLS",
+   "fap_site": null,
+   "fap_url": "https://www.froedtert.com/financial-services",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349306164",
+   "state": "WI",
+   "summary_url": "https://www.froedtert.com/financial-services",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "520107": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.FROEDTERT.COM/FINANCIAL-SERVICES",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390806395",
+   "facility": "HOLY FAMILY MEMORIAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.FROEDTERT.COM/FINANCIAL-SERVICES",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349306168",
+   "state": "WI",
+   "summary_url": "HTTPS://WWW.FROEDTERT.COM/FINANCIAL-SERVICES",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "520109": {
@@ -594,6 +1016,33 @@
    "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "520160": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://thedacare.org/patients-and-visitors/billing-and-payment/payment-options/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390824015",
+   "facility": "THEDACARE REGIONAL MEDICAL CENTER - APPLETON INC",
+   "fap_site": null,
+   "fap_url": "https://thedacare.org/patients-and-visitors/billing-and-payment/payment-options/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310118",
+   "state": "WI",
+   "summary_url": "https://thedacare.org/patients-and-visitors/billing-and-payment/payment-options/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "520177": {
@@ -718,6 +1167,33 @@
    "summary_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "520205": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.mymosh.com/your-visit/after-your-visit/billing",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "391568865",
+   "facility": "MIDWEST ORTHOPEDIC SPECIALTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.mymosh.com/your-visit/after-your-visit/billing",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349306098",
+   "state": "WI",
+   "summary_url": "https://www.mymosh.com/your-visit/after-your-visit/billing",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "520206": {
@@ -854,6 +1330,89 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "520213": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.FROEDTERT.COM/FINANCIAL-SERVICES",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "392014409",
+   "facility": "FH NEIGHBORHOOD HOSPITAL LLC - NB",
+   "fap_site": null,
+   "fap_url": "https://WWW.FROEDTERT.COM/FINANCIAL-SERVICES",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601329349304745",
+   "state": "WI",
+   "summary_url": "https://WWW.FROEDTERT.COM/FINANCIAL-SERVICES",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "521300": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390985690",
+   "facility": "ASPIRUS EAGLE RIVER HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349301634",
+   "state": "WI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "521303": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://THEDACARE.ORG/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "396089134",
+   "facility": "THEDACARE MEDICAL CENTER - WILD ROSE INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://THEDACARE.ORG/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349311711",
+   "state": "WI",
+   "summary_url": "HTTPS://THEDACARE.ORG/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "521316": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -879,6 +1438,32 @@
    "summary_url": "HTTP://WWW.GUNDERSENHEALTH.ORG/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "521317": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390905385",
+   "facility": "ASCENSION CALUMET HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349306596",
+   "state": "WI",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "521319": {
@@ -935,6 +1520,61 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "521322": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.GRANTREGIONAL.COM/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "391834962",
+   "facility": "GRANT REGIONAL HEALTH CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.GRANTREGIONAL.COM/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622679349300627",
+   "state": "WI",
+   "summary_url": "HTTPS://WWW.GRANTREGIONAL.COM/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "521324": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390964813",
+   "facility": "ASPIRUS MEDFORD HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349303833",
+   "state": "WI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "521325": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -989,6 +1629,34 @@
    "summary_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "521329": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "411811073",
+   "facility": "ESSENTIA HEALTH ST MARY'S HOSPITAL-SUPERIOR",
+   "fap_site": null,
+   "fap_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349302405",
+   "state": "WI",
+   "summary_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "521330": {
@@ -1071,6 +1739,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "521334": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://thedacare.org/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390871113",
+   "facility": "THEDACARE MEDICAL CENTER - WAUPACA INC",
+   "fap_site": null,
+   "fap_url": "https://thedacare.org/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349311661",
+   "state": "WI",
+   "summary_url": "https://thedacare.org/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "521336": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1120,6 +1815,58 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "521338": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.PRAIRIERIDGE.HEALTH/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "391140373",
+   "facility": "PRAIRIE RIDGE HEALTH",
+   "fap_site": null,
+   "fap_url": "https://WWW.PRAIRIERIDGE.HEALTH/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602259349301910",
+   "state": "WI",
+   "summary_url": "https://WWW.PRAIRIERIDGE.HEALTH/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "521339": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390808503",
+   "facility": "ASPIRUS MERRILL HOSPITAL & CLINICS INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349300339",
+   "state": "WI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "521341": {
@@ -1175,6 +1922,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "521346": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://thedacare.org/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390807068",
+   "facility": "THEDACARE MEDICAL CENTER - SHAWANO INC",
+   "fap_site": null,
+   "fap_url": "https://thedacare.org/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310633",
+   "state": "WI",
+   "summary_url": "https://thedacare.org/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "521348": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1196,6 +1970,34 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "521350": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390806429",
+   "facility": "ASPIRUS LANGLADE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349302026",
+   "state": "WI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "521352": {
@@ -1224,6 +2026,59 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "521354": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.SOUTHWESTHEALTH.ORG/SERVICES/PATIENT-FINANCIAL-SERVICES/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "391370626",
+   "facility": "SOUTHWEST HEALTH CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.SOUTHWESTHEALTH.ORG/SERVICES/PATIENT-FINANCIAL-SERVICES/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621249349301547",
+   "state": "WI",
+   "summary_url": "HTTPS://WWW.SOUTHWESTHEALTH.ORG/SERVICES/PATIENT-FINANCIAL-SERVICES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "521355": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://thedacare.org/patients-and-visitors/billing-and-payment/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390806359",
+   "facility": "THEDACARE MEDICAL CENTER - BERLIN",
+   "fap_site": null,
+   "fap_url": "https://thedacare.org/patients-and-visitors/billing-and-payment/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349310317",
+   "state": "WI",
+   "summary_url": "https://thedacare.org/patients-and-visitors/billing-and-payment/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "521356": {
@@ -1430,6 +2285,31 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "52T009": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390816818",
+   "facility": "ASCENSION NE WISCONSIN - MERCY CAMPUS",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349307387",
+   "state": "WI",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "52T087": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1453,6 +2333,59 @@
    "summary_url": "HTTPS://WWW.GUNDERSENHEALTH.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "52T096": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "391264986",
+   "facility": "ASCENSION ALL SAINTS HOSPITAL - SPRING STREET CAMPUS",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349306597",
+   "state": "WI",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "52T160": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://thedacare.org/patients-and-visitors/billing-and-payment/payment-options/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390824015",
+   "facility": "THEDACARE MEDICAL CENTER-ORTHOPEDIC SPINE AND PAIN",
+   "fap_site": null,
+   "fap_url": "https://thedacare.org/patients-and-visitors/billing-and-payment/payment-options/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310118",
+   "state": "WI",
+   "summary_url": "https://thedacare.org/patients-and-visitors/billing-and-payment/payment-options/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "52Z304": {
@@ -1563,6 +2496,90 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "52Z310": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390848401",
+   "facility": "ST CLARE MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.hshs.org/patients/billing/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349303237",
+   "state": "WI",
+   "summary_url": "HTTPS://WWW.HSHS.ORG/PATIENTS/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "52Z311": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390807065",
+   "facility": "ASPIRUS STANLEY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349304142",
+   "state": "WI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "52Z313": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "391390638",
+   "facility": "ASPIRUS TOMAHAWK HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349304319",
+   "state": "WI",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "52Z318": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -1616,6 +2633,33 @@
    "summary_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "52Z326": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://THEDACARE.ORG/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390869788",
+   "facility": "THEDACARE MEDICAL CENTER - NEW LONDON INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://THEDACARE.ORG/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349310500",
+   "state": "WI",
+   "summary_url": "HTTPS://THEDACARE.ORG/PATIENTS-AND-VISITORS/BILLING-AND-PAYMENT/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "52Z327": {

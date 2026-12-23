@@ -173,6 +173,59 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "271300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.NEMHS.NET",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "810226578",
+   "facility": "NEMHS - POPLAR COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.NEMHS.NET",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349304103",
+   "state": "MT",
+   "summary_url": "https://WWW.NEMHS.NET",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.fallonmedical.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "363808993",
+   "facility": "Fallon Medical Complex Inc",
+   "fap_site": null,
+   "fap_url": "https://www.fallonmedical.org/financial-assistance",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202630699349301783",
+   "state": "MT",
+   "summary_url": "https://www.fallonmedical.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "271304": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -221,6 +274,30 @@
    "schedule_h_object_id": "202611069349300726",
    "state": "MT",
    "summary_url": "https://WWW.MCCONEHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271306": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MVMC.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "810255832",
+   "facility": "MOUNTAINVIEW MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.MVMC.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349311923",
+   "state": "MT",
+   "summary_url": "https://WWW.MVMC.ORG",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }
@@ -325,6 +402,135 @@
    "tax_year_end": "2025-04-30"
   }
  },
+ "271313": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "https://WWW.PMCMT.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "475437700",
+   "facility": "PIONEER MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.PMCMT.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641149349300534",
+   "state": "MT",
+   "summary_url": "https://WWW.PMCMT.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271314": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.DLMED.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "810469886",
+   "facility": "POWELL COUNTY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.DLMED.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349303954",
+   "state": "MT",
+   "summary_url": "https://WWW.DLMED.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271316": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.FMDH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "810231786",
+   "facility": "FRANCES MAHON DEACONESS HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.FMDH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349302782",
+   "state": "MT",
+   "summary_url": "https://WWW.FMDH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271317": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "810378200",
+   "facility": "Livingston Healthcare",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349301940",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271318": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "264230898",
+   "facility": "Barrett Hospital Development Corp",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641189349301029",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "271323": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -400,6 +606,57 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "271326": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "810224734",
+   "facility": "BEARTOOTH BILLINGS CLINIC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 110,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349303515",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271327": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "810405434",
+   "facility": "ROSEBUD COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349301112",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "271329": {
   "terms": {
    "agb_method": "look_back_medicare",
@@ -446,6 +703,80 @@
    "propublica": null,
    "provenance": "schedule_h",
    "schedule_h_object_id": "202643179349309204",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "271331": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MINERALCOMMUNITYHOSPITAL.COM",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 220,
+   "discount_tier": "reported",
+   "ein": "810421823",
+   "facility": "MINERAL COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.MINERALCOMMUNITYHOSPITAL.COM",
+   "free_fpg_pct": 130,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610899349300856",
+   "state": "MT",
+   "summary_url": "https://WWW.MINERALCOMMUNITYHOSPITAL.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271332": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.gmc.org/patients-families/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "816016016",
+   "facility": "Glendive Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.gmc.org/patients-families/financial-assistance/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349312733",
+   "state": "MT",
+   "summary_url": "https://www.gmc.org/patients-families/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271333": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "810398400",
+   "facility": "TOWNSEND HEALTH SYSTEMS INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349309254",
    "state": "MT",
    "summary_url": null,
    "tax_year": 2025,
@@ -549,6 +880,132 @@
    "tax_year_end": "2025-06-30"
   }
  },
+ "271341": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.NEMHS.NET",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "810226578",
+   "facility": "NEMHS - TRINITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.NEMHS.NET",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349304103",
+   "state": "MT",
+   "summary_url": "https://WWW.NEMHS.NET",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271342": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "816016920",
+   "facility": "DANIELS MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349312970",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271343": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "810463482",
+   "facility": "PROVIDENCE ST JOSEPH MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543119349304259",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "271344": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SIDNEYHEALTH.ORG/BILLING",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "810233499",
+   "facility": "SIDNEY HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.SIDNEYHEALTH.ORG/BILLING",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611219349302271",
+   "state": "MT",
+   "summary_url": "https://WWW.SIDNEYHEALTH.ORG/BILLING",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271345": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "237169043",
+   "facility": "Central Montana Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601279349303520",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "271346": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -568,6 +1025,55 @@
    "schedule_h_object_id": "202631069349300328",
    "state": "MT",
    "summary_url": "https://WWW.RMHMT.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "271347": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "810231792",
+   "facility": "HOLY ROSARY HEALTHCARE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533089349301528",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "271348": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 225,
+   "discount_tier": "reported",
+   "ein": "810231787",
+   "facility": "NORTHERN MONTANA HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349307705",
+   "state": "MT",
+   "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }
@@ -598,6 +1104,58 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "273025": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "237379161",
+   "facility": "THE REHABILITATION HOSPITAL OF MONTANA LLC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301979",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "274004": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://SHODAIR.ORG/RESOURCES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "810231789",
+   "facility": "SHODAIR CHILDREN'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://SHODAIR.ORG/RESOURCES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621249349302402",
+   "state": "MT",
+   "summary_url": "HTTPS://SHODAIR.ORG/RESOURCES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "27T012": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -623,6 +1181,29 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "27Z302": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "810264548",
+   "facility": "DAHL MEMORIAL HEALTHCARE ASSOC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349308310",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "27Z320": {
@@ -677,6 +1258,29 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "27Z322": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.SHERIDANMEMORIAL.NET",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "810243720",
+   "facility": "SHERIDAN MEMORIAL HOSPITAL ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "https://WWW.SHERIDANMEMORIAL.NET",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349305000",
+   "state": "MT",
+   "summary_url": "https://WWW.SHERIDANMEMORIAL.NET",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "27Z335": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -698,6 +1302,32 @@
    "summary_url": "https://WWW.COMMUNITYHOSPITALOFANACONDA.ORG",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "27Z338": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "810384618",
+   "facility": "BIG HORN HOSPITAL ASSOCIATION",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349305004",
+   "state": "MT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

@@ -27,6 +27,130 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "350779": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://nelsoncountyhealthsystem.org/what-we-do/important-links/",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450119890",
+   "facility": "Nelson County Health System Hospital",
+   "fap_site": null,
+   "fap_url": "https://nelsoncountyhealthsystem.org/what-we-do/important-links/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349309420",
+   "state": "ND",
+   "summary_url": "https://nelsoncountyhealthsystem.org/what-we-do/important-links/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "351300": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.tiogahealth.org/him",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450308484",
+   "facility": "Tioga Medical Center Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.tiogahealth.org/him",
+   "free_fpg_pct": 110,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349302989",
+   "state": "ND",
+   "summary_url": "https://www.tiogahealth.org/him",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "351302": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://mckenziehealth.com/patient-services/billing/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "770637498",
+   "facility": "McKenzie County Healthcare Systems Inc",
+   "fap_site": null,
+   "fap_url": "https://mckenziehealth.com/patient-services/billing/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202531359349313813",
+   "state": "ND",
+   "summary_url": "https://mckenziehealth.com/patient-services/billing/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-06-30"
+  }
+ },
+ "351303": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "450227752",
+   "facility": "GARRISON MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349311204",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "351306": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450227753",
+   "facility": "Cooperstown Medical Center DBA DRMC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349304071",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "351309": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -82,6 +206,34 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "351315": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "450231675",
+   "facility": "OAKES COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349304020",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "351316": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -106,6 +258,32 @@
    "summary_url": "https://smphealth.org/stkateri",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "351323": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.LPH.HOSPITAL",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450306787",
+   "facility": "CAVALIER COUNTY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.LPH.HOSPITAL",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349306722",
+   "state": "ND",
+   "summary_url": "HTTPS://WWW.LPH.HOSPITAL",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "351329": {
@@ -136,6 +314,29 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "351331": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://tcmedcenter.org/resources/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450425948",
+   "facility": "Towner County Medical Center",
+   "fap_site": null,
+   "fap_url": "https://tcmedcenter.org/resources/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349305625",
+   "state": "ND",
+   "summary_url": "https://tcmedcenter.org/resources/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "351332": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -157,6 +358,116 @@
    "summary_url": "https://www.hamc.com/patient-forms#CCP",
    "tax_year": 2026,
    "tax_year_end": "2026-03-31"
+  }
+ },
+ "351334": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "450231183",
+   "facility": "MERCY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349303361",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "351336": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "450226429",
+   "facility": "ST JOSEPH'S HOSPITAL AND HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349305646",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "35S006": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.TRINITYHEALTH.ORG/TRINITY-HEALTH-BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "331007002",
+   "facility": "TRINITY HOSPITAL-ST JOSEPH'S",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.TRINITYHEALTH.ORG/TRINITY-HEALTH-BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 275,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349309737",
+   "state": "ND",
+   "summary_url": "HTTPS://WWW.TRINITYHEALTH.ORG/TRINITY-HEALTH-BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "35T006": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.TRINITYHEALTH.ORG/TRINITY-HEALTH-BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "331007002",
+   "facility": "TRINITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.TRINITYHEALTH.ORG/TRINITY-HEALTH-BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 275,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349309737",
+   "state": "ND",
+   "summary_url": "HTTPS://WWW.TRINITYHEALTH.ORG/TRINITY-HEALTH-BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "35Z301": {
@@ -181,6 +492,33 @@
    "schedule_h_object_id": "202620919349301807",
    "state": "ND",
    "summary_url": "https://www.stanleyhealth.org/resources",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "35Z305": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.TRINITYHEALTH.ORG/TRINITY-HEALTH-BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "331007002",
+   "facility": "TRINITY KENMARE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.TRINITYHEALTH.ORG/TRINITY-HEALTH-BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 275,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349309737",
+   "state": "ND",
+   "summary_url": "HTTPS://WWW.TRINITYHEALTH.ORG/TRINITY-HEALTH-BILLING/FINANCIAL-ASSISTANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }
@@ -237,6 +575,58 @@
    "tax_year_end": "2025-06-30"
   }
  },
+ "35Z311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "820558836",
+   "facility": "LISBON AREA HEALTH SERVICES",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349305659",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "35Z312": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450226472",
+   "facility": "NORTHWOOD DEACONESS HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349310130",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
  "35Z319": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -285,6 +675,34 @@
    "schedule_h_object_id": "202610789349300736",
    "state": "ND",
    "summary_url": "https://www.amctoday.org/financial",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "35Z324": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MERCYHOSPITALVALLEYCITY.ORG/FINANCIAL-INFORMATION-DOCUMENTS/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "450226553",
+   "facility": "MERCY HOSPITAL OF VALLEY CITY",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MERCYHOSPITALVALLEYCITY.ORG/FINANCIAL-INFORMATION-DOCUMENTS/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349304878",
+   "state": "ND",
+   "summary_url": "HTTPS://WWW.MERCYHOSPITALVALLEYCITY.ORG/FINANCIAL-INFORMATION-DOCUMENTS/",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }
@@ -383,6 +801,31 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-03-31"
+  }
+ },
+ "35Z335": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://jrmcnd.com/resources/patient-accounts/#Application",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "450231181",
+   "facility": "Jamestown Regional Medical Center",
+   "fap_site": null,
+   "fap_url": "https://jrmcnd.com/resources/patient-accounts/#policies",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349311085",
+   "state": "ND",
+   "summary_url": "https://jrmcnd.com/resources/patient-accounts/#policies",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

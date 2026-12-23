@@ -1,4 +1,32 @@
 {
+ "060003": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "840460697",
+   "facility": "LONGMONT UNITED HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349312577",
+   "state": "CO",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "060004": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -50,6 +78,32 @@
    "summary_url": "HTTPS://MONTROSEHEALTH.COM/PATIENTS-VISITORS/PATIENT-FINANCIAL-BILLING/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "060008": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.SANLUISVALLEYHEALTH.ORG/PATIENT-CENTER/BILLING-FINANCIAL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "840255530",
+   "facility": "LUTHERAN HOSPITAL OF THE SLV",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.SANLUISVALLEYHEALTH.ORG/PATIENT-CENTER/BILLING-FINANCIAL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349303175",
+   "state": "CO",
+   "summary_url": "HTTPS://WWW.SANLUISVALLEYHEALTH.ORG/PATIENT-CENTER/BILLING-FINANCIAL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "060010": {
@@ -158,6 +212,32 @@
    "schedule_h_object_id": "202631759349301753",
    "state": "CO",
    "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "060020": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.UCHEALTH.ORG/BILLING-AND-PRICING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "840935136",
+   "facility": "PARKVIEW MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.UCHEALTH.ORG/BILLING-AND-PRICING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349305304",
+   "state": "CO",
+   "summary_url": "HTTPS://WWW.UCHEALTH.ORG/BILLING-AND-PRICING/FINANCIAL-ASSISTANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }
@@ -429,6 +509,33 @@
    "schedule_h_object_id": "202631759349301753",
    "state": "CO",
    "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "060107": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.njhealth.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "742044647",
+   "facility": "National Jewish Health",
+   "fap_site": null,
+   "fap_url": "https://www.njhealth.org",
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349309945",
+   "state": "CO",
+   "summary_url": "https://www.njhealth.org",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }
@@ -897,6 +1004,58 @@
    "schedule_h_object_id": "202631759349301753",
    "state": "CO",
    "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "06U049": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.UCHEALTH",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "840398876",
+   "facility": "YAMPA VALLEY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.UCHEALTH",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349310859",
+   "state": "CO",
+   "summary_url": "https://WWW.UCHEALTH",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "06Z308": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.SANLUISVALLEYHEALTH.ORG/PATIENT-CENTER/BILLING-FINANCIAL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "840255530",
+   "facility": "CONEJOS COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.SANLUISVALLEYHEALTH.ORG/PATIENT-CENTER/BILLING-FINANCIAL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349303175",
+   "state": "CO",
+   "summary_url": "HTTPS://WWW.SANLUISVALLEYHEALTH.ORG/PATIENT-CENTER/BILLING-FINANCIAL/FINANCIAL-ASSISTANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }

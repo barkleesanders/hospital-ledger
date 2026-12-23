@@ -76,6 +76,31 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "010035": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTP://WWW.CULLMANREGIONAL.COM",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "631058174",
+   "facility": "CULLMAN REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.CULLMANREGIONAL.COM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349301654",
+   "state": "AL",
+   "summary_url": "HTTP://WWW.CULLMANREGIONAL.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "010044": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -186,6 +211,32 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "010158": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "472378825",
+   "facility": "RUSSELLVILLE HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543219349326709",
+   "state": "AL",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "011304": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -206,6 +257,53 @@
    "schedule_h_object_id": "202633209349331953",
    "state": "AL",
    "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "011306": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.TANNER.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "475348597",
+   "facility": "TANNER MEDICAL CENTER ALABAMA INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.TANNER.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349310350",
+   "state": "AL",
+   "summary_url": "https://WWW.TANNER.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "011311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.LAKELANDCOMMUNITYHOSPITAL.COM",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "472367677",
+   "facility": "LAKELAND COMMUNITY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.LAKELANDCOMMUNITYHOSPITAL.COM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349313490",
+   "state": "AL",
+   "summary_url": "https://WWW.LAKELANDCOMMUNITYHOSPITAL.COM",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
   }

@@ -1,4 +1,30 @@
 {
+ "670005": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741152597",
+   "facility": "MH Specialty Hospital Kingwood LLC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349310177",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "670023": {
   "terms": {
    "agb_method": null,
@@ -18,6 +44,84 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": null
+  }
+ },
+ "670025": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "820551704",
+   "facility": "Baylor S&W The Heart Hospital-Plano",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349306487",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "670031": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "760536232",
+   "facility": "PMC HOSPITAL LLC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349308240",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "670034": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "203749695",
+   "facility": "Baylor Scott&White Med Ctr-Round Rock",
+   "fap_site": null,
+   "fap_url": "https://www.bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349310434",
+   "state": "TX",
+   "summary_url": "https://www.bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "670044": {
@@ -44,6 +148,137 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "670049": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751837454",
+   "facility": "North Central Surgical Center",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310703",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "670053": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "261947374",
+   "facility": "CHI ST LUKE'S HEALTH - SUGAR LAND HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349306934",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "670059": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "260335902",
+   "facility": "ST LUKE'S LAKESIDE HOSPITAL LLC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349307395",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "670060": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751837454",
+   "facility": "Baylor Scott&White Med Ctr-Sunnyvale",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310703",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "670067": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751837454",
+   "facility": "Baylor Scott&White Ortho & Spine Hosp",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310703",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "670068": {
@@ -98,6 +333,59 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "670075": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "263734606",
+   "facility": "CHI ST LUKE'S HEALTH - THE VINTAGE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349309758",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "670076": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751837454",
+   "facility": "Baylor Scott&White Surg Hosp at Sherman",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310703",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "670077": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -123,6 +411,107 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "670082": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751037591",
+   "facility": "Baylor Scott & White Med Ctr-McKinney",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349306780",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "670085": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "451502252",
+   "facility": "Texas Health Alliance",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543109349302129",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "670088": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "274434451",
+   "facility": "Baylor S&W Med Ctr-College Station",
+   "fap_site": null,
+   "fap_url": "https://www.bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349306499",
+   "state": "TX",
+   "summary_url": "https://www.bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "670108": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "464007700",
+   "facility": "Baylor Scott & White Med Ctr-Marble Falls",
+   "fap_site": null,
+   "fap_url": "https://www.bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349310654",
+   "state": "TX",
+   "summary_url": "https://www.bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "670122": {
@@ -152,6 +541,81 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "670128": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "813040663",
+   "facility": "Baylor Scott&White Med Ct-Pflugerville",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349309443",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "670131": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "813040663",
+   "facility": "Baylor Scott&White Med Ctr-Buda",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349309443",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "670136": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "813040663",
+   "facility": "Baylor Scott&White Med Ctr-Austin",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349309443",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "670260": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -176,6 +640,33 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "670309": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "831869297",
+   "facility": "Texas Health Hospital Mansfield",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543219349321579",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "670342": {
@@ -205,6 +696,31 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "670347": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "820551704",
+   "facility": "Baylor S&W The Heart Hospital-Corinth",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349306487",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "670780": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -229,6 +745,113 @@
    "summary_url": "https://fallshospital.com/patient-information/",
    "tax_year": 2025,
    "tax_year_end": "2025-08-31"
+  }
+ },
+ "670783": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "752663904",
+   "facility": "MMC-SAN AUGUSTINE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349304559",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "673038": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741152597",
+   "facility": "MH Rehabilitation Hospital Katy",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349310177",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "673046": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751837454",
+   "facility": "Baylor S&W Inst for Rehab-Frisco",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310703",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "673065": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741282696",
+   "facility": "ST JOSEPH HEALTHSOUTH REHAB HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349307059",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

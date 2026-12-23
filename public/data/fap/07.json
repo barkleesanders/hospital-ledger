@@ -502,6 +502,29 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "070038": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 100,
+   "discount_tier": "reported",
+   "ein": "060878822",
+   "facility": "THE CONNECTICUT HOSPICE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632259349300238",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
  "072003": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -654,6 +677,30 @@
    "summary_url": "https://WWW.SILVERHILLHOSPITAL.ORG",
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "074016": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MASONICARE.ORG/RESOURCES/FINANCIAL-OPTIONS",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "060655131",
+   "facility": "MASONICARE HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.MASONICARE.ORG/RESOURCES/FINANCIAL-OPTIONS",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612299349303006",
+   "state": "CT",
+   "summary_url": "https://WWW.MASONICARE.ORG/RESOURCES/FINANCIAL-OPTIONS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "07S029": {

@@ -125,6 +125,33 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "100014": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "473793197",
+   "facility": "AdventHealth New Smyrna Beach",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349317152",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
  "100018": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -181,23 +208,56 @@
  },
  "100025": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "590634434",
    "facility": "ASCENSION SACRED HEART HOSPITAL PENSACOLA",
    "fap_site": "https://healthcare.ascension.org/locations/florida/flpen/pensacola-ascension-sacred-heart-pensacola",
-   "fap_url": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590634434",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641329349307109",
    "state": "FL",
-   "summary_url": null,
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "100026": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "590634434",
+   "facility": "ASCENSION SACRED HEART HOSPITAL BAY",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349307109",
+   "state": "FL",
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "100030": {
@@ -258,23 +318,29 @@
  },
  "100040": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "590624449",
    "facility": "Ascension St Vincent's Riverside",
    "fap_site": "https://healthcare.ascension.org/locations/florida/fljac/jacksonville-ascension-st-vincents-riversid",
-   "fap_url": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590624449",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631329349307493",
    "state": "FL",
-   "summary_url": null,
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "100044": {
@@ -443,9 +509,15 @@
  },
  "100057": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "593140669",
@@ -455,11 +527,11 @@
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/593140669",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202533209349300178",
    "state": "FL",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "100062": {
@@ -547,9 +619,15 @@
  },
  "100068": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "590973502",
@@ -559,11 +637,11 @@
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590973502",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202543219349314159",
    "state": "FL",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "100069": {
@@ -622,23 +700,29 @@
  },
  "100073": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.HOLY-CROSS.COM/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "590791028",
    "facility": "HOLY CROSS HOSPITAL INC",
    "fap_site": "https://WWW.HOLY-CROSS.COM",
-   "fap_url": null,
+   "fap_url": "https://WWW.HOLY-CROSS.COM/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590791028",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601349349302535",
    "state": "FL",
-   "summary_url": null,
+   "summary_url": "https://WWW.HOLY-CROSS.COM/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "100075": {
@@ -669,46 +753,85 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "100077": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "332257010",
+   "facility": "AdventHealth Port Charlotte Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349330092",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
  "100084": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "https://ufhealth.org/billing-insurance-and-costs/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": null,
    "discount_tier": "none",
    "ein": "590878982",
    "facility": "UF HEALTH LEESBURG HOSPITAL",
    "fap_site": "https://ufhealth.org/locations/uf-health-leesburg-hospital",
-   "fap_url": null,
+   "fap_url": "https://ufhealth.org/billing-insurance-and-costs/financial-assistance",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590878982",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621359349310052",
    "state": "FL",
-   "summary_url": null,
+   "summary_url": "https://ufhealth.org/billing-insurance-and-costs/financial-assistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "100090": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "https://ufhealth.org/billing-insurance-and-costs/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": null,
    "discount_tier": "none",
    "ein": "590675143",
    "facility": "Flagler Hospital Inc",
    "fap_site": "https://stjohns.ufhealth.org/",
-   "fap_url": null,
+   "fap_url": "https://ufhealth.org/billing-insurance-and-costs/financial-assistance",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590675143",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611359349310301",
    "state": "FL",
-   "summary_url": null,
+   "summary_url": "https://ufhealth.org/billing-insurance-and-costs/financial-assistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "100099": {
@@ -767,9 +890,15 @@
  },
  "100113": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": null,
    "discount_tier": "none",
    "ein": "591943502",
@@ -779,11 +908,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/591943502",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631359349309723",
    "state": "FL",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "100117": {
@@ -1357,6 +1486,34 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "100271": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "593238634",
+   "facility": "MOFFITT CANCER CTR & RSRCH INST HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349302477",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "100289": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -1382,6 +1539,33 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "100292": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "590634434",
+   "facility": "ASCENSION SACRED HEART HOSPITAL EMERALD COAST",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349307109",
+   "state": "FL",
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "100296": {
@@ -1411,6 +1595,33 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "100307": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "260479484",
+   "facility": "Ascension St Vincent's Southside",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349308418",
+   "state": "FL",
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "100314": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -1436,6 +1647,32 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "100315": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "264019868",
+   "facility": "VIERA HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533219349305973",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "100316": {
@@ -1514,6 +1751,33 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "100361": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "593650609",
+   "facility": "ASCENSION ST VINCENT'S ST JOHN'S COUNTY",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349307016",
+   "state": "FL",
+   "summary_url": "https://healthcare.ascension.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "100362": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -1567,6 +1831,33 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "100364": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "870901094",
+   "facility": "AdventHealth Riverview Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533189349301538",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "101300": {
@@ -1750,6 +2041,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "102022": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "591943502",
+   "facility": "SELECT SPECIALTY HOSPITAL GAINESVILLE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349309723",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "102026": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1801,6 +2119,33 @@
    "schedule_h_object_id": "202602259349300405",
    "state": "FL",
    "summary_url": "https://www.baptistjax.com/patient-info/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "103026": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "591284678",
+   "facility": "ST CATHERINE'S REHAB HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642269349302294",
+   "state": "FL",
+   "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
   }
@@ -1857,6 +2202,33 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "103046": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "591943502",
+   "facility": "UF HEALTH REHAB HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349309723",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "103053": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -1901,6 +2273,32 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "103300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "590683252",
+   "facility": "JOHNS HOPKINS ALL CHILDREN'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349308183",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "103301": {
@@ -1955,6 +2353,55 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "104018": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "591561501",
+   "facility": "Lifestream Behavioral",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349305789",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "104024": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.CIRCLESOFCARE.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "591101553",
+   "facility": "CIRCLES OF CARE INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.CIRCLESOFCARE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640269349301779",
+   "state": "FL",
+   "summary_url": "https://WWW.CIRCLESOFCARE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "104040": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -1977,6 +2424,29 @@
    "schedule_h_object_id": "202503539349301515",
    "state": "FL",
    "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "104059": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "https://WWW.EASTSIDEPSYCHIATRIC.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "591162148",
+   "facility": "EASTSIDE PSYCHIATRIC HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.EASTSIDEPSYCHIATRIC.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621149349301432",
+   "state": "FL",
+   "summary_url": "https://WWW.EASTSIDEPSYCHIATRIC.ORG",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }
@@ -2035,6 +2505,60 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "10T290": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://ufhealth.org/billing-insurance-and-costs/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "593527036",
+   "facility": "THE VILLAGES TRI-COUNTY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://ufhealth.org/billing-insurance-and-costs/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349308423",
+   "state": "FL",
+   "summary_url": "https://ufhealth.org/billing-insurance-and-costs/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "10U313": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "590634434",
+   "facility": "ASCENSION SACRED HEART HOSPITAL GULF",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349307109",
+   "state": "FL",
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "10Z307": {

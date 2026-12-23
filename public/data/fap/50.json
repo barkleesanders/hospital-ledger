@@ -1,4 +1,60 @@
 {
+ "500005": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910565539",
+   "facility": "VIRGINIA MASON MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349308404",
+   "state": "WA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "500011": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910564491",
+   "facility": "ST ANNE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349303520",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "500015": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -51,6 +107,61 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "500021": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910564491",
+   "facility": "ST CLARE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349303520",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "500026": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "272305304",
+   "facility": "SWEDISH EDMONDS",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543089349301139",
+   "state": "WA",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "500027": {
@@ -131,6 +242,61 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "500039": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910565546",
+   "facility": "HARRISON MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349304107",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "500041": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910939479",
+   "facility": "PH ST JOHN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349302947",
+   "state": "WA",
+   "summary_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "500044": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -159,9 +325,12 @@
  },
  "500051": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "910652651",
@@ -171,11 +340,11 @@
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/910652651",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641329349303039",
    "state": "WA",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "500052": {
@@ -256,23 +425,30 @@
  },
  "500108": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "910564491",
    "facility": "ST JOSEPH MEDICAL CENTER",
    "fap_site": "https://VMFH.ORG/OUR-HOSPITALS/ST-JOSEPH-MEDIC",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/910564491",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601359349303520",
    "state": "WA",
-   "summary_url": null,
+   "summary_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "500119": {
@@ -327,6 +503,32 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "500138": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.fredhutch.org/en/patient-care/patient-services/insurance-and-billing/financial-assistance.html",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "911935159",
+   "facility": "FRED HUTCHINSON CANCER CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.fredhutch.org/en/patient-care/patient-services/insurance-and-billing/financial-assistance.html",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349315427",
+   "state": "WA",
+   "summary_url": "https://www.fredhutch.org/en/patient-care/patient-services/insurance-and-billing/financial-assistance.html",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "500139": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -351,6 +553,34 @@
    "summary_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "500141": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910564491",
+   "facility": "ST FRANCIS HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349303520",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "500150": {
@@ -378,6 +608,34 @@
    "summary_url": "https://www.legacyhealth.org",
    "tax_year": 2025,
    "tax_year_end": "2025-03-31"
+  }
+ },
+ "500151": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910564491",
+   "facility": "ST ANTHONY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349303520",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "500152": {
@@ -433,6 +691,62 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "501335": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910715805",
+   "facility": "ST ELIZABETH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349303416",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "503026": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910564491",
+   "facility": "VMFH FRANCISCAN REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349303520",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.VMFH.ORG/BILLING-INSURANCE/FINANCIAL-ASSISTANCE-DISCOUNTS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "503300": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -481,6 +795,33 @@
    "summary_url": "HTTPS://WWW.WELLFOUND.ORG/PATIENTS-VISITORS/BILLING-INSURANCE-FINANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "50R329": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910939479",
+   "facility": "PH UNITED GENERAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349302947",
+   "state": "WA",
+   "summary_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "50S036": {

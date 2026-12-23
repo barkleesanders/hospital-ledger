@@ -81,6 +81,33 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "150010": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "350992717",
+   "facility": "Ascension St Vincent Kokomo",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601329349305720",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "150015": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -350,23 +377,27 @@
  },
  "150058": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.beaconhealthsystem.org/patients-and-visitors",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
    "discount_fpg_pct": 350,
    "discount_tier": "reported",
    "ein": "350868132",
    "facility": "Memorial Hospital of South Bend Inc",
    "fap_site": "https://www.beaconhealthsystem.org",
-   "fap_url": null,
+   "fap_url": "https://www.beaconhealthsystem.org/patients-and-visitors",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350868132",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202543189349310539",
    "state": "IN",
-   "summary_url": null,
+   "summary_url": "https://www.beaconhealthsystem.org/patients-and-visitors",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "150069": {
@@ -426,9 +457,15 @@
  },
  "150074": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "350983617",
@@ -438,11 +475,38 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350983617",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202543189349307034",
    "state": "IN",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "150076": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351142669",
+   "facility": "SAINT JOSEPH REG MED CENTER-PLYMOUTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349303617",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "150082": {
@@ -520,6 +584,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "150088": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "460877261",
+   "facility": "Ascension St Vincent Anderson",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349306101",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "150089": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -578,23 +669,29 @@
  },
  "150100": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/financial-assistance/indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "350869065",
    "facility": "Ascension St Vincent Evansville",
    "fap_site": "https://healthcare.ascension.org/locations/indiana/inasc/evansville-ascension-st-vincent-evansville",
-   "fap_url": null,
+   "fap_url": "https://healthcare.ascension.org/financial-assistance/indiana",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350869065",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601329349305670",
    "state": "IN",
-   "summary_url": null,
+   "summary_url": "https://healthcare.ascension.org/financial-assistance/indiana",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "150101": {
@@ -707,23 +804,29 @@
  },
  "150125": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.powershealth.org/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE-PROGRAM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "351107009",
    "facility": "COMMUNITY HOSPITAL",
    "fap_site": "https://www.powershealth.org/locations/c/community-hospital",
-   "fap_url": null,
+   "fap_url": "https://www.powershealth.org/patients-and-visitors/billing-and-insurance/financial-assistance-program",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/351107009",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601359349305345",
    "state": "IN",
-   "summary_url": null,
+   "summary_url": "https://www.powershealth.org/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE-PROGRAM",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "150126": {
@@ -805,6 +908,60 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "150153": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351869951",
+   "facility": "ASCENSION ST VINCENT HEART CENTER",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349306057",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "150157": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "743107055",
+   "facility": "Ascension St Vincent Carmel",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349305953",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "150162": {
@@ -889,9 +1046,15 @@
  },
  "150169": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "350983617",
@@ -901,11 +1064,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350983617",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202543189349307034",
    "state": "IN",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "150173": {
@@ -934,6 +1097,196 @@
    "summary_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "150181": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "454243702",
+   "facility": "Ascension St Vincent Fishers",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349305952",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "150195": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://tinyurl.com/NWI-APP",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "922355855",
+   "facility": "UCHICAGO MEDICINE NORTHWEST INDIANA",
+   "fap_site": null,
+   "fap_url": "https://tinyurl.com/NWI-FAP",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349304534",
+   "state": "IN",
+   "summary_url": "https://tinyurl.com/NWI-PLAIN",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "151301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "352103153",
+   "facility": "Ascension St Vincent Randolph",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349306261",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "151303": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351841606",
+   "facility": "Ascension St Vincent Jennings",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349305719",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "151306": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "352090919",
+   "facility": "INDIANA UNIVERSITY HEALTH PAOLI INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543179349308409",
+   "state": "IN",
+   "summary_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "151308": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "350876389",
+   "facility": "Ascension St Vincent Mercy",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349306354",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "151309": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "352112529",
+   "facility": "Ascension St Vincent Clay",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601329349306005",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "151310": {
@@ -1020,6 +1373,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "151314": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "270847538",
+   "facility": "Ascension StVincent Salem",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349306213",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "151323": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1044,6 +1424,32 @@
    "schedule_h_object_id": "202633129349300003",
    "state": "IN",
    "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "151324": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "473825106",
+   "facility": "FRANCISCAN HEALTH RENSSELAER INC",
+   "fap_site": null,
+   "fap_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349328137",
+   "state": "IN",
+   "summary_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
   }
@@ -1103,6 +1509,33 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "152020": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351712001",
+   "facility": "ASCENSION ST VINCENT SETON SPECIALTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349305694",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "153028": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1126,6 +1559,33 @@
    "summary_url": "https://www.rhirehab.com/media/1956/financial-assistance-summary-pls-2020-final-version.pdf",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "153045": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.powershealth.org/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE-PROGRAM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "820854709",
+   "facility": "POWERS HEALTH REHABILITATION CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.powershealth.org/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE-PROGRAM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349305348",
+   "state": "IN",
+   "summary_url": "https://www.powershealth.org/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE-PROGRAM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "154005": {
@@ -1179,6 +1639,61 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "15T008": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.POWERSHEALTH.ORG/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE-PROGRAM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "351738708",
+   "facility": "STCATHERINE HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.POWERSHEALTH.ORG/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE-PROGRAM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349305685",
+   "state": "IN",
+   "summary_url": "https://WWW.POWERSHEALTH.ORG/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE-PROGRAM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "15T011": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.MARIONHEALTH.COM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "350868130",
+   "facility": "MARION GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.MARIONHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621289349302972",
+   "state": "IN",
+   "summary_url": "https://WWW.MARIONHEALTH.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "15T023": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1202,6 +1717,33 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "15T034": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.POWERSHEALTH.ORG/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE-PROGRAM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "352007327",
+   "facility": "ST MARY MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.POWERSHEALTH.ORG/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE-PROGRAM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349305342",
+   "state": "IN",
+   "summary_url": "https://WWW.POWERSHEALTH.ORG/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE-PROGRAM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "15T048": {
@@ -1280,6 +1822,61 @@
    "summary_url": "https://www.beaconhealthsystem.org/patients-and-visitors",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "15Z307": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "350784551",
+   "facility": "ASCENSION ST VINCENT WILLIAMSPORT",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601329349305695",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "15Z315": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://CAMERONHEALTH.COM/RESOURCES/FINANCIAL-INFORMATION/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "350211370",
+   "facility": "CAMERON MEMORIAL COMMUNITY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://CAMERONMCH.COM/RESOURCES/BILLING-PRICING/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349302415",
+   "state": "IN",
+   "summary_url": "HTTPS://CAMERONMCH.COM/FINANCIAL-ASSISTANCE-PLAIN-LANGUAGE-SUMMARY-ENGLISH/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "15Z316": {
@@ -1363,6 +1960,33 @@
    "summary_url": "https://iuhealth.org/pay-a-bill/financial-assistance",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "15Z325": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351343019",
+   "facility": "ASCENSION ST VINCENT WARRICK",
+   "fap_site": null,
+   "fap_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349305903",
+   "state": "IN",
+   "summary_url": "http://healthcare.ascension.org/financial-assistance/Indiana",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "15Z326": {

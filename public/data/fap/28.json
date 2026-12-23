@@ -29,30 +29,96 @@
  },
  "280013": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.nebraskamed.com/patients/billing/financial-counseling",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "911858433",
    "facility": "The Nebraska Medical Center",
    "fap_site": "https://www.nebraskamed.com",
-   "fap_url": null,
+   "fap_url": "https://www.nebraskamed.com/patients/billing/financial-counseling",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/911858433",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641349349302129",
    "state": "NE",
-   "summary_url": null,
+   "summary_url": "https://www.nebraskamed.com/patients/billing/financial-counseling",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "280020": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470379836",
+   "facility": "SAINT ELIZABETH REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349303146",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "280023": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470376601",
+   "facility": "SAINT FRANCIS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349306852",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "280040": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "470376604",
@@ -62,32 +128,39 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/470376604",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202543189349309409",
    "state": "NE",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "280060": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "470484764",
    "facility": "CHI HEALTH CUMC - BERGAN MERCY",
    "fap_site": "https://WWW.CHIHEALTH.COM",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/470484764",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621339349302522",
    "state": "NE",
-   "summary_url": null,
+   "summary_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "280065": {
@@ -141,6 +214,170 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "280081": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470376615",
+   "facility": "CHI HEALTH IMMANUEL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349303265",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "280105": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470757164",
+   "facility": "CHI HEALTH MIDLANDS",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349303658",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "280125": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470796875",
+   "facility": "FAITH REGIONAL HEALTH SERVICES - WEST",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533179349309808",
+   "state": "NE",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "280128": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "392031968",
+   "facility": "NEBRASKA HEART HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349306422",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "280130": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470757164",
+   "facility": "CHI HEALTH LAKESIDE",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349303658",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "280132": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.nebraskamed.com/patients/billing/financial-counseling",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "911858433",
+   "facility": "Bellevue Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.nebraskamed.com/patients/billing/financial-counseling",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349302129",
+   "state": "NE",
+   "summary_url": "https://www.nebraskamed.com/patients/billing/financial-counseling",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "280134": {
@@ -249,6 +486,60 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "281323": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHIHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470399853",
+   "facility": "ALEGENT HEALTH MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHIHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349303264",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.CHIHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "281331": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "460225483",
+   "facility": "Avera Creighton Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349304308",
+   "state": "NE",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "281336": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -328,6 +619,34 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "281342": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHIHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470443636",
+   "facility": "ST MARY'S COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHIHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611339349303316",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.CHIHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "281343": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -353,6 +672,32 @@
    "summary_url": "https://WWW.WESTHOLTMED.ORG/PATIENTS/PATIENT-RESOURCES",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
+  }
+ },
+ "281345": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://PROVIDENCEMEDICAL.COM/PATIENTS-VISITORS/PATIENTS/BILLING-FINANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "470566524",
+   "facility": "PROVIDENCE MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://PROVIDENCEMEDICAL.COM/PATIENTS-VISITORS/PATIENTS/BILLING-FINANCE/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533099349300928",
+   "state": "NE",
+   "summary_url": "HTTPS://PROVIDENCEMEDICAL.COM/PATIENTS-VISITORS/PATIENTS/BILLING-FINANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "281348": {
@@ -458,6 +803,30 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "281363": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://CHMCCOOK.ORG/FOR-PATIENTS/FINANCIAL-ASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "470533373",
+   "facility": "COMMUNITY HOSPITAL ASSOCIATION OF MCCOOK",
+   "fap_site": null,
+   "fap_url": "HTTPS://CHMCCOOK.ORG/FOR-PATIENTS/FINANCIAL-ASSISTANCE.HTML",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611329349304431",
+   "state": "NE",
+   "summary_url": "HTTPS://CHMCCOOK.ORG/FOR-PATIENTS/FINANCIAL-ASSISTANCE.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "281364": {
@@ -829,6 +1198,32 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "28Z326": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.AMHNE.ORG/GETPAGE.PHP?NAME=VISITORINFO&SUB=FOR%20PATIENTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "470393176",
+   "facility": "ANTELOPE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.AMHNE.ORG/GETPAGE.PHP?NAME=VISITORINFO&SUB=FOR%20PATIENTS",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349301227",
+   "state": "NE",
+   "summary_url": "https://WWW.AMHNE.ORG/GETPAGE.PHP?NAME=VISITORINFO&SUB=FOR%20PATIENTS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "28Z328": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -855,6 +1250,60 @@
    "summary_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "28Z329": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470463911",
+   "facility": "Avera St Anthony's Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349303923",
+   "state": "NE",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "28Z346": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470757164",
+   "facility": "CHI HEALTH PLAINVIEW",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349303658",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.CHIHEALTH.COM/EN/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "28Z347": {

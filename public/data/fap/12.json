@@ -46,6 +46,60 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "120007": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.KUAKINI.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "990074139",
+   "facility": "KUAKINI MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.KUAKINI.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349314534",
+   "state": "HI",
+   "summary_url": "https://WWW.KUAKINI.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "120028": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.queens.org/financial-resources/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "990260423",
+   "facility": "QUEEN'S NORTH HAWAII COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.queens.org/financial-resources/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349303283",
+   "state": "HI",
+   "summary_url": "https://www.queens.org/financial-resources/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "123025": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -71,6 +125,33 @@
    "summary_url": "https://www.rehabhospital.org/how-does-billing-work",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "12Z303": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.queens.org/financial-resources/#financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "990251372",
+   "facility": "MOLOKAI GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.queens.org/financial-resources/#financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349302913",
+   "state": "HI",
+   "summary_url": "https://www.queens.org/financial-resources/#financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

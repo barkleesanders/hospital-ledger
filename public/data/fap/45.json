@@ -28,9 +28,16 @@
  },
  "450011": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "741282696",
@@ -40,53 +47,63 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741282696",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641339349307059",
    "state": "TX",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "450021": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
    "discount_tier": "reported",
    "ein": "751837454",
    "facility": "Baylor University Medical Center",
    "fap_site": "https://www.bswhealth.com",
-   "fap_url": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/751837454",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631349349310703",
    "state": "TX",
-   "summary_url": null,
+   "summary_url": "https://bswhealth.com/financialassistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "450032": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "750974351",
    "facility": "CHRISTUS GOOD SHEPHERD MED CTR-LNGVW",
    "fap_site": "https://www.christushealth.org/locations/longview-hospital",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PLAN-CARE/BILL-PAY/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/750974351",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641279349303919",
    "state": "TX",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "450034": {
@@ -137,25 +154,58 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "450042": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741109636",
+   "facility": "ASCENSION PROVIDENCE",
+   "fap_site": null,
+   "fap_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631329349307618",
+   "state": "TX",
+   "summary_url": "https://healthcare.ascension.org/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "450046": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "741109836",
    "facility": "CHRISTUS SPOHN HOSPITAL SHORELINE",
    "fap_site": "https://WWW.CHRISTUSSPOHN.ORG",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741109836",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621269349303667",
    "state": "TX",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "450051": {
@@ -181,23 +231,27 @@
  },
  "450054": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
    "discount_tier": "reported",
    "ein": "741166904",
    "facility": "Baylor Scott & White Med Center-Temple",
    "fap_site": "https://www.bswhealth.com",
-   "fap_url": null,
+   "fap_url": "https://www.bswhealth.com/financialassistance",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741166904",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631349349306498",
    "state": "TX",
-   "summary_url": null,
+   "summary_url": "https://www.bswhealth.com/financialassistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "450056": {
@@ -249,9 +303,14 @@
  },
  "450068": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "741152597",
@@ -261,11 +320,63 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741152597",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621349349310177",
    "state": "TX",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "450082": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741109836",
+   "facility": "CHRISTUS SPOHN HOSPITAL BEEVILLE",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349303667",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "450101": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "741161944",
+   "facility": "Baylor Scott & White Med Ctr-Hillcrest",
+   "fap_site": null,
+   "fap_url": "https://www.bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310603",
+   "state": "TX",
+   "summary_url": "https://www.bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "450128": {
@@ -296,25 +407,55 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "450135": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "756001743",
+   "facility": "Texas Health Fort Worth",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543109349301749",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "450137": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
    "discount_tier": "reported",
    "ein": "751008430",
    "facility": "Baylor Scott&White All Saints Med Ctr",
    "fap_site": "https://www.bswhealth.com",
-   "fap_url": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/751008430",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621349349306782",
    "state": "TX",
-   "summary_url": null,
+   "summary_url": "https://bswhealth.com/financialassistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "450148": {
@@ -368,6 +509,60 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "450162": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "264021016",
+   "facility": "GRACE SURGICAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543119349302154",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "450163": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741109836",
+   "facility": "CHRISTUS SPOHN HOSPITAL KLEBERG",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349303667",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "450184": {
@@ -440,23 +635,56 @@
  },
  "450237": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "741109665",
    "facility": "CHRISTUS SANTA ROSA WESTOVER HILLS",
    "fap_site": "https://WWW.CHRISTUSHEALTH.ORG/SANTA-ROSA",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PLAN-CARE/BILL-PAY/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741109665",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601279349303390",
    "state": "TX",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "450272": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741109665",
+   "facility": "CHRISTUS SANTA ROSA SAN MARCOS",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PLAN-CARE/BILL-PAY/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601279349303390",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "450292": {
@@ -487,23 +715,29 @@
  },
  "450346": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.BHSET.NET/PATIENTS-VISITORS/PATIENT-FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "741303720",
    "facility": "BAPTIST BEAUMONT HOSPITAL",
    "fap_site": "https://WWW.BHSET.NET",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.BHSET.NET/PATIENTS-VISITORS/PATIENT-FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741303720",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601209349301720",
    "state": "TX",
-   "summary_url": null,
+   "summary_url": "HTTPS://WWW.BHSET.NET/PATIENTS-VISITORS/PATIENT-FINANCIAL-ASSISTANCE/",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "450351": {
@@ -534,9 +768,15 @@
  },
  "450358": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
    "discount_tier": "reported",
    "ein": "741180155",
@@ -546,11 +786,36 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741180155",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202533119349301948",
    "state": "TX",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "450372": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751844139",
+   "facility": "Baylor Scott&White Med Ctr at Waxahachie",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310423",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "450388": {
@@ -572,6 +837,57 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": null
+  }
+ },
+ "450419": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751748586",
+   "facility": "Texas Health Azle",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533109349300848",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "450422": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751837454",
+   "facility": "Baylor Scott & White Med Ctr-Uptown",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310703",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "450424": {
@@ -705,23 +1021,27 @@
  },
  "450563": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
    "discount_tier": "reported",
    "ein": "751777119",
    "facility": "Baylor Scott & White Med Ctr-Grapevine",
    "fap_site": "https://www.bswhealth.com",
-   "fap_url": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/751777119",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621349349309882",
    "state": "TX",
-   "summary_url": null,
+   "summary_url": "https://bswhealth.com/financialassistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "450571": {
@@ -749,6 +1069,33 @@
    "summary_url": "HTTPS://WWW.SHANNONHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
    "tax_year": 2024,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "450573": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "760591590",
+   "facility": "CHRISTUS JASPER MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PLAN-CARE/BILL-PAY/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349303917",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "450587": {
@@ -779,9 +1126,14 @@
  },
  "450610": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "741152597",
@@ -791,11 +1143,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741152597",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621349349310177",
    "state": "TX",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "450639": {
@@ -849,6 +1201,32 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "450684": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741152597",
+   "facility": "Memorial Hermann Northeast",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349310177",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "450694": {
@@ -982,6 +1360,31 @@
    "tax_year_end": null
   }
  },
+ "450742": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "260194016",
+   "facility": "Baylor Scott&White Med Ctr-Lake Pointe",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349310424",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "450743": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1062,23 +1465,29 @@
  },
  "450801": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "752796815",
    "facility": "CHRISTUS ST MICHAEL HEALTH SYSTEM",
    "fap_site": "https://WWW.CHRISTUSSTMICHAEL.ORG",
-   "fap_url": null,
+   "fap_url": "https://WWW.CHRISTUSHEALTH.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/752796815",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202641319349305699",
    "state": "TX",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "450809": {
@@ -1136,6 +1545,33 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "450828": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741109836",
+   "facility": "CHRISTUS SPOHN HOSPITAL ALICE",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349303667",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "450844": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1163,6 +1599,134 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "450847": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741152597",
+   "facility": "Memorial Hermann Katy Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349310177",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "450848": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741152597",
+   "facility": "Memorial Hermann Sugar Land",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349310177",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "450851": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751837454",
+   "facility": "Baylor Scott&White Heart Hospital-Dallas",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310703",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "450853": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751837454",
+   "facility": "Baylor Scott & White Med Ctr-Frisco",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310703",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "450860": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741152597",
+   "facility": "MH Surgical Hospital First Colony",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349310177",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "450872": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1187,6 +1751,56 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "450883": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751837454",
+   "facility": "Baylor Scott&White Med Ctr-Trophy Club",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310703",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "450885": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "824052186",
+   "facility": "Baylor Scott&White Med Ctr-Centennial",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349310556",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "450888": {
@@ -1241,6 +1855,31 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "450890": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "820551704",
+   "facility": "Baylor Scott & White Medical Ctr-Plano",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349306487",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "450891": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1265,6 +1904,31 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "450893": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "820551704",
+   "facility": "Baylor S&W The Heart Hospital-Denton",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349306487",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "451323": {
@@ -1344,6 +2008,84 @@
    "summary_url": null,
    "tax_year": 2023,
    "tax_year_end": "2023-12-31"
+  }
+ },
+ "451374": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "741595711",
+   "facility": "Baylor Scott & White Med Ctr-Taylor",
+   "fap_site": null,
+   "fap_url": "https://www.bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349310655",
+   "state": "TX",
+   "summary_url": "https://www.bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "451381": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "752771569",
+   "facility": "MOTHER FRANCES HOSPITAL - WINNSBORO",
+   "fap_site": null,
+   "fap_url": "https://www.christushealth.org/plan-care/bill-pay/financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621289349302212",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "451382": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://comanchecmc.org/patients-visitors/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "273993262",
+   "facility": "Comanche MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://comanchecmc.org/patients-visitors/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543159349304389",
+   "state": "TX",
+   "summary_url": "https://comanchecmc.org/patients-visitors/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "451390": {
@@ -1427,6 +2169,31 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "451397": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "742519752",
+   "facility": "Baylor Scott & White Med Ctr - Brenham",
+   "fap_site": null,
+   "fap_url": "https://www.bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349310510",
+   "state": "TX",
+   "summary_url": "https://www.bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "451398": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -1479,6 +2246,58 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "452029": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://hendrick.continuecare.org/for-families/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "463607347",
+   "facility": "CONTINUECARE HOSPITAL AT HENDRICK MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://hendrick.continuecare.org/for-families/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349311347",
+   "state": "TX",
+   "summary_url": "https://hendrick.continuecare.org/for-families/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "452091": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://LONGVIEW.CONTINUECARE.ORG/FOR-FAMILIES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "200991990",
+   "facility": "CONTINUECARE HOSPITAL OF TYLER",
+   "fap_site": null,
+   "fap_url": "HTTPS://LONGVIEW.CONTINUECARE.ORG/FOR-FAMILIES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349304857",
+   "state": "TX",
+   "summary_url": "HTTPS://LONGVIEW.CONTINUECARE.ORG/FOR-FAMILIES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "452102": {
   "terms": {
    "agb_method": "look_back_medicare",
@@ -1506,6 +2325,31 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "452105": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "202850920",
+   "facility": "Baylor S&W Continuing Care Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349310653",
+   "state": "TX",
+   "summary_url": "https://www.bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "452118": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1531,6 +2375,59 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "453025": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741152597",
+   "facility": "TIRR Memorial Hermann",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349310177",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "453056": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "750818167",
+   "facility": "TYLER REHAB ASSOCIATES LP",
+   "fap_site": null,
+   "fap_url": "https://www.christushealth.org/plan-care/bill-pay/financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621279349304407",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "453300": {
@@ -1739,6 +2636,33 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "453315": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741109665",
+   "facility": "CHRISTUS CHILDREN'S",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PLAN-CARE/BILL-PAY/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601279349303390",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "453316": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -1869,6 +2793,251 @@
    "tax_year_end": "2025-06-30"
   }
  },
+ "45T072": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741385192",
+   "facility": "COMMUNITY HOSPITAL OF BRAZOSPORT",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349309676",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "45T079": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bswhealth.com/financialassistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "752586857",
+   "facility": "Baylor Scott & White Med Ctr-Irving",
+   "fap_site": null,
+   "fap_url": "https://bswhealth.com/financialassistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349309883",
+   "state": "TX",
+   "summary_url": "https://bswhealth.com/financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "45T176": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "742206635",
+   "facility": "MISSION REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543199349300324",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "45T211": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "750755367",
+   "facility": "MEMORIAL HEALTH SYSTEM OF EAST TEXAS",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349302523",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "45T236": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "811708177",
+   "facility": "CMF HOSPITAL-SULPHUR SPRINGS",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PLAN-CARE/BILL-PAY/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349302110",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "45T347": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.HUNTSVILLEMEMORIAL.COM/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "843654542",
+   "facility": "HUNTSVILLE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.HUNTSVILLEMEMORIAL.COM/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631289349301718",
+   "state": "TX",
+   "summary_url": "HTTPS://WWW.HUNTSVILLEMEMORIAL.COM/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "45T801": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "752796815",
+   "facility": "CHRISTUS ST MICHAEL REHAB HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.CHRISTUSHEALTH.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641319349305699",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "45T862": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "760536234",
+   "facility": "CHI ST LUKE'S HEALTH THE WOODLANDS HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349309445",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "45U090": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://ntmconline.net/YOUR-HOSPITAL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "831683025",
+   "facility": "NORTH TEXAS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://ntmconline.net/YOUR-HOSPITAL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349303979",
+   "state": "TX",
+   "summary_url": "https://ntmconline.net/YOUR-HOSPITAL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "45U370": {
   "terms": {
    "agb_method": null,
@@ -1947,6 +3116,89 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "45Z305": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "742759890",
+   "facility": "BURLESON ST JOSEPH HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349304380",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "45Z316": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "742761145",
+   "facility": "MADISON ST JOSEPH HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349303484",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "45Z319": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "751976930",
+   "facility": "MOTHER FRANCES HOSPITAL-JACKSONVILLE",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTUSHEALTH.ORG/PLAN-CARE/BILL-PAY/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349303446",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "45Z332": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1972,6 +3224,33 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "45Z346": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.YOAKUMHOSPITAL.ORG/ABOUT-YOAKUM-HOSPITAL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "742323822",
+   "facility": "YOAKUM COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.YOAKUMHOSPITAL.ORG/ABOUT-YOAKUM-HOSPITAL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601289349302140",
+   "state": "TX",
+   "summary_url": "HTTPS://WWW.YOAKUMHOSPITAL.ORG/ABOUT-YOAKUM-HOSPITAL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "45Z396": {

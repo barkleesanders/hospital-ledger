@@ -47,6 +47,34 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "330011": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.GUTHRIE.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150532221",
+   "facility": "our lady of lourdes memorial hospital",
+   "fap_site": null,
+   "fap_url": "https://WWW.GUTHRIE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349304207",
+   "state": "NY",
+   "summary_url": "https://WWW.GUTHRIE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "330013": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -232,6 +260,30 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "330044": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "161576637",
+   "facility": "MVHS INC DBA WYNN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543219349312159",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "330046": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -256,6 +308,31 @@
    "summary_url": "HTTPS://WWW.MOUNTSINAI.ORG/ABOUT/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "330047": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.SMHA.ORG/ST-MARYS/FINANCIAL-ASSISTANCE/GENERAL-INFORMATION",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "141347719",
+   "facility": "ST MARY'S HEALTHCARE",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.SMHA.ORG/ST-MARYS/FINANCIAL-ASSISTANCE/GENERAL-INFORMATION",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349303064",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.SMHA.ORG/ST-MARYS/FINANCIAL-ASSISTANCE/GENERAL-INFORMATION",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "330049": {
@@ -288,23 +365,29 @@
  },
  "330055": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.NYP.ORG/QUEENS/PATIENTS-VISITORS/BILLING/PAY-MY-BILL",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 600,
    "discount_tier": "reported",
    "ein": "111839362",
    "facility": "NEWYORK-PRESBYTERIANQUEENS",
    "fap_site": "https://www.nyp.org/queens",
-   "fap_url": null,
+   "fap_url": "HTTPS://WWW.NYP.ORG/QUEENS/PATIENTS-VISITORS/BILLING/PAY-MY-BILL",
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/111839362",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202533179349305193",
    "state": "NY",
-   "summary_url": null,
+   "summary_url": "HTTPS://WWW.NYP.ORG/QUEENS/PATIENTS-VISITORS/BILLING/PAY-MY-BILL",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "330056": {
@@ -336,9 +419,15 @@
  },
  "330057": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "141348692",
@@ -348,11 +437,11 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/141348692",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631349349302308",
    "state": "NY",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "330058": {
@@ -534,6 +623,32 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "330085": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://www.bassett.org/patients-visitors/billing-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150539039",
+   "facility": "AURELIA OSBORN FOX MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "http://www.bassett.org/patients-visitors/billing-insurance/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543179349306839",
+   "state": "NY",
+   "summary_url": "http://www.bassett.org/patients-visitors/billing-insurance/financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "330086": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -690,6 +805,33 @@
    "summary_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "330103": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.BRMC-OGH.ORG/VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160743102",
+   "facility": "OLEAN GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.BRMC-OGH.ORG/VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533189349308778",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.BRMC-OGH.ORG/VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "330104": {
@@ -918,23 +1060,29 @@
  },
  "330140": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.SJHSYR.ORG/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "150532254",
    "facility": "ST JOSEPH'S HOSPITAL HEALTH CENTER",
    "fap_site": "https://WWW.SJHSYR.ORG",
-   "fap_url": null,
+   "fap_url": "https://WWW.SJHSYR.ORG/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/150532254",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611349349302426",
    "state": "NY",
-   "summary_url": null,
+   "summary_url": "https://WWW.SJHSYR.ORG/FOR-PATIENTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "330151": {
@@ -963,6 +1111,33 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
+  }
+ },
+ "330153": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTP://ELLISMEDICINE.ORG/PDF/CHARITY-CARE-APPLICATION.PDF",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "141338428",
+   "facility": "ELLIS HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.ELLISMEDICINE.ORG/FINANCIAL-ASSISTANCE/FAQS.ASPX",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533179349309473",
+   "state": "NY",
+   "summary_url": "HTTP://WWW.ELLISMEDICINE.ORG/BLOB/PUBLICNOTICESFILES.ASHX?ID=274",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "330154": {
@@ -1045,6 +1220,29 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "330164": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160743037",
+   "facility": "HIGHLAND HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349302264",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "330169": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -1072,25 +1270,81 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "330180": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "141338544",
+   "facility": "SAMARITAN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349301925",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "330182": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.CHSLI.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "112050523",
    "facility": "ST FRANCIS HOSPITAL",
    "fap_site": "HTTP://STFRANCISHEARTCENTER.CHSLI.ORG",
-   "fap_url": null,
+   "fap_url": "https://WWW.CHSLI.ORG",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/112050523",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202543159349306324",
    "state": "NY",
-   "summary_url": null,
+   "summary_url": "https://WWW.CHSLI.ORG",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "330184": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://montefiorenewrochelle.org/patients-and-visitors/financial-aid-policy",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "462931956",
+   "facility": "MONTEFIORE NEW ROCHELLE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://montefiorenewrochelle.org/patients-and-visitors/financial-aid-policy",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543179349310824",
+   "state": "NY",
+   "summary_url": "https://montefiorenewrochelle.org/patients-and-visitors/financial-aid-policy",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "330185": {
@@ -1173,11 +1427,44 @@
    "tax_year_end": "2025-12-31"
   }
  },
- "330194": {
+ "330193": {
   "terms": {
    "agb_method": null,
+   "application_url": "https://WWW.FLUSHINGHOSPITAL.COM",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "111631781",
+   "facility": "FLUSHING HOSPITAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.FLUSHINGHOSPITAL.COM",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533179349305613",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "330194": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "111635081",
@@ -1187,11 +1474,11 @@
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/111635081",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202543179349309814",
    "state": "NY",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "330195": {
@@ -1274,22 +1561,24 @@
  "330203": {
   "terms": {
    "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "application_url": "HTTP://CROUSE.ORG/VISIT/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income"
+   ],
    "discount_fpg_pct": 400,
    "discount_tier": "reported",
    "ein": "160960470",
    "facility": "CROUSE HEALTH HOSPITAL INC",
    "fap_site": null,
-   "fap_url": null,
+   "fap_url": "HTTP://CROUSE.ORG/VISIT/PATIENTS/FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/160960470",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202533199349300003",
    "state": "NY",
-   "summary_url": null,
+   "summary_url": "HTTP://CROUSE.ORG/VISIT/PATIENTS/FINANCIAL-ASSISTANCE/",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2024-12-31"
   }
  },
  "330205": {
@@ -1496,6 +1785,29 @@
    "summary_url": "HTTPS://WWW.AUBURNHOSPITAL.ORG/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "330238": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.URMC.ROCHESTER.EDU/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160743979",
+   "facility": "NICHOLAS H NOYES MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.URMC.ROCHESTER.EDU/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349303887",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.URMC.ROCHESTER.EDU/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "330250": {
@@ -1723,6 +2035,33 @@
    "summary_url": "https://www.nlh.org/wp-content/uploads/2024/01/2024-Financial-Assistance-Summary.pdf",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "330277": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.GUTHRIE.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160393490",
+   "facility": "CORNING HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.GUTHRIE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349302735",
+   "state": "NY",
+   "summary_url": "https://WWW.GUTHRIE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "330279": {
@@ -2551,6 +2890,29 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "33S386": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.garnethealth.org/patients-visitors/billing-insurance/financial-assistance",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "146049030",
+   "facility": "GARNET HEALTH MEDICAL CENTER - CATSKILLS",
+   "fap_site": null,
+   "fap_url": "https://www.garnethealth.org/patients-visitors/billing-insurance/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533189349313928",
+   "state": "NY",
+   "summary_url": "https://www.garnethealth.org/patients-visitors/billing-insurance/financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "33T014": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -2651,6 +3013,33 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "33T406": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "141338386",
+   "facility": "SUNNYVIEW HOSPITAL & REHAB CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349302307",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "33U033": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -2675,6 +3064,56 @@
    "summary_url": "HTTPS://WWW.NYUHS.ORG",
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "33U096": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "222807681",
+   "facility": "JONES MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641279349302824",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "33U175": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.GUTHRIE.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150532079",
+   "facility": "GUTHRIE CORTLAND MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.GUTHRIE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349303045",
+   "state": "NY",
+   "summary_url": "https://WWW.GUTHRIE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "33Z304": {

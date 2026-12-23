@@ -52,6 +52,33 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "110006": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "580566223",
+   "facility": "ST MARY'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641249349302959",
+   "state": "GA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "110008": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -107,6 +134,106 @@
    "tax_year_end": "2025-08-31"
   }
  },
+ "110011": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.TANNER.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "581790149",
+   "facility": "TANNER MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.TANNER.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349309735",
+   "state": "GA",
+   "summary_url": "https://WWW.TANNER.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "110015": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.TANNER.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "800785570",
+   "facility": "TMCVILLA RICA HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.TANNER.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641389349301254",
+   "state": "GA",
+   "summary_url": "https://WWW.TANNER.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "110016": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "205497506",
+   "facility": "WEST GEORGIA MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349308881",
+   "state": "GA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "110018": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "582155150",
+   "facility": "PIEDMONT NEWTON HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349305229",
+   "state": "GA",
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "110023": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -159,25 +286,56 @@
    "tax_year_end": "2025-04-30"
   }
  },
+ "110027": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "473752176",
+   "facility": "ST MARY'S SACRED HEART HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621259349302417",
+   "state": "GA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "110028": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "581581103",
    "facility": "UNIVERSITY HEALTH SERVICES INC",
    "fap_site": "HTTPS://WWW.PIEDMONT.ORG/",
-   "fap_url": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/581581103",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621359349305607",
    "state": "GA",
-   "summary_url": null,
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "110029": {
@@ -202,6 +360,58 @@
    "summary_url": "https://WWW.NGHS.COM/FINANCIAL-ASSISTANCE",
    "tax_year": 2024,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "110030": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "870963633",
+   "facility": "PIEDMONT CARTERSVILLE HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349304659",
+   "state": "GA",
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "110031": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "810864789",
+   "facility": "WELLSTAR SPALDING REGIONAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349308879",
+   "state": "GA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "110032": {
@@ -232,11 +442,44 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "110034": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "582144788",
+   "facility": "AU MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349308882",
+   "state": "GA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "110035": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "582032904",
@@ -246,11 +489,38 @@
    "free_fpg_pct": 125,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/582032904",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611359349308931",
    "state": "GA",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "110043": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SJCHS.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "580568702",
+   "facility": "SAINT JOSEPH'S HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.SJCHS.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631269349302908",
+   "state": "GA",
+   "summary_url": "https://WWW.SJCHS.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "110044": {
@@ -279,6 +549,55 @@
    "summary_url": "https://WWW.PHOEBEHEALTH.COM",
    "tax_year": 2025,
    "tax_year_end": "2025-07-31"
+  }
+ },
+ "110045": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.NGHS.COM/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "581694090",
+   "facility": "NGMC BARROW LLC",
+   "fap_site": null,
+   "fap_url": "https://WWW.NGHS.COM/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349303118",
+   "state": "GA",
+   "summary_url": "https://WWW.NGHS.COM/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "110046": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "824194264",
+   "facility": "PIEDMONT WALTON HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349305754",
+   "state": "GA",
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "110050": {
@@ -336,25 +655,54 @@
    "tax_year_end": "2025-04-30"
   }
  },
+ "110064": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "581685139",
+   "facility": "THE MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349305700",
+   "state": "GA",
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "110074": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "582179986",
    "facility": "PIEDMONT ATHENS REGIONAL MED CENTER",
    "fap_site": "HTTPS://WWW.PIEDMONT.ORG",
-   "fap_url": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/582179986",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601359349304525",
    "state": "GA",
-   "summary_url": null,
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "110076": {
@@ -467,23 +815,27 @@
  },
  "110083": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "580566213",
    "facility": "PIEDMONT HOSPITAL INC",
    "fap_site": "HTTPS://WWW.PIEDMONT.ORG",
-   "fap_url": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/580566213",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611359349305426",
    "state": "GA",
-   "summary_url": null,
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "110087": {
@@ -539,6 +891,31 @@
    "tax_year_end": "2024-12-31"
   }
  },
+ "110091": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "300999841",
+   "facility": "PIEDMONT ROCKDALE HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349305231",
+   "state": "GA",
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "110107": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -563,6 +940,31 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "110111": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "454166209",
+   "facility": "UNIVERSITY MCDUFFIE REGIONAL MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349305519",
+   "state": "GA",
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "110142": {
@@ -594,9 +996,15 @@
  },
  "110143": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "580968382",
@@ -606,11 +1014,11 @@
    "free_fpg_pct": 125,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/580968382",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202601359349308930",
    "state": "GA",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "110146": {
@@ -770,25 +1178,133 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "110184": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "582026750",
+   "facility": "DOUGLAS HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349308880",
+   "state": "GA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "110191": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "582200195",
    "facility": "PIEDMONT HENRY HOSPITAL INC",
    "fap_site": "HTTPS://WWW.PIEDMONT.ORG/",
-   "fap_url": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/582200195",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611359349304751",
+   "state": "GA",
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "tax_year": 2024,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "110192": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "870982886",
+   "facility": "PIEDMONT EASTSIDE HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349304518",
+   "state": "GA",
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "110198": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "810851756",
+   "facility": "WELLSTAR NORTH FULTON HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349308929",
    "state": "GA",
    "summary_url": null,
-   "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "110200": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "331216751",
+   "facility": "HUGHSTON HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349304064",
+   "state": "GA",
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "110201": {
@@ -818,23 +1334,52 @@
  },
  "110215": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "582322328",
    "facility": "PIEDMONT FAYETTE HOSPITAL",
    "fap_site": "HTTPS://WWW.PIEDMONT.ORG/",
-   "fap_url": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/582322328",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631359349305228",
    "state": "GA",
-   "summary_url": null,
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "110225": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "352228583",
+   "facility": "PIEDMONT MOUNTAINSIDE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349304666",
+   "state": "GA",
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "110226": {
@@ -862,6 +1407,31 @@
    "summary_url": "HTTP://WWW.EMORYHEALTHCARE.ORG/PATIENTS-VISITORS/INSURANCE-BILLING/FINANCIAL-ASSISTANCE.HTML",
    "tax_year": 2025,
    "tax_year_end": "2025-08-31"
+  }
+ },
+ "110229": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "205077249",
+   "facility": "PIEDMONT NEWNAN HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349305752",
+   "state": "GA",
+   "summary_url": "https://www.piedmont.org/patients-and-visitors/billing-and-financial-resources#financialassistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "110230": {
@@ -913,6 +1483,58 @@
    "schedule_h_object_id": "202632259349301088",
    "state": "GA",
    "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "110236": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "822748395",
+   "facility": "CHI MEMORIAL HOSPITAL - GEORGIA",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349311267",
+   "state": "GA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "110237": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.NGHS.COM/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "581694090",
+   "facility": "NGMC LUMPKIN LLC",
+   "fap_site": null,
+   "fap_url": "https://WWW.NGHS.COM/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349303118",
+   "state": "GA",
+   "summary_url": "https://WWW.NGHS.COM/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
   }
@@ -1073,6 +1695,33 @@
    "tax_year_end": "2025-07-31"
   }
  },
+ "111329": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "261720984",
+   "facility": "GOOD SAMARITAN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601249349302960",
+   "state": "GA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "112003": {
   "terms": {
    "agb_method": null,
@@ -1125,6 +1774,33 @@
    "summary_url": "HTTP://WWW.EMORYHEALTHCARE.ORG/PATIENTS-VISITORS/INSURANCE-BILLING/FINANCIAL-ASSISTANCE.HTML",
    "tax_year": 2025,
    "tax_year_end": "2025-08-31"
+  }
+ },
+ "112007": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "582032904",
+   "facility": "WINDY HILL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349308931",
+   "state": "GA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "113029": {
@@ -1226,6 +1902,83 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "11T024": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SJCHS.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "580593388",
+   "facility": "CANDLER HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.SJCHS.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601269349302740",
+   "state": "GA",
+   "summary_url": "https://WWW.SJCHS.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "11U104": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CRISPREGIONAL.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "582175978",
+   "facility": "CRISP REGIONAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.CRISPREGIONAL.ORG",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349300909",
+   "state": "GA",
+   "summary_url": "https://WWW.CRISPREGIONAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "11U194": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.DONALSONVILLEHOSPITAL.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "580973772",
+   "facility": "DONALSONVILLE HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.DONALSONVILLEHOSPITAL.ORG",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631319349300133",
+   "state": "GA",
+   "summary_url": "https://WWW.DONALSONVILLEHOSPITAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "11Z310": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1250,6 +2003,57 @@
    "summary_url": "HTTPS://NAVICENTHEALTH.ORG/FOR-PATIENTS-AND-VISITORS/FINANCIAL-AID-INFORMAT",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "11Z319": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "810875069",
+   "facility": "WELLSTAR SYLVAN GROVE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349307698",
+   "state": "GA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "11Z320": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.TANNER.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "800785570",
+   "facility": "TMCHIGGINS GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.TANNER.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641389349301254",
+   "state": "GA",
+   "summary_url": "https://WWW.TANNER.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "11Z324": {
@@ -1278,6 +2082,29 @@
    "summary_url": "https://WWW.UNIONGENERALHEALTHSYSTEM.COM/PATIE",
    "tax_year": 2025,
    "tax_year_end": "2025-04-30"
+  }
+ },
+ "11Z327": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTP://WWW.BACONCOUNTYHOSPITAL.COM/DOC",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "582224545",
+   "facility": "BACON COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.BACONCOUNTYHOSPITAL.COM/DOC",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621209349301792",
+   "state": "GA",
+   "summary_url": "HTTP://WWW.BACONCOUNTYHOSPITAL.COM/DOC",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "11Z330": {

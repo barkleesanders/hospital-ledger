@@ -48,5 +48,106 @@
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
   }
+ },
+ "020024": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.cpgh.org/patientfinancialservices/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "920077523",
+   "facility": "Central Peninsula Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.cpgh.org/patientfinancialservices/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349302987",
+   "state": "AK",
+   "summary_url": "https://www.cpgh.org/patientfinancialservices/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "021304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.pmcak.org",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "926001607",
+   "facility": "Petersburg Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.pmcak.org",
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349308212",
+   "state": "AK",
+   "summary_url": "https://www.pmcak.org",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "021311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910939479",
+   "facility": "PH KETCHIKAN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621269349302947",
+   "state": "AK",
+   "summary_url": "https://www.peacehealth.org/patient-financial-services/request-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "021313": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "https://www.sphosp.org/wp-content/uploads/2021/02/2021-FAP-Application.pdf",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "920037099",
+   "facility": "South Peninsula Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.sphosp.org/for-patients/financial-assistance/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641269349303754",
+   "state": "AK",
+   "summary_url": "https://www.sphosp.org/wp-content/uploads/2018/08/Financial-Assistance-Brochure.pdf",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
  }
 }

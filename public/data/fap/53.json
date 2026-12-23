@@ -52,5 +52,79 @@
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }
+ },
+ "531304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://hotspringshealth.com/financial-services/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "836000182",
+   "facility": "Hot Springs County Hospital District",
+   "fap_site": null,
+   "fap_url": "https://hotspringshealth.com/financial-services/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601149349300125",
+   "state": "WY",
+   "summary_url": "https://hotspringshealth.com/financial-services/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "531310": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.PVHC.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "830300467",
+   "facility": "POWELL VALLEY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.PVHC.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349312142",
+   "state": "WY",
+   "summary_url": "HTTPS://WWW.PVHC.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "531317": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "842280561",
+   "facility": "NORTH PLATTE VALLEY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533189349302173",
+   "state": "WY",
+   "summary_url": null,
+   "tax_year": 2023,
+   "tax_year_end": "2023-06-30"
+  }
  }
 }

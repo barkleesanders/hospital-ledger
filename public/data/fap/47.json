@@ -215,6 +215,33 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "474001": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.brattlebororetreat.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "030107360",
+   "facility": "Brattleboro Retreat",
+   "fap_site": null,
+   "fap_url": "https://www.brattlebororetreat.org/financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642879349302254",
+   "state": "VT",
+   "summary_url": "https://www.brattlebororetreat.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
  "47U012": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",

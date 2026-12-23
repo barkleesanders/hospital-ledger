@@ -47,6 +47,32 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "340010": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.WAYNEUNC.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "561484844",
+   "facility": "Wayne Memorial Hospital Inc",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.WAYNEUNC.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641349349309889",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.WAYNEUNC.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-SERVICES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "340014": {
   "terms": {
    "agb_method": null,
@@ -171,6 +197,58 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "340041": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.caldwellmemorial.org/patients-visitors/billing-financial-assistance/",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "560554202",
+   "facility": "CALDWELL MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.caldwellmemorial.org/patients-visitors/billing-financial-assistance/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601209349302850",
+   "state": "NC",
+   "summary_url": "https://www.caldwellmemorial.org/patients-visitors/billing-financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "340050": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.UNCHEALTHSOUTHEASTERN.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "560530233",
+   "facility": "SOUTHEASTERN REGIONAL MEDICAL CENTE",
+   "fap_site": null,
+   "fap_url": "https://WWW.UNCHEALTHSOUTHEASTERN.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349306285",
+   "state": "NC",
+   "summary_url": "https://WWW.UNCHEALTHSOUTHEASTERN.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "340053": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -195,6 +273,30 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "340060": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.uncrockingham.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "823745228",
+   "facility": "UNC ROCKINGHAM HEALTH CARE INC",
+   "fap_site": null,
+   "fap_url": "https://www.uncrockingham.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601249349301820",
+   "state": "NC",
+   "summary_url": "https://www.uncrockingham.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "340068": {
@@ -358,23 +460,26 @@
  },
  "340114": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.rexhealth.com/rh/patients-visitors/billing",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
    "discount_fpg_pct": null,
    "discount_tier": "none",
    "ein": "561509260",
    "facility": "REX HOSPITAL INC",
    "fap_site": "https://WWW.REXHEALTH.COM",
-   "fap_url": null,
+   "fap_url": "https://www.rexhealth.com/rh/patients-visitors/billing",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/561509260",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202621289349303122",
    "state": "NC",
-   "summary_url": null,
+   "summary_url": "https://www.rexhealth.com/rh/patients-visitors/billing",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "340115": {
@@ -453,6 +558,33 @@
    "summary_url": "HTTP://WWW.WILSONMEDICAL.COM",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "340129": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.DUKEHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "332476324",
+   "facility": "DUKE HEALTH LAKE NORMAN HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.DUKEHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349305046",
+   "state": "NC",
+   "summary_url": "HTTP://WWW.DUKEHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "340151": {
@@ -610,6 +742,54 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "341311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.chathamhospital.org/ch/patients-visitors/billing",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "560611546",
+   "facility": "CHATHAM HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.chathamhospital.org/ch/patients-visitors/billing",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611209349301591",
+   "state": "NC",
+   "summary_url": "https://www.chathamhospital.org/ch/patients-visitors/billing",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "341314": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "842516855",
+   "facility": "Washington Regional Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.washingtonregionalmedical.org/",
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202413459349300326",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2023,
+   "tax_year_end": "2023-12-31"
+  }
+ },
  "341318": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -686,6 +866,31 @@
    "summary_url": null,
    "tax_year": 2024,
    "tax_year_end": "2024-12-31"
+  }
+ },
+ "341323": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.unchealth.org/records-insurance/financial-assistance-programs",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "560529974",
+   "facility": "CHARLES A CANNON JR MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.unchealth.org/records-insurance/financial-assistance-programs",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349304660",
+   "state": "NC",
+   "summary_url": "https://www.unchealth.org/records-insurance/financial-assistance-programs",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "341324": {
@@ -766,6 +971,32 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "342015": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://PINEVILLE.CONTINUECARE.ORG/FOR-FAMILIES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "753054855",
+   "facility": "CAROLINAS CCH AT PINEVILLE",
+   "fap_site": null,
+   "fap_url": "HTTPS://PINEVILLE.CONTINUECARE.ORG/FOR-FAMILIES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631339349303118",
+   "state": "NC",
+   "summary_url": "HTTPS://PINEVILLE.CONTINUECARE.ORG/FOR-FAMILIES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "343027": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -790,6 +1021,31 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "344034": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.unchealthappalachian.org/patients-visitors/billing-insurance/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "851313265",
+   "facility": "APPALACHIAN REG BEHAVIORAL HEALTHCARE",
+   "fap_site": null,
+   "fap_url": "Https://www.unchealthappalachian.org/patients-visitors/billing-insurance/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641359349303144",
+   "state": "NC",
+   "summary_url": "https://www.unchealthappalachian.org/patients-visitors/billing-insurance/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "34S070": {

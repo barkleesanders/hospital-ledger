@@ -26,11 +26,40 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "180005": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "822577178",
+   "facility": "HIGHLANDS ARH REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631279349303128",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "180009": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "610444716",
@@ -40,11 +69,67 @@
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/610444716",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611359349310271",
    "state": "KY",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "180010": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "611334601",
+   "facility": "SAINT JOSEPH HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349303410",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "180011": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "611334601",
+   "facility": "SAINT JOSEPH - LONDON",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349303410",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "180012": {
@@ -101,6 +186,33 @@
    "tax_year_end": "2025-03-31"
   }
  },
+ "180016": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://UOFLHEALTH.ORG/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "843196350",
+   "facility": "U OF L HEALTH - SHELBYVILLE INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://UOFLHEALTH.ORG/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601349349304590",
+   "state": "KY",
+   "summary_url": "HTTPS://UOFLHEALTH.ORG/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "180017": {
   "terms": {
    "agb_method": "look_back_medicare",
@@ -126,6 +238,85 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "180018": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.ST-CLAIRE.ORG/PATIENTS-VISITORS/BILLING-INFORMATION/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "610605336",
+   "facility": "ST CLAIRE REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ST-CLAIRE.ORG/PATIENTS-VISITORS/BILLING-INFORMATION/",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621349349301817",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.ST-CLAIRE.ORG/PATIENTS-VISITORS/BILLING-INFORMATION/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "180025": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "611345363",
+   "facility": "FLAGET MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349302314",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "180029": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "520795508",
+   "facility": "HAZARD ARH REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349303381",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "180035": {
@@ -182,23 +373,29 @@
  },
  "180040": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://UOFLHEALTH.ORG/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "843178470",
    "facility": "UOFL HEALTH - JEWISH HOSPITAL",
    "fap_site": "HTTPS://WWW.UOFLHEALTHNETWORK.ORG/UOFL",
-   "fap_url": null,
+   "fap_url": "HTTPS://UOFLHEALTH.ORG/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/843178470",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202631349349309713",
    "state": "KY",
-   "summary_url": null,
+   "summary_url": "HTTPS://UOFLHEALTH.ORG/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "180043": {
@@ -336,6 +533,58 @@
    "tax_year_end": "2025-08-31"
   }
  },
+ "180050": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "520795508",
+   "facility": "HARLAN ARH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349303381",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "180051": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.JENNIESTUARTHEALTH.ORG/PATIENT-VISITORS/FINANCIAL-ASSISTANCE-GUIDELINES",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610482973",
+   "facility": "JENNIE STUART MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.JENNIESTUARTHEALTH.ORG/PATIENT-VISITORS/FINANCIAL-ASSISTANCE-GUIDELINES",
+   "free_fpg_pct": 139,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543209349300519",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.JENNIESTUARTHEALTH.ORG/PATIENT-VISITORS/FINANCIAL-ASSISTANCE-GUIDELINES",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "180056": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -363,6 +612,34 @@
    "tax_year_end": "2025-09-30"
   }
  },
+ "180064": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "611334601",
+   "facility": "SAINT JOSEPH - MOUNT STERLING",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349303410",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "180066": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -388,6 +665,54 @@
    "summary_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-03-31"
+  }
+ },
+ "180069": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "520795508",
+   "facility": "TUG VALLEY ARH REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349303381",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "180078": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "822577178",
+   "facility": "PAINTSVILLE ARH HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631279349303128",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "180079": {
@@ -626,23 +951,57 @@
  },
  "180141": {
   "terms": {
-   "agb_method": null,
-   "application_url": null,
-   "criteria": [],
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://UOFLHEALTH.ORG/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
    "discount_tier": "reported",
    "ein": "611293786",
    "facility": "UNIVERSITY OF LOUISVILLE HOSPITAL",
    "fap_site": "https://WWW.UOFLHOSPITAL.ORG",
-   "fap_url": null,
+   "fap_url": "HTTPS://UOFLHEALTH.ORG/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/611293786",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611349349310416",
+   "state": "KY",
+   "summary_url": "HTTPS://UOFLHEALTH.ORG/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "180143": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "611334601",
+   "facility": "SAINT JOSEPH EAST",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349303410",
    "state": "KY",
    "summary_url": null,
-   "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "180154": {
@@ -698,6 +1057,53 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-04-30"
+  }
+ },
+ "181307": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "520795508",
+   "facility": "MORGAN COUNTY ARH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349303381",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "181309": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CASEYCOUNTYHOSPITAL.COM",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "061705652",
+   "facility": "CASEY COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CASEYCOUNTYHOSPITAL.COM",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349303696",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.CASEYCOUNTYHOSPITAL.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "181315": {
@@ -852,6 +1258,82 @@
    "tax_year_end": "2025-03-31"
   }
  },
+ "181325": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "204474637",
+   "facility": "JANE TODD CRAWFORD MEMORIAL HOSPITA",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349304952",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "181329": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "611334601",
+   "facility": "SAINT JOSEPH - BEREA",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349303410",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "181331": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "520795508",
+   "facility": "MCDOWELL ARH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349303381",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "181333": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -877,6 +1359,60 @@
    "summary_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-03-31"
+  }
+ },
+ "182002": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "611400619",
+   "facility": "CONTINUING CARE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621339349307152",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "182006": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://corbin.continuecare.org/for-families/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "200925675",
+   "facility": "CONTINUECARE HOSP AT BAPTIST HEALTH",
+   "fap_site": null,
+   "fap_url": "https://corbin.continuecare.org/for-families/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641339349304204",
+   "state": "KY",
+   "summary_url": "https://corbin.continuecare.org/for-families/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "182010": {
@@ -923,6 +1459,54 @@
    "schedule_h_object_id": "202631139349301103",
    "state": "KY",
    "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "18U002": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "520795508",
+   "facility": "WHITESBURG ARH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349303381",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "18U020": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "520795508",
+   "facility": "MIDDLESBORO ARH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611279349303381",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-06-30"
   }
@@ -1002,6 +1586,30 @@
    "summary_url": "HTTP://WWW.EMHEALTH.ORG/FOR-PATIENTS/GOING-HOME/BILLING-INSURANCE/",
    "tax_year": 2025,
    "tax_year_end": "2025-09-30"
+  }
+ },
+ "18Z305": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "452696517",
+   "facility": "ARH OUR LADY OF THE WAY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349305250",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "18Z306": {
@@ -1111,6 +1719,30 @@
    "tax_year_end": "2025-03-31"
   }
  },
+ "18Z316": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "452696517",
+   "facility": "ARH MARY BRECKINRIDGE HEALTH SERVICES INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349305250",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "18Z319": {
   "terms": {
    "agb_method": "look_back_medicare",
@@ -1162,6 +1794,29 @@
    "tax_year_end": "2025-10-31"
   }
  },
+ "18Z322": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "610432526",
+   "facility": "CALDWELL COUNTY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.CALDWELLHOSP.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349308311",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "18Z327": {
   "terms": {
    "agb_method": "look_back_medicaid_medicare_private",
@@ -1184,6 +1839,55 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "18Z328": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "452696517",
+   "facility": "BARBOURVILLE ARH HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349305250",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "18Z330": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.RUSSELLCOHOSPITAL.ORG/GETPAGE.PHP?NAME=FINANCIALASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "610965365",
+   "facility": "RUSSELL COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.RUSSELLCOHOSPITAL.ORG/GETPAGE.PHP?NAME=FINANCIALASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631289349300418",
+   "state": "KY",
+   "summary_url": "https://WWW.RUSSELLCOHOSPITAL.ORG/GETPAGE.PHP?NAME=FINANCIALASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

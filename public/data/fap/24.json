@@ -26,6 +26,34 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "240002": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "410695604",
+   "facility": "ESSENTIA HEALTH ST MARY'S MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349302407",
+   "state": "MN",
+   "summary_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "240004": {
   "terms": {
    "agb_method": "look_back_medicare",
@@ -140,9 +168,13 @@
  },
  "240036": {
   "terms": {
-   "agb_method": null,
+   "agb_method": "look_back_medicare_private",
    "application_url": null,
-   "criteria": [],
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
    "discount_fpg_pct": 250,
    "discount_tier": "reported",
    "ein": "410695596",
@@ -152,11 +184,11 @@
    "free_fpg_pct": 175,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/410695596",
    "provenance": "pilot_schedule_h",
-   "schedule_h_object_id": null,
+   "schedule_h_object_id": "202611329349302956",
    "state": "MN",
    "summary_url": null,
    "tax_year": 2024,
-   "tax_year_end": null
+   "tax_year_end": "2025-06-30"
   }
  },
  "240038": {
@@ -379,6 +411,34 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "240075": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "410695602",
+   "facility": "ESSENTIA HEALTH ST JOSEPH'S MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611319349302401",
+   "state": "MN",
+   "summary_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "240076": {
   "terms": {
    "agb_method": "look_back_medicare",
@@ -456,6 +516,59 @@
    "tax_year_end": null
   }
  },
+ "240084": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "411878730",
+   "facility": "ESSENTIA HEALTH VIRGINIA",
+   "fap_site": null,
+   "fap_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349301485",
+   "state": "MN",
+   "summary_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "240088": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "411813221",
+   "facility": "CENTRACARE - RICE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349303864",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "240100": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -482,6 +595,34 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "240101": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "411620386",
+   "facility": "ESSENTIA HEALTH ST MARY'S-DETROIT LAKES",
+   "fap_site": null,
+   "fap_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349302267",
+   "state": "MN",
+   "summary_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "240104": {
@@ -595,6 +736,32 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "240187": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.HEALTHPARTNERS.COM/CONTENT/DAM/BRAND-IDENTITY/PDFS/CARE/HUTCHIN",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "841715908",
+   "facility": "HUTCHINSON HEALTH",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.HEALTHPARTNERS.COM/CONTENT/DAM/BRAND-IDENTITY/PDFS/CARE/HUTCHIN",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543189349311714",
+   "state": "MN",
+   "summary_url": "HTTPS://HUTCHHEALTH.COM/PATIENTS-VISITORS/BILLING-AND-INSURANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "240207": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -649,6 +816,89 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "240213": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.fvfiles.com/2266.pdf",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "411592761",
+   "facility": "HealthEast Woodwinds Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202543149349303284",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "240214": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "208316475",
+   "facility": "MAPLE GROVE HOSPITAL CORPORATION",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202533219349323803",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "241301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://CHILAKEWOODHEALTH.COM/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "410758434",
+   "facility": "LAKEWOOD HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://CHILAKEWOODHEALTH.COM/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349304063",
+   "state": "MN",
+   "summary_url": "HTTPS://CHILAKEWOODHEALTH.COM/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "241302": {
@@ -734,6 +984,90 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "241308": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "410786046",
+   "facility": "LAKE VIEW MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631349349304343",
+   "state": "MN",
+   "summary_url": "https://WWW.ASPIRUS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "241309": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "411884597",
+   "facility": "ESSENTIA HEALTH SANDSTONE",
+   "fap_site": null,
+   "fap_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611319349302041",
+   "state": "MN",
+   "summary_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "241313": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "200479568",
+   "facility": "ESSENTIA HEALTH ADA",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349301907",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "241315": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -760,6 +1094,59 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "241321": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "410726173",
+   "facility": "ESSENTIA HEALTH HOLY TRINITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349302107",
+   "state": "MN",
+   "summary_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "241326": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "411924645",
+   "facility": "CENTRACARE HEALTH - LONG PRAIRIE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349302332",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "241328": {
@@ -866,6 +1253,32 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "241343": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "843156881",
+   "facility": "Avera Granite Falls",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611359349301796",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "241344": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -919,6 +1332,34 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "241350": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "845099016",
+   "facility": "ESSENTIA HEALTH MOOSE LAKE",
+   "fap_site": null,
+   "fap_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611319349300241",
+   "state": "MN",
+   "summary_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "241353": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -969,6 +1410,85 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "241359": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "410919153",
+   "facility": "Avera Marshall Regional Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621359349304102",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "241360": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "410844574",
+   "facility": "ESSENTIA HEALTH DEER RIVER",
+   "fap_site": null,
+   "fap_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601319349301895",
+   "state": "MN",
+   "summary_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "241362": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "411813221",
+   "facility": "CENTRACARE HEALTH - MONTICELLO",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349303864",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "241364": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1017,6 +1537,34 @@
    "summary_url": "https://www.uhd.org/index.php/forms",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "241370": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHISTGABRIELS.COM/FINANCIAL-ASSISTANCE/FINANCIAL-ASSISTANCE-REV",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "410721642",
+   "facility": "ST GABRIEL'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHISTGABRIELS.COM/FINANCIAL-ASSISTANCE/FINANCIAL-ASSISTANCE-REV",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611349349308841",
+   "state": "MN",
+   "summary_url": "HTTPS://WWW.CHISTGABRIELS.COM/FINANCIAL-ASSISTANCE/FINANCIAL-ASSISTANCE-REV",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "241371": {
@@ -1073,6 +1621,34 @@
    "summary_url": "https://WWW.ALLINAHEALTH.ORG/FINANCIALASSISTANCE",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "241380": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "410695603",
+   "facility": "ST JOSEPH'S AREA HEALTH SERVICES",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601339349306385",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "241381": {
@@ -1364,6 +1940,30 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "24Z323": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "410758512",
+   "facility": "MADELIA HEALTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631039349302208",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-05-31"
+  }
+ },
  "24Z329": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1388,6 +1988,59 @@
    "summary_url": "HTTPS://WWW.LAKEWOODHEALTHSYSTEM.COM/PATIENTS-VISITORS/BILLING-PAYMENTS/",
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "24Z330": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "411865315",
+   "facility": "CENTRACARE HEALTH - MELROSE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621329349302842",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "24Z340": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "410841441",
+   "facility": "ESSENTIA HEALTH NORTHERN PINES",
+   "fap_site": null,
+   "fap_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631319349302038",
+   "state": "MN",
+   "summary_url": "https://WWW.ESSENTIAHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "24Z347": {
@@ -1418,6 +2071,57 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "24Z348": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "410853163",
+   "facility": "Avera Tyler",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601359349302515",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "24Z349": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "411813221",
+   "facility": "CENTRACARE HEALTH - PAYNESVILLE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349303864",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "24Z354": {
   "terms": {
    "agb_method": "prospective_medicare_medicaid",
@@ -1445,6 +2149,34 @@
    "tax_year_end": "2025-12-31"
   }
  },
+ "24Z357": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "410706143",
+   "facility": "ESSENTIA HEALTH FOSSTON",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621319349301432",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
  "24Z363": {
   "terms": {
    "agb_method": "look_back_medicare_private",
@@ -1469,6 +2201,84 @@
    "summary_url": null,
    "tax_year": 2025,
    "tax_year_end": "2025-12-31"
+  }
+ },
+ "24Z365": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "411813221",
+   "facility": "CENTRACARE HEALTH - BENSON",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349303864",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "24Z368": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "452438973",
+   "facility": "CENTRACARE HEALTH - SAUK CENTRE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641329349303254",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "24Z377": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "410695598",
+   "facility": "ST FRANCIS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631359349301798",
+   "state": "MN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }
