@@ -314,7 +314,6 @@ function ApplyBlock(props: {
 	const nonprofit = tier === "corroborated_nonprofit";
 	const oregon = variant === "oregon_screening";
 	const held = hasHeldThresholds(terms);
-	const prompt = buildApplyPrompt({ hospitalName, tier, terms, law });
 	const links: { href: string; label: string }[] = [];
 	if (terms) {
 		const candidates: [string | null, string][] = [
@@ -580,47 +579,12 @@ function ApplyBlock(props: {
 				</ol>
 			</div>
 			<div class="mt-4 border-t border-zinc-800 pt-4">
-				<div class="font-medium text-zinc-100">
-					Copy-paste prompt for an AI assistant
-				</div>
-				<p class="mt-1 text-sm text-zinc-400 leading-relaxed">
-					Copy this prompt into an AI assistant you trust and replace the
-					bracketed items ([bill date], [household income], [household size],
-					[insurance status]) with your own information. The hospital's held
-					terms are already filled in; anything not held says so. Do not paste
-					your full Social Security number, full account numbers, or bank logins
-					into any AI tool — you do not need them for this.
-				</p>
-				<label for="fap-ai-prompt" class="sr-only">
-					AI prompt for applying for financial assistance at {hospitalName}
-				</label>
-				<textarea
-					id="fap-ai-prompt"
-					readonly
-					rows={16}
-					class="mt-2 box-border w-full min-w-0 max-w-full rounded-md border border-zinc-700 bg-zinc-950 p-3 text-sm text-zinc-200"
-				>
-					{prompt}
-				</textarea>
-				<p class="mt-2 flex flex-wrap items-center gap-3">
-					<button
-						type="button"
-						data-fap-copy="fap-ai-prompt"
-						class="rounded-md bg-emerald-700 hover:bg-emerald-600 px-4 py-2 text-sm font-medium text-white"
-					>
-						Copy prompt
-					</button>
-					<span
-						id="fap-ai-prompt-status"
-						aria-live="polite"
-						class="text-sm text-zinc-400"
-					/>
-				</p>
-				<p class="mt-2 text-xs text-zinc-400 leading-relaxed">
-					Policies change, and the hospital's determination controls. An AI
-					estimate is not a decision — only {hospitalName} can decide your
-					application. This is general information, not legal or financial
-					advice.
+				<p class="text-sm text-zinc-300 leading-relaxed">
+					Want help applying?{" "}
+					<a href="#ai-prompt" class="text-emerald-300 hover:underline">
+						Copy the ready-made AI prompt at the top of this page
+					</a>{" "}
+					— it is already filled in with this hospital's held terms.
 				</p>
 			</div>
 		</div>
@@ -669,6 +633,85 @@ function ComplaintBlock(props: { tier: BadgeTier; law: StateLaw | null }) {
 				) : null}
 			</ol>
 		</div>
+	);
+}
+
+/**
+ * Copy-paste AI prompt at the TOP of the hospital page (Barklee,
+ * 2026-12-23): one of the first things a visitor sees, not buried in
+ * the financial-assistance card below the price tables. Prompt content
+ * is buildApplyPrompt's, unchanged; the full how-to-apply steps stay
+ * in FapSection and link back up here.
+ */
+export function FapPromptTop(props: {
+	hospitalName: string;
+	record: FairnessRecord | null;
+	terms: FapTerms | null;
+	stateCode: string | null;
+}) {
+	const { hospitalName, terms } = props;
+	const tier = badgeTier(props.record);
+	const law = stateLawFor(
+		props.record?.state ?? props.stateCode ?? terms?.state,
+	);
+	const prompt = buildApplyPrompt({ hospitalName, tier, terms, law });
+	return (
+		<section
+			id="ai-prompt"
+			class="mb-6 min-w-0 max-w-full break-words rounded-lg border border-emerald-700/50 bg-emerald-950/20 p-4 sm:p-5 [overflow-wrap:anywhere]"
+		>
+			<div class="text-xs uppercase tracking-wider text-emerald-300">
+				Financial assistance — start here
+			</div>
+			<h2 class="mt-2 text-lg sm:text-xl font-semibold text-zinc-100">
+				Can't pay this hospital bill in full? Copy this prompt into an AI
+				assistant.
+			</h2>
+			<p class="mt-1 text-sm text-zinc-300 leading-relaxed">
+				It is already filled in with {hospitalName}'s held assistance terms.
+				Replace the bracketed items ([bill date], [household income], [household
+				size], [insurance status]) with your own information. Do not paste your
+				full Social Security number, full account numbers, or bank logins into
+				any AI tool — you do not need them for this.{" "}
+				<a
+					href="#financial-assistance"
+					class="text-emerald-300 hover:underline"
+				>
+					Full how-to-apply steps below
+				</a>
+				.
+			</p>
+			<label for="fap-ai-prompt" class="sr-only">
+				AI prompt for applying for financial assistance at {hospitalName}
+			</label>
+			<textarea
+				id="fap-ai-prompt"
+				readonly
+				rows={8}
+				class="mt-3 box-border w-full min-w-0 max-w-full rounded-md border border-zinc-700 bg-zinc-950 p-3 text-sm text-zinc-200"
+			>
+				{prompt}
+			</textarea>
+			<p class="mt-3 flex flex-wrap items-center gap-3">
+				<button
+					type="button"
+					data-fap-copy="fap-ai-prompt"
+					class="rounded-md bg-emerald-700 hover:bg-emerald-800 px-5 py-2.5 text-base font-semibold text-white"
+				>
+					Copy prompt
+				</button>
+				<span
+					id="fap-ai-prompt-status"
+					aria-live="polite"
+					class="text-sm text-zinc-400"
+				/>
+			</p>
+			<p class="mt-2 text-xs text-zinc-400 leading-relaxed">
+				Policies change, and the hospital's determination controls. An AI
+				estimate is not a decision — only {hospitalName} can decide your
+				application. This is general information, not legal or financial advice.
+			</p>
+		</section>
 	);
 }
 

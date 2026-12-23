@@ -26,7 +26,7 @@ import { fmtMoney } from "../lib/format";
 import { HOSPITAL_ID_PATTERN } from "../lib/hospital-id";
 import { grossChargeDate } from "../lib/price-provenance";
 import { FairnessSection } from "../components/FairnessSection";
-import { FapSection } from "../components/FapSection";
+import { FapPromptTop, FapSection } from "../components/FapSection";
 import { FAP_COPY_SCRIPT } from "../lib/fap-apply";
 import { type FapMeta, loadFap, type FapTerms } from "../lib/fap";
 import { type FairnessMeta, type FairnessRecord, loadFairness } from "../lib/fairness";
@@ -197,6 +197,12 @@ function hospitalPage(
 
 			<main class="mx-auto max-w-6xl px-4 sm:px-6 py-8">
 				<Breadcrumbs items={crumbs} />
+				<FapPromptTop
+					hospitalName={name}
+					record={fairness?.record ?? null}
+					terms={fap?.terms ?? null}
+					stateCode={GEO[ccn]?.[1] ?? null}
+				/>
 				<section class="rounded-lg border border-zinc-800 bg-zinc-900/40 p-4 sm:p-6 mb-6">
 					<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
 						<div>
