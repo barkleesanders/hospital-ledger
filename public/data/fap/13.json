@@ -1,28 +1,505 @@
 {
- "130006": {
-  "pilot": {
+ "130002": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "562570686",
+   "facility": "St Lukes Magic Valley Regional Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632279349300403",
+   "state": "ID",
+   "summary_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "130006": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "820161600",
    "facility": "St Luke's Regional Medical Center",
    "fap_site": "https://www.stlukesonline.org",
+   "fap_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/820161600",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202632279349300103",
    "state": "ID",
-   "tax_year": 2024
+   "summary_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "130007": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "820200895",
    "facility": "SAINT ALPHONSUS REGIONAL MEDICAL CENTER",
    "fap_site": "https://WWW.SAINTALPHONSUS.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/820200895",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202611429349301036",
    "state": "ID",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "130013": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "820200896",
+   "facility": "SAINT ALPHONSUS MEDICAL CENTER-NAMPA",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631429349300043",
+   "state": "ID",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "130049": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "820380784",
+   "facility": "KOOTENAI HEALTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622439349302012",
+   "state": "ID",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "130071": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "821162805",
+   "facility": "St Luke's Nampa Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622279349300502",
+   "state": "ID",
+   "summary_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "130073": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "205126945",
+   "facility": "GROVE CREEK MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349303727",
+   "state": "ID",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "131309": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "863190906",
+   "facility": "CARIBOU MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633099349300418",
+   "state": "ID",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "131310": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "562570686",
+   "facility": "St Luke's Jerome",
+   "fap_site": null,
+   "fap_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632279349300403",
+   "state": "ID",
+   "summary_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "131312": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "273311774",
+   "facility": "St Luke's McCall",
+   "fap_site": null,
+   "fap_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632279349300503",
+   "state": "ID",
+   "summary_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "131321": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.SMH-CVH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "820226453",
+   "facility": "ST MARY'S HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.SMH-CVH.ORG",
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602479349300345",
+   "state": "ID",
+   "summary_url": "https://WWW.SMH-CVH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "131326": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH CASSIA REG HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "ID",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "131327": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "820146328",
+   "facility": "GRITMAN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523179349307242",
+   "state": "ID",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "131328": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://bonnergeneral.org/patient-billing-financial/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "820207116",
+   "facility": "Bonner General Hospital Inc",
+   "fap_site": null,
+   "fap_url": "https://bonnergeneral.org/patient-billing-financial/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349307797",
+   "state": "ID",
+   "summary_url": "https://bonnergeneral.org/patient-billing-financial/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "13Z302": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.NORTHCANYON.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 175,
+   "discount_tier": "reported",
+   "ein": "261938641",
+   "facility": "NORTH CANYON MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.NORTHCANYON.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642279349301204",
+   "state": "ID",
+   "summary_url": "https://WWW.NORTHCANYON.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "13Z313": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://tvhcare.org/financial-services/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "454551946",
+   "facility": "Teton Valley Health Care Inc",
+   "fap_site": null,
+   "fap_url": "https://tvhcare.org/financial-services/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612309349302451",
+   "state": "ID",
+   "summary_url": "https://tvhcare.org/financial-services/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "13Z320": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.SMH-CVH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "820497771",
+   "facility": "CLEARWATER VALLEY HOSPITAL & CLINIC",
+   "fap_site": null,
+   "fap_url": "https://WWW.SMH-CVH.ORG",
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602479349300235",
+   "state": "ID",
+   "summary_url": "https://WWW.SMH-CVH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "13Z323": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "841421665",
+   "facility": "St Luke's Wood River Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642279349300104",
+   "state": "ID",
+   "summary_url": "https://www.stlukesonline.org/resources/before-your-visit/financial-care",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "13Z325": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "205126945",
+   "facility": "BINGHAM MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349303727",
+   "state": "ID",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

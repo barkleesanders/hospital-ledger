@@ -43,4 +43,6 @@ deploy target. Track work in `bd` (`bd prime` for the workflow).
   (`public/data/fairness/`) from federal sources; `/fairness-methodology` reads its meta.
 - `scripts/fap/build_fap.py` — builds the financial-assistance shards
   (`public/data/fap/`) and the bundled state-law table (`src/lib/fap-state-law.json`)
-  from the cleaned pilot CSV + hand-encoded state law; badge gate in `src/lib/fap.ts`.
+  from the cleaned pilot CSV merged with the Schedule H bulk ingest
+  (`--schedule-h`; pilot values win, Schedule H fills criteria/links/AGB)
+  + hand-encoded state law; badge gate in `src/lib/fap.ts`.

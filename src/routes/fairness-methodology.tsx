@@ -79,9 +79,9 @@ const FAP_LAYERS: { key: string; title: string; body: string }[] = [
 		body: "State badges cover 16 states whose hospital financial-assistance statutes were read in primary text and hand-encoded with the citation, scope, and complaint route shown on each hospital page. Tiered rules (for example a lower free-care line for rural hospitals) are shown as tier notes with their numbers; where a state sets no statewide income line, the badge says so instead of inventing one. A future duty is dated and labelled as future, and a program condition is never presented as a statute.",
 	},
 	{
-		key: "pilot",
-		title: "Financial assistance: what the hospital reported (pilot)",
-		body: "For pilot hospitals, the free-care and discounted-care income thresholds the hospital itself reported to the IRS on Form 990 Schedule H, shown with the filing tax year because Schedule H lags live policy at some hospitals. \u201cNo separate discounted tier reported\u201d means the filing reported free care with no discount tier above it — it is not a zero. Rows whose extraction could not be verified are withheld rather than shown, and a hospital outside the pilot shows no reported thresholds, which does not mean it has no financial assistance policy. The hospital's current policy and determination control.",
+		key: "terms",
+		title: "Financial assistance: what the hospital reported",
+		body: "For hospitals with a matched filing, the free-care and discounted-care income thresholds the hospital itself reported to the IRS on Form 990 Schedule H, shown with the filing tax year because Schedule H lags live policy at some hospitals. The dataset merges a cleaned, sample-verified pilot (437 hospitals; pilot values win where both sources cover a hospital) with a bulk Schedule H ingest matched from IRS TEOS filings to CMS Certification Numbers; as of the 2026-12-23 build, reported thresholds cover 1,796 hospitals in the price index. Eligibility criteria, policy, application and plain-language-summary links, and the amounts-generally-billed method are shown where the filing reported them; a missing or quarantined value is omitted, never estimated, and prose such as \u201cSee Part V\u201d in a URL field is never rendered as a link. \u201cNo separate discounted tier reported\u201d means the pilot verified free care with no discount tier above it — it is not a zero, and it is distinct from a filing that simply did not report a discounted-care ceiling. A hospital with no matched filing shows no reported thresholds, which does not mean it has no financial assistance policy — only tax-exempt hospital organizations file Schedule H. The hospital's current policy and determination control.",
 	},
 ];
 
@@ -157,6 +157,8 @@ export function fairnessMethodologyPage(url: string, meta: Meta | null, fapMeta:
 					const m = fapMeta?.layers?.[l.key];
 					const c = fapMeta?.coverage?.[l.key];
 					const tiers = l.key === "badge" ? fapMeta?.badge_tiers : undefined;
+					const detail =
+						l.key === "terms" ? fapMeta?.terms_detail : undefined;
 					return (
 						<section class="mt-10" id={`fap-${l.key}`}>
 							<h2 class="text-xl font-semibold tracking-tight">{l.title}</h2>
@@ -179,6 +181,19 @@ export function fairnessMethodologyPage(url: string, meta: Meta | null, fapMeta:
 									{(tiers.corroborated_government ?? 0).toLocaleString("en-US")},
 									uncorroborated {(tiers.uncorroborated ?? 0).toLocaleString("en-US")},
 									ownership unmatched {(tiers.unmatched ?? 0).toLocaleString("en-US")}.
+								</p>
+							) : null}
+							{detail ? (
+								<p class="mt-2 text-sm text-zinc-400">
+									Of those, {(detail.pilot_records ?? 0).toLocaleString("en-US")}{" "}
+									come from the cleaned pilot and{" "}
+									{(detail.schedule_h_only_records ?? 0).toLocaleString("en-US")}{" "}
+									only from the Schedule H bulk ingest. Eligibility criteria are
+									reported for {(detail.criteria ?? 0).toLocaleString("en-US")}{" "}
+									hospitals, a policy link for{" "}
+									{(detail.fap_links ?? 0).toLocaleString("en-US")}, and an
+									amounts-generally-billed method for{" "}
+									{(detail.agb_method ?? 0).toLocaleString("en-US")}.
 								</p>
 							) : null}
 							<ul class="mt-3 space-y-1 text-sm">

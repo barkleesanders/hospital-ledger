@@ -1,67 +1,1025 @@
 {
  "040004": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.WREGIONAL.COM/MAIN/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "710664687",
    "facility": "WASHINGTON REGIONAL MEDICAL CENTER",
    "fap_site": "https://WREGIONAL.COM",
+   "fap_url": "https://WWW.WREGIONAL.COM/MAIN/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 138,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/710664687",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202632999349301018",
    "state": "AR",
-   "tax_year": 2024
+   "summary_url": "https://WWW.WREGIONAL.COM/MAIN/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "040007": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "710236917",
    "facility": "ST VINCENT INFIRMARY MEDICAL CENTER",
    "fap_site": "HTTP://WWW.CHISTVINCENT.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/710236917",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AR",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "040014": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "710772737",
+   "facility": "UNITY HEALTH - WHITE COUNTY MED CTR",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349303115",
+   "state": "AR",
+   "summary_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "040017": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.narmc.com/bill-pay/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "710787860",
+   "facility": "NORTH ARKANSAS MEDICAL SYSTEM",
+   "fap_site": null,
+   "fap_url": "https://www.narmc.com/bill-pay/financial-assistance",
+   "free_fpg_pct": 138,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202630379349300038",
+   "state": "AR",
+   "summary_url": "https://www.narmc.com/bill-pay/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "040018": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "825426152",
+   "facility": "BAPTIST HEALTH - VAN BUREN",
+   "fap_site": null,
+   "fap_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349306855",
+   "state": "AR",
+   "summary_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "040020": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 350,
+   "discount_tier": "reported",
    "ein": "710290019",
    "facility": "ST BERNARDS MEDICAL CENTER",
    "fap_site": "https://WWW.STBERNARDS.INFO",
+   "fap_url": null,
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/710290019",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AR",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "040027": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.fultoncountyhospital.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "991142081",
+   "facility": "BAXTER HEALTH FULTON COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.fultoncountyhospital.org/financial-assistance",
+   "free_fpg_pct": 138,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633159349304278",
+   "state": "AR",
+   "summary_url": "https://www.fultoncountyhospital.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "040029": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.conwayregional.org/PATIENTS-VISITORS/BILLING-INSURANCE/INSURANCE-COSTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "710249735",
+   "facility": "CONWAY REGIONAL MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "https://www.conwayregional.org/PATIENTS-VISITORS/BILLING-INSURANCE/INSURANCE-COSTS",
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349313960",
+   "state": "AR",
+   "summary_url": "https://www.conwayregional.org/PATIENTS-VISITORS/BILLING-INSURANCE/INSURANCE-COSTS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "040051": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "710236856",
+   "facility": "BAPTIST HEALTH MED CTR DREW COUNTY",
+   "fap_site": null,
+   "fap_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513179349303796",
+   "state": "AR",
+   "summary_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "040055": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "825426152",
+   "facility": "BAPTIST HEALTH - FORT SMITH",
+   "fap_site": null,
+   "fap_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349306855",
+   "state": "AR",
+   "summary_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "040062": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "710240352",
    "facility": "MERCY HOSPITAL FORT SMITH",
    "fap_site": "https://WWW.MERCY.NET",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/710240352",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AR",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "040067": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "850512754",
+   "facility": "MAGNOLIA REGIONAL HEALTH SYSTEM INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 180,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622299349302367",
+   "state": "AR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "040076": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "710236856",
+   "facility": "BAPTIST HEALTH MED CTR HOT SPRING COUNTY",
+   "fap_site": null,
+   "fap_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513179349303796",
+   "state": "AR",
+   "summary_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "040114": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "710236856",
    "facility": "BAPTIST HEALTH REHAB INSTITUTE LR",
    "fap_site": "https://WWW.BAPTIST-HEALTH.COM",
+   "fap_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/710236856",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202513179349303796",
    "state": "AR",
-   "tax_year": 2024
+   "summary_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "040118": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "261214372",
+   "facility": "NEA BAPTIST MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622269349300102",
+   "state": "AR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "040156": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "823844150",
+   "facility": "BAPTIST MEMORIAL HOSPITAL-CRITTENDEN",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642269349300104",
+   "state": "AR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "040164": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "862564877",
+   "facility": "UNITY HEALTH - JACKSONVILLE",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642269349303014",
+   "state": "AR",
+   "summary_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "040779": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.STBERNARDS.INFO/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "273970823",
+   "facility": "FIVE RIVERS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.STBERNARDS.INFO/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622299349302322",
+   "state": "AR",
+   "summary_url": "https://WWW.STBERNARDS.INFO/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "040784": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.OUACHITAMEDCENTER.COM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "710766341",
+   "facility": "OUACHITA COUNTY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.OUACHITAMEDCENTER.COM",
+   "free_fpg_pct": 133,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202522279349303837",
+   "state": "AR",
+   "summary_url": "https://WWW.OUACHITAMEDCENTER.COM",
+   "tax_year": 2024,
+   "tax_year_end": "2024-09-30"
+  }
+ },
+ "041307": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.STBERNARDS.INFO/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "710835247",
+   "facility": "ST BERNARDS COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.STBERNARDS.INFO/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642299349301244",
+   "state": "AR",
+   "summary_url": "https://WWW.STBERNARDS.INFO/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "041310": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WHITERIVERHEALTH.ORG/PAY-MY-BILL#FINANCEASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "710411459",
+   "facility": "STONE COUNTY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WHITERIVERHEALTH.ORG/PAY-MY-BILL#FINANCEASSISTANCE",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642309349300229",
+   "state": "AR",
+   "summary_url": "HTTPS://WHITERIVERHEALTH.ORG/PAY-MY-BILL#FINANCEASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "041312": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "710236856",
+   "facility": "BAPTIST HEALTH MED CTR HEBER SPRINGS",
+   "fap_site": null,
+   "fap_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513179349303796",
+   "state": "AR",
+   "summary_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "041327": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.BRADLEYCOUNTYMEDICALCENTER.COM/DOCS/FINANCIAL_ASSISTANCE_APPLICATION_20",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "710797499",
+   "facility": "BRADLEY COUNTY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.BRADLEYCOUNTYMEDICALCENTER.COM/GETPAGE.PHP?NAME=FINASSIST&SUB=FINANCIAL",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611959349300116",
+   "state": "AR",
+   "summary_url": "https://WWW.BRADLEYCOUNTYMEDICALCENTER.COM/DOCS/FINANCIAL_ASSISTANCE_PLAIN_LANGUAGE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "041332": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "861835149",
+   "facility": "UNITY HEALTH - NEWPORT",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612269349302691",
+   "state": "AR",
+   "summary_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "042012": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "261286647",
+   "facility": "BAPTIST HEALTH EXTENDED CARE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349307642",
+   "state": "AR",
+   "summary_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "043026": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "710236856",
+   "facility": "BAPTIST HEALTH REHAB INSTITUTE LR",
+   "fap_site": null,
+   "fap_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513179349303796",
+   "state": "AR",
+   "summary_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "043032": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.WREGIONAL.COM/MAIN/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "710664687",
+   "facility": "ENCOMPASS HEALTH REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.WREGIONAL.COM/MAIN/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 138,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632999349301018",
+   "state": "AR",
+   "summary_url": "https://WWW.WREGIONAL.COM/MAIN/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "043033": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.conwayregional.org/PATIENTS-VISITORS/BILLING-INSURANCE/INSURANCE-COSTS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "710249735",
+   "facility": "CONWAY REGIONAL REHAB HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.conwayregional.org/PATIENTS-VISITORS/BILLING-INSURANCE/INSURANCE-COSTS",
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349313960",
+   "state": "AR",
+   "summary_url": "https://www.conwayregional.org/PATIENTS-VISITORS/BILLING-INSURANCE/INSURANCE-COSTS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "044017": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.METHODISTFAMILY.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "710855633",
+   "facility": "UNITED METHODIST BEHAVIORAL HEALTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202630639349301953",
+   "state": "AR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "044024": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.METHODISTFAMILY.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "994409432",
+   "facility": "UNITED METHODIST BEHAVIORAL HOSPITAL - JONESBORO",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610639349301806",
+   "state": "AR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "04S002": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.jrmc.com/BILLING-SERVICES/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "710403278",
+   "facility": "JOHNSON REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.jrmc.com/BILLING-SERVICES/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349315529",
+   "state": "AR",
+   "summary_url": "https://www.jrmc.com/BILLING-SERVICES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "04S119": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WHITERIVERHEALTH.ORG/PAY-MY-BILL#FINANCEASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "710411459",
+   "facility": "WHITE RIVER MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WHITERIVERHEALTH.ORG/PAY-MY-BILL#FINANCEASSISTANCE",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642309349300229",
+   "state": "AR",
+   "summary_url": "HTTPS://WHITERIVERHEALTH.ORG/PAY-MY-BILL#FINANCEASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "04T014": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "710772737",
+   "facility": "UNITY HEALTH - SPECIALTY CARE",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349303115",
+   "state": "AR",
+   "summary_url": "HTTPS://WWW.UNITY-HEALTH.ORG/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "04T154": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "461629800",
+   "facility": "BAPTIST HEALTH MEDICAL CENTER - CONWAY",
+   "fap_site": null,
+   "fap_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349307540",
+   "state": "AR",
+   "summary_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "04Z302": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.dardanelleregional.org/patients-visitors/price-transparency/insurance-and-costs",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "834538290",
+   "facility": "DARDANELLE REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.dardanelleregional.org/patients-visitors/price-transparency/insurance-and-costs",
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349313727",
+   "state": "AR",
+   "summary_url": "https://www.dardanelleregional.org/patients-visitors/price-transparency/insurance-and-costs",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "04Z311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.HOWARDMEMORIAL.COM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "710644637",
+   "facility": "HOWARD MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.HOWARDMEMORIAL.COM",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601879349301415",
+   "state": "AR",
+   "summary_url": "https://WWW.HOWARDMEMORIAL.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "04Z321": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "710236856",
+   "facility": "BAPTIST HEALTH MED CTR ARKADELPHIA",
+   "fap_site": null,
+   "fap_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513179349303796",
+   "state": "AR",
+   "summary_url": "https://www.baptist-health.com/billing-insurance-financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "04Z328": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTP://WWW.CHICOTMEMORIAL.COM/FINANCIALASSISTANCEPOLICY.ASPX",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "383807713",
+   "facility": "CHICOT MEMORIAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.CHICOTMEMORIAL.COM/FINANCIALASSISTANCEPOLICY.ASPX",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202600349349301205",
+   "state": "AR",
+   "summary_url": "HTTP://WWW.CHICOTMEMORIAL.COM/PATIENTFINANCIALSERVICES",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "04Z337": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "611570855",
+   "facility": "BAPTIST HEALTH MEDICAL CENTER - STUTTGART",
+   "fap_site": null,
+   "fap_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349307788",
+   "state": "AR",
+   "summary_url": "https://www.baptist-health.org/resources/billing-insurance-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

@@ -1,301 +1,922 @@
 {
  "390006": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "240795959",
    "facility": "GEISINGER MEDICAL CENTER",
    "fap_site": "https://WWW.GEISINGER.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/240795959",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390009": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "821406555",
    "facility": "AHN ST VINCENT HOSPITAL",
    "fap_site": "HTTPS://WWW.AHN.ORG/LOCATIONS/SAINT-VINCENT-HOSPITAL",
+   "fap_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/821406555",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633179349309708",
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "390025": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "231381447",
+   "facility": "KENSINGTON HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610479349300911",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "390027": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "232825878",
    "facility": "Temple University Hospital Inc",
    "fap_site": "http://tuh.templehealth.org",
+   "fap_url": null,
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/232825878",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390028": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "208295721",
    "facility": "UPMC MERCY",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390044": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "231352204",
    "facility": "READING HOSPITAL",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231352204",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390046": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 350,
+   "discount_tier": "reported",
    "ein": "231352222",
    "facility": "YORK HOSPITAL",
    "fap_site": "https://WWW.WELLSPAN.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231352222",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "390048": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.GEISINGER.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "231352187",
+   "facility": "GEISINGER-LEWISTOWN HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.GEISINGER.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513219349323386",
+   "state": "PA",
+   "summary_url": "https://WWW.GEISINGER.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "390050": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "821406555",
+   "facility": "AHN ALLEGHENY GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349309708",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "390063": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "208295721",
    "facility": "UPMC HAMOT",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390073": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "208295721",
    "facility": "UPMC ALTOONA",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "390090": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "821406555",
+   "facility": "AHN WESTERN PENNSYLVANIA HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349309708",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "390100": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "231365353",
    "facility": "LANCASTER GENERAL HOSPITAL",
    "fap_site": "https://WWW.PENNMEDICINE.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231365353",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390107": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "208295721",
    "facility": "UPMC PASSAVANT",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390111": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "231352685",
    "facility": "THE HOSPITAL OF THE UNIV OF PENN",
    "fap_site": "https://WWW.PENNMEDICINE.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231352685",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390114": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "208295721",
    "facility": "UPMC MAGEE-WOMENS HOSPITAL",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390133": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "231689692",
    "facility": "LEHIGH VALLEY HOSPITAL",
    "fap_site": "https://WWW.LVHN.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231689692",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390142": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "465338502",
    "facility": "ALBERT EINSTEIN MEDICAL CENTER",
    "fap_site": "https://www.jeffersonhealth.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/465338502",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "390160": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "821406555",
+   "facility": "AHN CANONSBURG GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349309708",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "390164": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "208295721",
    "facility": "UPMC PRESBYTERIAN SHADYSIDE",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390223": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "232810852",
    "facility": "PENN PRESBYTERIAN MEDICAL CTR",
    "fap_site": "https://WWW.PENNMEDICINE.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/232810852",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390226": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "311538725",
    "facility": "PENNSYLVANIA HOSPITAL OF UPHS",
    "fap_site": "https://WWW.PENNMEDICINE.ORG/PAHOSP",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/311538725",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390228": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "611663540",
    "facility": "St Clair Memorial Hospital",
    "fap_site": "https://www.stclair.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/611663540",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390231": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "231352152",
    "facility": "ABINGTON MEMORIAL HOSPITAL",
    "fap_site": "https://WWW.JEFFERSONHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231352152",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390256": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "251854772",
    "facility": "THE MILTON S HERSHEY MEDICAL CENTER",
    "fap_site": "https://WWW.PENNSTATEHEALTH.ORG/LOCATIONS",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/251854772",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "390258": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "231913910",
    "facility": "ST MARY REHABILITATION HOSPITAL",
    "fap_site": "https://WWW.TRINITYHEALTHMA.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231913910",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "390265": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "821406555",
+   "facility": "AHN JEFFERSON HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349309708",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "390267": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "821406555",
+   "facility": "AHN FORBES REGIONAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349309708",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "390270": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.GEISINGER.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "231996150",
+   "facility": "GEISINGER WYOMING VALLEY MEDICAL CENT",
+   "fap_site": null,
+   "fap_url": "https://WWW.GEISINGER.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633149349303568",
+   "state": "PA",
+   "summary_url": "https://WWW.GEISINGER.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "390333": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "821406555",
+   "facility": "AHN EMERUS WESTMORELAND LLC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349309708",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "390334": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "821406555",
+   "facility": "AHN WEXFORD HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349309708",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "393302": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "208295721",
    "facility": "UPMC CHILDREN'S HOSPITAL OF PGH",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "393303": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "231352166",
    "facility": "THE CHILDREN'S HOSPITAL OF PHILA",
    "fap_site": "https://WWW.CHOP.EDU",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/231352166",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "PA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "39S070": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://LOWERBUCKSHOSP.COM/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "208065139",
+   "facility": "PRIME HEALTHCARE SERVICES - LOWER BUCKS LLC",
+   "fap_site": null,
+   "fap_url": "HTTPS://LOWERBUCKSHOSP.COM/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 350,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349331244",
+   "state": "PA",
+   "summary_url": "HTTPS://LOWERBUCKSHOSP.COM/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "39S304": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://ROXBOROUGHMEMORIAL.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "208065139",
+   "facility": "PRIME HEALTHCARE SERVICES - ROXBOROUGH LLC",
+   "fap_site": null,
+   "fap_url": "HTTPS://ROXBOROUGHMEMORIAL.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 350,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349331244",
+   "state": "PA",
+   "summary_url": "HTTPS://ROXBOROUGHMEMORIAL.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "39T032": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "821406555",
+   "facility": "AHN ALLEGHENY VALLEY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349309708",
+   "state": "PA",
+   "summary_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "39T041": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "250965588",
+   "facility": "Uniontown Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349312768",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "39Z300": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.GEISINGER.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "240792115",
+   "facility": "GEISINGER JERSEY SHORE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.GEISINGER.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523219349319477",
+   "state": "PA",
+   "summary_url": "https://WWW.GEISINGER.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "39Z306": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "232720289",
+   "facility": "ENDLESS MOUNTAINS HEALTH SYSTEMS INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349314305",
+   "state": "PA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

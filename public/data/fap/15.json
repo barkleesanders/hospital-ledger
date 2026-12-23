@@ -1,158 +1,1421 @@
 {
  "150002": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://methodisthospitals.org/insurance-financial-info/obtaining-financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "350868133",
    "facility": "THE METHODIST HOSPITALS INC (NORTHLAKE)",
    "fap_site": "https://WWW.METHODISTHOSPITALS.ORG",
+   "fap_url": "https://methodisthospitals.org/insurance-financial-info/obtaining-financial-assistance/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350868133",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633069349303933",
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": "https://methodisthospitals.org/insurance-financial-info/obtaining-financial-assistance/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150007": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "351865344",
+   "facility": "COMMUNITY HOWARD REGIONAL HEALTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349307035",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150009": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.nortonhealthcare.com/fap",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "850513259",
+   "facility": "Norton Clark Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.nortonhealthcare.com/fap",
+   "free_fpg_pct": 350,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523109349303377",
+   "state": "IN",
+   "summary_url": "https://www.nortonhealthcare.com/fap",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "150015": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351330472",
+   "facility": "FRANCISCAN HEALTH MICHIGAN CITY",
+   "fap_site": null,
+   "fap_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349327920",
+   "state": "IN",
+   "summary_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150018": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.beaconhealthsystem.org/patients-and-visitors",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "350877574",
+   "facility": "Elkhart General Hospital Inc",
+   "fap_site": null,
+   "fap_url": "https://www.beaconhealthsystem.org/patients-and-visitors",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349324808",
+   "state": "IN",
+   "summary_url": "https://www.beaconhealthsystem.org/patients-and-visitors",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "150021": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 275,
+   "discount_tier": "reported",
    "ein": "350868085",
    "facility": "PARKVIEW HOSPITAL INC",
    "fap_site": "https://WWW.PARKVIEW.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350868085",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202513109349304191",
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "150022": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351330472",
+   "facility": "FRANCISCAN HEALTH CRAWFORDSVILLE",
+   "fap_site": null,
+   "fap_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349327920",
+   "state": "IN",
+   "summary_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150026": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://goshenhealth.com/patient-information/estimates-financial-assistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "356001540",
+   "facility": "Goshen Hospital Association Inc",
+   "fap_site": null,
+   "fap_url": "https://goshenhealth.com/patient-information/estimates-financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349306755",
+   "state": "IN",
+   "summary_url": "https://goshenhealth.com/patient-information/estimates-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150044": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610444707",
+   "facility": "Baptist Health Floyd",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642059349301034",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "150045": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "351064295",
+   "facility": "DEKALB MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523109349304087",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "150051": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "351720796",
+   "facility": "IU HEALTH BLOOMINGTON HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349300939",
+   "state": "IN",
+   "summary_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "150056": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "351955872",
    "facility": "INDIANA UNIVERSITY HEALTH",
    "fap_site": "HTTPS://IUHEALTH.ORG/",
+   "fap_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/351955872",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623179349305112",
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150057": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351330472",
+   "facility": "FRANCISCAN HEALTH MOORESVILLE",
+   "fap_site": null,
+   "fap_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349327920",
+   "state": "IN",
+   "summary_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "150058": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 350,
+   "discount_tier": "reported",
    "ein": "350868132",
    "facility": "Memorial Hospital of South Bend Inc",
    "fap_site": "https://www.beaconhealthsystem.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350868132",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "150069": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://NORTONHEALTHCARE.COM/PATIENT-RESOURCES/BILLING-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "350895832",
+   "facility": "NORTON-KING'S DAUGHTERS' HEALTH INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://NORTONHEALTHCARE.COM/PATIENT-RESOURCES/BILLING-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 350,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633139349300818",
+   "state": "IN",
+   "summary_url": "HTTPS://NORTONHEALTHCARE.COM/PATIENT-RESOURCES/BILLING-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150072": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "334188855",
+   "facility": "PARKVIEW LOGANSPORT HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603199349300370",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "150074": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "350983617",
    "facility": "COMMUNITY HOSPITAL EAST",
    "fap_site": "https://WWW.ECOMMUNITY.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350983617",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "150082": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 350,
+   "discount_tier": "reported",
    "ein": "350593390",
    "facility": "DEACONESS HOSPITAL INC",
    "fap_site": "https://WWW.DEACONESS.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350593390",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202622309349301977",
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "150084": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "350869066",
    "facility": "Ascension St Vincent Hospital Indianapolis",
    "fap_site": "https://healthcare.ascension.org/locations/indiana/inasc/indianapolis-ascension-st-vincent-hospital",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350869066",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "150086": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610445850",
+   "facility": "ST ELIZABETH DEARBORN",
+   "fap_site": null,
+   "fap_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349313767",
+   "state": "IN",
+   "summary_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "150089": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://iuhealth.org/pay-a-bill/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "350867958",
    "facility": "IU HEALTH BALL MEMORIAL HOSPITAL",
    "fap_site": "HTTPS://IUHEALTH.ORG/FIND-LOCATIONS/IU-HEALTH-BALL-MEMORIAL-HOSPITAL",
+   "fap_url": "https://iuhealth.org/pay-a-bill/financial-assistance",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350867958",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633179349303438",
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": "https://iuhealth.org/pay-a-bill/financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150091": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "351970706",
+   "facility": "HUNTINGTON MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523109349304427",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "150100": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "350869065",
    "facility": "Ascension St Vincent Evansville",
    "fap_site": "https://healthcare.ascension.org/locations/indiana/inasc/evansville-ascension-st-vincent-evansville",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350869065",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "150101": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "351967665",
+   "facility": "WHITLEY MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643129349300319",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150109": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351330472",
+   "facility": "FRANCISCAN HEALTH LAFAYETTE",
+   "fap_site": null,
+   "fap_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349327920",
+   "state": "IN",
+   "summary_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150113": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "351069822",
+   "facility": "COMM HOSP OF ANDERSON & MADISON COUNTY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513179349306746",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "150115": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "350985964",
+   "facility": "DEACONESS MEMORIAL MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632309349302403",
+   "state": "IN",
+   "summary_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "150125": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "351107009",
    "facility": "COMMUNITY HOSPITAL",
    "fap_site": "https://www.powershealth.org/locations/c/community-hospital",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/351107009",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "150126": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351330472",
+   "facility": "FRANCISCAN HEALTH CROWN POINT",
+   "fap_site": null,
+   "fap_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349327920",
+   "state": "IN",
+   "summary_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150128": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "351088640",
+   "facility": "COMMUNITY HOSPITAL SOUTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633139349305723",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150146": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "352087092",
+   "facility": "COMMUNITY HOSPITAL OF NOBLE COUNTY INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513109349304571",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "150162": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "351330472",
    "facility": "FRANCISCAN HEALTH INDIANAPOLIS",
    "fap_site": "https://WWW.FRANCISCANALLIANCE.ORG/HOSPITALS",
+   "fap_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/351330472",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603209349327920",
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150165": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351330472",
+   "facility": "FRANCISCAN HEALTH MUNSTER",
+   "fap_site": null,
+   "fap_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349327920",
+   "state": "IN",
+   "summary_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "150167": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "351972384",
+   "facility": "ORTHOPAEDIC HOSPITAL AT PARKVIEW NORTH LLC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603199349302030",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "150169": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "350983617",
    "facility": "COMMUNITY HOSPITAL NORTH",
    "fap_site": "https://WWW.ECOMMUNITY.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/350983617",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "IN",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "150173": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "263162145",
+   "facility": "IU HEALTH ARNETT HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349304378",
+   "state": "IN",
+   "summary_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "151310": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "471753440",
+   "facility": "PARKVIEW WABASH HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633129349300318",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "151311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://iuhealth.org/pay-a-bill/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "262772226",
+   "facility": "IU HEALTH TIPTON HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://iuhealth.org/pay-a-bill/financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349303194",
+   "state": "IN",
+   "summary_url": "https://iuhealth.org/pay-a-bill/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "151312": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "273532963",
+   "facility": "IU HEALTH WHITE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349305092",
+   "state": "IN",
+   "summary_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "151323": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "202401676",
+   "facility": "COMMUNITY HOSPITAL OF LAGRANGE COUNTY INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633129349300003",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "151328": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "237042323",
+   "facility": "IU HEALTH BEDFORD HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349304627",
+   "state": "IN",
+   "summary_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "151334": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.nortonhealthcare.com/fap",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "850513259",
+   "facility": "Norton Scott Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.nortonhealthcare.com/fap",
+   "free_fpg_pct": 350,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523109349303377",
+   "state": "IN",
+   "summary_url": "https://www.nortonhealthcare.com/fap",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "153028": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.rhirehab.com/media/1457/financial-assistance-application-english.pdf",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351786005",
+   "facility": "REHABILITATION HOSPITAL OF INDIANA",
+   "fap_site": null,
+   "fap_url": "https://www.rhirehab.com/media/1911/financial-assistance-policy.pdf",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349303845",
+   "state": "IN",
+   "summary_url": "https://www.rhirehab.com/media/1956/financial-assistance-summary-pls-2020-final-version.pdf",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "154005": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "311118357",
+   "facility": "RIVER BEND HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202502909349300510",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "154060": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "351135451",
+   "facility": "PARK CENTER INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603109349303730",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "15T023": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "350876396",
+   "facility": "UNION HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349318013",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "15T048": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://reidhealth.org/Patient-Resources/Billing-and-Insurance/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "350892672",
+   "facility": "REID HOSPITAL & HEALTHCARE SERVICES",
+   "fap_site": null,
+   "fap_url": "https://reidhealth.org/Patient-Resources/Billing-and-Insurance/Financial-Assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349326375",
+   "state": "IN",
+   "summary_url": "https://reidhealth.org/Patient-Resources/Billing-and-Insurance/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "15T090": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "351330472",
+   "facility": "FRANCISCAN HEALTH DYER",
+   "fap_site": null,
+   "fap_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349327920",
+   "state": "IN",
+   "summary_url": "https://statements.franciscanalliance.org/INFO/FINANCIALASSISTANCE.ASPX",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "15Z300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.beaconhealthsystem.org/patients-and-visitors",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "350835006",
+   "facility": "Community Hospital of Bremen Inc",
+   "fap_site": null,
+   "fap_url": "https://www.beaconhealthsystem.org/patients-and-visitors",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349324425",
+   "state": "IN",
+   "summary_url": "https://www.beaconhealthsystem.org/patients-and-visitors",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "15Z316": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "815174295",
+   "facility": "IU HEALTH FRANKFORT HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503179349308500",
+   "state": "IN",
+   "summary_url": "HTTPS://IUHEALTH.ORG/PAY-A-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "15Z319": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "350877575",
+   "facility": "GIBSON GENERAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632309349301698",
+   "state": "IN",
+   "summary_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "15Z320": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://iuhealth.org/pay-a-bill/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "822736786",
+   "facility": "IU HEALTH JAY",
+   "fap_site": null,
+   "fap_url": "https://iuhealth.org/pay-a-bill/financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349304922",
+   "state": "IN",
+   "summary_url": "https://iuhealth.org/pay-a-bill/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "15Z326": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "350876396",
+   "facility": "UNION HOSPITAL CLINTON",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349318013",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "15Z329": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "356067049",
+   "facility": "MARGARET MARY HEALTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633169349304053",
+   "state": "IN",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

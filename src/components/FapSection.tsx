@@ -2,8 +2,8 @@
  * "Financial assistance" on the hospital page: what law requires (federal
  * 501(r) badge gated on corroborated nonprofit status, plus the state-law
  * badge where encoded) kept visually distinct from what this hospital
- * reported (pilot Schedule H thresholds, tax-year dated). Absence of pilot
- * data never renders as "no FAP"; unmatched ownership gets no federal
+ * reported (merged pilot + Schedule H terms, tax-year dated). Absence of
+ * reported terms never renders as "no FAP"; unmatched ownership gets no federal
  * claim. Sources and coverage: /fairness-methodology.
  */
 
@@ -12,7 +12,7 @@ import {
 	type BadgeTier,
 	badgeTier,
 	type FapMeta,
-	type PilotTerms,
+	type FapTerms,
 	STATE_NAMES,
 	type StateLaw,
 	stateLawFor,
@@ -131,90 +131,157 @@ function StateBlock(props: { law: StateLaw }) {
 	);
 }
 
-function PilotBlock(props: { pilot: PilotTerms | null; meta: FapMeta | null }) {
-	const pilot = props.pilot;
-	const coverage = props.meta?.coverage?.pilot?.hospitals;
+const CRITERIA_LABELS: Record<string, string> = {
+	family_income: "family income",
+	asset_level: "asset level",
+	medical_indigency: "medical indigency",
+	insurance_status: "insurance status",
+	underinsurance_status: "underinsurance status",
+	residency: "residency",
+};
+
+const AGB_LABELS: Record<string, string> = {
+	look_back_medicare_private:
+		"look-back method using Medicare and private-insurer amounts",
+	look_back_medicaid_medicare_private:
+		"look-back method using Medicare, Medicaid and private-insurer amounts",
+	look_back_medicare: "look-back method using Medicare amounts",
+	prospective_medicare_medicaid:
+		"prospective method using Medicare and Medicaid amounts",
+	prospective_medicare: "prospective method using Medicare amounts",
+};
+
+function TermsBlock(props: { terms: FapTerms | null; meta: FapMeta | null }) {
+	const terms = props.terms;
+	const coverage = props.meta?.coverage?.terms?.hospitals;
 	const built = props.meta?.generated_at?.slice(0, 10);
+	// Dedupe links: filings often repeat one URL for policy, application
+	// and summary; render each distinct URL once, with its first label.
+	const links: { href: string; label: string }[] = [];
+	if (terms) {
+		const candidates: [string | null, string][] = [
+			[terms.fap_url, "Financial assistance policy"],
+			[terms.application_url, "Application"],
+			[terms.summary_url, "Plain-language summary"],
+			[terms.fap_site, "Hospital financial assistance site"],
+			[terms.propublica, "IRS filing"],
+		];
+		for (const [href, label] of candidates) {
+			if (href && !links.some((l) => l.href === href)) {
+				links.push({ href, label });
+			}
+		}
+	}
+	const criteria = (terms?.criteria ?? [])
+		.map((c) => CRITERIA_LABELS[c])
+		.filter(Boolean);
+	const agb = terms?.agb_method ? AGB_LABELS[terms.agb_method] : null;
+	const enriched =
+		terms !== null &&
+		terms.provenance !== "schedule_h" &&
+		terms.tax_year_end !== null &&
+		(criteria.length > 0 || agb !== null || terms.fap_url !== null);
 	return (
 		<div class="rounded-lg border border-amber-900/50 bg-amber-950/10 p-4">
 			<div class="text-xs uppercase tracking-wider text-amber-300">
 				What this hospital reported
 			</div>
-			{pilot ? (
+			{terms ? (
 				<>
 					<p class="mt-2 text-sm text-zinc-200 leading-relaxed">
-						{pilot.provenance === "policy_verified" ? (
+						{terms.provenance === "policy_verified" ? (
 							<>
 								Verified against the hospital's published financial assistance
-								policy on 2026-12-23: free care at or below{" "}
-								<strong>{pilot.free_fpg_pct}%</strong> of the federal poverty
-								guidelines
+								policy on 2026-12-23:{" "}
 							</>
-						) : (
+						) : terms.provenance === "pilot_schedule_h" ? (
 							<>
 								As reported to the IRS on Form 990 Schedule H (tax year{" "}
-								{pilot.tax_year}): free care at or below{" "}
-								<strong>{pilot.free_fpg_pct}%</strong> of the federal poverty
-								guidelines
-							</>
-						)}
-						{pilot.discount_fpg_pct === null ? (
-							<>; no separate discounted tier reported above that threshold.</>
-						) : pilot.discount_fpg_pct === pilot.free_fpg_pct ? (
-							<>
-								; discounted care reported up to the same{" "}
-								{pilot.discount_fpg_pct}% threshold, with no tier above free
-								care in that filing.
+								{terms.tax_year}):{" "}
 							</>
 						) : (
 							<>
-								; discounted care up to{" "}
-								<strong>{pilot.discount_fpg_pct}%</strong>.
+								As reported to the IRS on Form 990 Schedule H (tax year ending{" "}
+								{terms.tax_year_end}):{" "}
 							</>
 						)}
+						{terms.free_fpg_pct !== null ? (
+							<>
+								free care at or below <strong>{terms.free_fpg_pct}%</strong> of
+								the federal poverty guidelines
+							</>
+						) : terms.discount_fpg_pct !== null ? (
+							<>no free-care threshold was reported in that filing</>
+						) : (
+							<>that filing did not report income thresholds we could verify</>
+						)}
+						{terms.discount_tier === "none" ? (
+							<>; no separate discounted tier reported above that threshold.</>
+						) : terms.discount_fpg_pct !== null &&
+							terms.free_fpg_pct !== null &&
+							terms.discount_fpg_pct === terms.free_fpg_pct ? (
+							<>
+								; discounted care reported up to the same{" "}
+								{terms.discount_fpg_pct}% threshold, with no tier above free
+								care in that filing.
+							</>
+						) : terms.discount_fpg_pct !== null ? (
+							<>
+								; discounted care up to{" "}
+								<strong>{terms.discount_fpg_pct}%</strong>.
+							</>
+						) : terms.free_fpg_pct !== null ? (
+							<>; discounted-care ceiling not reported in that filing.</>
+						) : (
+							<>.</>
+						)}
 					</p>
+					{criteria.length > 0 ? (
+						<p class="mt-2 text-sm text-zinc-300 leading-relaxed">
+							Eligibility criteria reported in that filing:{" "}
+							{criteria.join(", ")}.
+						</p>
+					) : null}
+					{agb ? (
+						<p class="mt-2 text-sm text-zinc-300 leading-relaxed">
+							Amounts generally billed (AGB) method reported: {agb}.
+						</p>
+					) : null}
 					<p class="mt-2 text-xs text-zinc-400 leading-relaxed">
 						Income limits are the hospital's own policy as filed for that tax
 						year — the current policy may differ.
-						{pilot.fap_site ? (
+						{enriched ? (
+							<>
+								{" "}
+								Criteria, links and AGB method are from the hospital's Schedule
+								H filing for the tax year ending {terms.tax_year_end}.
+							</>
+						) : null}
+						{links.map((l) => (
 							<>
 								{" "}
 								<a
-									href={pilot.fap_site}
+									href={l.href}
 									target="_blank"
 									rel="noopener nofollow"
 									class="text-emerald-300 hover:underline"
 								>
-									Hospital financial assistance site ↗
+									{l.label} ↗
 								</a>
 							</>
-						) : null}
-						{pilot.propublica ? (
-							<>
-								{" "}
-								<a
-									href={pilot.propublica}
-									target="_blank"
-									rel="noopener"
-									class="text-emerald-300 hover:underline"
-								>
-									IRS filing ↗
-								</a>
-							</>
-						) : null}
+						))}
 					</p>
 				</>
 			) : (
 				<p class="mt-2 text-sm text-zinc-300 leading-relaxed">
-					No hospital-reported income thresholds in our current pilot dataset
-					for this hospital. That does not mean the hospital has no financial
-					assistance policy — ask for its written policy and plain-language
-					summary.
+					No hospital-reported income thresholds in our current dataset for this
+					hospital. That does not mean the hospital has no financial assistance
+					policy — ask for its written policy and plain-language summary.
 				</p>
 			)}
 			{coverage && built ? (
 				<p class="mt-2 text-xs text-zinc-400">
-					Pilot dataset: reported thresholds for{" "}
+					Reported-terms dataset: thresholds for{" "}
 					{coverage.toLocaleString("en-US")} hospitals, built {built}. Method
 					and coverage on the{" "}
 					<a
@@ -277,13 +344,13 @@ function ComplaintBlock(props: { tier: BadgeTier; law: StateLaw | null }) {
 
 export function FapSection(props: {
 	record: FairnessRecord | null;
-	pilot: PilotTerms | null;
+	terms: FapTerms | null;
 	meta: FapMeta | null;
 	stateCode: string | null;
 }) {
 	const tier = badgeTier(props.record);
 	const law = stateLawFor(
-		props.record?.state ?? props.stateCode ?? props.pilot?.state,
+		props.record?.state ?? props.stateCode ?? props.terms?.state,
 	);
 	return (
 		<section id="financial-assistance" class="mb-8">
@@ -303,7 +370,7 @@ export function FapSection(props: {
 				<FederalBlock tier={tier} />
 				{law ? <StateBlock law={law} /> : null}
 			</div>
-			<PilotBlock pilot={props.pilot} meta={props.meta} />
+			<TermsBlock terms={props.terms} meta={props.meta} />
 			<ComplaintBlock tier={tier} law={law} />
 			<p class="mt-3 text-xs text-zinc-400 leading-relaxed">
 				Policies change, and the hospital's determination controls — verify with

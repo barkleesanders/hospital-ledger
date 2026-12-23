@@ -1,0 +1,704 @@
+{
+ "460001": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH UTAH VALLEY HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460003": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "840405257",
+   "facility": "HOLY CROSS HOSPITAL - SALT LAKE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631759349301753",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "460004": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH MCKAY-DEE HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460006": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH LDS HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460007": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH CEDAR CITY HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460015": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH LOGAN REG HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460019": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.UBH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "870276435",
+   "facility": "UINTAH BASIN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.UBH.ORG",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640709349300144",
+   "state": "UT",
+   "summary_url": "https://WWW.UBH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "460021": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HLTH ST GEORGE REG HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460023": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH AMER FORK HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460026": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH SEVIER VLY HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460043": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH OREM COMM HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460044": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH ALTA VIEW HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460057": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH PARK CITY HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460058": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH RIVERTON HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460061": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH LAYTON HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "460062": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HLTH SPANISH FORK HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "461300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH DELTA COMM HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "461302": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "870543342",
+   "facility": "MOAB VALLEY HEALTHCARE INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349312228",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "461303": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH SANPETE VLY HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "461307": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HEALTH HEBER VLY HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "461310": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "200743054",
+   "facility": "BLUE MOUNTAIN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612279349300511",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "463301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HLTH PRIMARY CHILDREN'S HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "46S041": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "840405257",
+   "facility": "HOLY CROSS HOSPITAL - DAVIS",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631759349301753",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "46S051": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "840405257",
+   "facility": "HOLY CROSS HOSPITAL - JORDAN VALLEY WEST",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631759349301753",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "46T051": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "840405257",
+   "facility": "HOLY CROSS HOSPITAL - JORDAN VALLEY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631759349301753",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "46Z301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "942854057",
+   "facility": "INTERMOUNTAIN HLTH FILLMORE COMM HOSP",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349301844",
+   "state": "UT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ }
+}

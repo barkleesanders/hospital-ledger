@@ -1,0 +1,388 @@
+{
+ "350015": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 375,
+   "discount_tier": "reported",
+   "ein": "453791176",
+   "facility": "SANFORD BISMARCK MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349303280",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "351309": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 375,
+   "discount_tier": "reported",
+   "ein": "453791176",
+   "facility": "SANFORD MEDICAL CENTER MAYVILLE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349303280",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "351313": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450458242",
+   "facility": "Southwest Healthcare Services",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622599349301012",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "351316": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://smphealth.org/stkateri",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450227391",
+   "facility": "Presentation Medical Center dba SMP Health - St Kateri",
+   "fap_site": null,
+   "fap_url": "https://smphealth.org/stkateri",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612019349301411",
+   "state": "ND",
+   "summary_url": "https://smphealth.org/stkateri",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "351329": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 375,
+   "discount_tier": "reported",
+   "ein": "453791176",
+   "facility": "SANFORD HILLSBORO MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349303280",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "351332": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.hamc.com/patient-forms#CCP",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "450226419",
+   "facility": "Heart of America Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.hamc.com/patient-forms#CCP",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642239349301029",
+   "state": "ND",
+   "summary_url": "https://www.hamc.com/patient-forms#CCP",
+   "tax_year": 2026,
+   "tax_year_end": "2026-03-31"
+  }
+ },
+ "35Z301": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.stanleyhealth.org/resources",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "450447670",
+   "facility": "Mountrail County Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.stanleyhealth.org/resources",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202620919349301807",
+   "state": "ND",
+   "summary_url": "https://www.stanleyhealth.org/resources",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "35Z307": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450226426",
+   "facility": "St Andrew's Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.standrewshealth.com/resources/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622249349302957",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "35Z310": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.smcnd.org/financial-services",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450308379",
+   "facility": "Sakakawea Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.smcnd.org/financial-services",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610939349300331",
+   "state": "ND",
+   "summary_url": "https://www.smcnd.org/financial-services",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "35Z319": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTP://WWW.CAVALIERHOSPITAL.COM/HOW-TO-HELP/RESOURCES.HTML",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "456013474",
+   "facility": "PEMBINA COUNTY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.CAVALIERHOSPITAL.COM/HOW-TO-HELP/RESOURCES.HTML",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643159349306639",
+   "state": "ND",
+   "summary_url": "HTTP://WWW.CAVALIERHOSPITAL.COM/HOW-TO-HELP/RESOURCES.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "35Z322": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.amctoday.org/financial",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450255914",
+   "facility": "Ashley Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.amctoday.org/financial",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610789349300736",
+   "state": "ND",
+   "summary_url": "https://www.amctoday.org/financial",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "35Z326": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "450232743",
+   "facility": "First Care Health Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349323697",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "35Z327": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450226729",
+   "facility": "St Aloisius Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622109349300412",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "35Z328": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://lintonregionalmedicalcenter.org/patient-resources/payments-finance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450253272",
+   "facility": "Linton Hospital",
+   "fap_site": null,
+   "fap_url": "https://lintonregionalmedicalcenter.org/patient-resources/payments-finance/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622619349301902",
+   "state": "ND",
+   "summary_url": "https://lintonregionalmedicalcenter.org/patient-resources/payments-finance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "35Z330": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "450340688",
+   "facility": "WEST RIVER HEALTH SERVICES",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640439349301304",
+   "state": "ND",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ }
+}

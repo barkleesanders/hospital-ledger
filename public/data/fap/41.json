@@ -1,28 +1,271 @@
 {
- "410007": {
-  "pilot": {
+ "410006": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "050258914",
+   "facility": "Newport Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612309349301006",
+   "state": "RI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "410007": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.brownhealth.org/patients-visitors",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "050258954",
    "facility": "RHODE ISLAND HOSPITAL",
    "fap_site": "https://WWW.RHODEISLANDHOSPITAL.ORG",
+   "fap_url": "https://www.brownhealth.org/patients-visitors",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/050258954",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602259349302695",
    "state": "RI",
-   "tax_year": 2024
+   "summary_url": "https://www.brownhealth.org/patients-visitors",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "410008": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "050445136",
+   "facility": "SOUTH COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602229349301055",
+   "state": "RI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "410009": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CARENEWENGLAND.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "050258896",
    "facility": "KENT COUNTY MEMORIAL HOSPITAL",
    "fap_site": "https://WWW.KENTRI.ORG",
+   "fap_url": "https://WWW.CARENEWENGLAND.ORG",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/050258896",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602299349302715",
    "state": "RI",
-   "tax_year": 2024
+   "summary_url": "https://WWW.CARENEWENGLAND.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "410010": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CARENEWENGLAND.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "050258937",
+   "facility": "WOMEN & INFANTS HOSPITAL OF RI",
+   "fap_site": null,
+   "fap_url": "https://WWW.CARENEWENGLAND.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612299349302851",
+   "state": "RI",
+   "summary_url": "https://WWW.CARENEWENGLAND.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "410011": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "208065139",
+   "facility": "LANDMARK MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 350,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349331244",
+   "state": "RI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "410012": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.brownhealth.org/sites/default/files/2026-05/Brown-University-Health-Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "050258905",
+   "facility": "The Miriam Hospital",
+   "fap_site": null,
+   "fap_url": "https://brownhealth-corporate.policystat.com/policy/token_access/404f8d95-a8e9-4104-9cfe-4ad1b8fff8b",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642309349300104",
+   "state": "RI",
+   "summary_url": "https://brownhealth-corporate.policystat.com/policy/token_access/e4da701f-e2a0-472a-b2d0-d2c426ca603",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "410013": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "460543230",
+   "facility": "LMW HEALTHCARE INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349302563",
+   "state": "RI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "414000": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CARENEWENGLAND.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "050258812",
+   "facility": "BUTLER HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.CARENEWENGLAND.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602299349302390",
+   "state": "RI",
+   "summary_url": "https://WWW.CARENEWENGLAND.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "414003": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "050258806",
+   "facility": "Emma Pendleton Bradley Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602309349301350",
+   "state": "RI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  }
 }

@@ -1,392 +1,2004 @@
 {
- "450011": {
-  "pilot": {
+ "450010": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://UNITEDREGIONAL.ORG/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "751912147",
+   "facility": "UNITED REGIONAL HEALTH CARE SYSTEM",
+   "fap_site": null,
+   "fap_url": "HTTPS://UNITEDREGIONAL.ORG/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503219349300135",
+   "state": "TX",
+   "summary_url": "HTTPS://UNITEDREGIONAL.ORG/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "450011": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "741282696",
    "facility": "ST JOSEPH REGIONAL HEALTH CENTER",
    "fap_site": "https://WWW.COMMONSPIRIT.ORG/STJOSEPH-HEALTH",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741282696",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "450021": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "751837454",
    "facility": "Baylor University Medical Center",
    "fap_site": "https://www.bswhealth.com",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/751837454",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "450032": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "750974351",
    "facility": "CHRISTUS GOOD SHEPHERD MED CTR-LNGVW",
    "fap_site": "https://www.christushealth.org/locations/longview-hospital",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/750974351",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "450034": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "760591590",
    "facility": "CHRISTUS HOSPITAL - ST ELIZABETH",
    "fap_site": "https://WWW.CHRISTUSHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/760591590",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "450040": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "822913146",
    "facility": "COVENANT MEDICAL CENTER",
    "fap_site": "https://WWW.PROVIDENCE.ORG",
+   "fap_url": null,
    "free_fpg_pct": 175,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/822913146",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603169349309710",
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450046": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "741109836",
    "facility": "CHRISTUS SPOHN HOSPITAL SHORELINE",
    "fap_site": "https://WWW.CHRISTUSSPOHN.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741109836",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "450051": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "750800661",
    "facility": "METHODIST DALLAS MEDICAL CENTER",
    "fap_site": "HTTP://WWW.METHODISTHEALTHSYSTEM.ORG/",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/750800661",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "450054": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "741166904",
    "facility": "Baylor Scott & White Med Center-Temple",
    "fap_site": "https://www.bswhealth.com",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741166904",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "450056": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "741109643",
    "facility": "Ascension Seton Medical Center Austin",
    "fap_site": "https://healthcare.ascension.org/Locations/Texas/TXAUS/Austin-Ascension-Seton-Medical-Center-Austin",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741109643",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "450064": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "750972805",
+   "facility": "Texas Health Arlington Memorial",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349307685",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450068": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "741152597",
    "facility": "Memorial Hermann Hospital - TMC",
    "fap_site": "https://www.memorialhermann.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741152597",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "450128": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://KNAPPMED.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "741393060",
+   "facility": "KNAPP MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://KNAPPMED.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349330328",
+   "state": "TX",
+   "summary_url": "HTTPS://KNAPPMED.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450137": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "751008430",
    "facility": "Baylor Scott&White All Saints Med Ctr",
    "fap_site": "https://www.bswhealth.com",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/751008430",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "450148": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751977850",
+   "facility": "Texas Health Cleburne",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349305660",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "450152": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "742225672",
+   "facility": "ADVENTHEALTH CENTRAL TEXAS",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349316322",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450184": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "741152597",
    "facility": "MH Greater Heights Hospital",
    "fap_site": "https://www.memorialhermann.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741152597",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "450193": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "741161938",
    "facility": "CHI ST LUKE'S HEALTH BAYLOR ST LUKE'S MED CNTR",
    "fap_site": "https://WWW.STLUKESHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741161938",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "450229": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.HENDRICKHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "750827446",
+   "facility": "HENDRICK MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.HENDRICKHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601969349300100",
+   "state": "TX",
+   "summary_url": "HTTPS://WWW.HENDRICKHEALTH.ORG/PATIENTS-VISITORS/BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
   }
  },
  "450237": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "741109665",
    "facility": "CHRISTUS SANTA ROSA WESTOVER HILLS",
    "fap_site": "https://WWW.CHRISTUSHEALTH.ORG/SANTA-ROSA",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741109665",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "450292": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "752771437",
+   "facility": "Texas Health Kaufman",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349305657",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450346": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "741303720",
    "facility": "BAPTIST BEAUMONT HOSPITAL",
    "fap_site": "https://WWW.BHSET.NET",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741303720",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "450351": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751752253",
+   "facility": "Texas Health Stephenville",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349305627",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450358": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "741180155",
    "facility": "HOUSTON METHODIST HOSPITAL",
    "fap_site": "https://WWW.HOUSTONMETHODIST.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741180155",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "450388": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "741287016",
    "facility": "METHODIST CHILDREN'S HOSPITAL",
    "fap_site": "https://WWW.SAHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741287016",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "450424": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "352410801",
+   "facility": "HOUSTON METHODIST BAYTOWN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349305925",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "450431": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "742427148",
+   "facility": "ST DAVID'S MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202613029349301996",
+   "state": "TX",
+   "summary_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450462": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "751047527",
    "facility": "Texas Health Dallas",
    "fap_site": "https://www.texashealth.org",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/751047527",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633169349305658",
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450537": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "750800661",
    "facility": "METHODIST RICHARDSON MEDICAL CENTER",
    "fap_site": "https://www.methodisthealthsystem.org/methodist-richardson-medical-center/?L=true",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/750800661",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "450539": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "752426010",
+   "facility": "METHODIST HOSPITAL PLAINVIEW",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513089349302651",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "450563": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "751777119",
    "facility": "Baylor Scott & White Med Ctr-Grapevine",
    "fap_site": "https://www.bswhealth.com",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/751777119",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "450571": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.SHANNONHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "752559845",
    "facility": "SHANNON MEDICAL CENTER",
    "fap_site": "https://SHANNONHEALTH.COM",
+   "fap_url": "HTTPS://WWW.SHANNONHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/752559845",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202612279349301301",
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.SHANNONHEALTH.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "450587": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hendrickhealth.org/patients-visitors/billing/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "851941193",
+   "facility": "HENDRICK MEDICAL CENTER BROWNWOOD",
+   "fap_site": null,
+   "fap_url": "https://www.hendrickhealth.org/patients-visitors/billing/financial-assistance/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641959349301439",
+   "state": "TX",
+   "summary_url": "https://www.hendrickhealth.org/patients-visitors/billing/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
   }
  },
  "450610": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "741152597",
    "facility": "MH Memorial City Medical Center",
    "fap_site": "https://www.memorialhermann.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741152597",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "450639": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751438726",
+   "facility": "Texas Health H-E-B",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349307687",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "450677": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "452694620",
+   "facility": "TEXAS HEALTH HUGULEY HOSPITAL FORT WORTH SOUTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349316963",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "450694": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "452750258",
+   "facility": "EL CAMPO MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503219349320980",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "450709": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "352410801",
+   "facility": "HOUSTON METHODIST CLEAR LAKE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349305925",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "450713": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "742427148",
+   "facility": "ST DAVID'S SOUTH AUSTIN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202613029349301996",
+   "state": "TX",
+   "summary_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "450718": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "742427148",
+   "facility": "ST DAVID'S ROUND ROCK MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202613029349301996",
+   "state": "TX",
+   "summary_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450723": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "750800661",
    "facility": "METHODIST CHARLTON MEDICAL CENTER",
    "fap_site": "https://www.methodisthealthsystem.org/methodist-charlton-medical-center/?L=true",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/750800661",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "450743": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "432008974",
+   "facility": "Texas Health Denton",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643169349307239",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450771": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "752770738",
    "facility": "Texas Health Plano",
    "fap_site": "https://www.texashealth.org",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/752770738",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603169349307240",
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "450779": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "752678857",
+   "facility": "Texas Health Southwest",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643169349305629",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450801": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "752796815",
    "facility": "CHRISTUS ST MICHAEL HEALTH SYSTEM",
    "fap_site": "https://WWW.CHRISTUSSTMICHAEL.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/752796815",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "450809": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "742427148",
+   "facility": "ST DAVID'S NORTH AUSTIN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202613029349301996",
+   "state": "TX",
+   "summary_url": "HTTPS://WWW.STDAVIDS.COM/PATIENT-RESOURCES/PATIENT-FINANCIAL-RESOURCES/FINA",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450820": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "352410801",
    "facility": "HOUSTON METHODIST SUGAR LAND HOSPITAL",
    "fap_site": "https://WWW.HOUSTONMETHODIST.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/352410801",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603179349305925",
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "450844": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "352410801",
    "facility": "HOUSTON METHODIST WILLOWBROOK HOSPITAL",
    "fap_site": "https://WWW.HOUSTONMETHODIST.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/352410801",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603179349305925",
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "450872": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "752702388",
+   "facility": "USMD Hospital at Arlington",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349305630",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "450888": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "752702388",
+   "facility": "Texas Health Southlake",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349305630",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "450889": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751047527",
+   "facility": "Texas Institute for Surgery",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633169349305658",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "450891": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "752702388",
+   "facility": "Physicians Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349305630",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "451323": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "742225672",
+   "facility": "ADVENTHEALTH ROLLINS BROOK",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349316322",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "451349": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.swisherhospital.com/docs/FAP_Summary.pdf",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "452230827",
+   "facility": "SWISHER MEMORIAL HEALTHCARE SYSTEM",
+   "fap_site": null,
+   "fap_url": "https://www.swisherhospital.com/docs/Financial_Assistance_Policy.pdf",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503229349301960",
+   "state": "TX",
+   "summary_url": "https://www.swisherhospital.com/getpage.php?name=Financial_Assistance&sub=Patient%20Info",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "451369": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "260328929",
+   "facility": "GOLDEN PLAINS COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202600269349301310",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2023,
+   "tax_year_end": "2023-12-31"
+  }
+ },
+ "451390": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.dimmitregionalhospital.com/?sub=Home",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "263091251",
+   "facility": "DIMMIT REGIONAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.dimmitregionalhospital.com/?sub=Home",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632299349301653",
+   "state": "TX",
+   "summary_url": "https://www.dimmitregionalhospital.com/?sub=Home",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "451391": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.FRIOREGIONALHOSPITAL.COM/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "741461220",
+   "facility": "FRIO REGIONAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.FRIOREGIONALHOSPITAL.COM/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633109349300823",
+   "state": "TX",
+   "summary_url": "https://WWW.FRIOREGIONALHOSPITAL.COM/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "451393": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 700,
+   "discount_tier": "reported",
+   "ein": "823280177",
+   "facility": "MID COAST MEDICAL CENTER CROCKETT",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349312687",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "451398": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.PRMCTX.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "208065139",
+   "facility": "PAMPA REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.PRMCTX.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349331244",
+   "state": "TX",
+   "summary_url": "HTTPS://WWW.PRMCTX.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "452018": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751648589",
+   "facility": "Texas Health Specialty Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643169349305659",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "452102": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "752765566",
+   "facility": "COVENANT SPECIALTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603159349306140",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "452118": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "352410801",
+   "facility": "HOUSTON METHODIST CONTINUING CARE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349305925",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "453300": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.COOKCHILDRENS.ORG/PATIENTS-FAMILIES/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "752051646",
+   "facility": "COOK CHILDREN'S MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.COOKCHILDRENS.ORG/PATIENTS-FAMILIES/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349301118",
+   "state": "TX",
+   "summary_url": "https://WWW.COOKCHILDRENS.ORG/PATIENTS-FAMILIES/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "453301": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.DRISCOLLCHILDRENS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 900,
+   "discount_tier": "reported",
+   "ein": "742577746",
+   "facility": "DRISCOLL CHILDREN'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.DRISCOLLCHILDRENS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 500,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611969349301991",
+   "state": "TX",
+   "summary_url": "HTTPS://WWW.DRISCOLLCHILDRENS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
   }
  },
  "453302": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.childrens.com/patient-families/billing-and-insurance/financial-assistance-and-support",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "750800628",
    "facility": "CHILDREN'S MEDICAL CENTER DALLAS",
    "fap_site": "https://WWW.CHILDRENS.COM",
+   "fap_url": "https://www.childrens.com/patient-families/billing-and-insurance/financial-assistance-and-support",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/750800628",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623169349304432",
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": "https://www.childrens.com/patient-families/billing-and-insurance/financial-assistance-and-support",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "453304": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.texaschildrens.org/patients-families/insurance-and-billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "741100555",
    "facility": "TEXAS CHILDREN'S HOSPITAL",
    "fap_site": "https://WWW.TEXASCHILDRENS.ORG",
+   "fap_url": "https://www.texaschildrens.org/patients-families/insurance-and-billing/financial-assistance",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741100555",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602269349303450",
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": "https://www.texaschildrens.org/patients-families/insurance-and-billing/financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "453306": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "752428911",
+   "facility": "METHODIST CHILDREN'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603139349306000",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "453310": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "741109643",
    "facility": "Dell Children's Medical Center",
    "fap_site": "https://healthcare.ascension.org/locations/texas/txaus/austin-dell-childrens-medical-center",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/741109643",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "TX",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "453313": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://elpasochildrens.org/patients-visitors/billing-financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "263075429",
+   "facility": "EL PASO CHILDREN'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://elpasochildrens.org/patients-visitors/billing-financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632129349300903",
+   "state": "TX",
+   "summary_url": "https://elpasochildrens.org/patients-visitors/billing-financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "453314": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://scottishriteforchildren.org/becoming-our-patient/family-services/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 999,
+   "discount_tier": "reported",
+   "ein": "750818178",
+   "facility": "TEXAS SCOTTISH RITE HOSPITAL FOR CHILDREN",
+   "fap_site": null,
+   "fap_url": "https://scottishriteforchildren.org/becoming-our-patient/family-services/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349302565",
+   "state": "TX",
+   "summary_url": "https://scottishriteforchildren.org/becoming-our-patient/family-services/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "453316": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.childrens.com/patient-families/billing-and-insurance/financial-assistance-and-support",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "750800628",
+   "facility": "CHILDREN'S MEDICAL CENTER PLANO",
+   "fap_site": null,
+   "fap_url": "https://www.childrens.com/patient-families/billing-and-insurance/financial-assistance-and-support",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349304432",
+   "state": "TX",
+   "summary_url": "https://www.childrens.com/patient-families/billing-and-insurance/financial-assistance-and-support",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "453319": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.texaschildrens.org/patients-families/insurance-and-billing/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "741100555",
+   "facility": "TEXAS CHILDREN'S HOSPITAL NORTH AUSTIN",
+   "fap_site": null,
+   "fap_url": "https://www.texaschildrens.org/patients-families/insurance-and-billing/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349303450",
+   "state": "TX",
+   "summary_url": "https://www.texaschildrens.org/patients-families/insurance-and-billing/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "453321": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.DRISCOLLCHILDRENS.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 900,
+   "discount_tier": "reported",
+   "ein": "742577746",
+   "facility": "Driscoll Children's Hospital Rio Grande Valley",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.DRISCOLLCHILDRENS.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 500,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611969349301991",
+   "state": "TX",
+   "summary_url": "HTTPS://WWW.DRISCOLLCHILDRENS.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "45S639": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "751438726",
+   "facility": "Texas Health Springwood",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349307687",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "45T007": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "https://WWW.PETERSONHEALTH.COM",
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "742557820",
+   "facility": "SID PETERSON MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.PETERSONHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513529349300831",
+   "state": "TX",
+   "summary_url": "https://WWW.PETERSONHEALTH.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "45U370": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "HTTPS://COLUMBUSCH.COM/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "741394418",
+   "facility": "COLUMBUS COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://COLUMBUSCH.COM/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610759349301101",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-04-30"
+  }
+ },
+ "45U755": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "752246348",
+   "facility": "METHODIST HOSPITAL LEVELLAND",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633159349303528",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "45Z300": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.PARMERMEDICALCENTER.COM",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "750703337",
+   "facility": "PARMER COUNTY COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.PARMERMEDICALCENTER.COM",
+   "free_fpg_pct": 210,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622239349302402",
+   "state": "TX",
+   "summary_url": "https://WWW.PARMERMEDICALCENTER.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "45Z332": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 700,
+   "discount_tier": "reported",
+   "ein": "760698013",
+   "facility": "PALACIOS COMMUNITY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349313020",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "45Z396": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 700,
+   "discount_tier": "reported",
+   "ein": "273026151",
+   "facility": "LLANO REGIONAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202613079349303871",
+   "state": "TX",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

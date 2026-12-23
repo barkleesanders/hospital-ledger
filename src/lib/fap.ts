@@ -1,8 +1,10 @@
 /**
  * Financial assistance (FAP) layer — loader, badge gate, state-law table.
  *
- * Pilot thresholds are static assets under public/data/fap/<p>.json, built
- * offline by scripts/fap/build_fap.py. The badge gate reads the fairness
+ * Reported terms are static assets under public/data/fap/<p>.json, built
+ * offline by scripts/fap/build_fap.py from the cleaned pilot merged with
+ * the Schedule H bulk ingest (pilot values win on conflict; Schedule H
+ * fills criteria, links and AGB method). The badge gate reads the fairness
  * record already loaded for the page (owner layer, cost-report control
  * type, Schedule H EIN link) — there is no second ownership dataset.
  * The state-law table is bundled JSON (16 states, verified 2026-12-23).
@@ -14,26 +16,41 @@
  * link (a link against a for-profit/government control type is a
  * conflicting signal). Other owner-matched hospitals are uncorroborated;
  * hospitals with no owner layer are unmatched and get no federal claim.
- * Absence of pilot data never renders as "no FAP".
+ * Absence of reported terms never renders as "no FAP".
  */
 
 import type { FairnessRecord } from "./fairness";
 import STATE_LAW from "./fap-state-law.json";
 
-export type PilotTerms = {
-	free_fpg_pct: number;
-	/** null = no separate discounted tier reported above the free threshold. */
+export type FapTerms = {
+	/** null = no usable free-care threshold reported; the term is omitted. */
+	free_fpg_pct: number | null;
 	discount_fpg_pct: number | null;
-	tax_year: number;
-	ein: string;
+	/**
+	 * "reported": numeric discounted-care ceiling. "none": pilot-verified
+	 * no separate discounted tier above free care. "not_reported": the
+	 * filing gave no usable ceiling — distinct from "none", never zero.
+	 */
+	discount_tier: "reported" | "none" | "not_reported";
+	tax_year: number | null;
+	/** Schedule H filing tax-year end (enrichment filing for pilot rows). */
+	tax_year_end: string | null;
+	ein: string | null;
 	facility: string | null;
 	state: string | null;
-	provenance: "schedule_h" | "policy_verified";
+	provenance: "policy_verified" | "pilot_schedule_h" | "schedule_h";
+	/** Eligibility-criteria flags the filing reported (true indicators). */
+	criteria: string[];
+	agb_method: string | null;
+	fap_url: string | null;
+	application_url: string | null;
+	summary_url: string | null;
 	fap_site: string | null;
 	propublica: string | null;
+	schedule_h_object_id: string | null;
 };
 
-export type FapRecord = { pilot: PilotTerms };
+export type FapRecord = { terms: FapTerms };
 
 export type FapMeta = {
 	generated_at: string;
@@ -43,6 +60,18 @@ export type FapMeta = {
 		{ hospitals?: number; match_rate_vs_universe?: number }
 	>;
 	badge_tiers?: Record<string, number>;
+	terms_detail?: {
+		records?: number;
+		with_thresholds?: number;
+		free_reported?: number;
+		discount_reported?: number;
+		none_tier?: number;
+		criteria?: number;
+		agb_method?: number;
+		fap_links?: number;
+		pilot_records?: number;
+		schedule_h_only_records?: number;
+	};
 	layers?: Record<
 		string,
 		{ sources: { name: string; vintage: string; url: string }[] }
@@ -136,20 +165,20 @@ async function assetJson<T>(
 }
 
 /**
- * Pilot terms + layer meta for a CCN. Pilot is null when the hospital is
- * not in the pilot dataset (the badge/state layer still renders); meta is
- * null on any asset miss.
+ * Reported terms + layer meta for a CCN. Terms is null when the hospital
+ * has no merged pilot/Schedule H record (the badge/state layer still
+ * renders); meta is null on any asset miss.
  */
 export async function loadFap(
 	env: AssetEnv,
 	request: Request,
 	ccn: string,
-): Promise<{ pilot: PilotTerms | null; meta: FapMeta | null }> {
+): Promise<{ terms: FapTerms | null; meta: FapMeta | null }> {
 	const p = ccn.slice(0, 2);
-	if (!SHARD_RE.test(p)) return { pilot: null, meta: null };
+	if (!SHARD_RE.test(p)) return { terms: null, meta: null };
 	const [shard, meta] = await Promise.all([
 		assetJson<Record<string, FapRecord>>(env, request, `/data/fap/${p}.json`),
 		assetJson<FapMeta>(env, request, "/data/fap/meta.json"),
 	]);
-	return { pilot: shard?.[ccn]?.pilot ?? null, meta };
+	return { terms: shard?.[ccn]?.terms ?? null, meta };
 }

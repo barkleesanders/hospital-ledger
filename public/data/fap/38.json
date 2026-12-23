@@ -1,67 +1,569 @@
 {
- "380007": {
-  "pilot": {
+ "380002": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930223960",
+   "facility": "THREE RIVERS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602309349301685",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "380007": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.legacyhealth.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "930386823",
    "facility": "LEGACY EMANUEL HOSP & HEALTH",
    "fap_site": "https://www.legacyhealth.org",
+   "fap_url": "https://www.legacyhealth.org",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/930386823",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202610489349301576",
    "state": "OR",
-   "tax_year": 2024
+   "summary_url": "https://www.legacyhealth.org",
+   "tax_year": 2024,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "380014": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SAMHEALTH.ORG/FINANCIALASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930391573",
+   "facility": "GOOD SAMARITAN HOSPITAL CORVALLIS",
+   "fap_site": null,
+   "fap_url": "https://WWW.SAMHEALTH.ORG/FINANCIALASSISTANCE",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349305127",
+   "state": "OR",
+   "summary_url": "https://WWW.SAMHEALTH.ORG/FINANCIALASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "380017": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.legacyhealth.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930386793",
+   "facility": "LEGACY GOOD SAM HOSP & MED CTR",
+   "fap_site": null,
+   "fap_url": "https://www.legacyhealth.org",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202630489349301963",
+   "state": "OR",
+   "summary_url": "https://www.legacyhealth.org",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
   }
  },
  "380018": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "930223960",
    "facility": "ROGUE REGIONAL MEDICAL CENTER",
    "fap_site": "https://WWW.ASANTE.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/930223960",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602309349301685",
    "state": "OR",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "380022": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930110095",
+   "facility": "ALBANY GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349303794",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "380025": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.legacyhealth.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930591528",
+   "facility": "LEGACY MT HOOD MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.legacyhealth.org",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202630489349301578",
+   "state": "OR",
+   "summary_url": "https://www.legacyhealth.org",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "380029": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.legacyhealth.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930281321",
+   "facility": "Silverton Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.legacyhealth.org",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202630489349301918",
+   "state": "OR",
+   "summary_url": "https://www.legacyhealth.org",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "380050": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930508781",
+   "facility": "SKY LAKES MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632169349300328",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "380051": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "930579722",
    "facility": "SALEM HEALTH",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/930579722",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "OR",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "380052": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "271789847",
+   "facility": "ST ALPHONSUS MEDICAL CENTER-ONTARIO",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611429349301236",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "380060": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930429015",
+   "facility": "ADVENTIST HEALTH PORTLAND",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643199349302769",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "380089": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.legacyhealth.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930618975",
+   "facility": "LEGACY MERIDIAN PARK HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.legacyhealth.org",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202630489349300048",
+   "state": "OR",
+   "summary_url": "https://www.legacyhealth.org",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
   }
  },
  "380091": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941105628",
    "facility": "KAISER FDN HOSP - SUNNYSIDE MED CTR",
    "fap_site": "http://www.kp.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "OR",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "380102": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "910939479",
    "facility": "PH SACRED HEART MED CTR AT RIVERBEND",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/910939479",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "OR",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "381317": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930622075",
+   "facility": "ADVENTIST HEALTH TILLAMOOK",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623199349302692",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "381321": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.GRH.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930505325",
+   "facility": "GRANDE RONDE HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.GRH.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640759349300969",
+   "state": "OR",
+   "summary_url": "https://WWW.GRH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-04-30"
+  }
+ },
+ "381323": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930396847",
+   "facility": "LEBANON COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349305283",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "381326": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "930386936",
+   "facility": "ADVENTIST HEALTH COLUMBIA",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623199349302882",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "38U005": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "930223960",
+   "facility": "ASHLAND COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602309349301685",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "38Z302": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "931305493",
+   "facility": "SAMARITAN NORTH LINCOLN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349305710",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "38Z315": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "271790052",
+   "facility": "ST ALPHONSUS MEDICAL CENTER-BAKER CTY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621429349300632",
+   "state": "OR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

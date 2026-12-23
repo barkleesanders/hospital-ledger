@@ -1,28 +1,899 @@
 {
+ "510002": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.CAMC.ORG/CHARITY-UNINSURED-PLAN",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "884128022",
+   "facility": "CAMC GREENBRIER VALLEY MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.CAMC.ORG/CHARITY-UNINSURED-PLAN",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623189349300512",
+   "state": "WV",
+   "summary_url": "HTTP://WWW.CAMC.ORG/CHARITY-UNINSURED-PLAN",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "510006": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550525724",
+   "facility": "United Hospital Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349318780",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
  "510007": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ST-MARYS.ORG/ASSETS/SMMC/DOCUMENTS/FAP/FINANCIAL-ASSISTANCE-AP",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "550357050",
    "facility": "ST MARY'S MEDICAL CENTER INC",
    "fap_site": null,
+   "fap_url": "HTTPS://WWW.ST-MARYS.ORG/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/550357050",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202612239349300641",
    "state": "WV",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.ST-MARYS.ORG/ASSETS/SMMC/DOCUMENTS/FAP/APPENDIX-B-PLAIN-LANGUA",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "510008": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550383321",
+   "facility": "City Hospital Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513189349303116",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "510012": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.RIVERSHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 100,
+   "discount_tier": "reported",
+   "ein": "550440086",
+   "facility": "PLEASANT VALLEY HOSPITAL DBA RIVERS HEALTH",
+   "fap_site": null,
+   "fap_url": "https://WWW.RIVERSHEALTH.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632239349301598",
+   "state": "WV",
+   "summary_url": "https://WWW.RIVERSHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "510013": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550357045",
+   "facility": "Reynolds Memorial Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603189349300130",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "510022": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "550526150",
    "facility": "CAMC GENERAL HOSPITAL",
    "fap_site": "https://WWW.CAMC.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/550526150",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "WV",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "510024": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MONHEALTH.COM/MAIN/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "237441353",
+   "facility": "MONONGALIA COUNTY GENERAL HOSPITAL CO",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MONHEALTH.COM/MAIN/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349300510",
+   "state": "WV",
+   "summary_url": "HTTPS://WWW.MONHEALTH.COM/MAIN/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "510029": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 320,
+   "discount_tier": "reported",
+   "ein": "550404900",
+   "facility": "Herbert J Thomas Memorial Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643199349301149",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "510030": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "550375433",
+   "facility": "DAVIS MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 120,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523219349324117",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "510038": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.MONHEALTH.COM/SJMH/SJMH-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550422958",
+   "facility": "STONEWALL JACKSON MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MONHEALTH.COM/SJMH/SJMH-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633189349302373",
+   "state": "WV",
+   "summary_url": "HTTPS://WWW.MONHEALTH.COM/SJMH/SJMH-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "510050": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550357057",
+   "facility": "Wheeling Hospital Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349319005",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "510055": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CABELLHUNTINGTON.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550675666",
+   "facility": "CABELL HUNTINGTON HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.CABELLHUNTINGTON.ORG",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622239349301147",
+   "state": "WV",
+   "summary_url": "https://WWW.CABELLHUNTINGTON.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "510058": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "311524546",
+   "facility": "Camden-Clark Memorial Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643189349300129",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "510072": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "843480493",
+   "facility": "Wetzel County Hospital Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349312579",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "510091": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CAMC.ORG/PATIENTS-AND-VISITORS/BILLING-INSURANCE-AND-FINANCIAL-",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "550526150",
+   "facility": "CAMC CHARLESTON SURGICAL HOSPITAL LLC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CAMC.ORG/PATIENTS-AND-VISITORS/BILLING-INSURANCE-AND-FINANCIAL-",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633189349300513",
+   "state": "WV",
+   "summary_url": "HTTPS://WWW.CAMC.ORG/PATIENTS-AND-VISITORS/BILLING-INSURANCE-AND-FINANCIAL-",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "511301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "871759588",
+   "facility": "WEBSTER MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 120,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349311520",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "511303": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.MHHS.HEALTHCARE/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "550629032",
+   "facility": "MINNIE HAMILTON HEALTH CARE CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MHHS.HEALTHCARE/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349306322",
+   "state": "WV",
+   "summary_url": "HTTPS://WWW.MHHS.HEALTHCARE/PATIENTS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "511304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MHSYSTEM.ORG/PATIENT-VISITORS/BILLING-AND-FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "852862205",
+   "facility": "SISTERSVILLE GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MHSYSTEM.ORG/PATIENT-VISITORS/BILLING-AND-FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632299349301608",
+   "state": "WV",
+   "summary_url": "HTTPS://WWW.MHSYSTEM.ORG/PATIENT-VISITORS/BILLING-AND-FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "511306": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://roanegeneralhospital.com/services/patient-resources/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "550484469",
+   "facility": "Roane General Hospital",
+   "fap_site": null,
+   "fap_url": "https://roanegeneralhospital.com/services/patient-resources/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349301028",
+   "state": "WV",
+   "summary_url": "https://roanegeneralhospital.com/services/patient-resources/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "511309": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.valleyhealthlink.com/",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "800584319",
+   "facility": "WAR MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.valleyhealthlink.com/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643169349304209",
+   "state": "WV",
+   "summary_url": "https://www.valleyhealthlink.com/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "511311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.valleyhealthlink.com/",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "800584319",
+   "facility": "HAMPSHIRE MEMORIAL HOSPITALIN",
+   "fap_site": null,
+   "fap_url": "https://www.valleyhealthlink.com/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643169349304209",
+   "state": "WV",
+   "summary_url": "https://www.valleyhealthlink.com/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "511315": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550420956",
+   "facility": "Potomac Valley Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513189349302231",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "511316": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "881740605",
+   "facility": "Grant Memorial Hospital Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503189349303115",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "511317": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.CAMC.ORG/CHARITY-UNINSURED-PLAN",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "921715117",
+   "facility": "CAMC PLATEAU MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.CAMC.ORG/CHARITY-UNINSURED-PLAN",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633189349301303",
+   "state": "WV",
+   "summary_url": "HTTP://WWW.CAMC.ORG/CHARITY-UNINSURED-PLAN",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "511320": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550462730",
+   "facility": "Jackson General Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349311975",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "511321": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550356996",
+   "facility": "St Joseph's Hospital of Buckhannon",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349312510",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "511322": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550650441",
+   "facility": "Summersville Regional Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349308660",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "51T001": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550643304",
+   "facility": "West Virginia University Hospitals Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349312360",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "51T023": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "550387249",
+   "facility": "Weirton Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349313004",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "51Z300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.DAVISHEALTHSYSTEM.ORG/PATIENTS-VISITORS/FINANCIAL-COUNSELING",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "550379108",
+   "facility": "BROADDUS HOSPITAL ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.DAVISHEALTHSYSTEM.ORG/PATIENTS-VISITORS/FINANCIAL-COUNSELING",
+   "free_fpg_pct": 120,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643189349300724",
+   "state": "WV",
+   "summary_url": "HTTPS://WWW.DAVISHEALTHSYSTEM.ORG/PATIENTS-VISITORS/FINANCIAL-COUNSELING",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "51Z308": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550611919",
+   "facility": "Braxton County Memorial Hospital Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503189349303120",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "51Z318": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://MGHWV.COM/FINANCIAL_ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550372580",
+   "facility": "MONTGOMERY GENERAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://MGHWV.COM/FINANCIAL_ASSISTANCE",
+   "free_fpg_pct": 120,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513189349314051",
+   "state": "WV",
+   "summary_url": "HTTPS://MGHWV.COM/FINANCIAL_ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "51Z319": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "550359755",
+   "facility": "Jefferson Memorial Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349312653",
+   "state": "WV",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

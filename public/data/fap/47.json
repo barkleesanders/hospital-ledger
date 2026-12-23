@@ -1,0 +1,379 @@
+{
+ "470001": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "222547186",
+   "facility": "CENTRAL VERMONT MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622259349300542",
+   "state": "VT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "470003": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "030219309",
+   "facility": "UNIVERSITY OF VERMONT MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612259349300011",
+   "state": "VT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "470005": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "030183483",
+   "facility": "Rutland Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642239349301249",
+   "state": "VT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "470011": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "030107300",
+   "facility": "Brattleboro Memorial Hospital Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632299349301588",
+   "state": "VT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "471302": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.mtascutneyhospital.org/your-visit/billing-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "030183721",
+   "facility": "WINDSOR HOSPITAL CORPORATION",
+   "fap_site": null,
+   "fap_url": "https://www.mtascutneyhospital.org/your-visit/billing-financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602279349300000",
+   "state": "VT",
+   "summary_url": "https://www.mtascutneyhospital.org/your-visit/billing-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "471305": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.COPLEYVT.ORG/FOR-PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/ASSISTANCE-PROGRAMS/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "030179423",
+   "facility": "COPLEY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.COPLEYVT.ORG/FOR-PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/ASSISTANCE-PROGRAMS/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642189349300409",
+   "state": "VT",
+   "summary_url": "https://WWW.COPLEYVT.ORG/FOR-PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/ASSISTANCE-PROGRAMS/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "471306": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://springfieldhospital.org/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "030179437",
+   "facility": "Springfield Hospital",
+   "fap_site": null,
+   "fap_url": "https://springfieldhospital.org/financial-assistance/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612269349300321",
+   "state": "VT",
+   "summary_url": "https://springfieldhospital.org/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "471307": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "030181058",
+   "facility": "PORTER HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622259349300417",
+   "state": "VT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "47U012": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "222563241",
+   "facility": "SOUTHWESTERN VERMONT MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642159349300394",
+   "state": "VT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "47U024": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "030266986",
+   "facility": "Northwestern Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632239349301738",
+   "state": "VT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "47Z300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "030177161",
+   "facility": "Grace Cottage Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612269349301926",
+   "state": "VT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "47Z301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.giffordhealthcare.org/service/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "030179418",
+   "facility": "Gifford Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.giffordhealthcare.org/service/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602299349300745",
+   "state": "VT",
+   "summary_url": "https://www.giffordhealthcare.org/service/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "47Z303": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://nvrh.org/patients-visitors/billing-financial/",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "036013761",
+   "facility": "Northeastern Vermont Regional Hospital Inc",
+   "fap_site": null,
+   "fap_url": "https://nvrh.org/patients-visitors/billing-financial/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612199349300511",
+   "state": "VT",
+   "summary_url": "https://nvrh.org/patients-visitors/billing-financial/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "47Z304": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://NORTHCOUNTRYHOSPITAL.ORG/FINANCIAL-SERVICES/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "030185556",
+   "facility": "NORTH COUNTRY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://NORTHCOUNTRYHOSPITAL.ORG/FINANCIAL-SERVICES/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632099349300323",
+   "state": "VT",
+   "summary_url": "HTTPS://NORTHCOUNTRYHOSPITAL.ORG/FINANCIAL-SERVICES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ }
+}

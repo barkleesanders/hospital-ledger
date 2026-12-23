@@ -1,67 +1,226 @@
 {
  "370013": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "730579285",
    "facility": "MERCY HOSPITAL OKLAHOMA CITY",
    "fap_site": "https://WWW.MERCY.NET",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/730579285",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "OK",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "370028": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "731034824",
    "facility": "INTEGRIS HEALTH BAPTIST MEDICAL CENTER",
    "fap_site": "https://WWW.BAPTIST.INTEGRISHEALTHPORTLAND.ORG",
+   "fap_url": null,
    "free_fpg_pct": 150,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/731034824",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "OK",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "370037": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "730657693",
    "facility": "SSM HEALTH ST ANTHONY HOSPITAL-OKLAHOMA CITY",
    "fap_site": "https://WWW.SSMHEALTH.COM/LOCATIONS/OKLAHOMA/S",
+   "fap_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/730657693",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633209349324298",
    "state": "OK",
-   "tax_year": 2024
+   "summary_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "370091": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "730700090",
    "facility": "SAINT FRANCIS HOSPITAL INC",
    "fap_site": "https://WWW.SAINTFRANCIS.COM",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/730700090",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "OK",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "370094": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "730657693",
+   "facility": "SSM HEALTH ST ANTHONY HOSPITAL-MIDWEST",
+   "fap_site": null,
+   "fap_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349324298",
+   "state": "OK",
+   "summary_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "370114": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "730579286",
    "facility": "St John Medical Center",
    "fap_site": "https://healthcare.ascension.org/locations/oklahoma/oktul/tulsa-ascension-st-john-medical-center",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/730579286",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "OK",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "370149": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "455055149",
+   "facility": "ST ANTHONY SHAWNEE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349321673",
+   "state": "OK",
+   "summary_url": "HTTPS://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "371309": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "237169376",
+   "facility": "PAWHUSKA HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612259349302321",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "37Z336": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "730570773",
+   "facility": "NEWMAN MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 180,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349306213",
+   "state": "OK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

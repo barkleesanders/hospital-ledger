@@ -190,6 +190,14 @@ def _parsed_dir_size() -> str:
     return out  # e.g. "5.8G"
 
 
+def _fap_meta() -> dict:
+    """Shipped FAP meta; methodology coverage copy must match it."""
+    path = ROOT / "public" / "data" / "fap" / "meta.json"
+    if not path.exists():
+        raise SkipClaim(f"no FAP meta at {path}")
+    return json.loads(path.read_text())
+
+
 def _fap_state_count() -> str:
     """Bundled state-law table size; the methodology copy must match it."""
     path = ROOT / "src" / "lib" / "fap-state-law.json"
@@ -316,6 +324,18 @@ CLAIMS: list[Claim] = [
         "src/routes/fairness-methodology.tsx",
         r"State badges cover (\d+) states",
         lambda: _fap_state_count(),
+    ),
+    Claim(
+        "fairness-methodology.tsx: FAP reported-threshold hospitals",
+        "src/routes/fairness-methodology.tsx",
+        r"reported thresholds cover ([\d,]+) hospitals",
+        lambda: f"{_fap_meta()['coverage']['terms']['hospitals']:,}",
+    ),
+    Claim(
+        "fairness-methodology.tsx: FAP pilot hospitals",
+        "src/routes/fairness-methodology.tsx",
+        r"sample-verified pilot \(([\d,]+) hospitals",
+        lambda: f"{_fap_meta()['pilot_detail']['shipped']:,}",
     ),
     Claim(
         "fairness-methodology.tsx: 501(r) application window days",

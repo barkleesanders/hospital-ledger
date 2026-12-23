@@ -1,197 +1,666 @@
 {
  "310001": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 600,
+   "discount_tier": "reported",
    "ein": "010649794",
    "facility": "HACKENSACK UNIVERSITY MEDICAL CENTER",
    "fap_site": "https://WWW.HACKENSACKUMC.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/010649794",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "310005": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.hunterdonhealth.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "221537688",
+   "facility": "HUNTERDON MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.hunterdonhealth.org",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349308738",
+   "state": "NJ",
+   "summary_url": "https://WWW.hunterdonhealth.org",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "310008": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.HOLYNAME.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "221487322",
    "facility": "HOLY NAME MEDICAL CENTER INC",
    "fap_site": "https://WWW.HOLYNAME.ORG",
+   "fap_url": "https://WWW.HOLYNAME.ORG",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/221487322",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202503179349306010",
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": "https://WWW.HOLYNAME.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "310011": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.COOPERHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "210662542",
+   "facility": "COOPER NORCROSS UNIVERSITY HOSPITAL CAPE REGIONAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.COOPERHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349335579",
+   "state": "NJ",
+   "summary_url": "https://WWW.COOPERHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "310012": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "221487307",
    "facility": "THE VALLEY HOSPITAL",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/221487307",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "310014": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "210634462",
    "facility": "COOPER HEALTH SYSTEM",
    "fap_site": "https://WWW.COOPERHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/210634462",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "310015": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "651301877",
    "facility": "Morristown Medical Center",
    "fap_site": "https://www.atlantichealth.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/651301877",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "310019": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "271344467",
    "facility": "ST JOSEPH'S UNIVERSITY MEDICAL CTR",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/271344467",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633209349331573",
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "310022": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "210634532",
    "facility": "VIRTUA - VOORHEES",
    "fap_site": "https://WWW.VIRTUA.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/210634532",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "310031": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.DEMANDDEBORAH.ORG",
+   "criteria": [],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "231550955",
+   "facility": "DEBORAH HEART AND LUNG CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.DEMANDDEBORAH.ORG",
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349304785",
+   "state": "NJ",
+   "summary_url": "https://WWW.DEMANDDEBORAH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "310032": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.inspirahealthnetwork.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "210634484",
+   "facility": "INSPIRA MEDICAL CENTER VINELAND",
+   "fap_site": null,
+   "fap_url": "https://www.inspirahealthnetwork.org",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523189349306272",
+   "state": "NJ",
+   "summary_url": "https://www.inspirahealthnetwork.org",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "310039": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 600,
+   "discount_tier": "reported",
    "ein": "010649794",
    "facility": "RARITAN BAY MEDICAL CENTER",
    "fap_site": "https://WWW.RBMC.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/010649794",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "310044": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CAPITALHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "223548695",
+   "facility": "CAPITAL HEALTH MEDICAL CNTR-HOPEWELL",
+   "fap_site": null,
+   "fap_url": "https://WWW.CAPITALHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523189349311227",
+   "state": "NJ",
+   "summary_url": "https://WWW.CAPITALHEALTH.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "310047": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.shoremedicalcenter.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "210660835",
+   "facility": "SHORE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.shoremedicalcenter.org",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622849349300107",
+   "state": "NJ",
+   "summary_url": "https://www.shoremedicalcenter.org",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "310051": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "651301877",
    "facility": "Overlook Medical Center",
    "fap_site": "https://www.atlantichealth.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/651301877",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "310052": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 600,
+   "discount_tier": "reported",
    "ein": "010649794",
    "facility": "JOHNSON REHABILITATION INSTITUTE AT OCEAN",
    "fap_site": "https://WWW.HACKENSACKMERIDIANHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/010649794",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "310057": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.VIRTUA.ORG/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "210634562",
    "facility": "VIRTUA MEMORIAL HOSPITAL",
    "fap_site": "https://WWW.VIRTUA.ORG",
+   "fap_url": "https://WWW.VIRTUA.ORG/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/210634562",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603189349304055",
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": "https://WWW.VIRTUA.ORG/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "310069": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.inspirahealthnetwork.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "210634484",
+   "facility": "INSPIRA MEDICAL CENTER MULLICA HILL",
+   "fap_site": null,
+   "fap_url": "https://www.inspirahealthnetwork.org",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523189349306272",
+   "state": "NJ",
+   "summary_url": "https://www.inspirahealthnetwork.org",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "310070": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SAINTPETERSHCS.COM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "221487330",
    "facility": "SAINT PETER'S UNIVERSITY HOSPITAL",
    "fap_site": "https://WWW.SAINTPETERSHCS.COM",
+   "fap_url": "https://WWW.SAINTPETERSHCS.COM",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/221487330",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202643179349309029",
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": "https://WWW.SAINTPETERSHCS.COM",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "310073": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 600,
+   "discount_tier": "reported",
    "ein": "010649794",
    "facility": "K HOVNANIAN CHILDREN'S HOSPITAL",
    "fap_site": "https://WWW.HACKENSACKMERIDIANHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/010649794",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "310076": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 299,
+   "discount_tier": "reported",
    "ein": "851296795",
    "facility": "COOPERMAN BARNABAS MEDICAL CENTER",
    "fap_site": "https://WWW.RWJBH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/851296795",
    "provenance": "policy_verified",
+   "schedule_h_object_id": null,
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "310092": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CAPITALHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "223548695",
+   "facility": "CAPITAL HEALTH REGIONAL MEDICAL CNTR",
+   "fap_site": null,
+   "fap_url": "https://WWW.CAPITALHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523189349311227",
+   "state": "NJ",
+   "summary_url": "https://WWW.CAPITALHEALTH.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "310108": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 600,
+   "discount_tier": "reported",
    "ein": "010649794",
    "facility": "JFK JOHNSON REHABILITATION INSTITUTE",
    "fap_site": "https://WWW.JFKMC.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/010649794",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NJ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "314019": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.CHRISTIANHEALTHNJ.ORG/PROGRAMS/COMMUNITY-HEALTH-NEEDS-ASSESSMENT/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "221546163",
+   "facility": "CHRISTIAN HEALTH CARE CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHRISTIANHEALTHNJ.ORG/PROGRAMS/COMMUNITY-HEALTH-NEEDS-ASSESSMENT/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349326068",
+   "state": "NJ",
+   "summary_url": "HTTPS://WWW.CHRISTIANHEALTHNJ.ORG/PROGRAMS/COMMUNITY-HEALTH-NEEDS-ASSESSMENT/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "31S045": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ENGLEWOODHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 900,
+   "discount_tier": "reported",
+   "ein": "221487173",
+   "facility": "ENGLEWOOD HOSPITAL AND MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.ENGLEWOODHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349311798",
+   "state": "NJ",
+   "summary_url": "https://WWW.ENGLEWOODHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "31T019": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "271344467",
+   "facility": "SJUMC DBA ST JOSEPH'S WAYNE MED CTR",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349331573",
+   "state": "NJ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "31T029": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.VIRTUA.ORG/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "210635001",
+   "facility": "VIRTUA OUR LADY OF LOURDES HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.VIRTUA.ORG/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643189349303969",
+   "state": "NJ",
+   "summary_url": "HTTPS://WWW.VIRTUA.ORG/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE-POLICY",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

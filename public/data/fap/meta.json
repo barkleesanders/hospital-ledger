@@ -18,9 +18,13 @@
   "state_law": {
    "hospitals": 1602,
    "match_rate_vs_universe": 0.2855
+  },
+  "terms": {
+   "hospitals": 1796,
+   "match_rate_vs_universe": 0.32
   }
  },
- "generated_at": "2026-12-23T17:50:00Z",
+ "generated_at": "2026-12-23T19:30:00Z",
  "layers": {
   "badge": {
    "sources": [
@@ -36,21 +40,26 @@
     }
    ]
   },
-  "pilot": {
-   "sources": [
-    {
-     "name": "IRS Form 990 Schedule H, Part V facility financial assistance thresholds (as reported by the filer)",
-     "url": "https://www.irs.gov",
-     "vintage": "tax years as shown per hospital; pilot cleaned and sample-verified 2026-12-23"
-    }
-   ]
-  },
   "state_law": {
    "sources": [
     {
      "name": "State hospital financial-assistance statutes and agency guidance, hand-encoded per state with citation on each badge",
      "url": "https://hospitalledger.com/fairness-methodology",
      "vintage": "verified 2026-12-23"
+    }
+   ]
+  },
+  "terms": {
+   "sources": [
+    {
+     "name": "IRS Form 990 Schedule H, Part V facility financial assistance terms (as reported by the filer): thresholds, eligibility criteria, policy/application/summary links, amounts-generally-billed method",
+     "url": "https://www.irs.gov/charities-non-profits/form-990-series-downloads",
+     "vintage": "tax years as shown per hospital; Schedule H bulk ingest built 2026-12-23 from IRS TEOS filings matched to CMS Certification Numbers"
+    },
+    {
+     "name": "Cleaned pilot thresholds (human-verified sample; pilot values win where both sources cover a hospital)",
+     "url": "https://www.irs.gov",
+     "vintage": "tax years as shown per hospital; pilot cleaned and sample-verified 2026-12-23"
     }
    ]
   }
@@ -63,8 +72,18 @@
   "shipped": 437,
   "withheld": 63
  },
+ "schedule_h_detail": {
+  "discount_below_free_omitted": 4,
+  "discount_quarantined_omitted": 0,
+  "displayable_records": 1580,
+  "free_quarantined_omitted": 0,
+  "matched_ccns": 1830,
+  "non_routable_ccn_dropped": 14,
+  "nothing_displayable_dropped": 236
+ },
  "shards": [
   "01",
+  "02",
   "03",
   "04",
   "05",
@@ -97,20 +116,26 @@
   "32",
   "33",
   "34",
+  "35",
   "36",
   "37",
   "38",
   "39",
+  "40",
   "41",
   "42",
   "43",
   "44",
   "45",
+  "46",
+  "47",
   "49",
   "50",
   "51",
   "52",
-  "67"
+  "53",
+  "67",
+  "71"
  ],
  "state_law_detail": {
   "hospitals_by_state": {
@@ -149,6 +174,22 @@
    "VA",
    "NC"
   ]
+ },
+ "terms_detail": {
+  "agb_method": 1558,
+  "application_links": 846,
+  "criteria": 1576,
+  "discount_not_reported": 207,
+  "discount_reported": 1568,
+  "fap_links": 854,
+  "free_reported": 1780,
+  "none_tier": 37,
+  "pilot_enriched_with_schedule_h": 205,
+  "pilot_records": 437,
+  "records": 1812,
+  "schedule_h_only_records": 1375,
+  "summary_links": 832,
+  "with_thresholds": 1796
  },
  "universe": {
   "hospitals": 5612,

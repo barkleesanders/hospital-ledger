@@ -1,0 +1,213 @@
+{
+ "400010": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "660352014",
+   "facility": "Hospital General de Castaner Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202522189349300707",
+   "state": "PR",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-09-30"
+  }
+ },
+ "400011": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "660938154",
+   "facility": "HOSPITAL MENONITA HUMACAO INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202620489349300937",
+   "state": "PR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "400013": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "660219758",
+   "facility": "HOSPITAL MENONITA CAYEY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202620489349301902",
+   "state": "PR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "400018": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "660219758",
+   "facility": "HOSPITAL MENONITA DE AIBONITO",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202620489349301902",
+   "state": "PR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "400022": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "660183310",
+   "facility": "HOSPITAL DAMAS INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349328870",
+   "state": "PR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "400048": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "660876852",
+   "facility": "HOSPITAL MENONITA GUAYAMA INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640489349301654",
+   "state": "PR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "400109": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "660178704",
+   "facility": "AM ACQUISITION I LLC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622309349300547",
+   "state": "PR",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "400111": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 100,
+   "discount_tier": "reported",
+   "ein": "660371418",
+   "facility": "HOSPITAL SAN CARLOS BORROMEO INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503219349302885",
+   "state": "PR",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "40T021": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "660227304",
+   "facility": "HOSPITAL DE LA CONCEPCION INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523219349318187",
+   "state": "PR",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ }
+}

@@ -1,80 +1,1862 @@
 {
+ "520028": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390808509",
+   "facility": "MONROE CLINIC",
+   "fap_site": null,
+   "fap_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513219349326116",
+   "state": "WI",
+   "summary_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
  "520030": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "391138241",
    "facility": "ASPIRUS WAUSAU HOSPITAL INC",
    "fap_site": "https://WWW.ASPIRUS.ORG/FIND-A-LOCATION/ASPIRU",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/391138241",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "WI",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "520034": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA MEDICAL CENTER OF MANITOWOC COUNTY",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520035": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA SHEBOYGAN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520037": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "810977948",
+   "facility": "MARSHFIELD MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603149349302695",
+   "state": "WI",
+   "summary_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520038": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA MEDICAL CENTER WASHINGTON COUNTY",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "520051": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "390806315",
    "facility": "Ascension Columbia St Marys Hospital - Milwaukee Campus",
    "fap_site": "https://healthcare.ascension.org/locations/wisconsin/wimil/milwaukee-ascension-columbia-st-marys-hos",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/390806315",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "WI",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "520057": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "430688874",
+   "facility": "SSM HEALTH ST CLARE HOSPITAL-BARABOO",
+   "fap_site": null,
+   "fap_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503219349320840",
+   "state": "WI",
+   "summary_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "520059": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA MEDICAL CENTER BURLINGTON",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520062": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/Y892WQSN",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390794174",
+   "facility": "PROHEALTH OCONOMOWOC MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/Y892WQSN",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602099349301515",
+   "state": "WI",
+   "summary_url": "HTTPS://TINYURL.COM/Y892WQSN",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "520070": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "383952644",
+   "facility": "MCHS IN EAU CLAIRE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349303403",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520071": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.FORTHEALTHCARE.COM/PATIENT-INFO/FINANCIAL-AID/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390286215",
+   "facility": "FORT HEALTHCARE INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.FORTHEALTHCARE.COM/PATIENT-INFO/FINANCIAL-AID/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349300325",
+   "state": "WI",
+   "summary_url": "https://WWW.FORTHEALTHCARE.COM/PATIENT-INFO/FINANCIAL-AID/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "520076": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "391157876",
+   "facility": "MARSHFIELD MEDICAL CENTER - BEAVER DAM",
+   "fap_site": null,
+   "fap_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633149349306583",
+   "state": "WI",
+   "summary_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "520083": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "430688874",
    "facility": "SSM HEALTH ST MARY'S HOSPITAL-MADISON",
    "fap_site": "https://WWW.SSMHEALTH.COM/LOCATIONS/WISCONSIN/",
+   "fap_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/430688874",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202503219349320840",
    "state": "WI",
-   "tax_year": 2024
+   "summary_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "520088": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390807236",
+   "facility": "ST AGNES HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349325840",
+   "state": "WI",
+   "summary_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "520089": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 600,
+   "discount_tier": "reported",
    "ein": "390806367",
    "facility": "MERITER HOSPITAL INC",
    "fap_site": "https://WWW.UNITYPOINT.ORG/MADISON",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/390806367",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633179349314413",
    "state": "WI",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520095": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390872080",
+   "facility": "SAUK PRAIRIE HEALTHCARE INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349309987",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520100": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.beloithealthsystem.org/documents/content/Financial-Assistance-Application-June-2016.pdf",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "391028081",
+   "facility": "Beloit Memorial Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.beloithealthsystem.org/documents/content/financial-assistance-application-english.pdf",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622179349300327",
+   "state": "WI",
+   "summary_url": "https://www.beloithealthsystem.org/documents/content/financial-assistance-summary.pdf",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520102": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA LAKELAND MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520109": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.MILEBLUFF.COM/DOCUMENTS/FINANCIAL-ASSISTANCE-APPLICATION-2024.P",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390992883",
+   "facility": "MILE BLUFF MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MILEBLUFF.COM/DOCUMENTS/FINANCIAL-ASSISTANCE-POLICY.PDF",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622299349301127",
+   "state": "WI",
+   "summary_url": "HTTPS://WWW.MILEBLUFF.COM/IMAGES/FINANCIAL-ASSISTANCE-AND-SLIDING-FEE-SCALE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "520113": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORA.FAP",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "391528430",
+   "facility": "AURORA MEDICAL CENTER BAY AREA INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORA.FAP",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513219349328851",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORA.FAP",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "520136": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "390816857",
    "facility": "ASCENSION SE WISCONSIN - ST JOSEPH CAMPUS",
    "fap_site": "https://healthcare.ascension.org/Locations/Wisconsin/WIWHE/Milwaukee-Ascension-SE-Wisconsin-Hospital",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/390816857",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "WI",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "520139": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA WEST ALLIS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "520177": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "396105970",
    "facility": "FMLH",
    "fap_site": "https://WWW.FROEDTERT.COM",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/396105970",
    "provenance": "policy_verified",
+   "schedule_h_object_id": null,
    "state": "WI",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "520189": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA MEDICAL CENTER KENOSHA",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520193": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA BAYCARE MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520198": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA MEDICAL CENTER OSHKOSH",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520202": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "810977948",
+   "facility": "MARSHFIELD MEDICAL CENTER-WESTON",
+   "fap_site": null,
+   "fap_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603149349302695",
+   "state": "WI",
+   "summary_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520206": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA MEDICAL CENTER SUMMIT",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520207": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA MEDICAL CENTER GRAFTON",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520208": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "430688874",
+   "facility": "SSM HEALTH ST MARY'S HOSPITAL-JANESVILLE",
+   "fap_site": null,
+   "fap_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503219349320840",
+   "state": "WI",
+   "summary_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "520210": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "810977948",
+   "facility": "MARSHFIELD MEDICAL CENTER-EAU CLAIRE",
+   "fap_site": null,
+   "fap_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603149349302695",
+   "state": "WI",
+   "summary_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "520212": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "810977948",
+   "facility": "MARSHFIELD MEDICAL CENTER-MINOCQUA",
+   "fap_site": null,
+   "fap_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603149349302695",
+   "state": "WI",
+   "summary_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "521316": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.GUNDERSENHEALTH.ORG/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390704510",
+   "facility": "TRI-COUNTY MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.GUNDERSENHEALTH.ORG/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632259349302283",
+   "state": "WI",
+   "summary_url": "HTTP://WWW.GUNDERSENHEALTH.ORG/PAY-MY-BILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "521319": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.EDGERTONHOSPITAL.COM/PATIENTS-VISITORS/MEDICAL-BILLING-INFORMATION/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 275,
+   "discount_tier": "reported",
+   "ein": "390819992",
+   "facility": "EDGERTON HOSPITAL AND HEALTH SERVICES",
+   "fap_site": null,
+   "fap_url": "https://WWW.EDGERTONHOSPITAL.COM/PATIENTS-VISITORS/MEDICAL-BILLING-INFORMATION/",
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349306627",
+   "state": "WI",
+   "summary_url": "https://WWW.EDGERTONHOSPITAL.COM/PATIENTS-VISITORS/MEDICAL-BILLING-INFORMATION/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "521320": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390799566",
+   "facility": "Tomah Memorial Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621759349301622",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "521325": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390973724",
+   "facility": "MARSHFIELD MEDICAL CENTER - PARK FALLS",
+   "fap_site": null,
+   "fap_url": "HTTPS://MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643149349301839",
+   "state": "WI",
+   "summary_url": "HTTPS://MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "521328": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "810977948",
+   "facility": "MARSHFIELD MEDICAL CENTER-LADYSMITH",
+   "fap_site": null,
+   "fap_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603149349302695",
+   "state": "WI",
+   "summary_url": "https://WWW.MARSHFIELDCLINIC.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "521330": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390926284",
+   "facility": "Prairie du Chien Memorial Hospital Association Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349327902",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "521331": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.BURNETTMEDICALCENTER.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "390938661",
+   "facility": "BURNETT MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.BURNETTMEDICALCENTER.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612269349303701",
+   "state": "WI",
+   "summary_url": "HTTPS://WWW.BURNETTMEDICALCENTER.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "521333": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.BRMH.NET/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "391027536",
+   "facility": "BLACK RIVER HEALTH INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.BRMH.NET/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642679349300229",
+   "state": "WI",
+   "summary_url": "https://WWW.BRMH.NET/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "521336": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "391536207",
+   "facility": "TAMARACK HEALTH HAYWARD MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603089349303040",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2026,
+   "tax_year_end": "2026-03-31"
+  }
+ },
+ "521337": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390890676",
+   "facility": "ST CROIX REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603159349304605",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "521341": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.RICHLANDHOSPITAL.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390808498",
+   "facility": "THE RICHLAND HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.RICHLANDHOSPITAL.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602949349301740",
+   "state": "WI",
+   "summary_url": "HTTPS://WWW.RICHLANDHOSPITAL.COM/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "521345": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390808442",
+   "facility": "WESTFIELDS HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349305525",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "521348": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390806404",
+   "facility": "VERNON MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622259349302542",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "521352": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "421017512",
+   "facility": "UPLAND HILLS HEALTH INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602299349301020",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "521356": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://BELLIN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE-SERVICES/FINANCIAL-ASSISTANCE-OPTIONS",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "061745397",
+   "facility": "OCONTO HOSPITAL & MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://BELLIN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE-SERVICES/FINANCIAL-ASSISTANCE-OPTIONS",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612269349301336",
+   "state": "WI",
+   "summary_url": "HTTPS://BELLIN.ORG/PATIENTS-VISITORS/BILLING-INSURANCE-SERVICES/FINANCIAL-ASSISTANCE-OPTIONS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "523302": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://childrenswi.org/family-resources/insurance-billing-payments/financial-assistance",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390812532",
+   "facility": "CHILDREN'S HOSPITAL OF WI-FOX VALLEY",
+   "fap_site": null,
+   "fap_url": "https://childrenswi.org/family-resources/insurance-billing-payments/financial-assistance",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349332920",
+   "state": "WI",
+   "summary_url": "https://childrenswi.org/family-resources/insurance-billing-payments/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "524000": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "611649250",
+   "facility": "AURORA PSYCHIATRIC HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349300222",
+   "state": "WI",
+   "summary_url": "https://WWW.AURORAHEALTHCARE.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "524044": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://MENTALHEALTHMKE.ORG/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "870838415",
+   "facility": "MENTAL HEALTH EMERGENCY CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://MENTALHEALTHMKE.ORG/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622389349302152",
+   "state": "WI",
+   "summary_url": "HTTPS://MENTALHEALTHMKE.ORG/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "524046": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "391139101",
+   "facility": "ROGERS MEMORIAL HOSPITAL - BROWN DEER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202532669349300748",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "524047": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "391139101",
+   "facility": "ROGERS MEMORIAL HOSPITAL - WEST ALLIS",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202532669349300748",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "52M359": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "237013497",
+   "facility": "MEMORIAL MEDICAL CENTER INC DBA TAMARACK HEALTH AMC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202601669349300990",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "52S116": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "391030310",
+   "facility": "WATERTOWN REGIONAL MEDICAL CENTER LLC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632259349301988",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "52T087": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.GUNDERSENHEALTH.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390813416",
+   "facility": "GUNDERSEN LUTHERAN MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.GUNDERSENHEALTH.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349301540",
+   "state": "WI",
+   "summary_url": "HTTPS://WWW.GUNDERSENHEALTH.ORG/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "52Z304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.gundersenhealth.org/patients-visitors/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390929538",
+   "facility": "ST JOSEPH'S HEALTH SERVICES INC",
+   "fap_site": null,
+   "fap_url": "https://www.gundersenhealth.org/patients-visitors/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612259349302956",
+   "state": "WI",
+   "summary_url": "https://www.gundersenhealth.org/patients-visitors/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "52Z307": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "391365168",
+   "facility": "CHIPPEWA VALLEY HOSPITAL AND OAKVIEW CARE CENTER INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623199349301377",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "52Z308": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390908320",
+   "facility": "AMERY REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349308327",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "52Z309": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.gundersenhealth.org/patients-visitors/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390944012",
+   "facility": "MOUNDVIEW MEMORIAL HOSPITAL & CLINICS",
+   "fap_site": null,
+   "fap_url": "https://www.gundersenhealth.org/patients-visitors/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622259349302597",
+   "state": "WI",
+   "summary_url": "https://www.gundersenhealth.org/patients-visitors/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "52Z318": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390773970",
+   "facility": "LADD MEMORIAL HOSPITAL INC DBA OSCEOLA MED",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349302105",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "52Z321": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "391101287",
+   "facility": "RIPON MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349326807",
+   "state": "WI",
+   "summary_url": "https://WWW.SSMHEALTH.COM/RESOURCES/PATIENTS-VISITORS/PAY-MY-BILL/FINANCIAL-ASSISTA",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "52Z327": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390806265",
+   "facility": "WAUPUN MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349323223",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "52Z332": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390892183",
+   "facility": "SPOONER HEALTH SYSTEM INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202630379349301428",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "52Z335": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390804125",
+   "facility": "HUDSON HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349305459",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "52Z343": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "http://stoughtonhealth.com/fa/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 180,
+   "discount_tier": "reported",
+   "ein": "390832914",
+   "facility": "Stoughton Hospital Association",
+   "fap_site": null,
+   "fap_url": "http://stoughtonhealth.com/fa/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631969349302903",
+   "state": "WI",
+   "summary_url": "http://stoughtonhealth.com/fa/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "52Z344": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.gundersenhealth.org/patients-visitors/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390845590",
+   "facility": "MEMORIAL HOSPITAL OF BOSCOBEL",
+   "fap_site": null,
+   "fap_url": "https://www.gundersenhealth.org/patients-visitors/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642259349302549",
+   "state": "WI",
+   "summary_url": "https://www.gundersenhealth.org/patients-visitors/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "52Z347": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.WWHEALTH.ORG/YOUR-VISIT/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "390808526",
+   "facility": "BALDWIN AREA MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.WWHEALTH.ORG/YOUR-VISIT/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602959349301695",
+   "state": "WI",
+   "summary_url": "https://WWW.WWHEALTH.ORG/YOUR-VISIT/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "52Z351": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "391091432",
+   "facility": "REEDSBURG AREA MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602109349300420",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "52Z353": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390831153",
+   "facility": "CUMBERLAND MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610619349301466",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "52Z358": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "390806324",
+   "facility": "DOOR COUNTY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202600799349300815",
+   "state": "WI",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  }
 }

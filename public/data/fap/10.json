@@ -1,405 +1,2090 @@
 {
  "100001": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "592142859",
    "facility": "SHANDS JACKSONVILLE MEDICAL CENTER INC",
    "fap_site": "https://UFHEALTHJAX.ORG",
+   "fap_url": null,
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/592142859",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "100002": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "592447554",
    "facility": "BETHESDA HOSPITAL EAST",
    "fap_site": "https://WWW.BETHESDAWEB.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/592447554",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202642259349302184",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100007": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "591479658",
    "facility": "AdventHealth Orlando & Campuses",
    "fap_site": "https://www.adventhealth.com/hospital/adventhe",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/591479658",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633209349331753",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "100008": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "590910342",
    "facility": "BAPTIST HOSPITAL OF MIAMI",
    "fap_site": "https://WWW.BAPTISTHEALTH.NET",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590910342",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602259349302445",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100012": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "992646504",
    "facility": "LEE MEMORIAL HOSPITAL",
    "fap_site": "HTTPS://WWW.LEEHEALTH.ORG/LOCATIONS/FI",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/992646504",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602309349302215",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100018": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.NCHMD.ORG/PATIENTS-AND-VISITORS/BILLING-INFO",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "590694358",
    "facility": "NAPLES COMMUNITY HOSPITAL INC",
    "fap_site": "https://WWW.NCHMD.ORG",
+   "fap_url": "HTTP://WWW.NCHMD.ORG/PATIENTS-AND-VISITORS/BILLING-INFO",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590694358",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202622269349302677",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": "HTTP://WWW.NCHMD.ORG/PATIENTS-AND-VISITORS/BILLING-INFO",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100019": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hf.org/healthcare-home/patients-visitors/price-estimates-and-financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "590624371",
    "facility": "HOLMES REGIONAL MEDICAL CENTER INC",
    "fap_site": null,
+   "fap_url": "https://www.hf.org/healthcare-home/patients-visitors/price-estimates-and-financial-assistance",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590624371",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633179349303393",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": "https://www.hf.org/healthcare-home/patients-visitors/price-estimates-and-financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "100025": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "590634434",
    "facility": "ASCENSION SACRED HEART HOSPITAL PENSACOLA",
    "fap_site": "https://healthcare.ascension.org/locations/florida/flpen/pensacola-ascension-sacred-heart-pensacola",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590634434",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "100030": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "800764192",
+   "facility": "ORLANDO HEALTH- HEALTH CNTRL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602299349301720",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100034": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "590624424",
    "facility": "MOUNT SINAI MEDICAL CENTER OF FL INC",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590624424",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623179349310917",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "100040": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "590624449",
    "facility": "Ascension St Vincent's Riverside",
    "fap_site": "https://healthcare.ascension.org/locations/florida/fljac/jacksonville-ascension-st-vincents-riversid",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590624449",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "100044": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "912153073",
    "facility": "CLEVELAND CLINIC MARTIN NORTH HOSPITAL",
    "fap_site": "https://WWW.CLEVELANDCLINIC.ORG",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/912153073",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633159349301813",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100045": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "593256803",
+   "facility": "ADVENTHEALTH DELAND",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513179349312151",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "100046": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "592108057",
+   "facility": "ADVENTHEALTH ZEPHYRHILLS",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643199349301379",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100051": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "593322533",
+   "facility": "ORLANDO HEALTH SOUTH LAKE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612299349302396",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100052": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "590724462",
    "facility": "WINTER HAVEN HOSPITAL INC",
    "fap_site": "https://WWW.BAYCARE.ORG/WHH",
+   "fap_url": "https://baycare.org/billing-and-insurance/financial-assistance",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590724462",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202643159349300509",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100055": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "590898901",
+   "facility": "AdventHealth North Pinellas",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349316815",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "100057": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "593140669",
    "facility": "AdventHealth Waterman",
    "fap_site": "https://www.adventhealth.com/hospital/adventhe",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/593140669",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "100062": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "824372339",
    "facility": "AdventHealth Ocala",
    "fap_site": "https://www.adventhealth.com/hospital/",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/824372339",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202643209349325689",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100063": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "590624462",
+   "facility": "MORTON PLANT NORTH BAY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633159349300138",
+   "state": "FL",
+   "summary_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "100067": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "592043026",
    "facility": "ST ANTHONY'S HOSPITAL INC",
    "fap_site": "https://baycare.org/locations/hospitals/st-anthonys-hospital",
+   "fap_url": "https://baycare.org/billing-and-insurance/financial-assistance",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/592043026",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603159349300930",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "100068": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "590973502",
    "facility": "ADVENTHEALTH DAYTONA BEACH",
    "fap_site": "https://WWW.ADVENTHEALTH.COM/HOSPITAL/ADVENTHE",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590973502",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "100069": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "591113901",
+   "facility": "AdventHealth Carrollwood",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349332147",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100072": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "593149293",
+   "facility": "ADVENTHEALTH FISH MEMORIAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623199349301462",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "100073": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "590791028",
    "facility": "HOLY CROSS HOSPITAL INC",
    "fap_site": "https://WWW.HOLY-CROSS.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590791028",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "100075": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "590774199",
    "facility": "ST JOSEPH'S HOSPITAL INC",
    "fap_site": "https://WWW.BAYCARE.ORG/SJH",
+   "fap_url": "https://baycare.org/billing-and-insurance/financial-assistance",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590774199",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202503159349306135",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "100084": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "590878982",
    "facility": "UF HEALTH LEESBURG HOSPITAL",
    "fap_site": "https://ufhealth.org/locations/uf-health-leesburg-hospital",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590878982",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "100090": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "590675143",
    "facility": "Flagler Hospital Inc",
    "fap_site": "https://stjohns.ufhealth.org/",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590675143",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "100099": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "834672945",
+   "facility": "AdventHealth Lake Wales",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349330090",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "100105": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "912153073",
    "facility": "INDIAN RIVER MEMORIAL HOSPITAL",
    "fap_site": "https://WWW.CLEVELANDCLINIC.ORG",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/912153073",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633159349301813",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "100113": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "591943502",
    "facility": "UF HEALTH SHANDS HOSPITAL",
    "fap_site": "https://UFHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/591943502",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "100117": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptistjax.com/patient-info/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "592980620",
+   "facility": "BAPTIST MEDICAL CENTER OF THE BEACHES INC",
+   "fap_site": null,
+   "fap_url": "https://www.baptistjax.com/patient-info/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642259349300304",
+   "state": "FL",
+   "summary_url": "https://www.baptistjax.com/patient-info/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "100118": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "592951990",
+   "facility": "ADVENTHEALTH PALM COAST",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349317068",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100121": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "475387418",
+   "facility": "BARTOW REGIONAL MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633159349300628",
+   "state": "FL",
+   "summary_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100125": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "650232993",
+   "facility": "HOMESTEAD HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632259349301823",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100127": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "590624462",
    "facility": "MORTON PLANT HOSPITAL INC",
    "fap_site": "https://WWW.BAYCARE.ORG/MPH",
+   "fap_url": "https://baycare.org/billing-and-insurance/financial-assistance",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590624462",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633159349300138",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100128": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.TGH.ORG/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "593458145",
+   "facility": "FLORIDA HEALTH SCIENCES CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.TGH.ORG/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622269349300532",
+   "state": "FL",
+   "summary_url": "HTTPS://WWW.TGH.ORG/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "100132": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "590594631",
+   "facility": "SOUTH FLORIDA BAPTIST HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503159349306060",
+   "state": "FL",
+   "summary_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "100134": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://EDFRASERHOSPITAL.COM/WP-CONTEN",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "593202547",
+   "facility": "ED FRASER MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://EDFRASERHOSPITAL.COM/WP-CONTEN",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349301210",
+   "state": "FL",
+   "summary_url": "HTTPS://EDFRASERHOSPITAL.COM/WP-CONTEN",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "100140": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptistjax.com/patient-info/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "593234721",
+   "facility": "BAPTIST MEDICAL CENTER OF NASSAU INC",
+   "fap_site": null,
+   "fap_url": "https://www.baptistjax.com/patient-info/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642259349300404",
+   "state": "FL",
+   "summary_url": "https://www.baptistjax.com/patient-info/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100151": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "383952644",
    "facility": "MAYO CLINIC HOSPITAL IN FLORIDA",
    "fap_site": "https://WWW.MAYOCLINIC.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/383952644",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633179349303403",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "100154": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "590872594",
    "facility": "SOUTH MIAMI HOSPITAL",
    "fap_site": "https://WWW.BAPTISTHEALTH.NET",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590872594",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202612259349302666",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100157": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "592650456",
    "facility": "Lakeland Regional Medical Center",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/592650456",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202622269349302437",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100168": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "591006663",
    "facility": "BOCA RATON REGIONAL HOSPITAL INC",
    "fap_site": "https://WWW.BRRH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/591006663",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202642259349302444",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100173": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "591113901",
    "facility": "AdventHealth Tampa",
    "fap_site": "https://www.adventhealth.com/hospital/adventhe",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/591113901",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623209349332147",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100177": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hf.org/healthcare-home/patients-visitors/price-estimates-and-financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "592477479",
+   "facility": "CAPE CANAVERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.hf.org/healthcare-home/patients-visitors/price-estimates-and-financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349303534",
+   "state": "FL",
+   "summary_url": "https://www.hf.org/healthcare-home/patients-visitors/price-estimates-and-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100211": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "822567308",
+   "facility": "Florida Hospital Dade City Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349317067",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "100220": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "992646504",
    "facility": "GULF COAST MEDICAL CENTER",
    "fap_site": "HTTPS://WWW.LEEHEALTH.ORG/LOCATIONS/FI",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/992646504",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602309349302215",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100244": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "992646504",
    "facility": "CAPE CORAL HOSPITAL",
    "fap_site": "HTTPS://WWW.LEEHEALTH.ORG/LOCATIONS/FI",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/992646504",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602309349302215",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "100253": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "591460239",
+   "facility": "JUPITER MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349303560",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "100265": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "590855412",
    "facility": "TRUSTEES OF MEASE HOSPITAL INC",
    "fap_site": "https://WWW.BAYCARE.ORG/hospitals",
+   "fap_url": "https://baycare.org/billing-and-insurance/financial-assistance",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/590855412",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633159349301828",
    "state": "FL",
-   "tax_year": 2024
+   "summary_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100266": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.ebaptisthealthcare.org/patientfinancialresources/financial-assistance-policies",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "590657322",
+   "facility": "GULF BREEZE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.ebaptisthealthcare.org/patientfinancialresources/financial-assistance-policies",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602299349302030",
+   "state": "FL",
+   "summary_url": "https://www.ebaptisthealthcare.org/patientfinancialresources/financial-assistance-policies",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "100289": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "912153073",
+   "facility": "CLEVELAND CLINIC WESTON HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633159349301813",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100296": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "043775926",
+   "facility": "DOCTORS HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642259349301089",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "100314": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "522438452",
+   "facility": "WEST KENDALL BAPTIST HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642259349302189",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "100316": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.hf.org/healthcare-home/patients-visitors/price-estimates-and-financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "590624371",
+   "facility": "PALM BAY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.hf.org/healthcare-home/patients-visitors/price-estimates-and-financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349303393",
+   "state": "FL",
+   "summary_url": "https://www.hf.org/healthcare-home/patients-visitors/price-estimates-and-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100319": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "208488713",
+   "facility": "AdventHealth Wesley Chapel",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349316730",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100330": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://HALIFAXHEALTH.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "842569909",
+   "facility": "MEDICAL CENTER OF DELTONA INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://HALIFAXHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632309349300213",
+   "state": "FL",
+   "summary_url": "HTTPS://HALIFAXHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "100362": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://BAYCARE.ORG/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "832099849",
+   "facility": "BAYCARE HOSPITAL WESLEY CHAPEL",
+   "fap_site": null,
+   "fap_url": "HTTPS://BAYCARE.ORG/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643159349300629",
+   "state": "FL",
+   "summary_url": "HTTPS://BAYCARE.ORG/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "100363": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "882288563",
+   "facility": "AdventHealth Palm Coast Parkway",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603199349300990",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "101300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "591479658",
+   "facility": "AdventHealth Wauchula",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349331753",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "101304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CALHOUNLIBERTYHOSPITAL.COM",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "593051173",
+   "facility": "CALHOUN LIBERTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.CALHOUNLIBERTYHOSPITAL.COM",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349319970",
+   "state": "FL",
+   "summary_url": "https://WWW.CALHOUNLIBERTYHOSPITAL.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "101311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.MCMH.US",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 125,
+   "discount_tier": "reported",
+   "ein": "592319288",
+   "facility": "MADISON COUNTY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.MCMH.US",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612239349302256",
+   "state": "FL",
+   "summary_url": "https://WWW.MCMH.US",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "101312": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "821682066",
+   "facility": "FISHERMENS HEALTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612259349302751",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "101314": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.DOCTORSMEMORIAL.COM",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "593122517",
+   "facility": "DOCTORS' MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.DOCTORSMEMORIAL.COM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641039349301439",
+   "state": "FL",
+   "summary_url": "https://WWW.DOCTORSMEMORIAL.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-05-31"
+  }
+ },
+ "101315": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.ebaptisthealthcare.org/patientfinancialresources/financial-assistance-policies",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "592425149",
+   "facility": "JAY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.ebaptisthealthcare.org/patientfinancialresources/financial-assistance-policies",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642299349301754",
+   "state": "FL",
+   "summary_url": "https://www.ebaptisthealthcare.org/patientfinancialresources/financial-assistance-policies",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "102021": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "050615150",
+   "facility": "BAYCARE ALLIANT HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603159349301035",
+   "state": "FL",
+   "summary_url": "https://baycare.org/billing-and-insurance/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "102026": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "591113901",
+   "facility": "AdventHealth Connerton",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349332147",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "102330": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.baptistjax.com/patient-info/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "590747311",
+   "facility": "BAPTIST MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.baptistjax.com/patient-info/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602259349300405",
+   "state": "FL",
+   "summary_url": "https://www.baptistjax.com/patient-info/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "103027": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "591945163",
+   "facility": "ST JOHN'S REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349302293",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "103039": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.brooksrehab.org",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "593284221",
+   "facility": "BROOKS REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.brooksrehab.org",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503189349314035",
+   "state": "FL",
+   "summary_url": "https://www.brooksrehab.org",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "103053": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "992646504",
+   "facility": "ENCOMPASS HEALTH REHABILITATION HOSPITAL OF CAPE CORAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602309349302215",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "103069": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "992646504",
+   "facility": "ENCOMPASS HEALTH REHABILITATION HOSPITAL OF FORT MYERS",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602309349302215",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "103301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "590638499",
+   "facility": "NICKLAUS CHILDREN'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603139349306810",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "103304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "590634433",
+   "facility": "Nemours Children's Hospital Florida",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513169349305431",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "104040": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "591009537",
+   "facility": "CENTERSTONE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503539349301515",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "10S093": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.ebaptisthealthcare.org/patientfinancialresources/financial-assistance-policies",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "590657322",
+   "facility": "BAPTIST HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.ebaptisthealthcare.org/patientfinancialresources/financial-assistance-policies",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602299349302030",
+   "state": "FL",
+   "summary_url": "https://www.ebaptisthealthcare.org/patientfinancialresources/financial-assistance-policies",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "10T032": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "845074208",
+   "facility": "ORLANDO HEALTH BAYFRONT HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632299349300043",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "10Z307": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.DOCTORSMEMORIAL.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "596031176",
+   "facility": "HOLMES COUNTY HOSPITAL CORPORATION",
+   "fap_site": null,
+   "fap_url": "https://WWW.DOCTORSMEMORIAL.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612259349301606",
+   "state": "FL",
+   "summary_url": "https://WWW.DOCTORSMEMORIAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "10Z313": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "591987355",
+   "facility": "MARINERS HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622259349302242",
+   "state": "FL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  }
 }

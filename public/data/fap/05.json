@@ -1,665 +1,2741 @@
 {
- "050026": {
-  "pilot": {
+ "050002": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://STROSEHOSPITAL.ORG/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "941668344",
+   "facility": "HAYWARD SISTERS HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://STROSEHOSPITAL.ORG/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349302693",
+   "state": "CA",
+   "summary_url": "HTTPS://STROSEHOSPITAL.ORG/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "050013": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "941279779",
+   "facility": "ST HELENA HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349307274",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050014": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "941156621",
+   "facility": "SUTTER AMADOR HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623199349303972",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050026": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.sharp.com/PATIENT/BILLING/FINANCIAL-ASSISTANCE.CFM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "330449527",
    "facility": "GROSSMONT HOSPITAL CORPORATION",
    "fap_site": "https://WWW.SHARP.COM/GROSSMONT",
+   "fap_url": "https://www.sharp.com/PATIENT/BILLING/FINANCIAL-ASSISTANCE.CFM",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/330449527",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202622269349303267",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "050036": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "951802779",
    "facility": "BAKERSFIELD MEMORIAL HOSPITAL",
    "fap_site": "https://WWW.DIGNITYHEALTH.ORG/CENTRAL-CALIFORN",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951802779",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050060": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 450,
+   "discount_tier": "reported",
    "ein": "941156276",
    "facility": "COMMUNITY REGIONAL MEDICAL CENTER",
    "fap_site": "https://WWW.COMMUNITYMEDICAL.ORG",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941156276",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202641949349301414",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-08-31"
   }
  },
  "050069": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "951643359",
    "facility": "ST JOSEPH HOSPITAL OF ORANGE",
    "fap_site": "HTTPS://WWW.PROVIDENCE.ORG/OBP",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951643359",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202523119349301997",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "050071": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941105628",
    "facility": "KAISER FDN HOSPITAL - SANTA CLARA",
    "fap_site": "http://www.kp.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050075": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941105628",
    "facility": "KAISER FOUNDATION HOSPITAL - OAKLAND",
    "fap_site": "http://www.kp.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050077": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "951684089",
    "facility": "SCRIPPS MERCY HOSPITAL",
    "fap_site": "https://WWW.SCRIPPS.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951684089",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050084": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "465322209",
    "facility": "ST JOSEPH'S MEDICAL CENTER OF STOCKTON",
    "fap_site": "https://WWW.DIGNITYHEALTH.ORG/CENTRAL-CALIFORN",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/465322209",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050093": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941437713",
    "facility": "SAINT AGNES MEDICAL CENTER",
    "fap_site": "https://WWW.SAMC.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941437713",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050099": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.SARH.ORG/PATIENTS-AND-VISITORS/HELP-PAYING-YOUR-BILL",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "951183919",
    "facility": "SAN ANTONIO REGIONAL HOSPITAL",
    "fap_site": "https://SARH.ORG",
+   "fap_url": "HTTPS://WWW.SARH.ORG/PATIENTS-AND-VISITORS/HELP-PAYING-YOUR-BILL",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951183919",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633189349303193",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.SARH.ORG/PATIENTS-AND-VISITORS/HELP-PAYING-YOUR-BILL",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050100": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "953782169",
    "facility": "SHARP MEMORIAL HOSPITAL",
    "fap_site": "https://www.sharp.com/locations/hospitals/sharp-memorial",
+   "fap_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/953782169",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202642269349303559",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "050103": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "952282647",
    "facility": "Adv Health White Memorial",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/952282647",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603199349303355",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050104": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 350,
+   "discount_tier": "reported",
    "ein": "912154439",
    "facility": "ST FRANCIS MEDICAL CENTER",
    "fap_site": "https://WWW.VERITY.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/912154439",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2020
+   "summary_url": null,
+   "tax_year": 2020,
+   "tax_year_end": null
   }
  },
  "050108": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "941156621",
    "facility": "Sutter Medical Center Sacramento",
    "fap_site": "https://WWW.SUTTERMEDICALCENTER.ORG",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941156621",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050116": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "815009488",
    "facility": "NORTHRIDGE HOSPITAL MEDICAL CENTER",
    "fap_site": "https://WWW.DIGNITYHEALTH.ORG/SOCAL/LOCATIONS",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/815009488",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "050121": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "940535360",
+   "facility": "ADVENTIST MEDICAL CTR-HANFORD",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603199349303410",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050122": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.DAMERONHOSPITAL.ORG",
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "941201197",
+   "facility": "DAMERON HOSPITAL ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "https://WWW.DAMERONHOSPITAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349305504",
+   "state": "CA",
+   "summary_url": "https://WWW.DAMERONHOSPITAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050126": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.VALLEYPRES.ORG/PATIENTS-VISITORS/FOR-PATIENTS/BILLING-INSURANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 650,
+   "discount_tier": "reported",
    "ein": "951945832",
    "facility": "VALLEY PRESBYTERIAN HOSPITAL",
    "fap_site": "https://WWW.VALLEYPRES.ORG",
+   "fap_url": "HTTPS://WWW.VALLEYPRES.ORG/PATIENTS-VISITORS/FOR-PATIENTS/BILLING-INSURANCE",
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951945832",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623209349330377",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.VALLEYPRES.ORG/PATIENTS-VISITORS/FOR-PATIENTS/BILLING-INSURANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050129": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "941196203",
    "facility": "ST BERNARDINE MEDICAL CENTER",
    "fap_site": "https://WWW.DIGNITYHEALTH.ORG/SOCAL/LOCATIONS",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941196203",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "050131": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "940562680",
+   "facility": "NOVATO COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503189349307480",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "050136": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "454171900",
+   "facility": "PETALUMA VALLEY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523099349301242",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "050138": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941105628",
    "facility": "KAISER FDN HOSPITAL - LOS ANGELES",
    "fap_site": "http://www.kp.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050139": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941105628",
    "facility": "KAISER FOUNDATION HOSPITAL - DOWNEY",
    "fap_site": "http://www.kp.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050140": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941105628",
    "facility": "KAISER FOUNDATION HOSPITAL - FONTANA",
    "fap_site": "http://www.kp.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "050146": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "951683875",
+   "facility": "CITY OF HOPE NATIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 600,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622259349300532",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "050149": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "815009488",
    "facility": "CALIFORNIA HOSPITAL MEDICAL CENTER-LOS ANGELES",
    "fap_site": "https://WWW.DIGNITYHEALTH.ORG/SOCAL/LOCATIONS",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/815009488",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "050158": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://ENCINOMED.ORG/HELP-PAYING-YOUR-BILL/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "208065139",
+   "facility": "ENCINO HOSPITAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://ENCINOMED.ORG/HELP-PAYING-YOUR-BILL/",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349331244",
+   "state": "CA",
+   "summary_url": "HTTPS://ENCINOMED.ORG/HELP-PAYING-YOUR-BILL/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050168": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "951643325",
    "facility": "ST JUDE HOSPITAL",
    "fap_site": "https://WWW.STJUDEMEDICALCENTER.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951643325",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603179349300440",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050169": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.PIHHEALTH.ORG/PATIENTS-VISITORS/BILLING-FINANCIAL-ASSISTANCE/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "951934652",
    "facility": "PIH HEALTH WHITTIER HOSPITAL",
    "fap_site": "https://WWW.PIHHEALTH.ORG",
+   "fap_url": "https://www.pihhealth.org/patients-visitors/billing-financial-assistance/financial-assistance/",
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951934652",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202632269349303233",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": "https://www.pihhealth.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "050180": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941461843",
    "facility": "JOHN MUIR MEDICAL CENTER WALNUT CREEK",
    "fap_site": "https://WWW.JOHNMUIRHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941461843",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633159349306533",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050222": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "952367304",
    "facility": "SHARP CHULA VISTA MEDICAL CENTER",
    "fap_site": "https://WWW.SHARP.COM",
+   "fap_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/952367304",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202632269349303268",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "050224": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "951643327",
    "facility": "HOAG MEMORIAL HOSPITAL PRESBYTERIAN",
    "fap_site": "https://WWW.HOAG.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951643327",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633209349333368",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050231": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.pvhmc.org/patients-visitors/financial-and-insurance-information/help-paying-your-bill/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "951115230",
    "facility": "POMONA VALLEY HOSPITAL MEDICAL CENTER",
    "fap_site": "https://WWW.PVHMC.ORG",
+   "fap_url": "https://www.pvhmc.org/documents/paybill/Charity-Care-Policy.English).pdf",
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951115230",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202523189349316257",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": "https://www.pvhmc.org/documents/paybill/Charity-Care-Policy.English).pdf",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "050234": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "950651579",
+   "facility": "SHARP CORONADO HOSPITAL & HEALTHCARE",
+   "fap_site": null,
+   "fap_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349303270",
+   "state": "CA",
+   "summary_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "050235": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "510216589",
+   "facility": "PROVIDENCE ST JOSEPH MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643199349301004",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050236": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "956064971",
+   "facility": "SIMI VALLEY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633199349303558",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050238": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "951643336",
    "facility": "USC ARCADIA HOSPITAL",
    "fap_site": "https://KECKMEDICINE.ORG/USC-ARCADIA-HOSPITAL",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951643336",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050239": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "951816017",
    "facility": "Adventist Health Glendale",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951816017",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623199349302782",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050254": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "941450151",
+   "facility": "MARSHALL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 149,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642579349302019",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-10-31"
+  }
+ },
+ "050272": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "951643347",
+   "facility": "REDLANDS COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 299,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632229349300923",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "050278": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "510216589",
+   "facility": "PROVIDENCE HOLY CROSS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643199349301004",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050283": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "941429628",
+   "facility": "STANFORD HEALTH CARE TRI-VALLEY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611979349300846",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "050291": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "940562680",
+   "facility": "SUTTER SANTA ROSA REGIONAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503189349307480",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "050300": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "951914489",
+   "facility": "ST MARY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633199349302103",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "941639901",
+   "facility": "ADVENTIST HEALTH UKIAH VALLEY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633199349302883",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050305": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "940562680",
    "facility": "ALTA BATES CAMPUS",
    "fap_site": "https://WWW.ALTABATESSUMMIT.ORG",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/940562680",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050309": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "941156621",
    "facility": "SUTTER ROSEVILLE MEDICAL CENTER",
    "fap_site": "https://WWW.SUTTERROSEVILLE.ORG",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941156621",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050324": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "951684089",
    "facility": "SCRIPPS MEMORIAL HOSPITAL LA JOLLA",
    "fap_site": "https://WWW.SCRIPPS.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951684089",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "050335": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "941415069",
+   "facility": "SONORA COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643199349303514",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050350": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "https://WWW.BEVERLY.ORG/PATIENTS/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "951816005",
+   "facility": "BEVERLY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.BEVERLY.ORG/PATIENTS/",
+   "free_fpg_pct": 350,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642229349300424",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050351": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 450,
+   "discount_tier": "reported",
    "ein": "951644042",
    "facility": "TORRANCE MEMORIAL MEDICAL CENTER",
    "fap_site": "https://WWW.TORRANCEMEMORIAL.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951644042",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "050352": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "946050274",
+   "facility": "Barton Memorial Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 249,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633079349301138",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050357": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.cottagehealth.org/billing/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 699,
+   "discount_tier": "reported",
+   "ein": "952413596",
+   "facility": "GOLETA VALLEY COTTAGE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.cottagehealth.org/billing/financial-assistance/",
+   "free_fpg_pct": 500,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633109349302043",
+   "state": "CA",
+   "summary_url": "https://www.cottagehealth.org/billing/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050360": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "942823538",
    "facility": "MARIN GENERAL HOSPITAL DBA MARINHEALTH MEDICAL CENTER",
    "fap_site": "https://WWW.MYMARINHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/942823538",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603209349310080",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050367": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://NORTHBAY.ORG/PATIENTS-VISITORS/BILLING.HTML",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "941458282",
+   "facility": "NORTHBAY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://NORTHBAY.ORG/PATIENTS-VISITORS/BILLING.HTML",
+   "free_fpg_pct": 138,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349323642",
+   "state": "CA",
+   "summary_url": "HTTPS://NORTHBAY.ORG/PATIENTS-VISITORS/BILLING.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050393": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.pihhealth.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "951903935",
+   "facility": "PIH HEALTH DOWNEY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.pihhealth.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622269349303232",
+   "state": "CA",
+   "summary_url": "https://www.pihhealth.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "050394": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 700,
+   "discount_tier": "reported",
+   "ein": "951683892",
+   "facility": "COMMUNITY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602789349301300",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050396": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.cottagehealth.org/billing/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 699,
+   "discount_tier": "reported",
    "ein": "951644629",
    "facility": "Santa Barbara Cottage Hospital",
    "fap_site": "http://www.cottagehealth.org/locations/",
+   "fap_url": "https://www.cottagehealth.org/billing/financial-assistance/",
    "free_fpg_pct": 500,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951644629",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603109349302045",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": "https://www.cottagehealth.org/billing/financial-assistance/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050407": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://CHINESEHOSPITAL-SF.ORG/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "940382780",
+   "facility": "CHINESE HOSPITAL ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://CHINESEHOSPITAL-SF.ORG/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349319119",
+   "state": "CA",
+   "summary_url": "HTTPS://CHINESEHOSPITAL-SF.ORG/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050438": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 600,
+   "discount_tier": "reported",
    "ein": "951644036",
    "facility": "HUNTINGTON HEALTH",
    "fap_site": "https://WWW.HUNTINGTONHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951644036",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050441": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "946174066",
    "facility": "STANFORD HEALTH CARE",
    "fap_site": "HTTP://STANFORDHEALTHCARE.ORG",
+   "fap_url": "HTTP://STANFORDHEALTHCARE.ORG",
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/946174066",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202611919349301436",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "050455": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "952294234",
+   "facility": "SAN JOAQUIN COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623199349303557",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050471": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.pihhealth.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "951656366",
    "facility": "PIH HEALTH GOOD SAMARITAN HOSPITAL",
    "fap_site": "https://WWW.PIHHEALTH.ORG/PATIENTS-VISITORS/WELCOME-TO-PIH-HEALTH-GOOD-SAMARITAN-HOSPITAL/",
+   "fap_url": "https://www.pihhealth.org/patients-visitors/billing-financial-assistance/financial-assistance/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951656366",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202622269349300012",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": "https://www.pihhealth.org/patients-visitors/billing-financial-assistance/financial-assistance/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "050488": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "940562680",
+   "facility": "EDEN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503189349307480",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "050492": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 450,
+   "discount_tier": "reported",
    "ein": "941156276",
    "facility": "CLOVIS COMMUNITY MEDICAL CENTER",
    "fap_site": "https://WWW.COMMUNITYMEDICAL.ORG",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941156276",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202641949349301414",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "050496": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "941461843",
+   "facility": "JOHN MUIR MEDICAL CENTER CONCORD",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633159349306533",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050506": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "952588614",
+   "facility": "SIERRA VISTA HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603199349302765",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050516": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "941196203",
    "facility": "MERCY SAN JUAN MEDICAL CENTER",
    "fap_site": "https://WWW.DIGNITYHEALTH.ORG/SACRAMENTO/LOCA",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941196203",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "050526": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://HBHOSPITAL.ORG/HELP-PAYING-YOUR-BILL/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "208065139",
+   "facility": "HUNTINGTON BEACH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://HBHOSPITAL.ORG/HELP-PAYING-YOUR-BILL/",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349331244",
+   "state": "CA",
+   "summary_url": "HTTPS://HBHOSPITAL.ORG/HELP-PAYING-YOUR-BILL/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050537": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "941156621",
+   "facility": "SUTTER DAVIS HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623199349303972",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050557": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "941156621",
    "facility": "MEMORIAL MEDICAL CENTER",
    "fap_site": "https://WWW.MEMORIALMEDICALCENTER.ORG",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941156621",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050573": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "956130458",
    "facility": "EISENHOWER MEDICAL CENTER",
    "fap_site": "https://WWW.EISENHOWERHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/956130458",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "050597": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "952413054",
+   "facility": "EMANATE HEALTH FOOTHILL PRESBYTERIAN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633199349302148",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050608": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "770258013",
+   "facility": "ADVENTIST HEALTH DELANO",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633199349302833",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050609": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941105628",
    "facility": "KAISER FOUNDATION HOSPITAL - ANAHEIM",
    "fap_site": "http://www.kp.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050624": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "952821104",
    "facility": "HENRY MAYO NEWHALL MEMORIAL HOSPITAL",
    "fap_site": "https://WWW.HENRYMAYO.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/952821104",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602309349300120",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "050625": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 600,
+   "discount_tier": "reported",
    "ein": "951644600",
    "facility": "CEDARS-SINAI MEDICAL CENTER",
    "fap_site": "https://WWW.CEDARS-SINAI.ORG",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951644600",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "050755": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://SHERMANOAKSHOSPITAL.ORG/HELP-PAYING-YOUR-BILL/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "208065139",
+   "facility": "SHERMAN OAKS HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://SHERMANOAKSHOSPITAL.ORG/HELP-PAYING-YOUR-BILL/",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349331244",
+   "state": "CA",
+   "summary_url": "HTTPS://SHERMANOAKSHOSPITAL.ORG/HELP-PAYING-YOUR-BILL/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050758": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://MONTCLAIR-HOSPITAL.ORG/HELP-PAYING-YOUR-BILL/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "208065139",
+   "facility": "MONTCLAIR HOSPITAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://MONTCLAIR-HOSPITAL.ORG/HELP-PAYING-YOUR-BILL/",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349331244",
+   "state": "CA",
+   "summary_url": "HTTPS://MONTCLAIR-HOSPITAL.ORG/HELP-PAYING-YOUR-BILL/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050761": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "833972614",
+   "facility": "PROVIDENCE TARZANA MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349308587",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "050769": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "951643327",
+   "facility": "HOAG ORTHOPEDIC INSTITUTE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349333368",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "050772": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941105628",
    "facility": "KAISER FOUNDATION HOSPITAL- ROSEVILLE",
    "fap_site": "http://www.kp.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "050778": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 350,
+   "discount_tier": "reported",
    "ein": "463214504",
    "facility": "LOMA LINDA UNIV CHILDREN'S HOSPITAL",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/463214504",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "050782": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.casacolina.org/FA-App",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "951643989",
+   "facility": "Casa Colina Hospital and Centers for Healthcare",
+   "fap_site": null,
+   "fap_url": "https://www.casacolina.org/documents/Patient-Financial-Policy.pdf",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610479349301421",
+   "state": "CA",
+   "summary_url": "https://www.casacolina.org/FAPSummary",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "051310": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "680108919",
+   "facility": "WILLITS HOSPITAL INC DBA ADVENTIST HEALTH HOWARD MEMORIAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643199349302939",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "051329": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "940562680",
+   "facility": "SUTTER LAKESIDE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503189349307480",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "051331": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.cottagehealth.org/billing/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 699,
+   "discount_tier": "reported",
+   "ein": "952224265",
+   "facility": "Santa Ynez Valley Cottage Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.cottagehealth.org/billing/financial-assistance/",
+   "free_fpg_pct": 500,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202532949349301738",
+   "state": "CA",
+   "summary_url": "https://www.cottagehealth.org/billing/financial-assistance/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "051333": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.RRH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "952082686",
+   "facility": "RIDGECREST REGIONAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.RRH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202630339349300918",
+   "state": "CA",
+   "summary_url": "https://WWW.RRH.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "051334": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 700,
+   "discount_tier": "reported",
+   "ein": "951683892",
+   "facility": "OJAI VALLEY COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602789349301300",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "051336": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.MEEMEMORIAL.COM/PATIENTS-VISITORS/HELP-PAYING-YOUR-BILL/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "941502014",
+   "facility": "GEORGE L MEE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MEEMEMORIAL.COM/PATIENTS-VISITORS/HELP-PAYING-YOUR-BILL/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642239349300924",
+   "state": "CA",
+   "summary_url": "HTTPS://WWW.MEEMEMORIAL.COM/PATIENTS-VISITORS/HELP-PAYING-YOUR-BILL/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "052031": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "951647809",
+   "facility": "Barlow Respiratory Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611809349301426",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
   }
  },
  "053300": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941294954",
    "facility": "VALLEY CHILDREN'S HOSPITAL",
    "fap_site": "https://WWW.VALLEYCHILDRENS.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941294954",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602269349302580",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "053302": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 600,
+   "discount_tier": "reported",
    "ein": "951690977",
    "facility": "Children's Hospital Los Angeles",
    "fap_site": "https://www.chla.org",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/951690977",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "053304": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 550,
+   "discount_tier": "reported",
    "ein": "952321786",
    "facility": "CHILDREN'S HOSPITAL OF ORANGE COUNTY",
    "fap_site": "https://WWW.CHOC.ORG/ABOUT",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/952321786",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "053305": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "770003859",
    "facility": "LUCILE SALTER PACKARD CHILDREN'S HSPT",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/770003859",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202601979349301415",
    "state": "CA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "054028": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.GATEWAYSHOSPITAL.ORG/WP-CONTENT/UPLOADS/2025/06/FAP-APPLICATION.PDF",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "951691011",
+   "facility": "GATEWAYS HOSPITAL AND MENTAL HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.GATEWAYSHOSPITAL.ORG/WP-CONTENT/UPLOADS/2025/06/UMDAP-CHARITY-CARE-AND-",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611039349302201",
+   "state": "CA",
+   "summary_url": "https://WWW.GATEWAYSHOSPITAL.ORG/WP-CONTENT/UPLOADS/2025/06/FAP-PROGRAM-SUMMARY.PDF",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "054074": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "941279779",
+   "facility": "ADVENTIST HEALTH VALLEJO",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349307274",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "054145": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "953782169",
+   "facility": "SHARP MESA VISTA HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642269349303559",
+   "state": "CA",
+   "summary_url": "https://www.sharp.com/patient/billing/financial-assistance.cfm",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "054156": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.MPTF.COM/SERVICES/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "951652916",
+   "facility": "MOTION PICTURE AND TELEVISION HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MPTF.COM/SERVICES/",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349319920",
+   "state": "CA",
+   "summary_url": "HTTPS://WWW.MPTF.COM/SERVICES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "05S145": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.MONTAGEHEALTH.ORG/PATIENT-FAMILY-RESOURCES/FINANCIAL/ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "940760193",
+   "facility": "COMMUNITY HOSPITAL OF THE MONTEREY PENINSULA",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MONTAGEHEALTH.ORG/PATIENT-FAMILY-RESOURCES/FINANCIAL/ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349333162",
+   "state": "CA",
+   "summary_url": "HTTPS://WWW.MONTAGEHEALTH.ORG/PATIENT-FAMILY-RESOURCES/FINANCIAL/ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "05S580": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://LAPALMAINTERCOMMUNITYHOSPITAL.COM/HELP-PAYING-YOUR-BILL/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "208065139",
+   "facility": "LA PALMA INTERCOMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://LAPALMAINTERCOMMUNITYHOSPITAL.COM/HELP-PAYING-YOUR-BILL/",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349331244",
+   "state": "CA",
+   "summary_url": "HTTPS://LAPALMAINTERCOMMUNITYHOSPITAL.COM/HELP-PAYING-YOUR-BILL/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "05T417": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "942988520",
+   "facility": "SUTTER COAST HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603199349303970",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "05T567": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "951643360",
+   "facility": "MISSION HOSPITAL REGIONAL MEDICAL CTR",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643169349304949",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "05U192": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "453220509",
+   "facility": "REEDLEY COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349309145",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "05Z311": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://APPS.PARA-HCFS.COM/PTT/FINALLINKS/ORCHARD_V2.ASPX",
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "941049467",
+   "facility": "ORCHARD HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://APPS.PARA-HCFS.COM/PTT/FINALLINKS/ORCHARD_V2.ASPX",
+   "free_fpg_pct": 350,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633289349300603",
+   "state": "CA",
+   "summary_url": "HTTPS://APPS.PARA-HCFS.COM/PTT/FINALLINKS/ORCHARD_V2.ASPX",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "05Z317": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "680395149",
+   "facility": "Adventist Health Clearlake Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523109349301852",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "05Z321": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "454171900",
+   "facility": "HEALDSBURG HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523099349301242",
+   "state": "CA",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  }
 }

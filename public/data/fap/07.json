@@ -1,67 +1,736 @@
 {
  "070002": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "060646813",
    "facility": "SAINT FRANCIS HOSPITAL AND MEDICAL CENTER",
    "fap_site": "https://WWW.TRINITYHEALTHOFNE.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/060646813",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202622949349301462",
    "state": "CT",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070003": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.DAYKIMBALL.ORG/RESOURCES/FINANCIAL-SERVICES/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "060646599",
+   "facility": "DAY KIMBALL HEALTHCARE",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.DAYKIMBALL.ORG/RESOURCES/FINANCIAL-SERVICES/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632259349300043",
+   "state": "CT",
+   "summary_url": "HTTPS://WWW.DAYKIMBALL.ORG/RESOURCES/FINANCIAL-SERVICES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070004": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "815056290",
+   "facility": "VASSAR HEALTH CONNECTICUT INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602249349301860",
+   "state": "CT",
+   "summary_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "070006": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "060646917",
    "facility": "THE STAMFORD HOSPITAL",
    "fap_site": "https://WWW.STAMFORDHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/060646917",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "CT",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "070008": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "475676956",
+   "facility": "JOHNSON MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612229349301121",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "070010": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 550,
+   "discount_tier": "reported",
    "ein": "060646554",
    "facility": "BRIDGEPORT HOSPITAL",
    "fap_site": "https://WWW.BRIDGEPORTHOSPITAL.ORG",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/060646554",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202622269349300847",
    "state": "CT",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070011": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "060646678",
+   "facility": "The Charlotte Hungerford Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632249349300633",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070016": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "060646844",
+   "facility": "SAINT MARY'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622229349300972",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070017": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "060646715",
+   "facility": "Midstate Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632249349301013",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070018": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "060646659",
+   "facility": "GREENWICH HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622269349300722",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070020": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "060646718",
+   "facility": "MIDDLESEX HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612239349301941",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070021": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "060646966",
+   "facility": "Windham Community Memorial Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642249349300634",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "070022": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 550,
+   "discount_tier": "reported",
    "ein": "060646652",
    "facility": "YALE NEW HAVEN HOSPITAL",
    "fap_site": "https://WWW.YNHH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/060646652",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202642269349302354",
    "state": "CT",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070024": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "060250773",
+   "facility": "The William W Backus Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612249349301206",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070025": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CONNECTICUTCHILDRENS.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "060646755",
+   "facility": "CCMC - NICU HARTFORD HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.CONNECTICUTCHILDRENS.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622309349300302",
+   "state": "CT",
+   "summary_url": "https://WWW.CONNECTICUTCHILDRENS.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070031": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "060647014",
+   "facility": "GRIFFIN HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602259349300240",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "070033": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "060646597",
    "facility": "DANBURY & NEW MILFORD HOSPITALS",
    "fap_site": "https://WWW.NUVANCEHEALTH.ORG",
+   "fap_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/060646597",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202632269349302668",
    "state": "CT",
-   "tax_year": 2024
+   "summary_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070034": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "066068853",
+   "facility": "NORWALK HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622269349302427",
+   "state": "CT",
+   "summary_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "070036": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CONNECTICUTCHILDRENS.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "060646755",
+   "facility": "CCMC - NICU JOHN DEMPSEY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.CONNECTICUTCHILDRENS.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622309349300302",
+   "state": "CT",
+   "summary_url": "https://WWW.CONNECTICUTCHILDRENS.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "072003": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.gaylord.org/billing-services#Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "060646649",
+   "facility": "GAYLORD HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.gaylord.org/billing-services#Financial-Assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622249349302402",
+   "state": "CT",
+   "summary_url": "https://www.gaylord.org/billing-services#Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "072004": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.hfsc.org",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 280,
+   "discount_tier": "reported",
+   "ein": "060646766",
+   "facility": "Hospital For Special Care",
+   "fap_site": null,
+   "fap_url": "https://www.hfsc.org",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202620289349300642",
+   "state": "CT",
+   "summary_url": "https://www.hfsc.org",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "073025": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "061422973",
+   "facility": "MOUNT SINAI REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622229349300907",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "073300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CONNECTICUTCHILDRENS.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "060646755",
+   "facility": "CONNECTICUT CHILDREN'S MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.CONNECTICUTCHILDRENS.ORG",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622309349300302",
+   "state": "CT",
+   "summary_url": "https://WWW.CONNECTICUTCHILDRENS.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "074008": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "060966963",
+   "facility": "Natchaug Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642249349301624",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "074014": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SILVERHILLHOSPITAL.ORG",
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 900,
+   "discount_tier": "reported",
+   "ein": "060655139",
+   "facility": "SILVER HILL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.SILVERHILLHOSPITAL.ORG",
+   "free_fpg_pct": 600,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513219349315696",
+   "state": "CT",
+   "summary_url": "https://WWW.SILVERHILLHOSPITAL.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "07S029": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.BRISTOLHOSPITAL.ORG/FINANCIAL-ASSISTANCE.ASPX",
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "060646559",
+   "facility": "BRISTOL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.BRISTOLHOSPITAL.ORG/FINANCIAL-ASSISTANCE.ASPX",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633059349300703",
+   "state": "CT",
+   "summary_url": "HTTPS://WWW.BRISTOLHOSPITAL.ORG/FINANCIAL-ASSISTANCE.ASPX",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "07T007": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "060646704",
+   "facility": "LAWRENCE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612269349300531",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "07T028": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 550,
+   "discount_tier": "reported",
+   "ein": "832550272",
+   "facility": "SVMC Holdings Inc dba St Vincent's Medical Ctr",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612249349301211",
+   "state": "CT",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  }
 }

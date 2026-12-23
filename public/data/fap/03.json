@@ -1,197 +1,586 @@
 {
  "030002": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "450233470",
    "facility": "BANNER - UNIV MEDICAL CENTER PHOENIX",
    "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030013": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "866007596",
    "facility": "ONVIDA HEALTH YUMA MEDICAL CENTER",
    "fap_site": "https://WWW.ONVIDAHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/866007596",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030024": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "941196203",
    "facility": "ST JOSEPH'S HOSPITAL AND MEDICAL CENTER",
    "fap_site": "https://WWW.DIGNITYHEALTH.ORG/ARIZONA/LOCATIO",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/941196203",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030036": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "815009488",
    "facility": "CHANDLER REGIONAL MEDICAL CENTER",
    "fap_site": "https://WWW.DIGNITYHEALTH.ORG/ARIZONA/LOCATIO",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/815009488",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030038": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "860181654",
    "facility": "HONORHEALTH SCOTTSDALE OSBORN MED CTR",
    "fap_site": "https://WWW.HONORHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/860181654",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030061": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "450233470",
    "facility": "BANNER BOSWELL MEDICAL CENTER",
    "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030065": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "450233470",
    "facility": "BANNER DESERT MEDICAL CENTER",
    "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030087": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "860181654",
    "facility": "HONORHEALTH SCOTTSDALE SHEA MED CTR",
    "fap_site": "https://WWW.HONORHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/860181654",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030088": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "450233470",
    "facility": "BANNER BAYWOOD MEDICAL CENTER",
    "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030089": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "450233470",
    "facility": "BANNER THUNDERBIRD MEDICAL CENTER",
    "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030093": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "450233470",
    "facility": "BANNER DEL E WEBB MEDICAL CENTER",
    "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030103": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "383952644",
    "facility": "MAYO CLINIC HOSPITAL IN ARIZONA",
    "fap_site": "https://WWW.MAYOCLINIC.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/383952644",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633179349303403",
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "030115": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "450233470",
    "facility": "BANNER ESTRELLA MEDICAL CENTER",
    "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "030122": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "450233470",
    "facility": "BANNER GATEWAY MEDICAL CENTER",
    "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "030138": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "320197974",
+   "facility": "WESTERN REGIONAL MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622259349302527",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "031315": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.wmrmc.com/financial-assistance-policy",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "860171900",
+   "facility": "White Mountain Regional Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.wmrmc.com/financial-assistance-policy",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632859349302268",
+   "state": "AZ",
+   "summary_url": "https://www.wmrmc.com/financial-assistance-policy",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "031317": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "860260959",
+   "facility": "La Paz Regional Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349303703",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "031319": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.mtgraham.org/cope-charity-care/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "237094247",
+   "facility": "Mt Graham Regional Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.mtgraham.org/financial/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633149349306548",
+   "state": "AZ",
+   "summary_url": "https://www.mtgraham.org/financial/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "033038": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.HONORHEALTH-REHAB.COM/PATIENTS-AND-CAREGIVERS/ADMISSIONS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "860181654",
+   "facility": "HONORHEALTH REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.HONORHEALTH-REHAB.COM/PATIENTS-AND-CAREGIVERS/ADMISSIONS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349312748",
+   "state": "AZ",
+   "summary_url": "HTTPS://WWW.HONORHEALTH-REHAB.COM/PATIENTS-AND-CAREGIVERS/ADMISSIONS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "033302": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "860422559",
    "facility": "PHOENIX CHILDREN'S HOSPITAL",
    "fap_site": "https://www.phoenixchildrens.org/",
+   "fap_url": null,
    "free_fpg_pct": 225,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/860422559",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "AZ",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "03S062": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://SUMMITHEALTHCARE.NET/BILLING-INFORMATION/",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "860320447",
+   "facility": "SUMMIT HEALTHCARE ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://SUMMITHEALTHCARE.NET/BILLING-INFORMATION/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643139349302669",
+   "state": "AR",
+   "summary_url": "HTTPS://SUMMITHEALTHCARE.NET/BILLING-INFORMATION/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "03Z300": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.wickhosp.com",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 240,
+   "discount_tier": "reported",
+   "ein": "860096775",
+   "facility": "Wickenburg Community Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.wickhosp.com",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349312810",
+   "state": "AZ",
+   "summary_url": "https://www.wickhosp.com",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "03Z301": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://BENSONHOSPITAL.ORG/EN/ABOUT-MY-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "866007695",
+   "facility": "BENSON HOSPITAL CORPORATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://BENSONHOSPITAL.ORG/EN/ABOUT-MY-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349315103",
+   "state": "AZ",
+   "summary_url": "HTTPS://BENSONHOSPITAL.ORG/EN/ABOUT-MY-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "03Z302": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.NCCH.NET",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "860208451",
+   "facility": "NORTHERN COCHISE COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.NCCH.NET",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503179349304970",
+   "state": "AZ",
+   "summary_url": "https://WWW.NCCH.NET",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "03Z309": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "237314364",
+   "facility": "NAVAJO HEALTH FOUNDATION SAGE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://SAGEMEMORIAL.COM/",
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622239349302132",
+   "state": "AZ",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  }
 }

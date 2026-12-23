@@ -1,15 +1,49 @@
 {
  "080001": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "510103684",
    "facility": "CHRISTIANA HOSPITAL",
    "fap_site": "https://www.christianacare.org",
+   "fap_url": null,
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/510103684",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "DE",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "083300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "590634433",
+   "facility": "Nemours Children's Hospital Delaware",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513169349305431",
+   "state": "DE",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  }
 }

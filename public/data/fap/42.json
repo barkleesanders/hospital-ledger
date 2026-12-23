@@ -1,67 +1,625 @@
 {
- "420018": {
-  "pilot": {
+ "420009": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "811723202",
+   "facility": "PRISMA HEALTH OCONEE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612249349300611",
+   "state": "SC",
+   "summary_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "420011": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://anmed.org/sites/default/files/2026-04/cafa-rep-forms-2026-04-01.pdf",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "570342027",
+   "facility": "CANNON MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://anmed.org/patients-visitors/billing-financial-services/assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349305935",
+   "state": "SC",
+   "summary_url": "https://anmed.org/sites/default/files/2026-04/anmed-plain-language-summary-2026-04-13.pdf",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "420018": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "582296052",
    "facility": "PRISMA HEALTH RICHLAND",
    "fap_site": "https://WWW.PRISMAHEALTH.ORG",
+   "fap_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/582296052",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602239349301965",
    "state": "SC",
-   "tax_year": 2024
+   "summary_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "420020": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://www.tidelandshealth.org/patients-visitors/billing-insurance/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "570341194",
+   "facility": "GEORGETOWN MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "http://www.tidelandshealth.org/patients-visitors/billing-insurance/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602119349301670",
+   "state": "SC",
+   "summary_url": "http://www.tidelandshealth.org/patients-visitors/billing-insurance/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "420027": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "570359174",
    "facility": "AnMed Health Medical Center",
    "fap_site": null,
+   "fap_url": "https://anmed.org/patients-visitors/billing-financial-services/assistance",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/570359174",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202643179349301709",
    "state": "SC",
-   "tax_year": 2024
+   "summary_url": "https://anmed.org/sites/default/files/2024-07/anmed-plain-language-summary.pdf",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "420033": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "811723202",
+   "facility": "PRISMA HEALTH GREER MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612249349300611",
+   "state": "SC",
+   "summary_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "420037": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "811723202",
+   "facility": "PRISMA HEALTH HILLCREST HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612249349300611",
+   "state": "SC",
+   "summary_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "420038": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "811723202",
+   "facility": "PRISMA HEALTH LAURENS COUNTY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612249349300611",
+   "state": "SC",
+   "summary_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "420049": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "570314381",
+   "facility": "CONWAY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642249349302109",
+   "state": "SC",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "420051": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "473712858",
    "facility": "MCLEOD HEALTH CHERAW",
    "fap_site": "https://WWW.MCLEODHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/473712858",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "SC",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "420065": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "571067254",
+   "facility": "BON SECOURS ST FRANCIS XAVIER HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349304642",
+   "state": "SC",
+   "summary_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "420072": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 399,
+   "discount_tier": "reported",
+   "ein": "571017988",
+   "facility": "HAMPTON REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642029349300614",
+   "state": "SC",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "420073": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "852276567",
    "facility": "LEXINGTON HEALTH INC",
    "fap_site": "https://LEXHEALTH.COM/MEDICAL-SERVICES/COMMUNI",
+   "fap_url": "HTTPS://LEXHEALTH.COM/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/852276567",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202640479349301364",
    "state": "SC",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "420078": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "811723202",
    "facility": "PRISMA HEALTH GREENVILLE MEMORIAL HOSPITAL",
    "fap_site": "https://WWW.PRISMAHEALTH.ORG",
+   "fap_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/811723202",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202612249349300611",
    "state": "SC",
-   "tax_year": 2024
+   "summary_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "420098": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://www.tidelandshealth.org/patients-visitors/billing-insurance/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "043633263",
+   "facility": "WACCAMAW COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "http://www.tidelandshealth.org/patients-visitors/billing-insurance/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612119349301586",
+   "state": "SC",
+   "summary_url": "http://www.tidelandshealth.org/patients-visitors/billing-insurance/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "420102": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "811723202",
+   "facility": "PRISMA HEALTH PATEWOOD MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612249349300611",
+   "state": "SC",
+   "summary_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "420104": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "570360499",
+   "facility": "ROPER ST FRANCIS MT PLEASANT HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349305078",
+   "state": "SC",
+   "summary_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "420105": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/MRXAPD3B",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "453576100",
+   "facility": "MCLEOD LORIS",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/MRXAPD3B",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622269349303057",
+   "state": "SC",
+   "summary_url": "HTTPS://TINYURL.COM/MRXAPD3B",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "420110": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "263710229",
+   "facility": "ROPER ST FRANCIS HOSPITAL - BERKELEY INC",
+   "fap_site": null,
+   "fap_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349304892",
+   "state": "SC",
+   "summary_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "420118": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "332454250",
+   "facility": "PRISMA HEALTH LTACH - BAPTIST",
+   "fap_site": null,
+   "fap_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642249349302624",
+   "state": "SC",
+   "summary_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "422008": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "811723202",
+   "facility": "PRISMA HEALTH NORTH GREENVILLE LONG TERM ACUTE CARE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612249349300611",
+   "state": "SC",
+   "summary_url": "HTTPS://PRISMAHEALTH.ORG/PATIENTS-AND-GUESTS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "42T087": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "570828733",
+   "facility": "ROPER HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349304393",
+   "state": "SC",
+   "summary_url": "https://www.rsfh.com/patients-visitors/billing-info-price-transparency/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "42U005": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/MRXAPD3B",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "510473471",
+   "facility": "MCLEOD MEDICAL CENTER - DILLON",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/MRXAPD3B",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349302393",
+   "state": "SC",
+   "summary_url": "HTTPS://TINYURL.COM/MRXAPD3B",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "42U109": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://TINYURL.COM/MRXAPD3B",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "812772554",
+   "facility": "MCLEOD HEALTH CLARENDON",
+   "fap_site": null,
+   "fap_url": "HTTPS://TINYURL.COM/MRXAPD3B",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349302395",
+   "state": "SC",
+   "summary_url": "HTTPS://TINYURL.COM/MRXAPD3B",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  }
 }

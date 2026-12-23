@@ -1,15 +1,515 @@
 {
  "300003": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.dartmouth-hitchcock.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "020222140",
    "facility": "MARY HITCHCOCK MEMORIAL HOSPITAL",
    "fap_site": "https://WWW.DARTMOUTH-HITCHCOCK.ORG",
+   "fap_url": "https://www.dartmouth-hitchcock.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/020222140",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202622329349300347",
    "state": "NH",
-   "tax_year": 2025
+   "summary_url": "https://www.dartmouth-hitchcock.org/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "300018": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "900656139",
+   "facility": "WENTWORTH-DOUGLASS HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632259349301033",
+   "state": "NH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "300019": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.dartmouth-hitchcock.org/patients-visitors/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "020354549",
+   "facility": "CHESHIRE MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.dartmouth-hitchcock.org/patients-visitors/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642249349302779",
+   "state": "NH",
+   "summary_url": "https://www.dartmouth-hitchcock.org/patients-visitors/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "300023": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 320,
+   "discount_tier": "reported",
+   "ein": "222674014",
+   "facility": "EXETER HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 320,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349303060",
+   "state": "NH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "300034": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "020315693",
+   "facility": "Catholic Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612269349302336",
+   "state": "NH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "301304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.newlondonhospital.org/services/billing-charges/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "020222171",
+   "facility": "NEW LONDON HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.newlondonhospital.org/services/billing-charges/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602229349302065",
+   "state": "NH",
+   "summary_url": "https://www.newlondonhospital.org/services/billing-charges/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "301305": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.alicepeckday.org/patients/billing-financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "020222791",
+   "facility": "ALICE PECK DAY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.alicepeckday.org/patients/billing-financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602329349301320",
+   "state": "NH",
+   "summary_url": "https://www.alicepeckday.org/patients/billing-financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "301306": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "851433123",
+   "facility": "Concord Hospital - Franklin",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642099349301039",
+   "state": "NH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "301307": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "020222156",
+   "facility": "Memorial Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632229349300973",
+   "state": "NH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "301309": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "020222157",
+   "facility": "Monadnock Community Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 275,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622249349300502",
+   "state": "NH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "301311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://spearehospital.com/patients-visitors/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 225,
+   "discount_tier": "reported",
+   "ein": "020226774",
+   "facility": "Speare Memorial Hospital",
+   "fap_site": null,
+   "fap_url": "https://spearehospital.com/patients-visitors/financial-assistance/",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641009349300344",
+   "state": "NH",
+   "summary_url": "https://spearehospital.com/patients-visitors/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "301312": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.hugginshospital.org/resources/financial-assistance-and-billing",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "020223332",
+   "facility": "Huggins Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.hugginshospital.org/resources/financial-assistance-and-billing",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622189349300022",
+   "state": "NH",
+   "summary_url": "https://www.hugginshospital.org/resources/financial-assistance-and-billing/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "30S001": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "222594672",
+   "facility": "Concord Hospital",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632099349301133",
+   "state": "NH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "30U005": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "851443782",
+   "facility": "Concord Hospital - Laconia",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602099349300135",
+   "state": "NH",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "30Z300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.UCVH.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "020276210",
+   "facility": "UPPER CONNECTICUT VALLEY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.UCVH.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622299349302782",
+   "state": "NH",
+   "summary_url": "HTTPS://WWW.UCVH.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "30Z301": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.cottagehospital.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "020223321",
+   "facility": "Cottage Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.cottagehospital.org/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202620719349300622",
+   "state": "NH",
+   "summary_url": "https://www.cottagehospital.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "30Z303": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WEEKSMEDICAL.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "020222242",
+   "facility": "WEEKS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WEEKSMEDICAL.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632299349302128",
+   "state": "NH",
+   "summary_url": "HTTPS://WEEKSMEDICAL.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "30Z308": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://vrh.org/patients-visitors/patient-billing/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "020222118",
+   "facility": "VALLEY REGIONAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://vrh.org/patients-visitors/patient-billing/",
+   "free_fpg_pct": 225,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602279349300100",
+   "state": "NH",
+   "summary_url": "https://vrh.org/patients-visitors/patient-billing/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "30Z310": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://AVHNH.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "020280367",
+   "facility": "ANDROSCOGGIN VALLEY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://AVHNH.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602299349302435",
+   "state": "NH",
+   "summary_url": "HTTPS://AVHNH.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  }
 }

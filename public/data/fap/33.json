@@ -1,379 +1,2907 @@
 {
  "330005": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "161533232",
    "facility": "BUFFALO GENERAL MEDICAL CENTER",
    "fap_site": "https://WWW.KALEIDAHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/161533232",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "330009": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.BRONXCARE.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "131974191",
+   "facility": "BRONXCARE HEALTH SYSTEM-CONCOURSE",
+   "fap_site": null,
+   "fap_url": "https://WWW.BRONXCARE.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349324875",
+   "state": "NY",
+   "summary_url": "https://WWW.BRONXCARE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330013": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "473869194",
    "facility": "ALBANY MEDICAL CENTER HOSPITAL",
    "fap_site": "https://WWW.ALBANYMED.ORG",
+   "fap_url": null,
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/473869194",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623199349301487",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330019": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTP://NYCH.COM/ABOUT-US/FINANCIAL-AIDCHARITY-CARE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "111986351",
+   "facility": "NEW YORK COMMUNITY HOSPITAL OF BKLYN",
+   "fap_site": null,
+   "fap_url": "HTTP://NYCH.COM/ABOUT-US/FINANCIAL-AIDCHARITY-CARE/",
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349319858",
+   "state": "NY",
+   "summary_url": "HTTP://NYCH.COM/ABOUT-US/FINANCIAL-AIDCHARITY-CARE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330023": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "141338586",
    "facility": "VASSAR BROTHERS MEDICAL CENTER",
    "fap_site": "https://WWW.NUVANCEHEALTH.ORG",
+   "fap_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/141338586",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202642249349300239",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "330024": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.HOSPITALASSISTANCE.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "131624096",
    "facility": "MOUNT SINAI HOSPITAL",
    "fap_site": "HTTP://WWW.MOUNTSINAI.ORG",
+   "fap_url": "https://WWW.HOSPITALASSISTANCE.ORG",
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/131624096",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202643139349300139",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": "https://WWW.HOSPITALASSISTANCE.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330028": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.RUMCSI.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "743177454",
+   "facility": "RICHMOND MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.RUMCSI.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349305935",
+   "state": "NY",
+   "summary_url": "https://WWW.RUMCSI.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330030": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150584188",
+   "facility": "NEWARK-WAYNE COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633099349302778",
+   "state": "NY",
+   "summary_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330043": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "111667761",
    "facility": "SOUTH SHORE UNIVERSITY HOSPITAL",
    "fap_site": "https://WWW.NORTHWELL.EDU",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/111667761",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603179349303475",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330046": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.MOUNTSINAI.ORG/ABOUT/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "132997301",
    "facility": "ROOSEVELT HOSPITAL",
    "fap_site": "https://WWW.ROOSEVELTHOSPITALNYC.ORG",
+   "fap_url": "HTTPS://WWW.MOUNTSINAI.ORG/ABOUT/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/132997301",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603109349302475",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.MOUNTSINAI.ORG/ABOUT/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330049": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "141338467",
+   "facility": "NORTHERN DUTCHESS HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642249349301434",
+   "state": "NY",
+   "summary_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "330055": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 600,
+   "discount_tier": "reported",
    "ein": "111839362",
    "facility": "NEWYORK-PRESBYTERIANQUEENS",
    "fap_site": "https://www.nyp.org/queens",
+   "fap_url": null,
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/111839362",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "330056": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.TBH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "111630755",
+   "facility": "THE BROOKLYN HOSPITAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.TBH.ORG",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349300049",
+   "state": "NY",
+   "summary_url": "https://WWW.TBH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330057": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "141348692",
    "facility": "ST PETER'S HOSPITAL",
    "fap_site": "https://SPHP.COM/LOCATION/ST-PETERS-HOSPITAL",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/141348692",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "330058": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.FLHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "160743032",
+   "facility": "GENEVA GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.FLHEALTH.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349303458",
+   "state": "NY",
+   "summary_url": "https://WWW.FLHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330059": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://montefioreeinstein.org/patient-care/patients-visitors/billing-insurance/aid-policy",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "131740114",
    "facility": "MONTEFIORE MEDICAL CENTER",
    "fap_site": "https://WWW.MONTEFIORE.ORG",
+   "fap_url": "https://montefioreeinstein.org/patient-care/patients-visitors/billing-insurance/aid-policy",
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/131740114",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603169349305095",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": "https://montefioreeinstein.org/patient-care/patients-visitors/billing-insurance/aid-policy",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330065": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.NFMMC.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "160743094",
+   "facility": "NIAGARA FALLS MEMORIAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.NFMMC.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349302548",
+   "state": "NY",
+   "summary_url": "https://WWW.NFMMC.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330073": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160743029",
+   "facility": "UNITED MEMORIAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643099349303009",
+   "state": "NY",
+   "summary_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330074": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.urmc.rochester.edu/pay-a-bill/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160743024",
+   "facility": "The Frederick Ferris Thompson Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.urmc.rochester.edu/pay-a-bill/financial-assistance",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633079349303178",
+   "state": "NY",
+   "summary_url": "https://www.urmc.rochester.edu/pay-a-bill/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330078": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160743187",
+   "facility": "Sisters of Charity Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643169349303524",
+   "state": "NY",
+   "summary_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330079": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "141731786",
+   "facility": "ADIRONDACK MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643169349307484",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330086": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.montefiorehealthsystem.org/body.cfm?id=69",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "462916938",
+   "facility": "MONTEFIORE MOUNT VERNON HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.montefiorehealthsystem.org/body.cfm?id=69",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603149349304340",
+   "state": "NY",
+   "summary_url": "https://www.montefiorehealthsystem.org/body.cfm?id=69",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330090": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://centralushealth.org/wp-content/uploads/2026_uniform_financial_assistance_application.pdf",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160743905",
+   "facility": "Arnot Ogden Medical Center",
+   "fap_site": null,
+   "fap_url": "https://centralushealth.org/wp-content/uploads/Financial-Assistance-Program-Policy-and-Procedure-Cen",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349313069",
+   "state": "NY",
+   "summary_url": "https://centralushealth.org/wp-content/uploads/Centralus-Health-System-Financial-Assistance-Policy-P",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330094": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "473869194",
+   "facility": "COLUMBIA MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623199349301487",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330100": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.MOUNTSINAI.ORG/ABOUT/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "135562304",
+   "facility": "NEW YORK EAR & EYE INFIRMARY",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MOUNTSINAI.ORG/ABOUT/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633109349301543",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.MOUNTSINAI.ORG/ABOUT/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330101": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.nyp.org/pay-my-bill",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 600,
+   "discount_tier": "reported",
    "ein": "133957095",
    "facility": "NEWYORK-PRESBYTERIAN HOSPITAL",
    "fap_site": "https://WWW.NYP.ORG",
+   "fap_url": "https://WWW.NYP.ORG/PAY-MY-BILL",
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/133957095",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603159349302550",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": "https://www.nyp.org/pay-my-bill",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330102": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160762843",
+   "facility": "Kenmore Mercy Hospital",
+   "fap_site": null,
+   "fap_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349305912",
+   "state": "NY",
+   "summary_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330104": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.MONTEFIORENYACK.ORG/MANAGE-MY-CARE/BILLING/FINANCIAL-AID-POLICY",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "131740119",
+   "facility": "MONTEFIORE NYACK HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MONTEFIORENYACK.ORG/MANAGE-MY-CARE/BILLING/FINANCIAL-AID-POLICY",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603149349304045",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.MONTEFIORENYACK.ORG/MANAGE-MY-CARE/BILLING/FINANCIAL-AID-POLICY",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330106": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "111562701",
    "facility": "NORTH SHORE UNIVERSITY HOSPITAL",
    "fap_site": "https://WWW.NORTHWELL.EDU",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/111562701",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603179349304845",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330107": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "111661359",
+   "facility": "Peconic Bay Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349307672",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330111": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "160743921",
+   "facility": "BERTRAND CHAFFEE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349316600",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330115": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTP://WWW.ONEIDAHEALTH.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "161492011",
+   "facility": "ONEIDA HEALTH SYSTEMS INC",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.ONEIDAHEALTH.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349304009",
+   "state": "NY",
+   "summary_url": "HTTP://WWW.ONEIDAHEALTH.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330119": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "131624070",
    "facility": "LENOX HILL HOSPITAL",
    "fap_site": "https://WWW.NORTHWELL.EDU",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/131624070",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633179349303423",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330125": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "160743134",
    "facility": "ROCHESTER GENERAL HOSPITAL",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/160743134",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "330126": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.GARNETHEALTH.ORG/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income"
+   ],
    "discount_fpg_pct": 350,
+   "discount_tier": "reported",
    "ein": "141364536",
    "facility": "GARNET HEALTH MEDICAL CENTER",
    "fap_site": "https://WWW.GARNETHEALTH.ORG",
+   "fap_url": "https://WWW.GARNETHEALTH.ORG/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/141364536",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202643179349312934",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": "https://WWW.GARNETHEALTH.ORG/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330136": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.bassett.org/patients-visitors/billing-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "135596796",
+   "facility": "MARY IMOGENE BASSETT HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.bassett.org/patients-visitors/billing-insurance/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349316413",
+   "state": "NY",
+   "summary_url": "https://www.bassett.org/patients-visitors/billing-insurance/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330140": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "150532254",
    "facility": "ST JOSEPH'S HOSPITAL HEALTH CENTER",
    "fap_site": "https://WWW.SJHSYR.ORG",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/150532254",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "330151": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160743310",
+   "facility": "ST JAMES HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202620559349300127",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "330154": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.MSKCC.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "912154267",
    "facility": "MEMORIAL HOSPITAL FOR CANCER AND ALLIED DISEASES",
    "fap_site": "https://WWW.MSKCC.ORG",
+   "fap_url": "https://WWW.MSKCC.ORG/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 500,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/912154267",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603159349301885",
    "state": null,
-   "tax_year": 2024
+   "summary_url": "https://WWW.MSKCC.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330158": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "452964467",
    "facility": "GOOD SAMARITAN HOSPITAL OF SUFFERNNY",
    "fap_site": "https://GOODSAMHOSP.ORG",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/452964467",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202643179349313044",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330160": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "112868878",
+   "facility": "STATEN ISLAND UNIV HOSPITAL - NORTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349303522",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330169": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTP://WWW.WEHEALNY.ORG/SERVICES/FINANCIALASSISTANCE/INDEX.HTML",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "135564934",
+   "facility": "BETH ISRAEL BROOKLYN",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.WEHEALNY.ORG/SERVICES/FINANCIALASSISTANCE/INDEX.HTML",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603149349304050",
+   "state": "NY",
+   "summary_url": "HTTP://WWW.WEHEALNY.ORG/SERVICES/FINANCIALASSISTANCE/INDEX.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330182": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "112050523",
    "facility": "ST FRANCIS HOSPITAL",
    "fap_site": "HTTP://STFRANCISHEARTCENTER.CHSLI.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/112050523",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "330185": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "111639818",
+   "facility": "JOHN T MATHER MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349303472",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330188": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "161523353",
+   "facility": "Mount St Mary's Hospital of Niagara Falls",
+   "fap_site": null,
+   "fap_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633169349306063",
+   "state": "NY",
+   "summary_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330191": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "473869194",
    "facility": "GLENS FALLS HOSPITAL",
    "fap_site": "https://WWW.GLENSFALLSHOSPITAL.ORG",
+   "fap_url": null,
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/473869194",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623199349301487",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330194": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "111635081",
    "facility": "MAIMONIDES MEDICAL CENTER",
    "fap_site": "https://www.maimonidesmed.org",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/111635081",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "330195": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "112241326",
    "facility": "LONG ISLAND JEWISH MEDICAL CENTER",
    "fap_site": "https://WWW.NORTHWELL.EDU",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/112241326",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623179349303422",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330197": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.STLAWRENCEHEALTHSYSTEM.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "161012691",
+   "facility": "CANTON-POTSDAM HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.STLAWRENCEHEALTHSYSTEM.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513169349300341",
+   "state": "NY",
+   "summary_url": "https://WWW.STLAWRENCEHEALTHSYSTEM.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "330198": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.SOUTHNASSAU.ORG/SN/FINANCIAL-ASSISTANCE-PROGRAM",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "111352310",
    "facility": "SOUTH NASSAU COMMUNITIES HOSPITAL",
    "fap_site": "https://www.southnassau.org/sn",
+   "fap_url": "HTTPS://WWW.SOUTHNASSAU.ORG/SN/FINANCIAL-ASSISTANCE-PROGRAM",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/111352310",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202643179349312264",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.SOUTHNASSAU.ORG/SN/FINANCIAL-ASSISTANCE-PROGRAM",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330203": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "160960470",
    "facility": "CROUSE HEALTH HOSPITAL INC",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/160960470",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "330205": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "452964467",
+   "facility": "ST ANTHONY COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349313044",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330214": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 800,
+   "discount_tier": "reported",
    "ein": "133971298",
    "facility": "NYU LANGONE HOSPITALS",
    "fap_site": "https://WWW.NYULANGONE.ORG",
+   "fap_url": null,
    "free_fpg_pct": 600,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/133971298",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202641909349301864",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "330218": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150532220",
+   "facility": "OSWEGO HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633169349300813",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330221": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "111631837",
+   "facility": "WYCKOFF HEIGHTS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513189349312461",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "330222": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "473869194",
+   "facility": "SARATOGA HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623199349301487",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330224": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.HAHV.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "141338470",
+   "facility": "HEALTHALLIANCE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.HAHV.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623199349301192",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.HAHV.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330229": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTP://WWW.BROOKSHOSPITAL.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160743301",
+   "facility": "BROOKS-TLC HOSPITAL SYSTEM INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513219349314136",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "330235": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.AUBURNHOSPITAL.ORG/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150532054",
+   "facility": "AUBURN COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.AUBURNHOSPITAL.ORG/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643109349302014",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.AUBURNHOSPITAL.ORG/PATIENTS-AND-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330250": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "141338471",
    "facility": "CHAMPLAIN VALLEY PHYSICIANS HOSPITAL MED",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/141338471",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202602259349301000",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "330259": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.chsli.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "111635088",
+   "facility": "MERCY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.chsli.org",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349308943",
+   "state": "NY",
+   "summary_url": "https://www.chsli.org",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330261": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "131725076",
+   "facility": "PHELPS MEMORIAL HOSPITAL ASSOCIATION",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523169349304332",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "330264": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.MONTEFIORESLC.ORG/PATIENTS/BILLING-INSURANCE-INFORMATION/",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "141340054",
+   "facility": "ST LUKE'S CORNWALL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MONTEFIORESLC.ORG/PATIENTS/BILLING-INSURANCE-INFORMATION/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513189349311406",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.MONTEFIORESLC.ORG/PATIENTS/BILLING-INSURANCE-INFORMATION/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "330265": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160743966",
+   "facility": "CLIFTON SPRINGS SANITARIUM CO",
+   "fap_site": null,
+   "fap_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523169349300342",
+   "state": "NY",
+   "summary_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "330267": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.nyp.org/hudsonvalley/patients-and-visitors/financial-assistance",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "131740120",
+   "facility": "HUDSON VALLEY HOSPITAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.nyp.org/hudsonvalley/patients-and-visitors/financial-assistance",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503169349302525",
+   "state": "NY",
+   "summary_url": "https://www.nyp.org/hudsonvalley/patients-and-visitors/financial-assistance",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "330270": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 700,
+   "discount_tier": "reported",
+   "ein": "131624135",
+   "facility": "HOSPITAL FOR SPECIAL SURGERY",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 500,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603199349301270",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330273": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "146019179",
+   "facility": "PUTNAM HOSPITAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622249349301037",
+   "state": "NY",
+   "summary_url": "https://WWW.NORTHWELL.EDU/HUDSON-VALLEY-CONNECTICUT-BILLING-INSURANCE/PATIENT-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "330276": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.nlh.org/wp-content/uploads/2024/01/2024-Financial-Assistance-Application.pdf",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "141338465",
+   "facility": "Nathan Littauer Hospital Association",
+   "fap_site": null,
+   "fap_url": "https://www.nlh.org/wp-content/uploads/2024/01/2024-Financial-Assistance-Policy-website.pdf",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643089349302829",
+   "state": "NY",
+   "summary_url": "https://www.nlh.org/wp-content/uploads/2024/01/2024-Financial-Assistance-Summary.pdf",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330279": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "160756336",
    "facility": "Mercy Hospital of Buffalo",
    "fap_site": "https://www.chsbuffalo.org",
+   "fap_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/160756336",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623169349303512",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": "https://www.chsbuffalo.org/billing-insurance/financial-assistance/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330285": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "160743209",
    "facility": "STRONG MEMORIAL HOSPITAL & EXT CLINICS",
    "fap_site": "https://WWW.URMC.ROCHESTER.EDU/STRONG-MEMORIAL",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/160743209",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "330286": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.chsli.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "111888924",
    "facility": "GOOD SAMARITAN HOSPITAL MEDICAL CTR",
    "fap_site": "HTTP://GOODSAMARITAN.CHSLI.ORG/",
+   "fap_url": "https://www.chsli.org",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/111888924",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623209349308757",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": "https://www.chsli.org",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "330304": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.WPHOSPITAL.ORG/PATIENTS-VISITORS/PATIENTS/BILLING-INFORMATION/",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "131740130",
    "facility": "WHITE PLAINS HOSPITAL MEDICAL CENTER",
    "fap_site": "https://WWW.WPHOSPITAL.ORG",
+   "fap_url": "HTTPS://WWW.WPHOSPITAL.ORG/PATIENTS-VISITORS/PATIENTS/BILLING-INFORMATION/",
    "free_fpg_pct": 100,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/131740130",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633159349305688",
    "state": "NY",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.WPHOSPITAL.ORG/PATIENTS-VISITORS/PATIENTS/BILLING-INFORMATION/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330307": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CAYUGAMED.ORG/VISITING-US/PAYING-FOR-YOUR-CARE/",
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "222325405",
+   "facility": "CAYUGA MEDICAL CENTER AT ITHACA",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CAYUGAMED.ORG/VISITING-US/PAYING-FOR-YOUR-CARE/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523219349308592",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.CAYUGAMED.ORG/VISITING-US/PAYING-FOR-YOUR-CARE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "330331": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "113241243",
+   "facility": "PLAINVIEW HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349307360",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330332": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.CHSLI.ORG",
+   "criteria": [
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "113438973",
+   "facility": "ST JOSEPH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.CHSLI.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349313283",
+   "state": "NY",
+   "summary_url": "https://WWW.CHSLI.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330399": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "131740122",
+   "facility": "ST BARNABAS HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612949349301236",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330401": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.CHSLI.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "061562701",
+   "facility": "ST CATHERINE OF SIENA HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.CHSLI.ORG",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349308677",
+   "state": "NY",
+   "summary_url": "https://WWW.CHSLI.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330799": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://CLIFTONFINEHOSPITAL.ORG/FINANCIAL-INFORMATION/",
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "900909506",
+   "facility": "CLIFTON-FINE HEALTH CARE CORPORATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://CLIFTONFINEHOSPITAL.ORG/FINANCIAL-INFORMATION/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513109349303571",
+   "state": "NY",
+   "summary_url": "HTTPS://CLIFTONFINEHOSPITAL.ORG/FINANCIAL-INFORMATION/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "330800": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://centralushealth.org/wp-content/uploads/2026_uniform_financial_assistance_application.pdf",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160835446",
+   "facility": "IRA DAVENPORT MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://centralushealth.org/wp-content/uploads/Financial-Assistance-Program-Policy-and-Procedure-Cen",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349314800",
+   "state": "NY",
+   "summary_url": "https://centralushealth.org/wp-content/uploads/Centralus-Health-System-Financial-Assistance-Policy-P",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "330801": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "821406555",
+   "facility": "AHN WESTFIELD MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349309708",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.AHN.ORG/PATIENTS-VISITORS/PATIENTS/FINANCIAL-SERVICES/UNINSURED-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "331301": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.CUBAMEMORIALHOSPITAL.COM",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "160755761",
+   "facility": "CUBA MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.CUBAMEMORIALHOSPITAL.COM",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349302542",
+   "state": "NY",
+   "summary_url": "https://WWW.CUBAMEMORIALHOSPITAL.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "331302": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "141364513",
+   "facility": "ELIZABETHTOWN COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602259349301100",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "331305": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.BASSETT.ORG/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "161540394",
+   "facility": "O'CONNOR HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.bassett.org/patients-visitors/billing-insurance/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349315479",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.BASSETT.ORG/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "331310": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "134111638",
+   "facility": "WESTCHESTER-ELLENVILLE HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643139349303959",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "331315": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.STLAWRENCEHEALTHSYSTEM.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "464249555",
+   "facility": "GOUVERNEUR HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.STLAWRENCEHEALTHSYSTEM.ORG",
+   "free_fpg_pct": 201,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513169349301971",
+   "state": "NY",
+   "summary_url": "https://WWW.STLAWRENCEHEALTHSYSTEM.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "331319": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "160755799",
+   "facility": "ORLEANS COMMUNITY HEALTH",
+   "fap_site": null,
+   "fap_url": "HTTPS://ORLEANSCOMMUNITYHEALTH.ORG/FINANCIAL-ASSISTANCE-CHARITY-CARE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349317662",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "331320": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.BASSETT.ORG",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "141772971",
+   "facility": "BASSETT HOSPITAL OF SCHOHARIE COUNTY",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.BASSETT.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349316209",
+   "state": "NY",
+   "summary_url": "https://WWW.BASSETT.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "331321": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150346515",
+   "facility": "ALICE HYDE MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612259349300106",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "332006": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "131740274",
+   "facility": "CALVARY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349330032",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "333030": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.burke.org/patients-visitors/financial-assistance/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "131739937",
+   "facility": "WINIFRED MASTERSON BURKE REHAB HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.burke.org/patients-visitors/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603149349304835",
+   "state": "NY",
+   "summary_url": "https://www.burke.org/patients-visitors/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "333301": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.BLYTHEDALE.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "131739922",
+   "facility": "BLYTHEDALE CHILDREN'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.BLYTHEDALE.ORG",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633199349300473",
+   "state": "NY",
+   "summary_url": "https://WWW.BLYTHEDALE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "334048": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.nygsh.org/admissions-and-insurance.html",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 600,
+   "discount_tier": "reported",
+   "ein": "133746997",
+   "facility": "THE NEW YORK GRACIE SQUARE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.nygsh.org/admissions-and-insurance.html",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603159349301040",
+   "state": "NY",
+   "summary_url": "https://www.nygsh.org/admissions-and-insurance.html",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "334068": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CLAXTONHEPBURN.ORG/PATIENT-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "150559686",
+   "facility": "CLAXTON-HEPBURN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CLAXTONHEPBURN.ORG/PATIENT-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612719349301116",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.CLAXTONHEPBURN.ORG/PATIENT-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "33S006": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.SAINTJOSEPHS.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION",
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "131740127",
+   "facility": "ST JOSEPH'S HOSPITAL YONKERS NY",
+   "fap_site": null,
+   "fap_url": "https://WWW.SAINTJOSEPHS.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349308122",
+   "state": "NY",
+   "summary_url": "https://WWW.SAINTJOSEPHS.ORG/PATIENTS-VISITORS/FINANCIAL-INFORMATION",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33S009": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.BRONXCARE.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "131974191",
+   "facility": "BRONXCARE HEALTH SYSTEM-FULTON",
+   "fap_site": null,
+   "fap_url": "https://WWW.BRONXCARE.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349324875",
+   "state": "NY",
+   "summary_url": "https://WWW.BRONXCARE.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33S045": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "111630914",
+   "facility": "HUNTINGTON HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349307367",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33S135": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "452964467",
+   "facility": "BON SECOURS COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349313044",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33S160": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "112868878",
+   "facility": "STATEN ISLAND UNIV HOSPITAL PRINCE'S",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349303522",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33S162": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "131740118",
+   "facility": "NORTHERN WESTCHESTER HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349307515",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33S215": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.ROMEHEALTH.ORG/MEDICAL-FINANCIAL-ASSISTANCE-NEAR-ROME-NY/",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "161471634",
+   "facility": "ROME MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ROMEHEALTH.ORG/MEDICAL-FINANCIAL-ASSISTANCE-NEAR-ROME-NY/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349309404",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.ROMEHEALTH.ORG/MEDICAL-FINANCIAL-ASSISTANCE-NEAR-ROME-NY/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33S233": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "https://WWW.ONEBROOKLYNHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "111631746",
+   "facility": "BROOKDALE HOSPITAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.ONEBROOKLYNHEALTH.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349306157",
+   "state": "NY",
+   "summary_url": "https://WWW.ONEBROOKLYNHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33T014": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.JAMAICAHOSPITAL.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "111631788",
+   "facility": "JAMAICA HOSPITAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.JAMAICAHOSPITAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349305520",
+   "state": "NY",
+   "summary_url": "https://WWW.JAMAICAHOSPITAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33T157": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://SAMARITANHEALTH.COM/FOR-PATIENTS/FINANCIAL-INFORMATION/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150533577",
+   "facility": "SAMARITAN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://SAMARITANHEALTH.COM/FOR-PATIENTS/FINANCIAL-INFORMATION/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513089349303171",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "33T181": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "111633487",
+   "facility": "GLEN COVE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349306945",
+   "state": "NY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33T226": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "237221763",
+   "facility": "THE UNITY HOSPITAL OF ROCHESTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513169349302631",
+   "state": "NY",
+   "summary_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "33U033": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.NYUHS.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "150532180",
+   "facility": "CHENANGO MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.NYUHS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503109349301950",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.NYUHS.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "33Z304": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.HAHV.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150552726",
+   "facility": "MARGARETVILLE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.HAHV.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623199349301407",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.HAHV.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33Z309": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.RIVERHOSPITAL.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "810600548",
+   "facility": "RIVER HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.RIVERHOSPITAL.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202523219349302667",
+   "state": "NY",
+   "summary_url": "https://WWW.RIVERHOSPITAL.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "33Z311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.BASSETT.ORG/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150533578",
+   "facility": "LITTLE FALLS HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.BASSETT.ORG/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349316505",
+   "state": "NY",
+   "summary_url": "https://WWW.BASSETT.ORG/PATIENTS-VISITORS/BILLING-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33Z312": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.NYUHS.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "150524324",
+   "facility": "DELAWARE VALLEY HOSPTITAL",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.NYUHS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643169349301314",
+   "state": "NY",
+   "summary_url": "HTTP://WWW.NYUHS.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33Z313": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://centralushealth.org/billing/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "150533564",
+   "facility": "Schuyler Hospital",
+   "fap_site": null,
+   "fap_url": "https://centralushealth.org/billing/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349315814",
+   "state": "NY",
+   "summary_url": "https://centralushealth.org/billing/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33Z314": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.FLHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "160743192",
+   "facility": "SOLDIERS & SAILORS MEMORIAL HOSPITAL OF YATES COUNTY INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.FLHEALTH.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349303317",
+   "state": "NY",
+   "summary_url": "https://WWW.FLHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33Z316": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://COMMUNITYMEMORIAL.ORG/PATIENT-VISITOR-INFO/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150548010",
+   "facility": "COMMUNITY MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://COMMUNITYMEMORIAL.ORG/PATIENT-VISITOR-INFO/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349300345",
+   "state": "NY",
+   "summary_url": "HTTPS://COMMUNITYMEMORIAL.ORG/PATIENT-VISITOR-INFO/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "33Z318": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CARTHAGEHOSPITAL.COM/PATIENTS-VISITORS/BILLING-INSURANCE/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "150622079",
+   "facility": "CARTHAGE AREA HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CARTHAGEHOSPITAL.COM/PATIENTS-VISITORS/BILLING-INSURANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622719349301117",
+   "state": "NY",
+   "summary_url": "HTTPS://WWW.CARTHAGEHOSPITAL.COM/PATIENTS-VISITORS/BILLING-INSURANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "33Z322": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "843134268",
+   "facility": "MASSENA HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643099349302729",
+   "state": "NY",
+   "summary_url": "https://WWW.ROCHESTERREGIONAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

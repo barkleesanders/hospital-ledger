@@ -1,54 +1,444 @@
 {
- "010056": {
-  "pilot": {
+ "010011": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "630578923",
+   "facility": "St Vincent's East",
+   "fap_site": null,
+   "fap_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202542529349300724",
+   "state": "AL",
+   "summary_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-10-31"
+  }
+ },
+ "010022": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.FLOYD.ORG/PATIENTS-VISITORS/BILLING/PAGES/DEFAULT.ASPX",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "581973570",
+   "facility": "ATRIUM HEALTH FLOYD CHEROKEE MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.FLOYD.ORG/PATIENTS-VISITORS/BILLING/PAGES/DEFAULT.ASPX",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623219349302222",
+   "state": "AL",
+   "summary_url": "HTTPS://WWW.FLOYD.ORG/PATIENTS-VISITORS/BILLING/PAGES/DEFAULT.ASPX",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "010024": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "636001820",
+   "facility": "JACKSON HOSPITAL AND CLINIC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202613009349300541",
+   "state": "AL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "010044": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.NMHS.NET/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "640926753",
+   "facility": "MARION REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.NMHS.NET/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602269349300735",
+   "state": "AL",
+   "summary_url": "https://WWW.NMHS.NET/PATIENTS-AND-VISITORS/BILLING-AND-INSURANCE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "010056": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "630288864",
    "facility": "St Vincent's Birmingham",
    "fap_site": "https://uabstvincents.org/locations/uab-st-vincents-birmingham/",
+   "fap_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/630288864",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202532529349301408",
    "state": "AL",
-   "tax_year": 2024
+   "summary_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-10-31"
   }
  },
  "010078": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.RMCCARES.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 250,
+   "discount_tier": "reported",
    "ein": "636000090",
    "facility": "NORTHEAST ALABAMA REGIONAL MEDICAL CTR",
    "fap_site": null,
+   "fap_url": "https://WWW.RMCCARES.ORG",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/636000090",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202632109349301628",
    "state": "AL",
-   "tax_year": 2024
+   "summary_url": "https://WWW.RMCCARES.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
   }
  },
  "010139": {
-  "pilot": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "630312913",
    "facility": "BAPTIST HEALTH BROOKWOOD HOSPITAL",
    "fap_site": "https://WWW.BAPTISTHEALTHAL.COM/",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/630312913",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202632299349301003",
    "state": "AL",
-   "tax_year": 2025
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "011304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "640655993",
+   "facility": "RUSH HOSPITAL - BUTLER INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349331953",
+   "state": "AL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "012006": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "203713023",
+   "facility": "INFIRMARY LTAC HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202600429349301620",
+   "state": "AL",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
   }
  },
  "013300": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.CHILDRENSAL.ORG",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "630307306",
    "facility": "Children's Hospital of Alabama",
    "fap_site": null,
+   "fap_url": "https://WWW.CHILDRENSAL.ORG",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/630307306",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623209349311457",
    "state": "AL",
-   "tax_year": 2024
+   "summary_url": "https://WWW.CHILDRENSAL.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "01S086": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.nmhs.net/Patients-and-Visitors/Billing-and-Insurance/Financial-Assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "334053320",
+   "facility": "MARION REGIONAL HEALTH - WINFIELD INC",
+   "fap_site": null,
+   "fap_url": "https://www.nmhs.net/Patients-and-Visitors/Billing-and-Insurance/Financial-Assistance",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612269349302176",
+   "state": "AL",
+   "summary_url": "https://www.nmhs.net/Patients-and-Visitors/Billing-and-Insurance/Financial-Assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "01S113": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.INFIRMARYHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "630288856",
+   "facility": "MOBILE INFIRMARY ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "https://WWW.INFIRMARYHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202620429349301212",
+   "state": "AL",
+   "summary_url": "https://WWW.INFIRMARYHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "01U007": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MIZELLMH.COM",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "630307951",
+   "facility": "MIZELL MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.MIZELLMH.COM",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632239349301043",
+   "state": "AL",
+   "summary_url": "https://WWW.MIZELLMH.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "01U034": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.CHAL.ORG",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "630047680",
+   "facility": "COMMUNITY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.CHAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632299349301303",
+   "state": "AL",
+   "summary_url": "https://WWW.CHAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "01U130": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "630931008",
+   "facility": "St Vincent's St Clair",
+   "fap_site": null,
+   "fap_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202522529349300542",
+   "state": "AL",
+   "summary_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-10-31"
+  }
+ },
+ "01U169": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ATMOREHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "631143638",
+   "facility": "ATMORE COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ATMOREHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202502279349300545",
+   "state": "AL",
+   "summary_url": "https://WWW.ATMOREHEALTH.ORG",
+   "tax_year": 2024,
+   "tax_year_end": "2024-09-30"
+  }
+ },
+ "01U173": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "630931008",
+   "facility": "St Vincent's Chilton",
+   "fap_site": null,
+   "fap_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202522529349300542",
+   "state": "AL",
+   "summary_url": "https://uabstvincents.org/billing/contact-billing-financial-services/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-10-31"
   }
  }
 }

@@ -1,0 +1,52 @@
+{
+ "020006": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.MATSUREGIONAL.COM/COMMUNITY-RESOURCES",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "920019395",
+   "facility": "MAT-SU VALLEY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MATSUREGIONAL.COM/COMMUNITY-RESOURCES",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642999349302669",
+   "state": "AK",
+   "summary_url": "HTTPS://WWW.MATSUREGIONAL.COM/COMMUNITY-RESOURCES",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "020012": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "813021580",
+   "facility": "FAIRBANKS MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633039349301763",
+   "state": "AK",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ }
+}

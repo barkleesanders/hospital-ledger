@@ -1,106 +1,968 @@
 {
  "340002": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "560532141",
    "facility": "Mission Hospital",
    "fap_site": "https://www.missionhealth.org",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/560532141",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NC",
-   "tax_year": 2018
+   "summary_url": null,
+   "tax_year": 2018,
+   "tax_year_end": null
   }
  },
  "340004": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.WAKEHEALTH.EDU/PATIENT-AND-FAMILY-RESOURCES/BILLING-AND-INSURANCE/FINAN",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "560532309",
    "facility": "ATRIUM HEALTH WAKE FOREST BAPTIST HIGH POINT MEDICAL CENTER",
    "fap_site": "https://WWW.WAKEHEALTH.EDU",
+   "fap_url": "https://WWW.WAKEHEALTH.EDU/PATIENT-AND-FAMILY-RESOURCES/BILLING-AND-INSURANCE/FINAN",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/560532309",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202643219349300549",
    "state": "NC",
-   "tax_year": 2024
+   "summary_url": "https://WWW.WAKEHEALTH.EDU/PATIENT-AND-FAMILY-RESOURCES/BILLING-AND-INSURANCE/FINAN",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "340014": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "560928089",
    "facility": "FMH DBA NOVANT HEALTH FORSYTH MEDICAL CENTER",
    "fap_site": "https://WWW.NOVANTHEALTH.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/560928089",
    "provenance": "policy_verified",
+   "schedule_h_object_id": null,
    "state": "NC",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "340023": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "560543246",
+   "facility": "ADVENTHEALTH HENDERSONVILLE",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513219349317031",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "340028": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "560845796",
+   "facility": "CAPE FEAR VALLEY HEALTH SYSTEM",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349311777",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "340032": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://caromonthealth.org/patients-visitors/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
    "discount_fpg_pct": 200,
+   "discount_tier": "reported",
    "ein": "560619359",
    "facility": "CAROMONT REGIONAL MEDICAL CENTER",
    "fap_site": null,
+   "fap_url": "https://caromonthealth.org/patients-visitors/financial-assistance/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/560619359",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202510859349301001",
    "state": "NC",
-   "tax_year": 2023
+   "summary_url": "https://caromonthealth.org/patients-visitors/financial-assistance/",
+   "tax_year": 2023,
+   "tax_year_end": "2024-06-30"
   }
  },
  "340040": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOUR-BILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "560585243",
    "facility": "PITT COUNTY MEMORIAL HOSPITAL INC",
    "fap_site": null,
+   "fap_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOUR-BILL/FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/560585243",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202632229349300748",
    "state": "NC",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOUR-BILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "340053": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "560554230",
+   "facility": "NH PRESBYTERIAN MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513189349307871",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "340068": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.CRHEALTHCARE.ORG/PATIENTS-VISITORS/CRHS-FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "560538020",
+   "facility": "COLUMBUS REGIONAL HEALTHCARE SYSTEM",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.CRHEALTHCARE.ORG/PATIENTS-VISITORS/CRHS-FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612259349301236",
+   "state": "NC",
+   "summary_url": "HTTP://WWW.CRHEALTHCARE.ORG/PATIENTS-VISITORS/CRHS-FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "340069": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "566017737",
    "facility": "WAKEMED RALEIGH CAMPUS",
    "fap_site": "https://WWW.WAKEMED.ORG",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/566017737",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202642299349302219",
    "state": "NC",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "340096": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.WAKEHEALTH.EDU/PATIENT-AND-FAMILY-RESOURCES/BILLING-AND-INSURANCE/FINAN",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "560543238",
+   "facility": "ATRIUM HEALTH WAKE FOREST BAPTIST LEXINGTON MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.WAKEHEALTH.EDU/PATIENT-AND-FAMILY-RESOURCES/BILLING-AND-INSURANCE/FINAN",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633219349300548",
+   "state": "NC",
+   "summary_url": "https://WWW.WAKEHEALTH.EDU/PATIENT-AND-FAMILY-RESOURCES/BILLING-AND-INSURANCE/FINAN",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "340097": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://hughchatham.org/patient-visitor-guide/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "560642846",
+   "facility": "HUGH CHATHAM MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://hughchatham.org/patient-visitor-guide/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349312082",
+   "state": "NC",
+   "summary_url": "https://hughchatham.org/patient-visitor-guide/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "340099": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "911997979",
+   "facility": "EAST CAROLINA HEALTH - ROANOKE-CHOWAN",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622229349301557",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "340107": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "911997979",
+   "facility": "EAST CAROLINA HEALTH - HERITAGE INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622229349301557",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "340114": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "561509260",
    "facility": "REX HOSPITAL INC",
    "fap_site": "https://WWW.REXHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/561509260",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NC",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "340115": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
    "discount_fpg_pct": 360,
+   "discount_tier": "reported",
    "ein": "561936354",
    "facility": "FIRSTHEALTH MOORE REGIONAL HOSPITAL - PINEHURST",
    "fap_site": null,
+   "fap_url": "HTTPS://WWW.FIRSTHEALTH.ORG/POLICIES-AND-TERMS/FINANCIAL-ASSISTANCE#5",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/561936354",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202612269349302806",
    "state": "NC",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.FIRSTHEALTH.ORG/POLICIES-AND-TERMS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "340120": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "911997979",
+   "facility": "DUPLIN GENERAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622229349301557",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "340126": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTP://WWW.WILSONMEDICAL.COM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "566024172",
+   "facility": "WILSON MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.WILSONMEDICAL.COM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349321027",
+   "state": "NC",
+   "summary_url": "HTTP://WWW.WILSONMEDICAL.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "340151": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "911997979",
+   "facility": "HALIFAX REGIONAL MEDICAL CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622229349301557",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "340173": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "566017737",
+   "facility": "WAKEMED CARY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642299349302219",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "340188": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "560845796",
+   "facility": "HOKE HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349311777",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "340190": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "561376950",
+   "facility": "NH MINT HILL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503219349317035",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "340195": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "561376950",
+   "facility": "NH BALLANTYNE MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503219349317035",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "341303": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 360,
+   "discount_tier": "reported",
+   "ein": "561936354",
+   "facility": "FIRSTHEALTH MONTGOMERY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.FIRSTHEALTH.ORG/POLICIES-AND-TERMS/FINANCIAL-ASSISTANCE#5",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612269349302806",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.FIRSTHEALTH.ORG/POLICIES-AND-TERMS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "341318": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "911997979",
+   "facility": "EAST CAROLINA HEALTH - CHOWAN INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622229349301557",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "341320": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://alleghanyhealth.org/wp-content/uploads/2025/01/Financial-Assistance-application-2025.pdf",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "560525657",
+   "facility": "ALLEGHANY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633169349302668",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "341322": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "560543246",
+   "facility": "ADVENTHEALTH POLK",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513219349317031",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "341324": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOUR-BILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "562112733",
+   "facility": "THE OUTER BANKS HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOUR-BILL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622229349301382",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOUR-BILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "341325": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.ASHEMEMORIAL.ORG/DOCS/CHARITY_CARE_APPLICATION_2018.PDF",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "560603900",
+   "facility": "ASHE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASHEMEMORIAL.ORG/DOCS/CHARITY_CARE_POLICY.2025.PDF",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349312782",
+   "state": "NC",
+   "summary_url": "https://WWW.ASHEMEMORIAL.ORG/DOCS/PLAIN_LANGUAGE_SUMMARY.PDF",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "342014": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "560845796",
+   "facility": "HIGHSMITH RAINEY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349311777",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "343027": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "560928089",
+   "facility": "NOVANT HEALTH REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603169349309500",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "34S070": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "560529994",
+   "facility": "ALAMANCE REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643139349305804",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "34T008": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://www.scotlandhealth.org/patients-visitors/financial-assistance-and-standard-charges",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "560583151",
+   "facility": "SCOTLAND MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.scotlandhealth.org/patients-visitors/financial-assistance-and-standard-charges",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622249349300727",
+   "state": "NC",
+   "summary_url": "https://www.scotlandhealth.org/patients-visitors/financial-assistance-and-standard-charges",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "34T027": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.unclenoir.org/patients-visitors/billing-financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "566000674",
+   "facility": "LENOIR MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://www.unclenoir.org/patients-visitors/billing-financial-assistance/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611119349300116",
+   "state": "NC",
+   "summary_url": "https://www.unclenoir.org/patients-visitors/billing-financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "34T091": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "581588823",
+   "facility": "MOSES H CONE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643139349302594",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "34Z304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "911997979",
+   "facility": "EAST CAROLINA HEALTH - BERTIE",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622229349301557",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.ECUHEALTH.ORG/PATIENTS-AND-FAMILIES/YOURBILL/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "34Z307": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "560653348",
+   "facility": "PMH DBA NH PENDER MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623169349303032",
+   "state": "NC",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "34Z315": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "560845796",
+   "facility": "BLADEN COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349311777",
+   "state": "NC",
+   "summary_url": "HTTPS://WWW.CAPEFEARVALLEY.COM/FINANCIAL-ASSISTANCE-AND-FINANCING",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

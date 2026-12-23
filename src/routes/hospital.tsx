@@ -27,7 +27,7 @@ import { HOSPITAL_ID_PATTERN } from "../lib/hospital-id";
 import { grossChargeDate } from "../lib/price-provenance";
 import { FairnessSection } from "../components/FairnessSection";
 import { FapSection } from "../components/FapSection";
-import { type FapMeta, loadFap, type PilotTerms } from "../lib/fap";
+import { type FapMeta, loadFap, type FapTerms } from "../lib/fap";
 import { type FairnessMeta, type FairnessRecord, loadFairness } from "../lib/fairness";
 
 /** "City, ST" for a CCN, or null when the CCN is not in the CMS snapshot. */
@@ -93,7 +93,7 @@ function hospitalPage(
 	url: string,
 	refreshedAt: string,
 	fairness: { record: FairnessRecord; meta: FairnessMeta | null } | null = null,
-	fap: { pilot: PilotTerms | null; meta: FapMeta | null } | null = null,
+	fap: { terms: FapTerms | null; meta: FapMeta | null } | null = null,
 ) {
 	const name = data.hospital_name || `Hospital ${ccn}`;
 	const compliance = data.compliance ?? {};
@@ -396,7 +396,7 @@ function hospitalPage(
 
 				<FapSection
 					record={fairness?.record ?? null}
-					pilot={fap?.pilot ?? null}
+					terms={fap?.terms ?? null}
 					meta={fap?.meta ?? null}
 					stateCode={GEO[ccn]?.[1] ?? null}
 				/>
@@ -428,12 +428,12 @@ export async function hospitalPageHandler(c: Context<Env>): Promise<Response> {
 		return c.html(notFoundPage(ccn, canonicalUrl), 404);
 	}
 	// Fairness data is optional: any failure renders the page exactly as before.
-	// FAP pilot terms are likewise optional; the badge/state layer renders
+	// FAP reported terms are likewise optional; the badge/state layer renders
 	// from the fairness record and bundled state law even without them.
 	const [{ summary }, fairness, fap] = await Promise.all([
 		loadSummary(c.env),
 		loadFairness(c.env, c.req.raw, ccn).catch(() => null),
-		loadFap(c.env, c.req.raw, ccn).catch(() => ({ pilot: null, meta: null })),
+		loadFap(c.env, c.req.raw, ccn).catch(() => ({ terms: null, meta: null })),
 	]);
 	return c.html(hospitalPage(ccn, data, canonicalUrl, summary.generated_at, fairness, fap), 200, {
 		"cache-control": "public, max-age=300",

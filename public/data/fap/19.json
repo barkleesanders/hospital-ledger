@@ -1,67 +1,570 @@
 {
  "190002": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "720535375",
    "facility": "LAFAYETTE GENERAL MEDICAL CENTER INC",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/720535375",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202503189349316150",
    "state": "LA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "190004": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.THIBODAUX.COM/DOCUMENTS/FINANCIAL-HARDSHIP-APPLICATION-6-2016.PDF",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 325,
+   "discount_tier": "reported",
+   "ein": "842046902",
+   "facility": "THIBODAUX REGIONAL HEALTH SYSTEM INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.THIBODAUX.COM/PATIENTS-VISITORS/PATIENT-FINANCIAL-SERVICES/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612259349303051",
+   "state": "LA",
+   "summary_url": "HTTPS://WWW.THIBODAUX.COM/PATIENTS-VISITORS/PATIENT-FINANCIAL-SERVICES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "190005": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.LCMCHEALTH.ORG/UNIVERSITY-MEDICAL-CENTER-NEW-ORLEANS/PATIENTS-V",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "251925187",
    "facility": "UNIVERSITY MEDICAL CENTER NEW ORLEANS",
    "fap_site": "https://LCMCHEALTH.ORG/UNIVERSITY-MEDICAL-CENT",
+   "fap_url": "HTTPS://WWW.LCMCHEALTH.ORG/UNIVERSITY-MEDICAL-CENTER-NEW-ORLEANS/PATIENTS-V",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/251925187",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623209349332007",
    "state": "LA",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.LCMCHEALTH.ORG/UNIVERSITY-MEDICAL-CENTER-NEW-ORLEANS/PATIENTS-V",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "190006": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "462605366",
+   "facility": "UNIVERSITY HOSPITAL & CLINIC INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349310807",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "190025": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://savoymedical.com/patients/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 185,
+   "discount_tier": "reported",
+   "ein": "800202027",
+   "facility": "SAVOY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://savoymedical.com/patients/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349327013",
+   "state": "LA",
+   "summary_url": "https://savoymedical.com/patients/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "190026": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 800,
+   "discount_tier": "reported",
    "ein": "720423603",
    "facility": "RAPIDES REGIONAL MEDICAL CENTER",
    "fap_site": "https://WWW.RAPIDESREGIONAL.COM",
+   "fap_url": "https://WWW.RAPIDESREGIONAL.COM/ABOUT",
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/720423603",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202633109349303608",
    "state": "LA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "190039": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.LCMCHEALTH.ORG/WEST-JEFFERSON-MEDICAL-CENTER/PATIENTS-VISITORS/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "943480131",
+   "facility": "WEST JEFFERSON MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.LCMCHEALTH.ORG/WEST-JEFFERSON-MEDICAL-CENTER/PATIENTS-VISITORS/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349323262",
+   "state": "LA",
+   "summary_url": "HTTPS://WWW.LCMCHEALTH.ORG/WEST-JEFFERSON-MEDICAL-CENTER/PATIENTS-VISITORS/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "190044": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "464958152",
+   "facility": "ACADIA GENERAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349310765",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "190060": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.LCMH.COM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "720551963",
+   "facility": "LAKE CHARLES MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.LCMH.COM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349303279",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "190102": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "720423635",
    "facility": "OUR LADY OF LOURDES RMC",
    "fap_site": "https://WWW.LOURDESRMC.COM",
+   "fap_url": null,
    "free_fpg_pct": 275,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/720423635",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "LA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "190111": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.WKHS.COM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "720400933",
+   "facility": "WILLIS-KNIGHTON MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.WKHS.COM",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612019349301601",
+   "state": "LA",
+   "summary_url": "https://WWW.WKHS.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "190118": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.desotoregional.com",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "720500565",
+   "facility": "Desoto Regional Health System",
+   "fap_site": null,
+   "fap_url": "https://www.desotoregional.com",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349303208",
+   "state": "LA",
+   "summary_url": "https://www.desotoregional.com",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "190128": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.WOMANS.ORG/PATIENT-RESOURCES/BILLING-INSURANCE-AND-FINANCIAL-AS",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "720652905",
+   "facility": "WOMAN'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.WOMANS.ORG/PATIENT-RESOURCES/BILLING-INSURANCE-AND-FINANCIAL-AS",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349301918",
+   "state": "LA",
+   "summary_url": "HTTPS://WWW.WOMANS.ORG/PATIENT-RESOURCES/BILLING-INSURANCE-AND-FINANCIAL-AS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "190176": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.LCMCHEALTH.ORG/EAST-JEFFERSON-GENERAL-HOSPITAL/PATIENTS-VISITOR",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "943480131",
    "facility": "UNIVERSITY HEALTHCARE SYSTEM",
    "fap_site": "https://WWW.EJGH.ORG",
+   "fap_url": "HTTPS://WWW.LCMCHEALTH.ORG/EAST-JEFFERSON-GENERAL-HOSPITAL/PATIENTS-VISITOR",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/943480131",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623209349323262",
    "state": "LA",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.LCMCHEALTH.ORG/EAST-JEFFERSON-GENERAL-HOSPITAL/PATIENTS-VISITOR",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "191302": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "264626264",
+   "facility": "ST MARTIN HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349310857",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "191322": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "472540179",
+   "facility": "ABROM KAPLAN MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349310852",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "192015": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "720502505",
+   "facility": "OCHSNER EXTENDED CARE HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349312380",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "193099": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "720502505",
+   "facility": "OCHSNER REHABILITATION HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349312380",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "193300": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MANNINGCHILDRENS.ORG/PATIENTS-VISITORS/BILLING-INSURANCE/FINAN",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "720467503",
+   "facility": "CHILDREN'S HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MANNINGCHILDRENS.ORG/PATIENTS-VISITORS/BILLING-INSURANCE/FINAN",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513189349313061",
+   "state": "LA",
+   "summary_url": "HTTPS://WWW.MANNINGCHILDRENS.ORG/PATIENTS-VISITORS/BILLING-INSURANCE/FINAN",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "19T002": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "720535375",
+   "facility": "LAFAYETTE GENERAL ORTHOPEDIC HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503189349316150",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "19T046": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.LCMCHEALTH.ORG/TOURO/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "720423659",
+   "facility": "TOURO INFIRMARY",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.LCMCHEALTH.ORG/TOURO/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349332495",
+   "state": "LA",
+   "summary_url": "HTTPS://WWW.LCMCHEALTH.ORG/TOURO/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "19U088": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.smccare.com",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "721479692",
+   "facility": "SPRINGHILL MEDICAL SERVICES",
+   "fap_site": null,
+   "fap_url": "https://www.smccare.com",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349314017",
+   "state": "LA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

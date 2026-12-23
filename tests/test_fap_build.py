@@ -1,4 +1,5 @@
-"""FAP layer: pilot quarantine, badge tiers, state-law hygiene, shard contract."""
+"""FAP layer: pilot quarantine, Schedule H merge, badge tiers, state-law
+hygiene, shard contract."""
 import csv
 import importlib.util
 import json
@@ -52,7 +53,8 @@ class PilotParsingTest(unittest.TestCase):
             {"ccn": "380051", "fpg_free_pct": "300", "fpg_discount_pct": "none"},
         ])
         records, counts = bf.parse_pilot(path)
-        self.assertIsNone(records["380051"]["pilot"]["discount_fpg_pct"])
+        self.assertIsNone(records["380051"]["discount_fpg_pct"])
+        self.assertEqual(records["380051"]["discount_tier"], "none")
         self.assertEqual(counts["none_tier"], 1)
 
     def test_implausible_thresholds_fail_closed(self):
@@ -68,6 +70,105 @@ class PilotParsingTest(unittest.TestCase):
         self.assertIsNone(bf.normalize_site("SEE STATEMENT"))
         self.assertEqual(bf.normalize_site("WWW.EXAMPLE.ORG"),
                          "https://WWW.EXAMPLE.ORG")
+
+    def test_url_normalization_never_links_prose(self):
+        # "See Part V" prose in a URL field is never rendered as a link.
+        for raw in ("See Part V, Section C", "SEE PART VI", "See Form 990",
+                    "javascript:alert(1)", "ftp://example.org/fap",
+                    "https://nodot/fap", "", None):
+            self.assertIsNone(bf.normalize_url(raw), raw)
+        self.assertEqual(bf.normalize_url("www.example.org/fap"),
+                         "https://www.example.org/fap")
+        self.assertEqual(bf.normalize_url("HTTPS://EXAMPLE.ORG/FAP"),
+                         "HTTPS://EXAMPLE.ORG/FAP")
+
+
+def schedule_h_json(rows):
+    fh = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
+    json.dump({"by_ccn": rows}, fh)
+    fh.close()
+    return Path(fh.name)
+
+
+def sh_row(**over):
+    row = {
+        "ein": "987654321", "facility": "Example Filing", "state": "OR",
+        "free_fpg_pct": 200.0, "discount_fpg_pct": 400.0,
+        "criteria": {"FPGFamilyIncmLmtFreeDscntInd": True,
+                     "AssetLevelCriteriaInd": True,
+                     "ResidencyCriteriaInd": None},
+        "fap_url": "www.example.org/fap", "application_url": None,
+        "summary_url": "See Part V, Section C",
+        "agb_method": "other_or_unstated",
+        "agb_raw": {"LookBackMedicaidMedcrPrvtInd": True},
+        "tax_year_end": "2025-06-30",
+        "source": {"object_id": "202600000000000001"},
+    }
+    row.update(over)
+    return row
+
+
+class ScheduleHMergeTest(unittest.TestCase):
+    def test_pilot_wins_and_schedule_h_fills_the_rest(self):
+        pilot, _ = bf.parse_pilot(pilot_csv([
+            {"ccn": "380051", "fpg_free_pct": "250", "fpg_discount_pct": "none",
+             "tax_year": "2024"},
+        ]))
+        filing, _ = bf.parse_schedule_h(schedule_h_json({"380051": sh_row()}))
+        merged, counts = bf.merge_terms(pilot, filing)
+        terms = merged["380051"]
+        # Pilot thresholds / none-tier / tax year win over the filing.
+        self.assertEqual(terms["free_fpg_pct"], 250)
+        self.assertIsNone(terms["discount_fpg_pct"])
+        self.assertEqual(terms["discount_tier"], "none")
+        self.assertEqual(terms["tax_year"], 2024)
+        self.assertEqual(terms["provenance"], "pilot_schedule_h")
+        # Schedule H fills criteria, links, AGB and filing provenance.
+        self.assertEqual(terms["criteria"], ["family_income", "asset_level"])
+        self.assertEqual(terms["fap_url"], "https://www.example.org/fap")
+        self.assertIsNone(terms["summary_url"])  # prose, never a link
+        self.assertEqual(terms["agb_method"],
+                         "look_back_medicaid_medicare_private")
+        self.assertEqual(terms["tax_year_end"], "2025-06-30")
+        self.assertEqual(counts["pilot_enriched"], 1)
+        self.assertEqual(counts["schedule_h_only"], 0)
+
+    def test_schedule_h_only_record_and_null_discount_is_not_none(self):
+        filing, counts = bf.parse_schedule_h(schedule_h_json({
+            "380007": sh_row(discount_fpg_pct=None),
+        }))
+        merged, _ = bf.merge_terms({}, filing)
+        terms = merged["380007"]
+        self.assertEqual(terms["free_fpg_pct"], 200)
+        self.assertIsNone(terms["discount_fpg_pct"])
+        # Missing ceiling is "not_reported", distinct from pilot "none".
+        self.assertEqual(terms["discount_tier"], "not_reported")
+        self.assertEqual(terms["provenance"], "schedule_h")
+        self.assertEqual(counts["displayable"], 1)
+
+    def test_quarantined_terms_are_omitted_not_fabricated(self):
+        filing, counts = bf.parse_schedule_h(schedule_h_json({
+            # discount below free: omit discount, keep free
+            "380007": sh_row(free_fpg_pct=350.0, discount_fpg_pct=200.0),
+            # out-of-range free: omit free, keep discount
+            "380008": sh_row(free_fpg_pct=2000.0, discount_fpg_pct=400.0),
+            # nothing displayable: record dropped entirely
+            "380009": sh_row(free_fpg_pct=None, discount_fpg_pct=None,
+                             criteria=None, fap_url=None, agb_raw={},
+                             agb_method=None),
+            # non-routable CCN (not a 6-char hospital page id): dropped
+            "380010A": sh_row(),
+        }))
+        self.assertIsNone(filing["380007"]["discount_fpg_pct"])
+        self.assertEqual(filing["380007"]["discount_tier"], "not_reported")
+        self.assertIsNone(filing["380008"]["free_fpg_pct"])
+        self.assertEqual(filing["380008"]["discount_fpg_pct"], 400)
+        self.assertNotIn("380009", filing)
+        self.assertNotIn("380010A", filing)
+        self.assertEqual(counts["discount_below_free_omitted"], 1)
+        self.assertEqual(counts["free_quarantined_omitted"], 1)
+        self.assertEqual(counts["nothing_displayable_dropped"], 1)
+        self.assertEqual(counts["bad_ccn_dropped"], 1)
 
 
 class BadgeTierTest(unittest.TestCase):
@@ -115,24 +216,50 @@ class ShippedShardContractTest(unittest.TestCase):
             for s in layer["sources"]:
                 self.assertTrue(s.get("name") and s.get("vintage"), (name, s))
 
-    def test_shards_keyed_by_ccn_and_pilot_sane(self):
+    def test_shards_keyed_by_ccn_and_terms_sane(self):
         n = 0
+        with_thresholds = 0
         for shard in SHARDS.glob("*.json"):
             if shard.name == "meta.json":
                 continue
             for ccn, rec in json.loads(shard.read_text()).items():
                 self.assertRegex(ccn, bf.CCN_RE)
                 self.assertEqual(shard.stem, ccn[:2])
-                self.assertEqual(set(rec), {"pilot"}, ccn)
-                pilot = rec["pilot"]
-                self.assertTrue(50 <= pilot["free_fpg_pct"] <= 600, ccn)
-                discount = pilot["discount_fpg_pct"]
-                self.assertTrue(
-                    discount is None or pilot["free_fpg_pct"] <= discount <= 1000,
-                    ccn)
+                self.assertEqual(set(rec), {"terms"}, ccn)
+                terms = rec["terms"]
+                self.assertIn(terms["provenance"],
+                              ("policy_verified", "pilot_schedule_h",
+                               "schedule_h"), ccn)
+                free = terms["free_fpg_pct"]
+                discount = terms["discount_fpg_pct"]
+                if free is not None:
+                    self.assertTrue(41 <= free <= 600, ccn)
+                if discount is not None:
+                    self.assertEqual(terms["discount_tier"], "reported", ccn)
+                    self.assertTrue(discount <= 1000, ccn)
+                    if free is not None:
+                        self.assertTrue(free <= discount, ccn)
+                else:
+                    # null discount is none-tier or not-reported, never zero
+                    self.assertIn(terms["discount_tier"],
+                                  ("none", "not_reported"), ccn)
+                for field in ("fap_url", "application_url", "summary_url",
+                              "fap_site", "propublica"):
+                    url = terms[field]
+                    if url is not None:
+                        self.assertEqual(bf.normalize_url(url), url, (ccn, field))
+                        self.assertNotIn(" ", url, (ccn, field))
+                if free is not None or discount is not None:
+                    with_thresholds += 1
                 n += 1
-        self.assertEqual(n, self.meta["coverage"]["pilot"]["hospitals"])
-        self.assertEqual(n, self.meta["pilot_detail"]["shipped"])
+        self.assertEqual(n, self.meta["terms_detail"]["records"])
+        self.assertEqual(with_thresholds,
+                         self.meta["coverage"]["terms"]["hospitals"])
+        self.assertEqual(with_thresholds,
+                         self.meta["terms_detail"]["with_thresholds"])
+        self.assertEqual(
+            self.meta["terms_detail"]["pilot_records"]
+            + self.meta["terms_detail"]["schedule_h_only_records"], n)
 
     def test_badge_tiers_sum_to_universe(self):
         self.assertEqual(sum(self.meta["badge_tiers"].values()),

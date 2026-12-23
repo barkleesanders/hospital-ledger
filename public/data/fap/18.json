@@ -1,93 +1,1189 @@
 {
+ "180001": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610445850",
+   "facility": "ST ELIZABETH FORT THOMAS",
+   "fap_site": null,
+   "fap_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349313767",
+   "state": "KY",
+   "summary_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
  "180009": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "610444716",
    "facility": "ASHLAND HOSPITAL CORPORATION",
    "fap_site": "https://WWW.KINGSDAUGHTERSHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/610444716",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "KY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "180012": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610444707",
+   "facility": "Baptist Health Hardin",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642059349301034",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
   }
  },
  "180013": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "610920842",
    "facility": "THE MEDICAL CENTER AT BOWLING GREEN",
    "fap_site": "HTTPS://WWW.MEDCENTERHEALTH.ORG/LOCATIONS",
+   "fap_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/610920842",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202640479349301299",
    "state": "KY",
-   "tax_year": 2024
+   "summary_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "180017": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "610461767",
+   "facility": "TJ SAMSON COMMUNITY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632239349301103",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
   }
  },
  "180035": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "610445850",
    "facility": "ST ELIZABETH EDGEWOOD - Covington",
    "fap_site": "https://www.stelizabeth.com",
+   "fap_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/610445850",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623209349313767",
    "state": "KY",
-   "tax_year": 2024
+   "summary_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "180038": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.OWENSBOROHEALTH.ORG/PATIENT-VISITOR/BILLING/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 450,
+   "discount_tier": "reported",
+   "ein": "611286361",
+   "facility": "OWENSBORO HEALTH INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.OWENSBOROHEALTH.ORG/PATIENT-VISITOR/BILLING/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 400,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632889349301633",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.OWENSBOROHEALTH.ORG/PATIENT-VISITOR/BILLING/FINANCIAL-ASSISTANCE",
+   "tax_year": 2026,
+   "tax_year_end": "2026-05-31"
   }
  },
  "180040": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "843178470",
    "facility": "UOFL HEALTH - JEWISH HOSPITAL",
    "fap_site": "HTTPS://WWW.UOFLHEALTHNETWORK.ORG/UOFL",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/843178470",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "KY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "180043": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610594620",
+   "facility": "AdventHealth Manchester",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349316344",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "180044": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.PMCKY.ORG/FINANCIAL-ASSISTANCE-POLICY/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "610458376",
    "facility": "PIKEVILLE MEDICAL CENTER",
    "fap_site": "HTTPS://WWW.PMCKY.ORG",
+   "fap_url": "HTTPS://WWW.PMCKY.ORG/FINANCIAL-ASSISTANCE-POLICY/",
    "free_fpg_pct": 150,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/610458376",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202612299349302556",
    "state": "KY",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.PMCKY.ORG/FINANCIAL-ASSISTANCE-POLICY/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "180045": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610445850",
+   "facility": "ST ELIZABETH FLORENCE",
+   "fap_site": null,
+   "fap_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349313767",
+   "state": "KY",
+   "summary_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "180048": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.EMHEALTH.ORG/FOR-PATIENTS/GOING-HOME/BILLING-INSURANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "610492356",
+   "facility": "EPHRAIM MCDOWELL REGIONAL MEDICAL CEN",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.EMHEALTH.ORG/FOR-PATIENTS/GOING-HOME/BILLING-INSURANCE/",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642229349300044",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.EMHEALTH.ORG/FOR-PATIENTS/GOING-HOME/BILLING-INSURANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "180049": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610444707",
+   "facility": "Baptist Health Richmond",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642059349301034",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "180056": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "610461753",
+   "facility": "DEACONESS HENDERSON HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642309349302309",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "180066": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610920842",
+   "facility": "THE MEDICAL CENTER AT RUSSELVILLE",
+   "fap_site": null,
+   "fap_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640479349301299",
+   "state": "KY",
+   "summary_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "180079": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "https://WWW.HARRISONMEMHOSP.COM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 150,
+   "discount_tier": "reported",
+   "ein": "610420440",
+   "facility": "HARRISON MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.HARRISONMEMHOSP.COM",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622299349301862",
+   "state": "KY",
+   "summary_url": "https://WWW.HARRISONMEMHOSP.COM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "180080": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610444707",
+   "facility": "Baptist Health Corbin",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642059349301034",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
   }
  },
  "180088": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": null,
+   "discount_tier": "none",
    "ein": "610703799",
    "facility": "Norton Hospital",
    "fap_site": "https://nortonhealthcare.com/location/hospitals/norton-hospital/",
+   "fap_url": null,
    "free_fpg_pct": 350,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/610703799",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "KY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "180093": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "610654587",
+   "facility": "Baptist Health Deaconess Madisonville Inc",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641969349301664",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "180103": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610444707",
+   "facility": "Baptist Health Lexington",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642059349301034",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "180104": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610444707",
+   "facility": "Baptist Health Paducah",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642059349301034",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "180115": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.ROCKCASTLEREGIONAL.ORG",
+   "criteria": [
+    "family_income",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "610523304",
+   "facility": "ROCKCASTLE HOSPITAL AND RESPIRATORY CARE CENTER INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.ROCKCASTLEREGIONAL.ORG",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632589349301258",
+   "state": "KY",
+   "summary_url": "https://WWW.ROCKCASTLEREGIONAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-10-31"
+  }
+ },
+ "180130": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610444707",
+   "facility": "Baptist Health Louisville",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642059349301034",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "180138": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610444707",
+   "facility": "Baptist Health La Grange",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642059349301034",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
   }
  },
  "180141": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "611293786",
    "facility": "UNIVERSITY OF LOUISVILLE HOSPITAL",
    "fap_site": "https://WWW.UOFLHOSPITAL.ORG",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/611293786",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "KY",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "180154": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.PINEVILLEHOSPITAL.ORG/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "841949748",
+   "facility": "PINEVILLE COMMUNITY HEALTH CENTER INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.PINEVILLEHOSPITAL.ORG/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623189349303577",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.PINEVILLEHOSPITAL.ORG/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2024-06-30"
+  }
+ },
+ "181304": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "610471581",
+   "facility": "TRIGG COUNTY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640629349301524",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-04-30"
+  }
+ },
+ "181315": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://EMHEALTH.ORG/FOR-PATIENTS/GOING-HOME/BILLING-INSURANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "611388556",
+   "facility": "EMHFL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://EMHEALTH.ORG/FOR-PATIENTS/GOING-HOME/BILLING-INSURANCE/",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642229349300649",
+   "state": "KY",
+   "summary_url": "HTTPS://EMHEALTH.ORG/FOR-PATIENTS/GOING-HOME/BILLING-INSURANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "181317": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTP://WWW.CCHOSPITAL.ORG/FINANCIALASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 150,
+   "discount_tier": "reported",
+   "ein": "610624096",
+   "facility": "CUMBERLAND COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.CCHOSPITAL.ORG/FINANCIALASSISTANCE.HTML",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610919349300316",
+   "state": "KY",
+   "summary_url": "HTTP://WWW.CCHOSPITAL.ORG/FINANCIALASSISTANCE.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "181318": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610920842",
+   "facility": "THE MEDICAL CENTER AT FRANKLIN",
+   "fap_site": null,
+   "fap_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640479349301299",
+   "state": "KY",
+   "summary_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "181320": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.LHHS.ORG/FOR-YOU/PATIENTS-AND-VISITORS/PATIENTS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610518022",
+   "facility": "LIVINGSTON HOSPITAL & HEALTHCARE SERVICES INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.LHHS.ORG/FOR-YOU/PATIENTS-AND-VISITORS/PATIENTS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349312029",
+   "state": "KY",
+   "summary_url": "https://WWW.LHHS.ORG/FOR-YOU/PATIENTS-AND-VISITORS/PATIENTS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "181323": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "HTTPS://OCHCARES.COM/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "311131099",
+   "facility": "OHIO COUNTY HOSPITAL CORPORATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://OCHCARES.COM/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202613029349303421",
+   "state": "KY",
+   "summary_url": "HTTPS://OCHCARES.COM/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "181324": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610920842",
+   "facility": "THE MEDICAL CENTER AT SCOTTSVILLE",
+   "fap_site": null,
+   "fap_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640479349301299",
+   "state": "KY",
+   "summary_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "181333": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610920842",
+   "facility": "THE MEDICAL CENTER AT ALBANY",
+   "fap_site": null,
+   "fap_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640479349301299",
+   "state": "KY",
+   "summary_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "182010": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "872421892",
+   "facility": "ARH ADVANCED CARE - BIG SANDY",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631139349301103",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "182011": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "872421892",
+   "facility": "ARH ADVANCED CARE - KENTUCKY RIVER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631139349301103",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.ARH.ORG/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "18U105": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "310949874",
+   "facility": "Monroe County Medical Center",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610169349301211",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-02-28"
+  }
+ },
+ "18U149": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "810893103",
+   "facility": "TJ HEALTH COLUMBIA",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622239349300902",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "18Z302": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTP://WWW.EMHEALTH.ORG/FOR-PATIENTS/GOING-HOME/BILLING-INSURANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "610510934",
+   "facility": "THE JAMES B HAGGIN MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTP://WWW.EMHEALTH.ORG/FOR-PATIENTS/GOING-HOME/BILLING-INSURANCE/",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602229349301330",
+   "state": "KY",
+   "summary_url": "HTTP://WWW.EMHEALTH.ORG/FOR-PATIENTS/GOING-HOME/BILLING-INSURANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "18Z306": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "862614124",
+   "facility": "DEACONESS UNION COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642309349301974",
+   "state": "KY",
+   "summary_url": "HTTPS://WWW.DEACONESS.COM/PAY-MY-BILL/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "18Z310": {
+  "terms": {
+   "agb_method": null,
+   "application_url": "https://WWW.CCMHOSP.COM/FINANCIAL-INFORMATION",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "611297707",
+   "facility": "CARROLL COUNTY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.CCMHOSP.COM/FINANCIAL-INFORMATION",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513079349301626",
+   "state": "KY",
+   "summary_url": "https://WWW.CCMHOSP.COM/FINANCIAL-INFORMATION",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "18Z311": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610445850",
+   "facility": "ST ELIZABETH GRANT",
+   "fap_site": null,
+   "fap_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349313767",
+   "state": "KY",
+   "summary_url": "https://www.stelizabeth.com/patients-visitors/pay-my-bill/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "18Z314": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "610920842",
+   "facility": "THE MEDICAL CENTER AT CAVERNA",
+   "fap_site": null,
+   "fap_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640479349301299",
+   "state": "KY",
+   "summary_url": "HTTPS://MEDCENTERHEALTH.ORG/CFR/BILLING-POLICIES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "18Z319": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "https://WWW.MYBRECKHEALTH.ORG/PAY",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "610525158",
+   "facility": "BRECKINRIDGE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.MYBRECKHEALTH.ORG/PAY",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633109349300023",
+   "state": "KY",
+   "summary_url": "https://WWW.MYBRECKHEALTH.ORG/PAY",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "18Z321": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "610847215",
+   "facility": "WAYNE COUNTY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://WAYNEHOSPITAL.ORG/FILES/GALLERIES/2019_FAP.PDF",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632579349301353",
+   "state": "KY",
+   "summary_url": "HTTPS://WAYNEHOSPITAL.ORG/FILES/GALLERIES/2019_PLAIN_LANG_SUMMARY_FAP.PDF",
+   "tax_year": 2025,
+   "tax_year_end": "2025-10-31"
+  }
+ },
+ "18Z327": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.MARSHALLCOUNTYHOSPITAL.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "610601267",
+   "facility": "MARSHALL COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.MARSHALLCOUNTYHOSPITAL.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602809349300930",
+   "state": "KY",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

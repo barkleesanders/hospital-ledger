@@ -1,80 +1,593 @@
 {
- "500051": {
-  "pilot": {
+ "500015": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "911352172",
+   "facility": "MULTICARE AUBURN MEDICAL CENTER (AUB)",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513159349304511",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "500016": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "910171250",
+   "facility": "Confluence Health Hospital - Central",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349311348",
+   "state": "WA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "500027": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910433740",
+   "facility": "SWEDISH MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349302429",
+   "state": "WA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "500031": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.GHCARES.ORG/CHARITY-CARE-FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "910568304",
+   "facility": "GRAYS HARBOR COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.GHCARES.ORG/CHARITY-CARE-FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349307549",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.GHCARES.ORG/CHARITY-CARE-FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "500037": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ASTRIA.HEALTH",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "814670687",
+   "facility": "ASTRIA TOPPENISH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASTRIA.HEALTH",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603179349314025",
+   "state": "WA",
+   "summary_url": "https://WWW.ASTRIA.HEALTH",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "500044": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "911352172",
+   "facility": "MULTICARE DEACONESS HOSPITAL (DEAC)",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513159349304511",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "500051": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "910652651",
    "facility": "OVERLAKE MEDICAL CENTER & CLINICS",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/910652651",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "WA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "500052": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "910511770",
+   "facility": "KAISER PERMANENTE CENTRAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349313109",
+   "state": "WA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  },
  "500058": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "910655392",
    "facility": "KADLEC REGIONAL MEDICAL CENTER",
    "fap_site": "https://PROVIDENCE.ORG/LOCATIONS/KADLEC/HOME",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/910655392",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202603179349302305",
    "state": "WA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "500079": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "911352172",
    "facility": "MULTICARE GOOD SAMARITAN HOSPITAL (GSH)",
    "fap_site": "https://MULTICARE.ORG/LOCATION/GOOD-SAMARITAN-",
+   "fap_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/911352172",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202513159349304511",
    "state": "WA",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "500108": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "910564491",
    "facility": "ST JOSEPH MEDICAL CENTER",
    "fap_site": "https://VMFH.ORG/OUR-HOSPITALS/ST-JOSEPH-MEDIC",
+   "fap_url": null,
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/910564491",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "WA",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "500119": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "911352172",
+   "facility": "MULTICARE VALLEY HOSPITAL (VALLEY)",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513159349304511",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "500129": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 500,
+   "discount_tier": "reported",
    "ein": "911352172",
    "facility": "MULTICARE TACOMA GENERAL HOSPITAL (TG)",
    "fap_site": "https://MULTICARE.ORG/LOCATION/TACOMA-GENERAL-",
+   "fap_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
    "free_fpg_pct": 300,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/911352172",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202513159349304511",
    "state": "WA",
-   "tax_year": 2024
+   "summary_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "500139": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "911352172",
+   "facility": "MULTICARE CAPITAL MEDICAL CENTER (CAPMED)",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513159349304511",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "500150": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.legacyhealth.org",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "331065485",
+   "facility": "LEGACY SALMON CREEK HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.legacyhealth.org",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640489349300049",
+   "state": "WA",
+   "summary_url": "https://www.legacyhealth.org",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "500152": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910433740",
+   "facility": "SWEDISH ISSAQUAH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349302429",
+   "state": "WA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "500154": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "911352172",
+   "facility": "MULTICARE COVINGTON HOSPITAL (COV)",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513159349304511",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
   }
  },
  "503300": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
    "discount_fpg_pct": 599,
+   "discount_tier": "reported",
    "ein": "910564748",
    "facility": "SEATTLE CHILDREN'S HOSPITAL",
    "fap_site": "https://WWW.SEATTLECHILDRENS.ORG",
+   "fap_url": "https://WWW.SEATTLECHILDRENS.ORG/CLINICS/PAYING-FOR-CARE/FINANCIAL-ASSISTANCE",
    "free_fpg_pct": 400,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/910564748",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202632249349300018",
    "state": "WA",
-   "tax_year": 2024
+   "summary_url": "https://WWW.SEATTLECHILDRENS.ORG/CLINICS/PAYING-FOR-CARE/FINANCIAL-ASSISTANCE",
+   "tax_year": 2024,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "504016": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.WELLFOUND.ORG/PATIENTS-VISITORS/BILLING-INSURANCE-FINANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "474654897",
+   "facility": "WELLFOUND BEHAVIORAL HEALTH HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.WELLFOUND.ORG/PATIENTS-VISITORS/BILLING-INSURANCE-FINANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349311575",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.WELLFOUND.ORG/PATIENTS-VISITORS/BILLING-INSURANCE-FINANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "50S036": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 500,
+   "discount_tier": "reported",
+   "ein": "910567263",
+   "facility": "YAKIMA VALLEY MEMORIAL HOSPITAL ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633079349302088",
+   "state": "WA",
+   "summary_url": "HTTPS://WWW.MULTICARE.ORG/PATIENT-RESOURCES/BILLING/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "50T027": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "910433740",
+   "facility": "SWEDISH CHERRY HILL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349302429",
+   "state": "WA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "50Z330": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.ASTRIA.HEALTH/CHARITYCARE/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "911286274",
+   "facility": "SUNNYSIDE COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.ASTRIA.HEALTH/CHARITYCARE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623179349313082",
+   "state": "WA",
+   "summary_url": "https://WWW.ASTRIA.HEALTH/CHARITYCARE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "50Z332": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.TSH.ORG/POLICIES-BILLING/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "910545036",
+   "facility": "TRI-STATE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.TSH.ORG/POLICIES-BILLING/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349328230",
+   "state": "WA",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

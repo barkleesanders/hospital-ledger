@@ -1,54 +1,935 @@
 {
  "280003": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "470376552",
    "facility": "BRYAN MEDICAL CENTER EAST",
    "fap_site": "https://WWW.BRYANHEALTH.COM",
+   "fap_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/470376552",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623209349329397",
    "state": "NE",
-   "tax_year": 2024
+   "summary_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
   }
  },
  "280013": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "911858433",
    "facility": "The Nebraska Medical Center",
    "fap_site": "https://www.nebraskamed.com",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/911858433",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NE",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "280040": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "470376604",
    "facility": "NEBRASKA METHODIST HOSPITAL",
    "fap_site": "https://WWW.BESTCARE.ORG/LOCATIONS/METHODIST-H",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/470376604",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NE",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "280060": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "470484764",
    "facility": "CHI HEALTH CUMC - BERGAN MERCY",
    "fap_site": "https://WWW.CHIHEALTH.COM",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/470484764",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "NE",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "280065": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "470662290",
+   "facility": "GREAT PLAINS HEALTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643089349302854",
+   "state": "NE",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "280077": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "831362276",
+   "facility": "METHODIST FREMONT HEALTH",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633179349307628",
+   "state": "NE",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "280134": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.bryanhealth.com/locations/hospitals/krmc/for-patients/billing-and-insurance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "873486516",
+   "facility": "BRYAN HOSPITAL KEARNEY DBA KEARNEY REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.bryanhealth.com/locations/hospitals/krmc/for-patients/billing-and-insurance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349329249",
+   "state": "NE",
+   "summary_url": "https://www.bryanhealth.com/locations/hospitals/krmc/for-patients/billing-and-insurance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "280139": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.BRYANHEALTH.COM/LOCATIONS/HOSPITALS/GIRMC/FOR-PATIENTS/BILLING-INSURANCE-FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "352621082",
+   "facility": "GRAND ISLAND REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.BRYANHEALTH.COM/LOCATIONS/HOSPITALS/GIRMC/FOR-PATIENTS/BILLING-INSURANCE-FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349321557",
+   "state": "NE",
+   "summary_url": "https://WWW.BRYANHEALTH.COM/LOCATIONS/HOSPITALS/GIRMC/FOR-PATIENTS/BILLING-INSURANCE-FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "281308": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.HENDERSONHEALTHCARE.ORG/PATIENT-INFO/FINANCIAL-SERVICES/ASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "470366569",
+   "facility": "HENDERSON HEALTH CARE SERVICES",
+   "fap_site": null,
+   "fap_url": "https://WWW.HENDERSONHEALTHCARE.ORG/PATIENT-INFO/FINANCIAL-SERVICES/ASSISTANCE.HTML",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202600629349301560",
+   "state": "NE",
+   "summary_url": "https://WWW.HENDERSONHEALTHCARE.ORG/PATIENT-INFO/FINANCIAL-SERVICES/ASSISTANCE.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "281322": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://FRANHEALTH.ORG/PATIENTS-VISITORS/PATIENT-FINANCIAL-INFORMATION.HTML",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "470486026",
+   "facility": "FRANCISCAN HEALTHCARE",
+   "fap_site": null,
+   "fap_url": "HTTPS://FRANHEALTH.ORG/PATIENTS-VISITORS/PATIENT-FINANCIAL-INFORMATION.HTML",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513179349304876",
+   "state": "NE",
+   "summary_url": "HTTPS://FRANHEALTH.ORG/PATIENTS-VISITORS/PATIENT-FINANCIAL-INFORMATION.HTML",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "281336": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.YORKGENERAL.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "470379039",
+   "facility": "YORK GENERAL HEALTH CARE SERVICES",
+   "fap_site": null,
+   "fap_url": "https://WWW.YORKGENERAL.ORG",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612309349300906",
+   "state": "NE",
+   "summary_url": "https://WWW.YORKGENERAL.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "281339": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.MHCS.US/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "470375220",
+   "facility": "MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.MHCS.US/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 175,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202631899349300608",
+   "state": "NE",
+   "summary_url": "https://WWW.MHCS.US/PATIENTS-VISITORS/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "281341": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://WWW.CHADRONHOSPITAL.COM/PATIENT-INFORMATION/FINANCIAL-SERVICES.HTML",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 250,
+   "discount_tier": "reported",
+   "ein": "470482234",
+   "facility": "CHADRON COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.CHADRONHOSPITAL.COM/PATIENT-INFORMATION/FINANCIAL-SERVICES.HTML",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632249349301218",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.CHADRONHOSPITAL.COM/PATIENT-INFORMATION/FINANCIAL-SERVICES.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "281343": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.WESTHOLTMED.ORG/PATIENTS/PATIENT-RESOURCES",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "470544098",
+   "facility": "WEST HOLT MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.WESTHOLTMED.ORG/PATIENTS/PATIENT-RESOURCES",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202620859349301452",
+   "state": "NE",
+   "summary_url": "https://WWW.WESTHOLTMED.ORG/PATIENTS/PATIENT-RESOURCES",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "281348": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.trivalleyhealth.com/financial-assistance.html",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "476028103",
+   "facility": "Cambridge Memorial Hospital Inc",
+   "fap_site": null,
+   "fap_url": "https://www.trivalleyhealth.com/financial-assistance.html",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202620649349300807",
+   "state": "NE",
+   "summary_url": "https://www.trivalleyhealth.com/financial-assistance.html",
+   "tax_year": 2025,
+   "tax_year_end": "2025-04-30"
+  }
+ },
+ "281354": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470841285",
+   "facility": "CRETE AREA MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349309694",
+   "state": "NE",
+   "summary_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "281357": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.SIDNEYRMC.COM/REQUIRED-REGULATORY-POSTINGS/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "470408242",
+   "facility": "CHEYENNE COUNTY HOSPITAL ASSOCIATION INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.SIDNEYRMC.COM/REQUIRED-REGULATORY-POSTINGS/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349313788",
+   "state": "NE",
+   "summary_url": "https://WWW.SIDNEYRMC.COM/REQUIRED-REGULATORY-POSTINGS/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "281359": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "470426285",
+   "facility": "MEMORIAL COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643179349315174",
+   "state": "NE",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "281364": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://BEATRICECOMMUNITYHOSPITAL.COM/FINANCIALSERVICES",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "470379834",
+   "facility": "BEATRICE COMMUNITY HOSPITAL AND HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://BEATRICECOMMUNITYHOSPITAL.COM/FINANCIALSERVICES",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202611109349300731",
+   "state": "NE",
+   "summary_url": "HTTPS://BEATRICECOMMUNITYHOSPITAL.COM/FINANCIALSERVICES",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "281365": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.MELHAM.ORG/FINANCIAL-ASSISTANCE-PROGRAM",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "470426530",
+   "facility": "JENNIE M MELHAM MEMORIAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.MELHAM.ORG/FINANCIAL-ASSISTANCE-PROGRAM",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632179349300943",
+   "state": "NE",
+   "summary_url": "https://WWW.MELHAM.ORG/FINANCIAL-ASSISTANCE-PROGRAM",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "282000": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.madonna.org/patient-resources/patient-financial-services",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "470439599",
+   "facility": "MADONNA REHABILITATION SPECIALTY HOSPITAL LINCOLN",
+   "fap_site": null,
+   "fap_url": "https://www.madonna.org/patient-resources/patient-financial-services",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641559349301109",
+   "state": "NE",
+   "summary_url": "https://www.madonna.org/patient-resources/patient-financial-services",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "283025": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.madonna.org/patient-resources/patient-financial-services",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "470439599",
+   "facility": "MADONNA REHABILITAION HOSPITAL LINCOLN",
+   "fap_site": null,
+   "fap_url": "https://www.madonna.org/patient-resources/patient-financial-services",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641559349301109",
+   "state": "NE",
+   "summary_url": "https://www.madonna.org/patient-resources/patient-financial-services",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "283301": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470379754",
+   "facility": "CHILDREN'S HOSPITAL & MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349308453",
+   "state": "NE",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "28S003": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470376552",
+   "facility": "BRYAN MEDICAL CENTER WEST",
+   "fap_site": null,
+   "fap_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349329397",
+   "state": "NE",
+   "summary_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "28S032": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.MARYLANNING.ORG/PATIENT-VISITOR-INFO/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "470378779",
+   "facility": "MARY LANNING MEMORIAL HOSPITAL ASSN",
+   "fap_site": null,
+   "fap_url": "https://WWW.MARYLANNING.ORG/PATIENT-VISITOR-INFO/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202602929349300750",
+   "state": "NE",
+   "summary_url": "https://WWW.MARYLANNING.ORG/PATIENT-VISITOR-INFO/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "28T061": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.RWHS.ORG/ABOUT-YOUR-BILL",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470385129",
+   "facility": "REGIONAL WEST MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.RWHS.ORG/ABOUT-YOUR-BILL",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633189349302683",
+   "state": "NE",
+   "summary_url": "https://WWW.RWHS.ORG/ABOUT-YOUR-BILL",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "28TA03": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.madonna.org/patient-resources/patient-financial-services",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "470439599",
+   "facility": "MADONNA REHABILITATION SPECIALTY HOSPITAL OMAHA",
+   "fap_site": null,
+   "fap_url": "https://www.madonna.org/patient-resources/patient-financial-services",
+   "free_fpg_pct": 300,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641559349301109",
+   "state": "NE",
+   "summary_url": "https://www.madonna.org/patient-resources/patient-financial-services",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "28U111": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "470542043",
+   "facility": "COLUMBUS COMMUNITY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 130,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202620699349300637",
+   "state": "NE",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-04-30"
+  }
+ },
+ "28Z303": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.NVHCARES.ORG/FINANCIAL-ASSISTANCE.HTML",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "470537192",
+   "facility": "NIOBRARA VALLEY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.NVHCARES.ORG/FINANCIAL-ASSISTANCE.HTML",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202641829349300304",
+   "state": "NE",
+   "summary_url": "https://WWW.NVHCARES.ORG/FINANCIAL-ASSISTANCE.HTML",
+   "tax_year": 2025,
+   "tax_year_end": "2025-08-31"
+  }
+ },
+ "28Z315": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "HTTPS://WWW.BRODSTONEHEALTHCARE.ORG/PATIENTS/FINANCE-SERVICES",
+   "criteria": [
+    "family_income",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "470388012",
+   "facility": "BRODSTONE MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.BRODSTONEHEALTHCARE.ORG/PATIENTS/FINANCE-SERVICES",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202630339349300608",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.BRODSTONEHEALTHCARE.ORG/PATIENTS/FINANCE-SERVICES",
+   "tax_year": 2025,
+   "tax_year_end": "2025-04-30"
+  }
+ },
+ "28Z319": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://WWW.JCHEALTHANDLIFE.ORG/CARE-SERVICES/PATIENT-RESOURCES/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "470468078",
+   "facility": "JEFFERSON COMMUNITY HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://WWW.JCHEALTHANDLIFE.ORG/CARE-SERVICES/PATIENT-RESOURCES/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642179349301709",
+   "state": "NE",
+   "summary_url": "HTTPS://WWW.JCHEALTHANDLIFE.ORG/CARE-SERVICES/PATIENT-RESOURCES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "28Z320": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.MEMORIALCOMMUNITYHEALTH.ORG",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "470461859",
+   "facility": "MEMORIAL COMMUNITY HEALTH INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.MEMORIALCOMMUNITYHEALTH.ORG",
+   "free_fpg_pct": 125,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621469349300427",
+   "state": "NE",
+   "summary_url": "https://WWW.MEMORIALCOMMUNITYHEALTH.ORG",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "28Z328": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "820906268",
+   "facility": "MERRICK MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349309692",
+   "state": "NE",
+   "summary_url": "https://WWW.BRYANHEALTH.COM/PATIENTS-VISITORS/PRICING-INSURANCE-FINANCIAL-ASSISTANCE-BILLING/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "28Z347": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://WWW.OSMONDHOSPITAL.ORG/PATIENT-VISITOR-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 150,
+   "discount_tier": "reported",
+   "ein": "237161473",
+   "facility": "OSMOND GENERAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://WWW.OSMONDHOSPITAL.ORG/PATIENT-VISITOR-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202513009349302016",
+   "state": "NE",
+   "summary_url": "https://WWW.OSMONDHOSPITAL.ORG/PATIENT-VISITOR-INFORMATION/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "28Z352": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.CMCFC.ORG/PATIENTS-VISITORS/",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "470421272",
+   "facility": "COMMUNITY MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.CMCFC.ORG/PATIENTS-VISITORS/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202600689349300320",
+   "state": "NE",
+   "summary_url": "https://WWW.CMCFC.ORG/PATIENTS-VISITORS/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-07-31"
+  }
+ },
+ "28Z362": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://WWW.PHELPSMEMORIAL.COM/HEALTH-CENTER/FINANCIAL-ASSISTANCE",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "470481628",
+   "facility": "PHELPS MEMORIAL HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": "https://WWW.PHELPSMEMORIAL.COM/HEALTH-CENTER/FINANCIAL-ASSISTANCE",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643139349301014",
+   "state": "NE",
+   "summary_url": "https://WWW.PHELPSMEMORIAL.COM/HEALTH-CENTER/FINANCIAL-ASSISTANCE",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }

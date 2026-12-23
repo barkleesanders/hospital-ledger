@@ -1,41 +1,815 @@
 {
- "170086": {
-  "pilot": {
+ "170017": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "residency"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "480581968",
+   "facility": "SUSAN B ALLEN MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349301584",
+   "state": "KS",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "170027": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "HTTPS://PRMC.ORG/PATIENTS-VISITORS",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status"
+   ],
    "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "481058737",
+   "facility": "PRATT REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://PRMC.ORG/PATIENTS-VISITORS",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642299349302629",
+   "state": "KS",
+   "summary_url": "HTTPS://PRMC.ORG/PATIENTS-VISITORS",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "170068": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.swmedcenter.com",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 350,
+   "discount_tier": "reported",
+   "ein": "480684878",
+   "facility": "Southwest Medical Center",
+   "fap_site": null,
+   "fap_url": "https://www.swmedcenter.com",
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349318307",
+   "state": "KS",
+   "summary_url": "https://www.swmedcenter.com",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "170086": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
    "ein": "480543789",
    "facility": "STORMONT VAIL HEALTHCARE INC",
    "fap_site": "https://www.stormontvail.org/",
+   "fap_url": null,
    "free_fpg_pct": 200,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/480543789",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "KS",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
   }
  },
  "170104": {
-  "pilot": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "480637331",
    "facility": "ADVENTHEALTH SHAWNEE MISSION",
    "fap_site": "https://WWW.ADVENTHEALTH.COM/HOSPITAL/ADVENTHE",
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/480637331",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": "202623209349331017",
    "state": "KS",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "170105": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://www.mcphersoncenterforhealth.org/patients-visitors/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "480799105",
+   "facility": "McPherson Hospital Inc",
+   "fap_site": null,
+   "fap_url": "http://www.mcphersoncenterforhealth.org/patients-visitors/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202640769349300544",
+   "state": "KS",
+   "summary_url": "http://www.mcphersoncenterforhealth.org/patients-visitors/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
   }
  },
  "170122": {
-  "pilot": {
+  "terms": {
+   "agb_method": null,
+   "application_url": null,
+   "criteria": [],
    "discount_fpg_pct": 400,
+   "discount_tier": "reported",
    "ein": "481172106",
    "facility": "ASCENSION VIA CHRISTI HOSPITALS WICHITA INC",
    "fap_site": null,
+   "fap_url": null,
    "free_fpg_pct": 250,
    "propublica": "https://projects.propublica.org/nonprofits/organizations/481172106",
-   "provenance": "schedule_h",
+   "provenance": "pilot_schedule_h",
+   "schedule_h_object_id": null,
    "state": "KS",
-   "tax_year": 2024
+   "summary_url": null,
+   "tax_year": 2024,
+   "tax_year_end": null
+  }
+ },
+ "170185": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "753052953",
+   "facility": "SAINT LUKE'S SOUTH HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633159349305433",
+   "state": "KS",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "170188": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 133,
+   "discount_tier": "reported",
+   "ein": "753052953",
+   "facility": "KANSAS CITY ORTHOPAEDIC INSTITUTE LLC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 133,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633159349305433",
+   "state": "KS",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "170208": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "364595806",
+   "facility": "AdventHealth South Overland Park",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349326602",
+   "state": "KS",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "170780": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://WWW.MERCYH.ORG/FINANCIAL-ASSISTANCE/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "480663711",
+   "facility": "MERCY HOSPITAL INC",
+   "fap_site": null,
+   "fap_url": "https://WWW.MERCYH.ORG/FINANCIAL-ASSISTANCE/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202621909349300847",
+   "state": "KS",
+   "summary_url": "https://WWW.MERCYH.ORG/FINANCIAL-ASSISTANCE/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "171301": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.ellinwooddistricthospital.org/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "481226976",
+   "facility": "ELLINWOOD DISTRICT HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.ellinwooddistricthospital.org/financial-assistance",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612199349303431",
+   "state": "KS",
+   "summary_url": "https://www.ellinwooddistricthospital.org/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "171314": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.fwhuston.com",
+   "criteria": [
+    "family_income"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "480576046",
+   "facility": "Jeffereson County Memorial Hospital Inc",
+   "fap_site": null,
+   "fap_url": "https://www.fwhuston.com",
+   "free_fpg_pct": 99,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603149349302020",
+   "state": "KS",
+   "summary_url": "https://www.fwhuston.com",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "171315": {
+  "terms": {
+   "agb_method": "look_back_medicare",
+   "application_url": "http://www.nemvch.com/resources/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "480764456",
+   "facility": "Nemaha Valley Community Hospital",
+   "fap_site": null,
+   "fap_url": "http://www.nemvch.com/resources/",
+   "free_fpg_pct": null,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202600689349302150",
+   "state": "KS",
+   "summary_url": "http://www.nemvch.com/resources/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-06-30"
+  }
+ },
+ "171316": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "753052953",
+   "facility": "SAINT LUKE'S HOSPITAL OF GARNETT INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633159349305433",
+   "state": "KS",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "171319": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://holtonhospital.com/hospital-care/patient-financial-assistance-information/",
+   "criteria": [
+    "family_income",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "742826278",
+   "facility": "HOLTON COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://holtonhospital.com/hospital-care/patient-financial-assistance-information/",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202503219349311880",
+   "state": "KS",
+   "summary_url": "https://holtonhospital.com/hospital-care/patient-financial-assistance-information/",
+   "tax_year": 2024,
+   "tax_year_end": "2024-12-31"
+  }
+ },
+ "171338": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.sabethahospital.com/getpage.php?name=Financial_Assistance&sub=Patient%2FVisitors",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "481236156",
+   "facility": "SABETHA COMMUNITY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.sabethahospital.com/getpage.php?name=Financial_Assistance&sub=Patient%2FVisitors",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643089349300029",
+   "state": "KS",
+   "summary_url": "https://www.sabethahospital.com/getpage.php?name=Financial_Assistance&sub=Patient%2FVisitors",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "171341": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://AMBERWELLHEALTH.ORG/PATIENT-RESOURCES/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "480577658",
+   "facility": "HIAWATHA HOSPITAL ASSOCIATION INC",
+   "fap_site": null,
+   "fap_url": "HTTPS://AMBERWELLHEALTH.ORG/PATIENT-RESOURCES/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202623209349301132",
+   "state": "KS",
+   "summary_url": "HTTPS://AMBERWELLHEALTH.ORG/PATIENT-RESOURCES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "171358": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.lindsborghospital.org/patients/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "480545183",
+   "facility": "Lindsborg Community Hospital Association",
+   "fap_site": null,
+   "fap_url": "https://www.lindsborghospital.org/patients/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202612039349300711",
+   "state": "KS",
+   "summary_url": "https://www.lindsborghospital.org/patients/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "171361": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.rphospital.org/getpage.php?name=Community_Health_Needs&sub=PATIENT%20INFORMATION",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "481226977",
+   "facility": "REPUBLIC COUNTY HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.rphospital.org/getpage.php?name=Community_Health_Needs&sub=PATIENT%20INFORMATION",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642199349301229",
+   "state": "KS",
+   "summary_url": "https://www.rphospital.org/getpage.php?name=Community_Health_Needs&sub=PATIENT%20INFORMATION",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "171362": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://CMCIKS.COM/CITIZENS-MEDICAL-CENTER/PATIENT-FINANCIAL-SERVICES/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "480892178",
+   "facility": "CITIZENS MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "HTTPS://CMCIKS.COM/CITIZENS-MEDICAL-CENTER/PATIENT-FINANCIAL-SERVICES/",
+   "free_fpg_pct": 130,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202603209349323170",
+   "state": "KS",
+   "summary_url": "HTTPS://CMCIKS.COM/CITIZENS-MEDICAL-CENTER/PATIENT-FINANCIAL-SERVICES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "171373": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": null,
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "753052953",
+   "facility": "SAINT LUKE'S HOSPITAL OF ALLEN COUNTY INC",
+   "fap_site": null,
+   "fap_url": null,
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633159349305433",
+   "state": "KS",
+   "summary_url": null,
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "171377": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.scmhks.org/services/financial-assistance/",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "481226830",
+   "facility": "GREAT PLAINS OF SMITH CO INC",
+   "fap_site": null,
+   "fap_url": "https://www.scmhks.org/services/financial-assistance/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202610299349301441",
+   "state": "KS",
+   "summary_url": "https://www.scmhks.org/services/financial-assistance/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-03-31"
+  }
+ },
+ "171378": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.kingmanhc.com/docs/Financial_Assistance_Application_2021.pdf",
+   "criteria": [
+    "family_income",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "480761700",
+   "facility": "KINGMAN HEALTHCARE CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.kingmanhc.com/docs/FINANCIAL_ASSISTANCE_POLICY_122925.pdf",
+   "free_fpg_pct": 100,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202600719349300115",
+   "state": "KS",
+   "summary_url": "https://www.kingmanhc.com/docs/Plain_Language_Summary_2021.pdf",
+   "tax_year": 2025,
+   "tax_year_end": "2025-04-30"
+  }
+ },
+ "171382": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "HTTPS://AMBERWELLHEALTH.ORG/PATIENT-RESOURCES/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "480561974",
+   "facility": "AMBERWELL ATCHISON ASSOCIATION",
+   "fap_site": null,
+   "fap_url": "HTTPS://AMBERWELLHEALTH.ORG/PATIENT-RESOURCES/",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633209349301133",
+   "state": "KS",
+   "summary_url": "HTTPS://AMBERWELLHEALTH.ORG/PATIENT-RESOURCES/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "171387": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://crmcinc.org/patients-visitors/billing-insurance/financial-assistance",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 400,
+   "discount_tier": "reported",
+   "ein": "481178846",
+   "facility": "COFFEYVILLE REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "fap_url": "http://crmcinc.org/patients-visitors/billing-insurance/financial-assistance",
+   "free_fpg_pct": 250,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349304549",
+   "state": "KS",
+   "summary_url": "http://crmcinc.org/patients-visitors/billing-insurance/financial-assistance",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "17T012": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://www.srhc.com/patients-and-visitors/billing-information.php",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "481169103",
+   "facility": "Salina Regional Health Center Inc",
+   "fap_site": null,
+   "fap_url": "https://www.srhc.com/patients-and-visitors/billing-information.php",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202632269349302068",
+   "state": "KS",
+   "summary_url": "https://www.srhc.com/patients-and-visitors/billing-information.php",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "17Z328": {
+  "terms": {
+   "agb_method": "prospective_medicare_medicaid",
+   "application_url": "https://www.ottawacountyhealthcenter.org/patientinformation",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "481226856",
+   "facility": "OTTAWA COUNTY HEALTH CENTER",
+   "fap_site": null,
+   "fap_url": "https://www.ottawacountyhealthcenter.org/patientinformation",
+   "free_fpg_pct": 200,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202642199349303529",
+   "state": "KS",
+   "summary_url": "https://www.ottawacountyhealthcenter.org/patientinformation",
+   "tax_year": 2025,
+   "tax_year_end": "2025-09-30"
+  }
+ },
+ "17Z333": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "https://clarabartonhospital.com/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": 300,
+   "discount_tier": "reported",
+   "ein": "480576039",
+   "facility": "Clara Barton Hospital",
+   "fap_site": null,
+   "fap_url": "https://clarabartonhospital.com/",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202633099349303193",
+   "state": "KS",
+   "summary_url": "https://clarabartonhospital.com/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "17Z363": {
+  "terms": {
+   "agb_method": "look_back_medicaid_medicare_private",
+   "application_url": "https://www.cmhcare.org/getpage.php?name=Financial_Assistance_Program",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status"
+   ],
+   "discount_fpg_pct": null,
+   "discount_tier": "not_reported",
+   "ein": "480630224",
+   "facility": "COMMUNITY MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "fap_url": "https://www.cmhcare.org/getpage.php?name=Financial_Assistance_Program",
+   "free_fpg_pct": 150,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202643209349311124",
+   "state": "KS",
+   "summary_url": "https://www.cmhcare.org/getpage.php?name=Financial_Assistance_Program",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
+  }
+ },
+ "17Z383": {
+  "terms": {
+   "agb_method": "look_back_medicare_private",
+   "application_url": "http://www.wnhcares.org/",
+   "criteria": [
+    "family_income",
+    "asset_level",
+    "medical_indigency",
+    "insurance_status",
+    "underinsurance_status",
+    "residency"
+   ],
+   "discount_fpg_pct": 200,
+   "discount_tier": "reported",
+   "ein": "486005089",
+   "facility": "William Newton Memorial Hospital",
+   "fap_site": null,
+   "fap_url": "http://www.wnhcares.org/",
+   "free_fpg_pct": 120,
+   "propublica": null,
+   "provenance": "schedule_h",
+   "schedule_h_object_id": "202622469349301002",
+   "state": "KS",
+   "summary_url": "http://www.wnhcares.org/",
+   "tax_year": 2025,
+   "tax_year_end": "2025-12-31"
   }
  }
 }
