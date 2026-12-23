@@ -1,0 +1,236 @@
+{
+ "110005": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "581954432",
+   "facility": "NORTHSIDE HOSPITAL - FORSYTH",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/581954432",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110008": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "581954432",
+   "facility": "NORTHSIDE HOSPITAL - CHEROKEE",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/581954432",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110025": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "581911751",
+   "facility": "SE GA Health System - Brunswick",
+   "fap_site": "http://www.sghs.org",
+   "free_fpg_pct": 125,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/581911751",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110028": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "581581103",
+   "facility": "UNIVERSITY HEALTH SERVICES INC",
+   "fap_site": "HTTPS://WWW.PIEDMONT.ORG/",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/581581103",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110029": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "581694098",
+   "facility": "NORTHEAST GEORGIA MEDICAL CENTER INC",
+   "fap_site": "https://WWW.NGHS.COM",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/581694098",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110035": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "582032904",
+   "facility": "KENNESTONE HOSPITAL",
+   "fap_site": "https://www.wellstar.org",
+   "free_fpg_pct": 125,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/582032904",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110074": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "582179986",
+   "facility": "PIEDMONT ATHENS REGIONAL MED CENTER",
+   "fap_site": "HTTPS://WWW.PIEDMONT.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/582179986",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110076": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "900790361",
+   "facility": "EMORY DECATUR HOSPITAL",
+   "fap_site": "http://www.emoryhealthcare.org",
+   "free_fpg_pct": 225,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/900790361",
+   "provenance": "policy_verified",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110079": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "262037695",
+   "facility": "GRADY MEMORIAL HOSPITAL",
+   "fap_site": "https://www.gradyhealth.org",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/262037695",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110083": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "580566213",
+   "facility": "PIEDMONT HOSPITAL INC",
+   "fap_site": "HTTPS://WWW.PIEDMONT.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/580566213",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110087": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "581954432",
+   "facility": "NORTHSIDE HOSPITAL GWINNETT",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/581954432",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110107": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "582149128",
+   "facility": "MEDICAL CENTER OF CENTRAL GA INC",
+   "fap_site": "https://WWW.NAVICENTHEALTH.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/582149128",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110143": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "580968382",
+   "facility": "COBB HOSPITAL",
+   "fap_site": "https://www.wellstar.org",
+   "free_fpg_pct": 125,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/580968382",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110161": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "581954432",
+   "facility": "NORTHSIDE HOSPITAL",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/581954432",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110191": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "582200195",
+   "facility": "PIEDMONT HENRY HOSPITAL INC",
+   "fap_site": "HTTPS://WWW.PIEDMONT.ORG/",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/582200195",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "110215": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "582322328",
+   "facility": "PIEDMONT FAYETTE HOSPITAL",
+   "fap_site": "HTTPS://WWW.PIEDMONT.ORG/",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/582322328",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "113300": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "900779996",
+   "facility": "ARTHUR M BLANK HOSPITAL INC",
+   "fap_site": "https://CHOA.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/900779996",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ },
+ "113301": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "900779996",
+   "facility": "SCOTTISH RITE CHILDREN'S MEDICAL CTR",
+   "fap_site": "https://CHOA.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/900779996",
+   "provenance": "schedule_h",
+   "state": "GA",
+   "tax_year": 2024
+  }
+ }
+}

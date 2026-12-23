@@ -1,0 +1,80 @@
+{
+ "500051": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "910652651",
+   "facility": "OVERLAKE MEDICAL CENTER & CLINICS",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/910652651",
+   "provenance": "schedule_h",
+   "state": "WA",
+   "tax_year": 2024
+  }
+ },
+ "500058": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "910655392",
+   "facility": "KADLEC REGIONAL MEDICAL CENTER",
+   "fap_site": "https://PROVIDENCE.ORG/LOCATIONS/KADLEC/HOME",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/910655392",
+   "provenance": "schedule_h",
+   "state": "WA",
+   "tax_year": 2024
+  }
+ },
+ "500079": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "911352172",
+   "facility": "MULTICARE GOOD SAMARITAN HOSPITAL (GSH)",
+   "fap_site": "https://MULTICARE.ORG/LOCATION/GOOD-SAMARITAN-",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/911352172",
+   "provenance": "schedule_h",
+   "state": "WA",
+   "tax_year": 2024
+  }
+ },
+ "500108": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "910564491",
+   "facility": "ST JOSEPH MEDICAL CENTER",
+   "fap_site": "https://VMFH.ORG/OUR-HOSPITALS/ST-JOSEPH-MEDIC",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/910564491",
+   "provenance": "schedule_h",
+   "state": "WA",
+   "tax_year": 2024
+  }
+ },
+ "500129": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "911352172",
+   "facility": "MULTICARE TACOMA GENERAL HOSPITAL (TG)",
+   "fap_site": "https://MULTICARE.ORG/LOCATION/TACOMA-GENERAL-",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/911352172",
+   "provenance": "schedule_h",
+   "state": "WA",
+   "tax_year": 2024
+  }
+ },
+ "503300": {
+  "pilot": {
+   "discount_fpg_pct": 599,
+   "ein": "910564748",
+   "facility": "SEATTLE CHILDREN'S HOSPITAL",
+   "fap_site": "https://WWW.SEATTLECHILDRENS.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/910564748",
+   "provenance": "schedule_h",
+   "state": "WA",
+   "tax_year": 2024
+  }
+ }
+}

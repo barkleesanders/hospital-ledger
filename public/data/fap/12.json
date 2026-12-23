@@ -1,0 +1,15 @@
+{
+ "120001": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "990073524",
+   "facility": "THE QUEEN'S MEDICAL CENTER",
+   "fap_site": "https://WWW.QUEENS.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/990073524",
+   "provenance": "schedule_h",
+   "state": "HI",
+   "tax_year": 2024
+  }
+ }
+}

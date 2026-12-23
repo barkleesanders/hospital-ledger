@@ -1,0 +1,405 @@
+{
+ "100001": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "592142859",
+   "facility": "SHANDS JACKSONVILLE MEDICAL CENTER INC",
+   "fap_site": "https://UFHEALTHJAX.ORG",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/592142859",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100002": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "592447554",
+   "facility": "BETHESDA HOSPITAL EAST",
+   "fap_site": "https://WWW.BETHESDAWEB.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/592447554",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100007": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "591479658",
+   "facility": "AdventHealth Orlando & Campuses",
+   "fap_site": "https://www.adventhealth.com/hospital/adventhe",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/591479658",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100008": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "590910342",
+   "facility": "BAPTIST HOSPITAL OF MIAMI",
+   "fap_site": "https://WWW.BAPTISTHEALTH.NET",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590910342",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100012": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "992646504",
+   "facility": "LEE MEMORIAL HOSPITAL",
+   "fap_site": "HTTPS://WWW.LEEHEALTH.ORG/LOCATIONS/FI",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/992646504",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100018": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "590694358",
+   "facility": "NAPLES COMMUNITY HOSPITAL INC",
+   "fap_site": "https://WWW.NCHMD.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590694358",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100019": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "590624371",
+   "facility": "HOLMES REGIONAL MEDICAL CENTER INC",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590624371",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100025": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "590634434",
+   "facility": "ASCENSION SACRED HEART HOSPITAL PENSACOLA",
+   "fap_site": "https://healthcare.ascension.org/locations/florida/flpen/pensacola-ascension-sacred-heart-pensacola",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590634434",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100034": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "590624424",
+   "facility": "MOUNT SINAI MEDICAL CENTER OF FL INC",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590624424",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100040": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "590624449",
+   "facility": "Ascension St Vincent's Riverside",
+   "fap_site": "https://healthcare.ascension.org/locations/florida/fljac/jacksonville-ascension-st-vincents-riversid",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590624449",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100044": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "912153073",
+   "facility": "CLEVELAND CLINIC MARTIN NORTH HOSPITAL",
+   "fap_site": "https://WWW.CLEVELANDCLINIC.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/912153073",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100052": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "590724462",
+   "facility": "WINTER HAVEN HOSPITAL INC",
+   "fap_site": "https://WWW.BAYCARE.ORG/WHH",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590724462",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100057": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "593140669",
+   "facility": "AdventHealth Waterman",
+   "fap_site": "https://www.adventhealth.com/hospital/adventhe",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/593140669",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100062": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "824372339",
+   "facility": "AdventHealth Ocala",
+   "fap_site": "https://www.adventhealth.com/hospital/",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/824372339",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100067": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "592043026",
+   "facility": "ST ANTHONY'S HOSPITAL INC",
+   "fap_site": "https://baycare.org/locations/hospitals/st-anthonys-hospital",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/592043026",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100068": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "590973502",
+   "facility": "ADVENTHEALTH DAYTONA BEACH",
+   "fap_site": "https://WWW.ADVENTHEALTH.COM/HOSPITAL/ADVENTHE",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590973502",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100073": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "590791028",
+   "facility": "HOLY CROSS HOSPITAL INC",
+   "fap_site": "https://WWW.HOLY-CROSS.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590791028",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100075": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "590774199",
+   "facility": "ST JOSEPH'S HOSPITAL INC",
+   "fap_site": "https://WWW.BAYCARE.ORG/SJH",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590774199",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100084": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "590878982",
+   "facility": "UF HEALTH LEESBURG HOSPITAL",
+   "fap_site": "https://ufhealth.org/locations/uf-health-leesburg-hospital",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590878982",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100090": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "590675143",
+   "facility": "Flagler Hospital Inc",
+   "fap_site": "https://stjohns.ufhealth.org/",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590675143",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100105": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "912153073",
+   "facility": "INDIAN RIVER MEMORIAL HOSPITAL",
+   "fap_site": "https://WWW.CLEVELANDCLINIC.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/912153073",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100113": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "591943502",
+   "facility": "UF HEALTH SHANDS HOSPITAL",
+   "fap_site": "https://UFHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/591943502",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100127": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "590624462",
+   "facility": "MORTON PLANT HOSPITAL INC",
+   "fap_site": "https://WWW.BAYCARE.ORG/MPH",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590624462",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100151": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "383952644",
+   "facility": "MAYO CLINIC HOSPITAL IN FLORIDA",
+   "fap_site": "https://WWW.MAYOCLINIC.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/383952644",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100154": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "590872594",
+   "facility": "SOUTH MIAMI HOSPITAL",
+   "fap_site": "https://WWW.BAPTISTHEALTH.NET",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590872594",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100157": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "592650456",
+   "facility": "Lakeland Regional Medical Center",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/592650456",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100168": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "591006663",
+   "facility": "BOCA RATON REGIONAL HOSPITAL INC",
+   "fap_site": "https://WWW.BRRH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/591006663",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100173": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "591113901",
+   "facility": "AdventHealth Tampa",
+   "fap_site": "https://www.adventhealth.com/hospital/adventhe",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/591113901",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100220": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "992646504",
+   "facility": "GULF COAST MEDICAL CENTER",
+   "fap_site": "HTTPS://WWW.LEEHEALTH.ORG/LOCATIONS/FI",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/992646504",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100244": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "992646504",
+   "facility": "CAPE CORAL HOSPITAL",
+   "fap_site": "HTTPS://WWW.LEEHEALTH.ORG/LOCATIONS/FI",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/992646504",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ },
+ "100265": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "590855412",
+   "facility": "TRUSTEES OF MEASE HOSPITAL INC",
+   "fap_site": "https://WWW.BAYCARE.ORG/hospitals",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/590855412",
+   "provenance": "schedule_h",
+   "state": "FL",
+   "tax_year": 2024
+  }
+ }
+}

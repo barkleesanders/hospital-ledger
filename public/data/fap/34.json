@@ -1,0 +1,106 @@
+{
+ "340002": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "560532141",
+   "facility": "Mission Hospital",
+   "fap_site": "https://www.missionhealth.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/560532141",
+   "provenance": "schedule_h",
+   "state": "NC",
+   "tax_year": 2018
+  }
+ },
+ "340004": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "560532309",
+   "facility": "ATRIUM HEALTH WAKE FOREST BAPTIST HIGH POINT MEDICAL CENTER",
+   "fap_site": "https://WWW.WAKEHEALTH.EDU",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/560532309",
+   "provenance": "schedule_h",
+   "state": "NC",
+   "tax_year": 2024
+  }
+ },
+ "340014": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "560928089",
+   "facility": "FMH DBA NOVANT HEALTH FORSYTH MEDICAL CENTER",
+   "fap_site": "https://WWW.NOVANTHEALTH.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/560928089",
+   "provenance": "policy_verified",
+   "state": "NC",
+   "tax_year": 2024
+  }
+ },
+ "340032": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "560619359",
+   "facility": "CAROMONT REGIONAL MEDICAL CENTER",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/560619359",
+   "provenance": "schedule_h",
+   "state": "NC",
+   "tax_year": 2023
+  }
+ },
+ "340040": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "560585243",
+   "facility": "PITT COUNTY MEMORIAL HOSPITAL INC",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/560585243",
+   "provenance": "schedule_h",
+   "state": "NC",
+   "tax_year": 2024
+  }
+ },
+ "340069": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "566017737",
+   "facility": "WAKEMED RALEIGH CAMPUS",
+   "fap_site": "https://WWW.WAKEMED.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/566017737",
+   "provenance": "schedule_h",
+   "state": "NC",
+   "tax_year": 2024
+  }
+ },
+ "340114": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "561509260",
+   "facility": "REX HOSPITAL INC",
+   "fap_site": "https://WWW.REXHEALTH.COM",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/561509260",
+   "provenance": "schedule_h",
+   "state": "NC",
+   "tax_year": 2024
+  }
+ },
+ "340115": {
+  "pilot": {
+   "discount_fpg_pct": 360,
+   "ein": "561936354",
+   "facility": "FIRSTHEALTH MOORE REGIONAL HOSPITAL - PINEHURST",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/561936354",
+   "provenance": "schedule_h",
+   "state": "NC",
+   "tax_year": 2024
+  }
+ }
+}

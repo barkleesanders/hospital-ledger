@@ -1,0 +1,106 @@
+{
+ "490007": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "541547408",
+   "facility": "SENTARA NORFOLK GENERAL HOSP",
+   "fap_site": "https://WWW.SENTARA.COM",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/541547408",
+   "provenance": "schedule_h",
+   "state": "VA",
+   "tax_year": 2024
+  }
+ },
+ "490022": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "201106426",
+   "facility": "MARY WASHINGTON HOSPITAL INC",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/201106426",
+   "provenance": "schedule_h",
+   "state": "VA",
+   "tax_year": 2024
+  }
+ },
+ "490024": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "540506332",
+   "facility": "CARILION MEDICAL CENTER -DBA CRMH",
+   "fap_site": "HTTPS://CARILIONCLINIC.ORG/LOCATIONS/CARILION-ROANOKE-MEMORIAL-HOSPITAL",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/540506332",
+   "provenance": "schedule_h",
+   "state": "VA",
+   "tax_year": 2024
+  }
+ },
+ "490040": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "540620889",
+   "facility": "INOVA ALEXANDRIA HOSPITAL",
+   "fap_site": "https://INOVA.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/540620889",
+   "provenance": "schedule_h",
+   "state": "VA",
+   "tax_year": 2024
+  }
+ },
+ "490050": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "540505989",
+   "facility": "VIRGINIA HOSPITAL CENTER",
+   "fap_site": "https://www.vhchealth.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/540505989",
+   "provenance": "schedule_h",
+   "state": "VA",
+   "tax_year": 2024
+  }
+ },
+ "490059": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "521301088",
+   "facility": "BON SECOURS - ST MARY'S HOSPITAL OF RICHMOND LLC",
+   "fap_site": "https://www.bonsecours.com",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/521301088",
+   "provenance": "schedule_h",
+   "state": "VA",
+   "tax_year": 2024
+  }
+ },
+ "490063": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "540620889",
+   "facility": "INOVA FAIRFAX HOSPITAL",
+   "fap_site": "https://INOVA.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/540620889",
+   "provenance": "schedule_h",
+   "state": "VA",
+   "tax_year": 2024
+  }
+ },
+ "490067": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "521301088",
+   "facility": "BON SECOURS - SOUTHSIDE MEDICAL CENTER",
+   "fap_site": "https://www.bonsecours.com",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/521301088",
+   "provenance": "schedule_h",
+   "state": "VA",
+   "tax_year": 2024
+  }
+ }
+}

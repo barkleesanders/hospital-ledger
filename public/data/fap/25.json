@@ -1,0 +1,54 @@
+{
+ "250004": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "640662976",
+   "facility": "NORTH MISSISSIPPI MEDICAL CENTER",
+   "fap_site": "https://WWW.NMHS.NET",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/640662976",
+   "provenance": "schedule_h",
+   "state": "MS",
+   "tax_year": 2024
+  }
+ },
+ "250048": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "640303091",
+   "facility": "ST DOMINIC-JACKSON MEMORIAL HOSPITAL",
+   "fap_site": "HTTP://WWW.STDOM.COM/14-031",
+   "free_fpg_pct": 275,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/640303091",
+   "provenance": "schedule_h",
+   "state": "MS",
+   "tax_year": 2024
+  }
+ },
+ "250102": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "640881013",
+   "facility": "BAPTIST MEMORIAL HOSPITAL-MISSISSIPPI BAPTIST MEDICAL CENTER",
+   "fap_site": "https://WWW.BAPTISTONLINE.ORG/JACKSON",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/640881013",
+   "provenance": "schedule_h",
+   "state": "MS",
+   "tax_year": 2024
+  }
+ },
+ "250141": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "640682111",
+   "facility": "BAPTIST MEMORIAL HOSPITAL-DESOTO",
+   "fap_site": "https://WWW.BAPTISTONLINE.ORG/LOCATIONS/DESOTO",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/640682111",
+   "provenance": "schedule_h",
+   "state": "MS",
+   "tax_year": 2024
+  }
+ }
+}

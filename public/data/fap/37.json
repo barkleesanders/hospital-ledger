@@ -1,0 +1,67 @@
+{
+ "370013": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "730579285",
+   "facility": "MERCY HOSPITAL OKLAHOMA CITY",
+   "fap_site": "https://WWW.MERCY.NET",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/730579285",
+   "provenance": "schedule_h",
+   "state": "OK",
+   "tax_year": 2024
+  }
+ },
+ "370028": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "731034824",
+   "facility": "INTEGRIS HEALTH BAPTIST MEDICAL CENTER",
+   "fap_site": "https://WWW.BAPTIST.INTEGRISHEALTHPORTLAND.ORG",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/731034824",
+   "provenance": "schedule_h",
+   "state": "OK",
+   "tax_year": 2024
+  }
+ },
+ "370037": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "730657693",
+   "facility": "SSM HEALTH ST ANTHONY HOSPITAL-OKLAHOMA CITY",
+   "fap_site": "https://WWW.SSMHEALTH.COM/LOCATIONS/OKLAHOMA/S",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/730657693",
+   "provenance": "schedule_h",
+   "state": "OK",
+   "tax_year": 2024
+  }
+ },
+ "370091": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "730700090",
+   "facility": "SAINT FRANCIS HOSPITAL INC",
+   "fap_site": "https://WWW.SAINTFRANCIS.COM",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/730700090",
+   "provenance": "schedule_h",
+   "state": "OK",
+   "tax_year": 2024
+  }
+ },
+ "370114": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "730579286",
+   "facility": "St John Medical Center",
+   "fap_site": "https://healthcare.ascension.org/locations/oklahoma/oktul/tulsa-ascension-st-john-medical-center",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/730579286",
+   "provenance": "schedule_h",
+   "state": "OK",
+   "tax_year": 2024
+  }
+ }
+}

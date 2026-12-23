@@ -1,0 +1,41 @@
+{
+ "160033": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "421418847",
+   "facility": "MERCYONE GENESIS",
+   "fap_site": "https://WWW.MERCYONE.ORG/GENESIS",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/421418847",
+   "provenance": "schedule_h",
+   "state": "IA",
+   "tax_year": 2024
+  }
+ },
+ "160082": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "420680452",
+   "facility": "IOWA METHODIST MEDICAL CENTER",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/420680452",
+   "provenance": "schedule_h",
+   "state": "IA",
+   "tax_year": 2024
+  }
+ },
+ "160083": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "420680448",
+   "facility": "MERCYONE DES MOINES MEDICAL CENTER",
+   "fap_site": "https://WWW.MERCYONE.ORG/DESMOINES",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/420680448",
+   "provenance": "schedule_h",
+   "state": "IA",
+   "tax_year": 2024
+  }
+ }
+}

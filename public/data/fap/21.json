@@ -1,0 +1,119 @@
+{
+ "210002": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "521362793",
+   "facility": "UNIVERSITY OF MARYLAND MEDICAL CENTER",
+   "fap_site": "https://WWW.UMMS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/521362793",
+   "provenance": "schedule_h",
+   "state": "MD",
+   "tax_year": 2024
+  }
+ },
+ "210004": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "520738041",
+   "facility": "HOLY CROSS HOSPITAL",
+   "fap_site": "https://WWW.HOLYCROSSHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/520738041",
+   "provenance": "schedule_h",
+   "state": "MD",
+   "tax_year": 2024
+  }
+ },
+ "210009": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "520591656",
+   "facility": "THE JOHNS HOPKINS HOSPITAL",
+   "fap_site": "https://WWW.HOPKINSMEDICINE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/520591656",
+   "provenance": "schedule_h",
+   "state": "MD",
+   "tax_year": 2024
+  }
+ },
+ "210012": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "520486540",
+   "facility": "SINAI HOSPITAL OF BALTIMORE INC",
+   "fap_site": "https://WWW.LIFEBRIDGEHEALTH.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/520486540",
+   "provenance": "schedule_h",
+   "state": "MD",
+   "tax_year": 2024
+  }
+ },
+ "210015": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "520608007",
+   "facility": "FRANKLIN SQUARE HOSPITAL CENTER",
+   "fap_site": "https://WWW.FRANKLINSQUARE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/520608007",
+   "provenance": "schedule_h",
+   "state": "MD",
+   "tax_year": 2024
+  }
+ },
+ "210023": {
+  "pilot": {
+   "discount_fpg_pct": 350,
+   "ein": "521169362",
+   "facility": "LUMINIS HEALTH ANNE ARUNDEL MEDICAL CENTER INC",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/521169362",
+   "provenance": "schedule_h",
+   "state": "MD",
+   "tax_year": 2024
+  }
+ },
+ "210029": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "521341890",
+   "facility": "JOHNS HOPKINS BAYVIEW MEDICAL CENTER",
+   "fap_site": "https://WWW.HOPKINSMEDICINE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/521341890",
+   "provenance": "schedule_h",
+   "state": "MD",
+   "tax_year": 2024
+  }
+ },
+ "210043": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "520689917",
+   "facility": "BALTIMORE WASHINGTON MEDICAL CENTER",
+   "fap_site": "https://www.umms.org/bwmc",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/520689917",
+   "provenance": "schedule_h",
+   "state": "MD",
+   "tax_year": 2024
+  }
+ },
+ "214000": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "520591684",
+   "facility": "SHEPPARD PRATT HOSPITAL",
+   "fap_site": "https://WWW.SHEPPARDPRATT.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/520591684",
+   "provenance": "schedule_h",
+   "state": "MD",
+   "tax_year": 2024
+  }
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "440017": {
+  "pilot": {
+   "discount_fpg_pct": 450,
+   "ein": "621636465",
+   "facility": "Holston Valley Medical Center",
+   "fap_site": "https://balladhealth.org",
+   "free_fpg_pct": 225,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/621636465",
+   "provenance": "schedule_h",
+   "state": "TN",
+   "tax_year": 2024
+  }
+ },
+ "440039": {
+  "pilot": {
+   "discount_fpg_pct": 250,
+   "ein": "352528741",
+   "facility": "Vanderbilt University Medical Center Hospitals",
+   "fap_site": "https://www.vanderbilthealth.com",
+   "free_fpg_pct": 225,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/352528741",
+   "provenance": "schedule_h",
+   "state": "TN",
+   "tax_year": 2024
+  }
+ },
+ "440049": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "620479367",
+   "facility": "METHODIST UNIVERSITY HOSPITAL",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/620479367",
+   "provenance": "schedule_h",
+   "state": "TN",
+   "tax_year": 2024
+  }
+ },
+ "440053": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "620475842",
+   "facility": "Ascension Saint Thomas Rutherford Hospital",
+   "fap_site": "https://healthcare.ascension.org/locations/tennessee/tnnas/murfreesboro-ascension-saint-thomas-ruthe",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/620475842",
+   "provenance": "schedule_h",
+   "state": "TN",
+   "tax_year": 2024
+  }
+ },
+ "440063": {
+  "pilot": {
+   "discount_fpg_pct": 450,
+   "ein": "620476282",
+   "facility": "Johnson City Medical Center",
+   "fap_site": "https://balladhealth.org",
+   "free_fpg_pct": 225,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/620476282",
+   "provenance": "schedule_h",
+   "state": "TN",
+   "tax_year": 2024
+  }
+ },
+ "440082": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "620347580",
+   "facility": "Saint Thomas West Hospital",
+   "fap_site": "https://healthcare.ascension.org/locations/tennessee/tnnas/nashville-ascension-saint-thomas-hospital",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/620347580",
+   "provenance": "schedule_h",
+   "state": "TN",
+   "tax_year": 2024
+  }
+ },
+ "440091": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "620532345",
+   "facility": "CHI MEMORIAL HOSPITAL",
+   "fap_site": "https://WWW.MEMORIAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/620532345",
+   "provenance": "schedule_h",
+   "state": "TN",
+   "tax_year": 2024
+  }
+ },
+ "440104": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "883616696",
+   "facility": "ERLANGER MEDICAL CENTER",
+   "fap_site": "HTTPS://WWW.ERLANGER.ORG/",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/883616696",
+   "provenance": "schedule_h",
+   "state": "TN",
+   "tax_year": 2024
+  }
+ },
+ "440125": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "620528340",
+   "facility": "Fort Sanders Regional Medical Center",
+   "fap_site": "https://www.covenanthealth.com/fort-sanders-re",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/620528340",
+   "provenance": "schedule_h",
+   "state": "TN",
+   "tax_year": 2024
+  }
+ },
+ "440173": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "581897274",
+   "facility": "Parkwest Medical Center",
+   "fap_site": "https://www.covenanthealth.com/parkwest/",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/581897274",
+   "provenance": "schedule_h",
+   "state": "TN",
+   "tax_year": 2024
+  }
+ }
+}

@@ -190,6 +190,14 @@ def _parsed_dir_size() -> str:
     return out  # e.g. "5.8G"
 
 
+def _fap_state_count() -> str:
+    """Bundled state-law table size; the methodology copy must match it."""
+    path = ROOT / "src" / "lib" / "fap-state-law.json"
+    if not path.exists():
+        raise SkipClaim(f"no bundled state-law table at {path}")
+    return str(len(json.loads(path.read_text())["states"]))
+
+
 def _millions(n: int, places: int = 1) -> str:
     """Format an integer as '65.3 M' (matches README style)."""
     return f"{n / 1_000_000:.{places}f} M"
@@ -302,6 +310,18 @@ CLAIMS: list[Claim] = [
         "README.md",
         r"Distinct CPT / HCPCS codes in the cross-hospital index \| \*\*([\d,]+)\*\*",
         lambda: f"{len(_cpt_index()):,}",
+    ),
+    Claim(
+        "fairness-methodology.tsx: state-law badge states",
+        "src/routes/fairness-methodology.tsx",
+        r"State badges cover (\d+) states",
+        lambda: _fap_state_count(),
+    ),
+    Claim(
+        "fairness-methodology.tsx: 501(r) application window days",
+        "src/routes/fairness-methodology.tsx",
+        r"at least (\d+) days after the first post-discharge bill",
+        lambda: "240",
     ),
     Claim(
         "home.tsx: CPT index size narrative",

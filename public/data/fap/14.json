@@ -1,0 +1,262 @@
+{
+ "140007": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "364195126",
+   "facility": "PRESENCE SAINT JOSEPH MEDICAL CENTER",
+   "fap_site": "https://healthcare.ascension.org/locations/illinois/ilchi/joliet-ascension-saint-joseph",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/364195126",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140010": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "362167060",
+   "facility": "Evanston Hospital",
+   "fap_site": "https://endeavorhealth.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/362167060",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140053": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "370661238",
+   "facility": "ST JOHN'S HOSPITAL",
+   "fap_site": "https://www.hshs.org/st-johns/",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/370661238",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140062": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "364724966",
+   "facility": "PALOS COMMUNITY HOSPITAL",
+   "fap_site": "https://WWW.NM.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/364724966",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140088": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "363488183",
+   "facility": "THE UNIV OF CHICAGO MEDICAL CENTER",
+   "fap_site": "https://WWW.UCHICAGOMEDICINE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/363488183",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140091": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "371119538",
+   "facility": "THE CARLE FOUNDATION HOSPITAL",
+   "fap_site": "https://carle.org/locations/carle-foundation-hospital",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/371119538",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140116": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "364724966",
+   "facility": "NORTHERN ILLINOIS MEDICAL CENTER",
+   "fap_site": "https://WWW.NM.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/364724966",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140119": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "362174823",
+   "facility": "Rush University Medical Center",
+   "fap_site": "https://www.rush.edu",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/362174823",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140148": {
+  "pilot": {
+   "discount_fpg_pct": 301,
+   "ein": "900756744",
+   "facility": "SPRINGFIELD MEMORIAL HOSPITAL",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/900756744",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140180": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "362235165",
+   "facility": "SAINT MARY OF NAZARETH HOSPITAL",
+   "fap_site": "https://healthcare.ascension.org/locations/illinois/ilchi/chicago-ascension-saint-mary",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/362235165",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140185": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "753052953",
+   "facility": "PROTESTANT MEMORIAL MEDICAL CENTER INC",
+   "fap_site": "https://WWW.MEMHOSP.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/753052953",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140213": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "362174832",
+   "facility": "Silver Cross Hospital and Medical Centers",
+   "fap_site": "https://www.silvercross.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/362174832",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140223": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "362169147",
+   "facility": "LUTHERAN GEN HOSP INCL LUTH GEN CHILD",
+   "fap_site": "HTTP://WWW.ADVOCATEHEALTH.COM/LUTH/",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/362169147",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140228": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "362222696",
+   "facility": "UW Health SwedishAmerican Hospital (SAH)",
+   "fap_site": "https://www.uwhealth.org",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/362222696",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140242": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "364724966",
+   "facility": "CENTRAL DUPAGE HOSPITAL ASSOCIATION",
+   "fap_site": "https://WWW.CADENCEHEALTH.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/364724966",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140252": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "362340313",
+   "facility": "NORTHWEST COMMUNITY HOSPITAL",
+   "fap_site": "https://NCH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/362340313",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140281": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "364724966",
+   "facility": "Northwestern Memorial Hospital",
+   "fap_site": "https://www.nmh.org",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/364724966",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140288": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "362169147",
+   "facility": "GOOD SAMARITAN HOSPITAL",
+   "fap_site": "HTTP://WWW.ADVOCATEHEALTH.COM/GSAM/",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/362169147",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "140290": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "364251846",
+   "facility": "ST ALEXIUS MEDICAL CENTER",
+   "fap_site": "https://healthcare.ascension.org/locations/illinois/ilchi/hoffman-estates-ascension-saint-alexius",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/364251846",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ },
+ "143300": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "362170833",
+   "facility": "LURIE CHILDREN'S",
+   "fap_site": "https://WWW.LURIECHILDRENS.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/362170833",
+   "provenance": "schedule_h",
+   "state": "IL",
+   "tax_year": 2024
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "200033": {
+  "pilot": {
+   "discount_fpg_pct": 250,
+   "ein": "010211501",
+   "facility": "NL Eastern Maine Medical Cente",
+   "fap_site": "https://northernlighthealth.or",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/010211501",
+   "provenance": "schedule_h",
+   "state": "ME",
+   "tax_year": 2024
+  }
+ }
+}

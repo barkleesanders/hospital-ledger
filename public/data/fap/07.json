@@ -1,0 +1,67 @@
+{
+ "070002": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "060646813",
+   "facility": "SAINT FRANCIS HOSPITAL AND MEDICAL CENTER",
+   "fap_site": "https://WWW.TRINITYHEALTHOFNE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/060646813",
+   "provenance": "schedule_h",
+   "state": "CT",
+   "tax_year": 2024
+  }
+ },
+ "070006": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "060646917",
+   "facility": "THE STAMFORD HOSPITAL",
+   "fap_site": "https://WWW.STAMFORDHEALTH.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/060646917",
+   "provenance": "schedule_h",
+   "state": "CT",
+   "tax_year": 2024
+  }
+ },
+ "070010": {
+  "pilot": {
+   "discount_fpg_pct": 550,
+   "ein": "060646554",
+   "facility": "BRIDGEPORT HOSPITAL",
+   "fap_site": "https://WWW.BRIDGEPORTHOSPITAL.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/060646554",
+   "provenance": "schedule_h",
+   "state": "CT",
+   "tax_year": 2024
+  }
+ },
+ "070022": {
+  "pilot": {
+   "discount_fpg_pct": 550,
+   "ein": "060646652",
+   "facility": "YALE NEW HAVEN HOSPITAL",
+   "fap_site": "https://WWW.YNHH.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/060646652",
+   "provenance": "schedule_h",
+   "state": "CT",
+   "tax_year": 2024
+  }
+ },
+ "070033": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "060646597",
+   "facility": "DANBURY & NEW MILFORD HOSPITALS",
+   "fap_site": "https://WWW.NUVANCEHEALTH.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/060646597",
+   "provenance": "schedule_h",
+   "state": "CT",
+   "tax_year": 2024
+  }
+ }
+}

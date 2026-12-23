@@ -1,0 +1,223 @@
+{
+ "360003": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "273850988",
+   "facility": "UNIVERSITY OF CINCINNATI MEDICAL CENTER LLC",
+   "fap_site": "https://UCHEALTH.COM/UNIVERSITY-OF-CINCINNATI-",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/273850988",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360027": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "912153073",
+   "facility": "AKRON GENERAL MEDICAL CENTER",
+   "fap_site": "https://WWW.CLEVELANDCLINIC.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/912153073",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360035": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "311439334",
+   "facility": "MOUNT CARMEL EAST",
+   "fap_site": "https://WWW.MOUNTCARMELHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/311439334",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360051": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "310537504",
+   "facility": "MIAMI VALLEY HOSPITAL",
+   "fap_site": "https://WWW.PREMIERHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/310537504",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360066": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "521301088",
+   "facility": "Mercy Health - St Rita's Medical Center LLC",
+   "fap_site": "https://www.mercy.com",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/521301088",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360068": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "344428256",
+   "facility": "THE TOLEDO HOSPITAL",
+   "fap_site": "https://WWW.PROMEDICA.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/344428256",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360070": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "912153073",
+   "facility": "CLEVELAND CLINIC MERCY HOSPITAL",
+   "fap_site": "https://WWW.CLEVELANDCLINIC.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/912153073",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360077": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "912153073",
+   "facility": "FAIRVIEW HOSPITAL",
+   "fap_site": "https://WWW.CLEVELANDCLINIC.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/912153073",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360085": {
+  "pilot": {
+   "discount_fpg_pct": 450,
+   "ein": "010782751",
+   "facility": "Nationwide Children's Hospital OSU Wexner NICU",
+   "fap_site": "https://WWW.NATIONWIDECHILDRENS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/010782751",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360133": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "310564121",
+   "facility": "KETTERING HEALTH DAYTON",
+   "fap_site": "https://KETTERINGHEALTH.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/310564121",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360134": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "310537486",
+   "facility": "GOOD SAMARITAN HOSPITAL",
+   "fap_site": "https://WWW.TRIHEALTH.COM",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/310537486",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360137": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "900059117",
+   "facility": "UH CLEVELAND MEDICAL CENTER",
+   "fap_site": "https://WWW.UHHOSPITALS.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/900059117",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360163": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "310538525",
+   "facility": "THE CHRIST HOSPITAL",
+   "fap_site": "https://WWW.THECHRISTHOSPITAL.COM",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/310538525",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360179": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "310537122",
+   "facility": "BETHESDA NORTH HOSPITAL",
+   "fap_site": "https://WWW.TRIHEALTH.COM",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/310537122",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "360230": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "912153073",
+   "facility": "HILLCREST HOSPITAL",
+   "fap_site": "https://WWW.CLEVELANDCLINIC.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/912153073",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "363303": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "340714357",
+   "facility": "CHILDREN'S HOSPITAL MEDICAL CENTER OF AKRON",
+   "fap_site": "https://WWW.AKRONCHILDRENS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/340714357",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ },
+ "363305": {
+  "pilot": {
+   "discount_fpg_pct": 450,
+   "ein": "010782751",
+   "facility": "NATIONWIDE CHILDREN'S HOSPITAL (MAIN CAMPUS)",
+   "fap_site": "https://WWW.NATIONWIDECHILDRENS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/010782751",
+   "provenance": "schedule_h",
+   "state": "OH",
+   "tax_year": 2024
+  }
+ }
+}

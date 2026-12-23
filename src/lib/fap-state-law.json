@@ -1,0 +1,324 @@
+{
+ "states": [
+  {
+   "badge_copy": "Oregon hospitals must screen you for financial assistance before sending a bill if you are uninsured, on state medical assistance, or owe more than $1,500 for one visit, and they may not demand documents for that screening. At a nonprofit hospital, care is free at or below 200% of the poverty guidelines, with at least 75%, 50%, and 25% off up to 400%.",
+   "charge_cap": "Nonprofit patient cost takes into account IRC 501(r)(5): no gross charges and AGB limit for FAP-eligible patients (ORS 442.612(9)).",
+   "cite": "ORS 442.610, 442.612, 442.614, 442.615 (HB 3320 screening; HB 4040 2026 threshold)",
+   "complaint_route": {
+    "name": "Oregon Health Authority, Health Facility Licensing and Certification (hospital complaints); appeal to hospital first under ORS 442.615(8)",
+    "phone": "971-673-0540",
+    "url": null
+   },
+   "discount_ceiling_fpg_pct": 400,
+   "discount_ladder": "Nonprofit hospitals, medically necessary services: household income <=200% FPG adjust patient cost by 100%; >200-300% minimum 75%; >300-350% minimum 50%; >350-400% minimum 25% (ORS 442.614(1)(a)).",
+   "free_line_fpg_pct": 200,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "Screening duty: hospitals licensed under ORS 441.025 (ORS 442.612 hospital definition excludes Oregon State Hospital campuses and VA/other federal hospitals). Mandatory discount ladder: nonprofit hospitals and their nonprofit affiliated clinics only.",
+   "screening_duty": "presumptive_pre_bill",
+   "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors442.html",
+   "state": "OR",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "If you are uninsured or have high medical costs and your income is at or below 400% of the poverty level, California law lets you apply for charity care or a discount, and your expected payment is capped at Medicare or Medi-Cal levels. There is no application deadline and the hospital may not count your monetary assets, so ask for the policy and apply in writing.",
+   "charge_cap": "For a discount-eligible patient at or below 400% FPL, expected payment limited to the amount the hospital would expect in good faith from Medicare or Medi-Cal, whichever is greater.",
+   "cite": "Cal. Health & Safety Code \u00a7\u00a7127400-127446 (esp. 127400, 127405, 127406, 127410, 127436)",
+   "complaint_route": {
+    "name": "California Department of Health Care Access and Information (HCAI), Hospital Bill Complaint Program (\u00a7127436)",
+    "phone": "916-326-3697",
+    "url": "https://hcai.ca.gov/affordability/hospital-fair-billing-program/hospital-bill-complaint-program"
+   },
+   "discount_ceiling_fpg_pct": 400,
+   "discount_ladder": "No single statewide free-care FPG line in \u00a7127405; uninsured or high-medical-cost patients at or below 400% FPL are eligible to participate in the hospital charity care or discount payment policy. Hospital may set eligibility above 400%; a rural hospital may set eligibility below 400% to maintain financial/operational integrity.",
+   "free_line_fpg_pct": null,
+   "future_note": "Future duty, not current law: mandatory presumptive screening begins July 1, 2027 (Cal. Health & Safety Code \u00a7127406). Until then the duty above is identify-and-notify.",
+   "program_note": null,
+   "scope_note": "Facilities licensed under \u00a71250(a), (b), or (f), except State Department of State Hospitals, Developmental Services, and Corrections/Rehabilitation facilities.",
+   "screening_duty": "identify_and_notify",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?article=1.&chapter=2.5.&division=107.&lawCode=HSC&part=2.",
+   "state": "CA",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "If you are uninsured in Illinois, most hospitals must give free medically necessary care at or below 200% of the poverty guidelines and discounts up to 600% (rural and Critical Access hospitals: free to 125%, discounts to 300%). Apply for the discount and ask to be screened; collections from an eligible patient are capped at 20% of family income in 12 months.",
+   "charge_cap": "Hospital shall not collect more than charges less the uninsured discount. Maximum collectible in a 12-month period is 20% of family income for an eligible patient, subject to continued eligibility (89/10(c)(1)). Asset-based exclusion from the cap permitted above 600% FPL assets (metro) / 300% (Critical Access/non-metro), excluding primary residence, exempt personal property, and pension/retirement amounts.",
+   "cite": "210 ILCS 89 (Hospital Uninsured Patient Discount Act), esp. 89/10; 210 ILCS 88 (Fair Patient Billing Act), esp. 88/16",
+   "complaint_route": {
+    "name": "Illinois Attorney General, Health Care Bureau (named on hospital application by 89/10(d))",
+    "phone": "1-877-305-5145",
+    "url": "https://illinoisattorneygeneral.gov/Consumer-Protection/Health-Care/"
+   },
+   "discount_ceiling_fpg_pct": 600,
+   "discount_ladder": "Uninsured patients who apply, medically necessary services: non-rural/non-Critical Access hospitals, 100% charitable discount at or below 200% FPG and discount required up to 600% FPG, services exceeding $150 per inpatient admission/outpatient encounter. Rural/Critical Access hospitals, 100% discount at or below 125% FPG and discount up to 300% FPG, services exceeding $300.",
+   "free_line_fpg_pct": 200,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "All hospitals; hospitals that do not charge for services exempt under 210 ILCS 89. Discount tiers split non-rural/non-Critical Access vs rural/Critical Access.",
+   "screening_duty": "screen_before_collections",
+   "source_url": "https://www.ilga.gov/legislation/ilcs/fulltext?DocName=021000890K10",
+   "state": "IL",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "Maryland hospitals must give free medically necessary care at or below 200% of the poverty level, with required discounts to 300%, and to 500% if your medical debt is a financial hardship. You have up to 240 days after the first bill to apply, and some patients on SNAP, WIC, or similar programs are presumptively eligible for free care.",
+   "charge_cap": null,
+   "cite": "Md. Code, Health-General \u00a719-214.1 (see also \u00a7\u00a719-214.2, 19-214.3)",
+   "complaint_route": {
+    "name": "Maryland Attorney General, Health Education and Advocacy Unit (HEAU) for reconsideration/mediation; HSCRC regulates hospital FAP compliance",
+    "phone": "1-877-261-8807",
+    "url": "https://oag.maryland.gov/our-office/Pages/heau.aspx"
+   },
+   "discount_ceiling_fpg_pct": 500,
+   "discount_ladder": "Free medically necessary care at or below 200% FPL. General reduced-cost: 201-250% FPL reduce out-of-pocket by 75%; >250-300% by 60%. Financial hardship (family medical debt over 12 months exceeding 25% of family income, including copays/coinsurance/deductibles): 201-250% 75%; >250-300% 60%; >300-350% 50%; >350-400% 45%; >400-450% 40%; >450-500% 35%. Ceiling 500 applies only under hardship tier; general ceiling is 300.",
+   "free_line_fpg_pct": 200,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "Each acute care and chronic care hospital under Health Services Cost Review Commission (HSCRC) jurisdiction. Covers patients lacking coverage or whose coverage does not pay the full bill.",
+   "screening_duty": "identify_and_notify",
+   "source_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&section=19-214.1",
+   "state": "MD",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "Washington hospitals must give free charity care at or below 200% of the poverty level, and larger or system hospitals must give free care up to 300%, with discounts above those lines. The hospital must make reasonable efforts to determine your eligibility before collections, so ask for the charity care application and screening in writing.",
+   "charge_cap": null,
+   "cite": "RCW 70.170.060",
+   "complaint_route": {
+    "name": "Washington State Department of Health, Health Systems Quality Assurance facility complaints (charity care program contact 360-236-4210)",
+    "phone": "360-236-4700",
+    "url": "https://doh.wa.gov/about-us/contact-us"
+   },
+   "discount_ceiling_fpg_pct": 400,
+   "discount_ladder": "Statewide floor (other hospitals): full charity care at or below 200% FPL; 201-250% 75% discount; 251-300% 50% discount. Large/system tier: full charity care at or below 300% FPL; 301-350% 75% discount; 351-400% 50% discount. Free line 200 and ceiling 400 are the cross-tier floor/maximum; see tier split. Discounts may be reduced by assets under subsection (5)(c) with statutory exclusions.",
+   "free_line_fpg_pct": 200,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "Each hospital, two tiers: large/system tier (health system with 3+ acute hospitals, acute hospital >300 beds in most populous county, or >200 beds in county of 450,000+ on southern border) vs all other hospitals.",
+   "screening_duty": "screen_before_collections",
+   "source_url": "https://app.leg.wa.gov/rcw/default.aspx?cite=70.170.060",
+   "state": "WA",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "New York general hospitals must waive all charges if your income is below 200% of the poverty level and cap sliding-scale charges up to 400%, including for underinsured patients with high out-of-pocket costs. Use the state uniform application, which you may submit at any time during billing or collections, and immigration status cannot be used to deny you.",
+   "charge_cap": "Charge to eligible patient below 400% FPL may not exceed Medicaid amount for same services, further reduced by sliding scale above. Installment plan monthly payment capped at 5% of gross monthly income; interest capped at 2%, no accelerator clause.",
+   "cite": "N.Y. Public Health Law \u00a72807-k(9), (9-a); definition \u00a72807-k(1)(h)",
+   "complaint_route": {
+    "name": "New York Attorney General, Health Care Bureau Helpline; NY Department of Health enforces hospital financial assistance law",
+    "phone": "1-800-428-9071",
+    "url": "https://ag.ny.gov/publications/real-problems-health-care"
+   },
+   "discount_ceiling_fpg_pct": 400,
+   "discount_ladder": "Primary text \u00a72807-k(9-a)(b): reductions for patients with incomes below at least 400% FPL capped at Medicaid amount, adjusted as: below at least 200% FPL hospital shall waive all charges, no nominal payment; 200% to 300% proportional sliding scale up to maximum 10% of Medicaid amount (underinsured: up to 10% of insurance cost-sharing); 301% to 400% sliding scale from 10% up to maximum 20% of Medicaid amount (underinsured: up to 20% of cost-sharing). Hospital may extend eligibility/discounts beyond these floors. Underinsured defined as out-of-pocket medical costs in past 12 months over 10% of gross annual income.",
+   "free_line_fpg_pct": 200,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "General hospitals. Subdivision 9: pool participants and non-participants alike must use only the uniform financial assistance form and comply with subdivision 9-a. Emergency services for NY residents; medically necessary services for primary-service-area residents.",
+   "screening_duty": "identify_and_notify",
+   "source_url": "https://legislation.nysenate.gov/pdf/laws/PBH2807-K",
+   "state": "NY",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "Colorado law requires hospitals to screen uninsured patients for public coverage and discounted care, and patients at or below 250% of the poverty guidelines can get state-set discounted rates. Ask for the screening and patient-rights form, and complain to HCPF if the hospital does not screen you or discount an eligible bill.",
+   "charge_cap": null,
+   "cite": "C.R.S. \u00a7\u00a725.5-3-501 to 25.5-3-507 (Hospital Discounted Care, HB 21-1198; SB 24-116; SB 26-138)",
+   "complaint_route": {
+    "name": "Colorado Department of Health Care Policy and Financing (HCPF), Hospital Discounted Care complaints/appeals",
+    "phone": "303-866-2580",
+    "url": "https://hcpf.colorado.gov/colorado-hospital-discounted-care"
+   },
+   "discount_ceiling_fpg_pct": 250,
+   "discount_ladder": "No state free-care line. Qualified patient household income at or below 250% FPG eligible for discounted care at HCPF-set rates; Colorado residency attestation added by SB 24-116.",
+   "free_line_fpg_pct": null,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "Licensed general hospitals including for-profit hospitals, University of Colorado Hospital/Denver Health, freestanding emergency departments, and hospital outpatient departments.",
+   "screening_duty": "identify_and_notify",
+   "source_url": "https://hcpf.colorado.gov/colorado-hospital-discounted-care",
+   "state": "CO",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "Minnesota hospitals must try to screen uninsured patients for charity care and public coverage within 30 days and may not pursue listed collection steps until you are found ineligible or your application is denied. State law sets no income line for free care, but if your household income is under $125,000 an uninsured charge is capped at the lowest private-insurer reimbursement amount.",
+   "charge_cap": "\u00a7144.589: hospital must not charge a patient with annual household income under $125,000 for an uninsured service/treatment more than the lowest total amount the provider would be reimbursed from a private insurer, including cost-sharing in calculation.",
+   "cite": "Minn. Stat. \u00a7\u00a7144.587-144.589",
+   "complaint_route": {
+    "name": "Minnesota Attorney General (hospital billing/charity screening complaints); Minnesota Department of Health facility complaints 651-201-4200 does not take billing complaints per MDH page",
+    "phone": "1-800-657-3787",
+    "url": null
+   },
+   "discount_ceiling_fpg_pct": null,
+   "discount_ladder": null,
+   "free_line_fpg_pct": null,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "Hospitals licensed under Minn. Stat. \u00a7\u00a7144.50-144.56.",
+   "screening_duty": "screen_before_collections",
+   "source_url": "https://www.revisor.mn.gov/bills/text.php?number=SF2673&version=2&session=ls93&session_year=2023&session_number=0",
+   "state": "MN",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "New Jersey Charity Care is free at or below 200% of the poverty guidelines at acute care hospitals, with sliding patient-pay percentages up to 300% if you meet residency, coverage, and asset rules. Separately, an uninsured New Jersey resident under 500% of poverty may not be charged more than 115% of the Medicare rate.",
+   "charge_cap": "Uninsured NJ resident with family gross income under 500% FPL may be charged no more than 115% of applicable Medicare payment rate (N.J.S.A. 26:2H-12.52), sliding scale under 26:2H-12.53/regulation.",
+   "cite": "N.J.S.A. 26:2H-18.64 (Hospital Care Payment Assistance/Charity Care); N.J.S.A. 26:2H-12.52, 26:2H-12.53 (uninsured charge cap); ladder in N.J.A.C. 10:52-11.5 to 11.14",
+   "complaint_route": {
+    "name": "New Jersey Department of Health hospital complaint hotline; Charity Care line 1-866-588-5696",
+    "phone": "1-800-792-9770",
+    "url": "https://www.nj.gov/health/healthfacilities/file_complaint.shtml"
+   },
+   "discount_ceiling_fpg_pct": 300,
+   "discount_ladder": "NJDOH January 2026 fact sheet / regulation ladder: at or below 200% FPG patient pays 0%; >200-225% pays 20%; >225-250% pays 40%; >250-275% pays 60%; >275-300% pays 80%; >300% pays 100%. If 200-300% and out-of-pocket medical expenses exceed 30% of gross annual income, amount above threshold may qualify as assistance. Separate charge cap extends below 500% (see charge_cap).",
+   "free_line_fpg_pct": 200,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "Charity Care: all acute care hospitals in NJ. Charge cap: licensed hospitals. NJ residents, no/partial coverage, ineligible for Medicaid for Charity Care; asset limits $7,500 individual / $15,000 family per NJDOH fact sheet.",
+   "screening_duty": "identify_and_notify",
+   "source_url": "https://www.nj.gov/health/charitycare/",
+   "state": "NJ",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "Connecticut law sets no statewide free-care income line, but an uninsured patient at or below 250% of poverty who was denied Medicaid cannot be charged more than the hospital's cost of care. A hospital also may not send you to collections or sue until it determines you are ineligible for bed-fund or financial assistance, so apply and keep the written decision.",
+   "charge_cap": "Uninsured patient (income at or below 250% poverty guidelines, applied/denied Medicaid, no other coverage): hospital/affiliate may not collect more than cost of providing services, i.e. published charges times cost-to-charge ratio.",
+   "cite": "Conn. Gen. Stat. \u00a7\u00a719a-673, 19a-673b, 19a-673d, 19a-509b",
+   "complaint_route": {
+    "name": "Connecticut Office of the Healthcare Advocate (free help with hospital bills/financial assistance)",
+    "phone": "1-866-466-4446",
+    "url": "https://portal.ct.gov/oha/get-help"
+   },
+   "discount_ceiling_fpg_pct": 250,
+   "discount_ladder": "No state free-care FPG minimum found. Ceiling 250 is the uninsured-patient definition for the cost cap, not a discount ladder.",
+   "free_line_fpg_pct": null,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "Hospitals as defined in \u00a719a-490 and owned/affiliated entities for collection cap; bed-fund duties only for hospitals holding/administering bed funds.",
+   "screening_duty": "screen_before_collections",
+   "source_url": "https://www.cga.ct.gov/2023/pub/chap_368z.htm",
+   "state": "CT",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "Since July 1, 2026, Maine hospitals must provide free medically necessary care to Maine residents at or below 200% of the poverty level, using MAGI income without asking for assets. If your income is up to 400%, ask for the payment plan capped at 4% of monthly family income, and use the DHHS complaint/fair-hearing route if you are denied.",
+   "charge_cap": "Payment-plan monthly cap 4% of monthly family income (non-exempt portion) for documented income at or below 400% FPL.",
+   "cite": "22 M.R.S. \u00a71716-A (P.L. 2025 c. 488)",
+   "complaint_route": {
+    "name": "Maine Department of Health and Human Services complaint process under \u00a71716-A(11) (verify current intake routing on denial notice)",
+    "phone": "207-287-3707",
+    "url": "https://www.maine.gov/dhhs/node/5"
+   },
+   "discount_ceiling_fpg_pct": null,
+   "discount_ladder": "Free medically necessary services at or below 200% FPL. No set discount percentage above 200% in statute read. Payment-plan protection to 400%: hospital shall offer a patient with documented family income at or below 400% FPL a plan with monthly out-of-pocket at or below 4% of monthly family income not exempt from attachment/garnishment. Ceiling left null because 400 is a payment-plan cap, not a discount ceiling.",
+   "free_line_fpg_pct": 200,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "Hospitals; eligible patients who are Maine state residents (excludes tourist/visitor; includes living in Maine intending to remain, or entering with job commitment/seeking employment).",
+   "screening_duty": "identify_and_notify",
+   "source_url": "https://legislature.maine.gov/statutes/22/title22sec1716-A.html",
+   "state": "ME",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "Nevada sets no poverty-guideline free-care line, but a major hospital must discount the total billed charge by at least 30% for a qualifying uninsured inpatient who makes reasonable payment arrangements within 30 days after notice. Ask in writing whether the hospital is a major hospital and whether indigent-care funds are available for your stay.",
+   "charge_cap": "NRS 439B.260: major hospital shall reduce/discount total billed charge by at least 30% for an inpatient with no health insurance/other third-party coverage, not eligible for state/federal public assistance that would pay, who makes reasonable arrangements within 30 days after notice. No income test. NRS 439B.320: hospital shall provide without charge each fiscal year indigent inpatient care representing 0.6% of prior fiscal year net revenue.",
+   "cite": "NRS 439B.260; NRS 439B.115 (major hospital); NRS 439B.300-439B.340, esp. 439B.320 (indigent inpatient care)",
+   "complaint_route": {
+    "name": "Nevada Division of Public and Behavioral Health (facility complaints via Bureau of Health Care Quality and Compliance)",
+    "phone": "775-684-4200",
+    "url": "https://www.dpbh.nv.gov/contact/phone-fax-hours-location/"
+   },
+   "discount_ceiling_fpg_pct": null,
+   "discount_ladder": null,
+   "free_line_fpg_pct": null,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "30% discount: major hospitals. Indigent-care obligation: hospitals subject to NRS 439B.300-.340.",
+   "screening_duty": "identify_and_notify",
+   "source_url": "https://www.leg.state.nv.us/division/legal/lawlibrary/nrs/NRS-439B.html",
+   "state": "NV",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "Rhode Island law requires licensed hospitals to meet charity-care and community-benefit standards, but the statute sets no income line guaranteeing free or discounted care. Ask the hospital for its written financial assistance policy and application, and check the nonprofit federal badge if the hospital is tax-exempt.",
+   "charge_cap": null,
+   "cite": "R.I. Gen. Laws \u00a723-17.14-15 (Hospital Conversions Act charity care requirements)",
+   "complaint_route": {
+    "name": "Rhode Island Department of Health, Complaint Unit",
+    "phone": "401-222-5200",
+    "url": "https://health.ri.gov/about-us/contact-us"
+   },
+   "discount_ceiling_fpg_pct": null,
+   "discount_ladder": null,
+   "free_line_fpg_pct": null,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "All licensed hospitals as a condition of licensure.",
+   "screening_duty": "none_found",
+   "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE23/23-17.14/23-17.14-15.htm",
+   "state": "RI",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "Vermont large health care facilities must give free care at or below 250% of the poverty level and at least 40% off up to 400%, for insured and uninsured Vermont residents. Before seeking payment they must check coverage and help you apply, and bills are capped at 20% of household income for catastrophic cases up to 600%.",
+   "charge_cap": "Catastrophic cap: amount due reduced to 20% of household income when bills exceed that amount and income at or below 600% FPL. No sale of medical debt except to charity cancelling it; rights cannot be waived; AG enforcement.",
+   "cite": "18 V.S.A. \u00a7\u00a79481-9487, esp. \u00a79482 (Act 119), \u00a79483",
+   "complaint_route": {
+    "name": "Vermont Attorney General Consumer Assistance Program (enforcement entity under Act 119); Office of the Health Care Advocate 1-800-917-7787 for free help",
+    "phone": "1-800-649-2424",
+    "url": null
+   },
+   "discount_ceiling_fpg_pct": 400,
+   "discount_ladder": "\u00a79482(b)(2): at or below 250% FPL uninsured 100% discount from amounts generally billed (free care) and insured out-of-pocket waived; between 250% and 400% FPL minimum 40% discount (uninsured off AGB, insured off out-of-pocket). Catastrophic: at or below 600% FPL, if facility bills exceed 20% of household income, reduce amount due to 20% of household income. Ceiling 400 is general discount ceiling; catastrophic protection extends to 600.",
+   "free_line_fpg_pct": 250,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "Large health care facilities: licensed hospitals, affiliated outpatient clinics/facilities, licensed ambulatory surgical centers. Vermont residents including undocumented residents, students/employed in VT, and people living in VT without stable housing; facility may require residency but no duration requirement.",
+   "screening_duty": "screen_before_collections",
+   "source_url": "https://legislature.vermont.gov/statutes/section/18/221/09482/",
+   "state": "VT",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "Virginia hospitals must post charity care information and make reasonable efforts to screen every uninsured patient for Medicaid or the hospital's financial assistance policy before extraordinary collections. State law sets no income line for free care, so get the hospital's written policy, screening result, and payment-plan offer in writing.",
+   "charge_cap": null,
+   "cite": "Va. Code \u00a7\u00a732.1-137.01, 32.1-137.010; Medical Debt Protection Act \u00a7\u00a759.1-611 to 59.1-613",
+   "complaint_route": {
+    "name": "Virginia Department of Health, Office of Licensure and Certification Complaint Unit",
+    "phone": "1-800-955-1819",
+    "url": "https://www.vdh.virginia.gov/licensure-and-certification/file-a-complaint"
+   },
+   "discount_ceiling_fpg_pct": null,
+   "discount_ladder": null,
+   "free_line_fpg_pct": null,
+   "future_note": null,
+   "program_note": null,
+   "scope_note": "Every hospital for posting/screening/payment-plan duties; screening and payment-plan protections for uninsured patients. Each hospital policy sets FAP eligibility.",
+   "screening_duty": "screen_before_collections",
+   "source_url": "https://law.lis.virginia.gov/vacode/32.1-137.010/",
+   "state": "VA",
+   "verified_date": "2026-12-23"
+  },
+  {
+   "badge_copy": "North Carolina has no state statute guaranteeing free care at a set income, but hospitals in the state HASP Medicaid program agreed to a floor of 100% off at or below 200% of poverty and discounts to 300% with presumptive screening. Ask for the hospital's Medical Debt Mitigation Policy by name and confirm your screening result in writing before paying or entering collections.",
+   "charge_cap": null,
+   "cite": "N.C.G.S. \u00a7131E-91 (fair billing/collections); related \u00a7\u00a7131E-147.1, 131E-153.3, 131E-214.14; HASP Medical Debt Mitigation Policies are program conditions, not statute",
+   "complaint_route": {
+    "name": "NC Department of Health and Human Services, Division of Health Service Regulation Complaint Intake; NC Attorney General Consumer Protection 1-877-566-7226 for billing/collection complaints",
+    "phone": "1-800-624-3004",
+    "url": "https://info.ncdhhs.gov/dhsr/whatwedo.htm"
+   },
+   "discount_ceiling_fpg_pct": null,
+   "discount_ladder": null,
+   "free_line_fpg_pct": null,
+   "future_note": null,
+   "program_note": "The 200%/300% floor above is a condition of the state HASP Medicaid program in participating hospitals' Medical Debt Mitigation Policies \u2014 it is not a North Carolina statute. Cite the hospital's policy, not state law.",
+   "scope_note": "\u00a7131E-91: hospitals and ambulatory surgical facilities licensed under Chapter 131E. HASP floor: acute care/critical access hospitals that accepted enhanced Medicaid directed-payment conditions.",
+   "screening_duty": "none_found",
+   "source_url": "https://www.ncdhhs.gov/news/press-releases/2024/07/01/governor-cooper-takes-action-lessen-burden-medical-debt-north-carolinians",
+   "state": "NC",
+   "verified_date": "2026-12-23"
+  }
+ ]
+}

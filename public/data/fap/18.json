@@ -1,0 +1,93 @@
+{
+ "180009": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "610444716",
+   "facility": "ASHLAND HOSPITAL CORPORATION",
+   "fap_site": "https://WWW.KINGSDAUGHTERSHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/610444716",
+   "provenance": "schedule_h",
+   "state": "KY",
+   "tax_year": 2024
+  }
+ },
+ "180013": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "610920842",
+   "facility": "THE MEDICAL CENTER AT BOWLING GREEN",
+   "fap_site": "HTTPS://WWW.MEDCENTERHEALTH.ORG/LOCATIONS",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/610920842",
+   "provenance": "schedule_h",
+   "state": "KY",
+   "tax_year": 2024
+  }
+ },
+ "180035": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "610445850",
+   "facility": "ST ELIZABETH EDGEWOOD - Covington",
+   "fap_site": "https://www.stelizabeth.com",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/610445850",
+   "provenance": "schedule_h",
+   "state": "KY",
+   "tax_year": 2024
+  }
+ },
+ "180040": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "843178470",
+   "facility": "UOFL HEALTH - JEWISH HOSPITAL",
+   "fap_site": "HTTPS://WWW.UOFLHEALTHNETWORK.ORG/UOFL",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/843178470",
+   "provenance": "schedule_h",
+   "state": "KY",
+   "tax_year": 2024
+  }
+ },
+ "180044": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "610458376",
+   "facility": "PIKEVILLE MEDICAL CENTER",
+   "fap_site": "HTTPS://WWW.PMCKY.ORG",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/610458376",
+   "provenance": "schedule_h",
+   "state": "KY",
+   "tax_year": 2024
+  }
+ },
+ "180088": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "610703799",
+   "facility": "Norton Hospital",
+   "fap_site": "https://nortonhealthcare.com/location/hospitals/norton-hospital/",
+   "free_fpg_pct": 350,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/610703799",
+   "provenance": "schedule_h",
+   "state": "KY",
+   "tax_year": 2024
+  }
+ },
+ "180141": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "611293786",
+   "facility": "UNIVERSITY OF LOUISVILLE HOSPITAL",
+   "fap_site": "https://WWW.UOFLHOSPITAL.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/611293786",
+   "provenance": "schedule_h",
+   "state": "KY",
+   "tax_year": 2024
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "030002": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "450233470",
+   "facility": "BANNER - UNIV MEDICAL CENTER PHOENIX",
+   "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030013": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "866007596",
+   "facility": "ONVIDA HEALTH YUMA MEDICAL CENTER",
+   "fap_site": "https://WWW.ONVIDAHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/866007596",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030024": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941196203",
+   "facility": "ST JOSEPH'S HOSPITAL AND MEDICAL CENTER",
+   "fap_site": "https://WWW.DIGNITYHEALTH.ORG/ARIZONA/LOCATIO",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941196203",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030036": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "815009488",
+   "facility": "CHANDLER REGIONAL MEDICAL CENTER",
+   "fap_site": "https://WWW.DIGNITYHEALTH.ORG/ARIZONA/LOCATIO",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/815009488",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030038": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "860181654",
+   "facility": "HONORHEALTH SCOTTSDALE OSBORN MED CTR",
+   "fap_site": "https://WWW.HONORHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/860181654",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030061": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "450233470",
+   "facility": "BANNER BOSWELL MEDICAL CENTER",
+   "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030065": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "450233470",
+   "facility": "BANNER DESERT MEDICAL CENTER",
+   "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030087": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "860181654",
+   "facility": "HONORHEALTH SCOTTSDALE SHEA MED CTR",
+   "fap_site": "https://WWW.HONORHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/860181654",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030088": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "450233470",
+   "facility": "BANNER BAYWOOD MEDICAL CENTER",
+   "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030089": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "450233470",
+   "facility": "BANNER THUNDERBIRD MEDICAL CENTER",
+   "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030093": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "450233470",
+   "facility": "BANNER DEL E WEBB MEDICAL CENTER",
+   "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030103": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "383952644",
+   "facility": "MAYO CLINIC HOSPITAL IN ARIZONA",
+   "fap_site": "https://WWW.MAYOCLINIC.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/383952644",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030115": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "450233470",
+   "facility": "BANNER ESTRELLA MEDICAL CENTER",
+   "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "030122": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "450233470",
+   "facility": "BANNER GATEWAY MEDICAL CENTER",
+   "fap_site": "https://WWW.BANNERHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/450233470",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ },
+ "033302": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "860422559",
+   "facility": "PHOENIX CHILDREN'S HOSPITAL",
+   "fap_site": "https://www.phoenixchildrens.org/",
+   "free_fpg_pct": 225,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/860422559",
+   "provenance": "schedule_h",
+   "state": "AZ",
+   "tax_year": 2024
+  }
+ }
+}

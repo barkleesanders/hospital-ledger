@@ -1,0 +1,54 @@
+{
+ "280003": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "470376552",
+   "facility": "BRYAN MEDICAL CENTER EAST",
+   "fap_site": "https://WWW.BRYANHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/470376552",
+   "provenance": "schedule_h",
+   "state": "NE",
+   "tax_year": 2024
+  }
+ },
+ "280013": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "911858433",
+   "facility": "The Nebraska Medical Center",
+   "fap_site": "https://www.nebraskamed.com",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/911858433",
+   "provenance": "schedule_h",
+   "state": "NE",
+   "tax_year": 2024
+  }
+ },
+ "280040": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "470376604",
+   "facility": "NEBRASKA METHODIST HOSPITAL",
+   "fap_site": "https://WWW.BESTCARE.ORG/LOCATIONS/METHODIST-H",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/470376604",
+   "provenance": "schedule_h",
+   "state": "NE",
+   "tax_year": 2024
+  }
+ },
+ "280060": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "470484764",
+   "facility": "CHI HEALTH CUMC - BERGAN MERCY",
+   "fap_site": "https://WWW.CHIHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/470484764",
+   "provenance": "schedule_h",
+   "state": "NE",
+   "tax_year": 2024
+  }
+ }
+}

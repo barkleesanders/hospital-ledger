@@ -1,0 +1,67 @@
+{
+ "380007": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "930386823",
+   "facility": "LEGACY EMANUEL HOSP & HEALTH",
+   "fap_site": "https://www.legacyhealth.org",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/930386823",
+   "provenance": "schedule_h",
+   "state": "OR",
+   "tax_year": 2024
+  }
+ },
+ "380018": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "930223960",
+   "facility": "ROGUE REGIONAL MEDICAL CENTER",
+   "fap_site": "https://WWW.ASANTE.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/930223960",
+   "provenance": "schedule_h",
+   "state": "OR",
+   "tax_year": 2024
+  }
+ },
+ "380051": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "930579722",
+   "facility": "SALEM HEALTH",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/930579722",
+   "provenance": "schedule_h",
+   "state": "OR",
+   "tax_year": 2024
+  }
+ },
+ "380091": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941105628",
+   "facility": "KAISER FDN HOSP - SUNNYSIDE MED CTR",
+   "fap_site": "http://www.kp.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
+   "provenance": "schedule_h",
+   "state": "OR",
+   "tax_year": 2024
+  }
+ },
+ "380102": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "910939479",
+   "facility": "PH SACRED HEART MED CTR AT RIVERBEND",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/910939479",
+   "provenance": "schedule_h",
+   "state": "OR",
+   "tax_year": 2024
+  }
+ }
+}

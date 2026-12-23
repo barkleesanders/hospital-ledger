@@ -1,0 +1,171 @@
+{
+ "260005": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "431343281",
+   "facility": "SSM HEALTH ST JOSEPH HOSPITAL-ST CHARLES",
+   "fap_site": "HTTPS://WWW.SSMHEALTH.COM/LOCATIONS/ST",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/431343281",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "260020": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "430653493",
+   "facility": "MERCY HOSPITAL ST LOUIS",
+   "fap_site": "https://WWW.MERCY.NET",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/430653493",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "260065": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "440552485",
+   "facility": "MERCY HOSPITAL SPRINGFIELD",
+   "fap_site": "https://WWW.MERCY.NET",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/440552485",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "260077": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "430980256",
+   "facility": "MERCY HOSPITAL SOUTH",
+   "fap_site": "https://WWW.MERCY.NET",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/430980256",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "260091": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "431343281",
+   "facility": "SSM HEALTH ST MARY'S HOSPITAL-ST LOUIS",
+   "fap_site": "HTTPS://WWW.SSMHEALTH.COM/LOCATIONS/ST",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/431343281",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "260104": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "431343281",
+   "facility": "SSM HEALTH DEPAUL HOSPITAL - ST LOUIS",
+   "fap_site": "HTTPS://WWW.SSMHEALTH.COM/LOCATIONS/ST",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/431343281",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "260105": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "474196634",
+   "facility": "SSM HEALTH ST LOUIS UNIVERSITY HOSPITAL",
+   "fap_site": "https://WWW.SSMHEALTH.COM/LOCATIONS/ST-LOUIS/S",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/474196634",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "260108": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "753052953",
+   "facility": "MISSOURI BAPTIST MEDICAL CENTER",
+   "fap_site": "https://WWW.MISSOURIBAPTIST.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/753052953",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "260137": {
+  "pilot": {
+   "discount_fpg_pct": 250,
+   "ein": "431704371",
+   "facility": "FREEMAN HEALTH SYSTEM",
+   "fap_site": "https://WWW.FREEMANHEALTH.COM/",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/431704371",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "260138": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "753052953",
+   "facility": "SAINT LUKE'S HOSPITAL OF KANSAS CITY",
+   "fap_site": "https://WWW.SAINTLUKESKC.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/753052953",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "260179": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "430652680",
+   "facility": "ST LUKE'S HOSPITAL",
+   "fap_site": "https://WWW.STLUKES-STL.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/430652680",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "263301": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "753052953",
+   "facility": "ST LOUIS CHILDREN'S HOSPITAL",
+   "fap_site": "https://WWW.STLOUISCHILDRENS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/753052953",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ },
+ "263302": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "440605373",
+   "facility": "The Childrens Mercy Hospital",
+   "fap_site": "http://www.childrensmercy.org/",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/440605373",
+   "provenance": "schedule_h",
+   "state": "MO",
+   "tax_year": 2024
+  }
+ }
+}

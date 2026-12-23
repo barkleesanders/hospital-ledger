@@ -1,0 +1,665 @@
+{
+ "050026": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "330449527",
+   "facility": "GROSSMONT HOSPITAL CORPORATION",
+   "fap_site": "https://WWW.SHARP.COM/GROSSMONT",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/330449527",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050036": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "951802779",
+   "facility": "BAKERSFIELD MEMORIAL HOSPITAL",
+   "fap_site": "https://WWW.DIGNITYHEALTH.ORG/CENTRAL-CALIFORN",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951802779",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050060": {
+  "pilot": {
+   "discount_fpg_pct": 450,
+   "ein": "941156276",
+   "facility": "COMMUNITY REGIONAL MEDICAL CENTER",
+   "fap_site": "https://WWW.COMMUNITYMEDICAL.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941156276",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050069": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "951643359",
+   "facility": "ST JOSEPH HOSPITAL OF ORANGE",
+   "fap_site": "HTTPS://WWW.PROVIDENCE.ORG/OBP",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951643359",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050071": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941105628",
+   "facility": "KAISER FDN HOSPITAL - SANTA CLARA",
+   "fap_site": "http://www.kp.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050075": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941105628",
+   "facility": "KAISER FOUNDATION HOSPITAL - OAKLAND",
+   "fap_site": "http://www.kp.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050077": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "951684089",
+   "facility": "SCRIPPS MERCY HOSPITAL",
+   "fap_site": "https://WWW.SCRIPPS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951684089",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050084": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "465322209",
+   "facility": "ST JOSEPH'S MEDICAL CENTER OF STOCKTON",
+   "fap_site": "https://WWW.DIGNITYHEALTH.ORG/CENTRAL-CALIFORN",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/465322209",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050093": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941437713",
+   "facility": "SAINT AGNES MEDICAL CENTER",
+   "fap_site": "https://WWW.SAMC.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941437713",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050099": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "951183919",
+   "facility": "SAN ANTONIO REGIONAL HOSPITAL",
+   "fap_site": "https://SARH.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951183919",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050100": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "953782169",
+   "facility": "SHARP MEMORIAL HOSPITAL",
+   "fap_site": "https://www.sharp.com/locations/hospitals/sharp-memorial",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/953782169",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050103": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "952282647",
+   "facility": "Adv Health White Memorial",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/952282647",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050104": {
+  "pilot": {
+   "discount_fpg_pct": 350,
+   "ein": "912154439",
+   "facility": "ST FRANCIS MEDICAL CENTER",
+   "fap_site": "https://WWW.VERITY.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/912154439",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2020
+  }
+ },
+ "050108": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "941156621",
+   "facility": "Sutter Medical Center Sacramento",
+   "fap_site": "https://WWW.SUTTERMEDICALCENTER.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941156621",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050116": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "815009488",
+   "facility": "NORTHRIDGE HOSPITAL MEDICAL CENTER",
+   "fap_site": "https://WWW.DIGNITYHEALTH.ORG/SOCAL/LOCATIONS",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/815009488",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050126": {
+  "pilot": {
+   "discount_fpg_pct": 650,
+   "ein": "951945832",
+   "facility": "VALLEY PRESBYTERIAN HOSPITAL",
+   "fap_site": "https://WWW.VALLEYPRES.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951945832",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050129": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "941196203",
+   "facility": "ST BERNARDINE MEDICAL CENTER",
+   "fap_site": "https://WWW.DIGNITYHEALTH.ORG/SOCAL/LOCATIONS",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941196203",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050138": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941105628",
+   "facility": "KAISER FDN HOSPITAL - LOS ANGELES",
+   "fap_site": "http://www.kp.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050139": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941105628",
+   "facility": "KAISER FOUNDATION HOSPITAL - DOWNEY",
+   "fap_site": "http://www.kp.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050140": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941105628",
+   "facility": "KAISER FOUNDATION HOSPITAL - FONTANA",
+   "fap_site": "http://www.kp.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050149": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "815009488",
+   "facility": "CALIFORNIA HOSPITAL MEDICAL CENTER-LOS ANGELES",
+   "fap_site": "https://WWW.DIGNITYHEALTH.ORG/SOCAL/LOCATIONS",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/815009488",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050168": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "951643325",
+   "facility": "ST JUDE HOSPITAL",
+   "fap_site": "https://WWW.STJUDEMEDICALCENTER.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951643325",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050169": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "951934652",
+   "facility": "PIH HEALTH WHITTIER HOSPITAL",
+   "fap_site": "https://WWW.PIHHEALTH.ORG",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951934652",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050180": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941461843",
+   "facility": "JOHN MUIR MEDICAL CENTER WALNUT CREEK",
+   "fap_site": "https://WWW.JOHNMUIRHEALTH.COM",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941461843",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050222": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "952367304",
+   "facility": "SHARP CHULA VISTA MEDICAL CENTER",
+   "fap_site": "https://WWW.SHARP.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/952367304",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050224": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "951643327",
+   "facility": "HOAG MEMORIAL HOSPITAL PRESBYTERIAN",
+   "fap_site": "https://WWW.HOAG.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951643327",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050231": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "951115230",
+   "facility": "POMONA VALLEY HOSPITAL MEDICAL CENTER",
+   "fap_site": "https://WWW.PVHMC.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951115230",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050238": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "951643336",
+   "facility": "USC ARCADIA HOSPITAL",
+   "fap_site": "https://KECKMEDICINE.ORG/USC-ARCADIA-HOSPITAL",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951643336",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050239": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "951816017",
+   "facility": "Adventist Health Glendale",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951816017",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050305": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "940562680",
+   "facility": "ALTA BATES CAMPUS",
+   "fap_site": "https://WWW.ALTABATESSUMMIT.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/940562680",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050309": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "941156621",
+   "facility": "SUTTER ROSEVILLE MEDICAL CENTER",
+   "fap_site": "https://WWW.SUTTERROSEVILLE.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941156621",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050324": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "951684089",
+   "facility": "SCRIPPS MEMORIAL HOSPITAL LA JOLLA",
+   "fap_site": "https://WWW.SCRIPPS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951684089",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050351": {
+  "pilot": {
+   "discount_fpg_pct": 450,
+   "ein": "951644042",
+   "facility": "TORRANCE MEMORIAL MEDICAL CENTER",
+   "fap_site": "https://WWW.TORRANCEMEMORIAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951644042",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050360": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "942823538",
+   "facility": "MARIN GENERAL HOSPITAL DBA MARINHEALTH MEDICAL CENTER",
+   "fap_site": "https://WWW.MYMARINHEALTH.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/942823538",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050396": {
+  "pilot": {
+   "discount_fpg_pct": 699,
+   "ein": "951644629",
+   "facility": "Santa Barbara Cottage Hospital",
+   "fap_site": "http://www.cottagehealth.org/locations/",
+   "free_fpg_pct": 500,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951644629",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050438": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "951644036",
+   "facility": "HUNTINGTON HEALTH",
+   "fap_site": "https://WWW.HUNTINGTONHEALTH.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951644036",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050441": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "946174066",
+   "facility": "STANFORD HEALTH CARE",
+   "fap_site": "HTTP://STANFORDHEALTHCARE.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/946174066",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050471": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "951656366",
+   "facility": "PIH HEALTH GOOD SAMARITAN HOSPITAL",
+   "fap_site": "https://WWW.PIHHEALTH.ORG/PATIENTS-VISITORS/WELCOME-TO-PIH-HEALTH-GOOD-SAMARITAN-HOSPITAL/",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951656366",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050492": {
+  "pilot": {
+   "discount_fpg_pct": 450,
+   "ein": "941156276",
+   "facility": "CLOVIS COMMUNITY MEDICAL CENTER",
+   "fap_site": "https://WWW.COMMUNITYMEDICAL.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941156276",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050516": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "941196203",
+   "facility": "MERCY SAN JUAN MEDICAL CENTER",
+   "fap_site": "https://WWW.DIGNITYHEALTH.ORG/SACRAMENTO/LOCA",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941196203",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050557": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "941156621",
+   "facility": "MEMORIAL MEDICAL CENTER",
+   "fap_site": "https://WWW.MEMORIALMEDICALCENTER.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941156621",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050573": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "956130458",
+   "facility": "EISENHOWER MEDICAL CENTER",
+   "fap_site": "https://WWW.EISENHOWERHEALTH.ORG",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/956130458",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050609": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941105628",
+   "facility": "KAISER FOUNDATION HOSPITAL - ANAHEIM",
+   "fap_site": "http://www.kp.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050624": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "952821104",
+   "facility": "HENRY MAYO NEWHALL MEMORIAL HOSPITAL",
+   "fap_site": "https://WWW.HENRYMAYO.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/952821104",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050625": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "951644600",
+   "facility": "CEDARS-SINAI MEDICAL CENTER",
+   "fap_site": "https://WWW.CEDARS-SINAI.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951644600",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050772": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941105628",
+   "facility": "KAISER FOUNDATION HOSPITAL- ROSEVILLE",
+   "fap_site": "http://www.kp.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941105628",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "050778": {
+  "pilot": {
+   "discount_fpg_pct": 350,
+   "ein": "463214504",
+   "facility": "LOMA LINDA UNIV CHILDREN'S HOSPITAL",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/463214504",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "053300": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941294954",
+   "facility": "VALLEY CHILDREN'S HOSPITAL",
+   "fap_site": "https://WWW.VALLEYCHILDRENS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941294954",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "053302": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "951690977",
+   "facility": "Children's Hospital Los Angeles",
+   "fap_site": "https://www.chla.org",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/951690977",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "053304": {
+  "pilot": {
+   "discount_fpg_pct": 550,
+   "ein": "952321786",
+   "facility": "CHILDREN'S HOSPITAL OF ORANGE COUNTY",
+   "fap_site": "https://WWW.CHOC.ORG/ABOUT",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/952321786",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ },
+ "053305": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "770003859",
+   "facility": "LUCILE SALTER PACKARD CHILDREN'S HSPT",
+   "fap_site": null,
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/770003859",
+   "provenance": "schedule_h",
+   "state": "CA",
+   "tax_year": 2024
+  }
+ }
+}

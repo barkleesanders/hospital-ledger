@@ -1,0 +1,392 @@
+{
+ "450011": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "741282696",
+   "facility": "ST JOSEPH REGIONAL HEALTH CENTER",
+   "fap_site": "https://WWW.COMMONSPIRIT.ORG/STJOSEPH-HEALTH",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741282696",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450021": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "751837454",
+   "facility": "Baylor University Medical Center",
+   "fap_site": "https://www.bswhealth.com",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/751837454",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450032": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "750974351",
+   "facility": "CHRISTUS GOOD SHEPHERD MED CTR-LNGVW",
+   "fap_site": "https://www.christushealth.org/locations/longview-hospital",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/750974351",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450034": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "760591590",
+   "facility": "CHRISTUS HOSPITAL - ST ELIZABETH",
+   "fap_site": "https://WWW.CHRISTUSHEALTH.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/760591590",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450040": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "822913146",
+   "facility": "COVENANT MEDICAL CENTER",
+   "fap_site": "https://WWW.PROVIDENCE.ORG",
+   "free_fpg_pct": 175,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/822913146",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450046": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "741109836",
+   "facility": "CHRISTUS SPOHN HOSPITAL SHORELINE",
+   "fap_site": "https://WWW.CHRISTUSSPOHN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741109836",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450051": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "750800661",
+   "facility": "METHODIST DALLAS MEDICAL CENTER",
+   "fap_site": "HTTP://WWW.METHODISTHEALTHSYSTEM.ORG/",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/750800661",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450054": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "741166904",
+   "facility": "Baylor Scott & White Med Center-Temple",
+   "fap_site": "https://www.bswhealth.com",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741166904",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450056": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "741109643",
+   "facility": "Ascension Seton Medical Center Austin",
+   "fap_site": "https://healthcare.ascension.org/Locations/Texas/TXAUS/Austin-Ascension-Seton-Medical-Center-Austin",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741109643",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450068": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "741152597",
+   "facility": "Memorial Hermann Hospital - TMC",
+   "fap_site": "https://www.memorialhermann.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741152597",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450137": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "751008430",
+   "facility": "Baylor Scott&White All Saints Med Ctr",
+   "fap_site": "https://www.bswhealth.com",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/751008430",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450184": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "741152597",
+   "facility": "MH Greater Heights Hospital",
+   "fap_site": "https://www.memorialhermann.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741152597",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450193": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "741161938",
+   "facility": "CHI ST LUKE'S HEALTH BAYLOR ST LUKE'S MED CNTR",
+   "fap_site": "https://WWW.STLUKESHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741161938",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450237": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "741109665",
+   "facility": "CHRISTUS SANTA ROSA WESTOVER HILLS",
+   "fap_site": "https://WWW.CHRISTUSHEALTH.ORG/SANTA-ROSA",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741109665",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450346": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "741303720",
+   "facility": "BAPTIST BEAUMONT HOSPITAL",
+   "fap_site": "https://WWW.BHSET.NET",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741303720",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450358": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "741180155",
+   "facility": "HOUSTON METHODIST HOSPITAL",
+   "fap_site": "https://WWW.HOUSTONMETHODIST.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741180155",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450388": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "741287016",
+   "facility": "METHODIST CHILDREN'S HOSPITAL",
+   "fap_site": "https://WWW.SAHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741287016",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450462": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "751047527",
+   "facility": "Texas Health Dallas",
+   "fap_site": "https://www.texashealth.org",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/751047527",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450537": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "750800661",
+   "facility": "METHODIST RICHARDSON MEDICAL CENTER",
+   "fap_site": "https://www.methodisthealthsystem.org/methodist-richardson-medical-center/?L=true",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/750800661",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450563": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "751777119",
+   "facility": "Baylor Scott & White Med Ctr-Grapevine",
+   "fap_site": "https://www.bswhealth.com",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/751777119",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450571": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "752559845",
+   "facility": "SHANNON MEDICAL CENTER",
+   "fap_site": "https://SHANNONHEALTH.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/752559845",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450610": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "741152597",
+   "facility": "MH Memorial City Medical Center",
+   "fap_site": "https://www.memorialhermann.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741152597",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450723": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "750800661",
+   "facility": "METHODIST CHARLTON MEDICAL CENTER",
+   "fap_site": "https://www.methodisthealthsystem.org/methodist-charlton-medical-center/?L=true",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/750800661",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450771": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "752770738",
+   "facility": "Texas Health Plano",
+   "fap_site": "https://www.texashealth.org",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/752770738",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450801": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "752796815",
+   "facility": "CHRISTUS ST MICHAEL HEALTH SYSTEM",
+   "fap_site": "https://WWW.CHRISTUSSTMICHAEL.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/752796815",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450820": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "352410801",
+   "facility": "HOUSTON METHODIST SUGAR LAND HOSPITAL",
+   "fap_site": "https://WWW.HOUSTONMETHODIST.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/352410801",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "450844": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "352410801",
+   "facility": "HOUSTON METHODIST WILLOWBROOK HOSPITAL",
+   "fap_site": "https://WWW.HOUSTONMETHODIST.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/352410801",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "453302": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "750800628",
+   "facility": "CHILDREN'S MEDICAL CENTER DALLAS",
+   "fap_site": "https://WWW.CHILDRENS.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/750800628",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "453304": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "741100555",
+   "facility": "TEXAS CHILDREN'S HOSPITAL",
+   "fap_site": "https://WWW.TEXASCHILDRENS.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741100555",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "453310": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "741109643",
+   "facility": "Dell Children's Medical Center",
+   "fap_site": "https://healthcare.ascension.org/locations/texas/txaus/austin-dell-childrens-medical-center",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/741109643",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ }
+}

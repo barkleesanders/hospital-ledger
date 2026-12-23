@@ -1,0 +1,15 @@
+{
+ "320021": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "850105601",
+   "facility": "PRESBYTERIAN HOSPITAL",
+   "fap_site": "https://WWW.PHS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/850105601",
+   "provenance": "schedule_h",
+   "state": "NM",
+   "tax_year": 2024
+  }
+ }
+}

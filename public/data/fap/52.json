@@ -1,0 +1,80 @@
+{
+ "520030": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "391138241",
+   "facility": "ASPIRUS WAUSAU HOSPITAL INC",
+   "fap_site": "https://WWW.ASPIRUS.ORG/FIND-A-LOCATION/ASPIRU",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/391138241",
+   "provenance": "schedule_h",
+   "state": "WI",
+   "tax_year": 2024
+  }
+ },
+ "520051": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "390806315",
+   "facility": "Ascension Columbia St Marys Hospital - Milwaukee Campus",
+   "fap_site": "https://healthcare.ascension.org/locations/wisconsin/wimil/milwaukee-ascension-columbia-st-marys-hos",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/390806315",
+   "provenance": "schedule_h",
+   "state": "WI",
+   "tax_year": 2024
+  }
+ },
+ "520083": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "430688874",
+   "facility": "SSM HEALTH ST MARY'S HOSPITAL-MADISON",
+   "fap_site": "https://WWW.SSMHEALTH.COM/LOCATIONS/WISCONSIN/",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/430688874",
+   "provenance": "schedule_h",
+   "state": "WI",
+   "tax_year": 2024
+  }
+ },
+ "520089": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "390806367",
+   "facility": "MERITER HOSPITAL INC",
+   "fap_site": "https://WWW.UNITYPOINT.ORG/MADISON",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/390806367",
+   "provenance": "schedule_h",
+   "state": "WI",
+   "tax_year": 2024
+  }
+ },
+ "520136": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "390816857",
+   "facility": "ASCENSION SE WISCONSIN - ST JOSEPH CAMPUS",
+   "fap_site": "https://healthcare.ascension.org/Locations/Wisconsin/WIWHE/Milwaukee-Ascension-SE-Wisconsin-Hospital",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/390816857",
+   "provenance": "schedule_h",
+   "state": "WI",
+   "tax_year": 2024
+  }
+ },
+ "520177": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "396105970",
+   "facility": "FMLH",
+   "fap_site": "https://WWW.FROEDTERT.COM",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/396105970",
+   "provenance": "policy_verified",
+   "state": "WI",
+   "tax_year": 2024
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "410007": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "050258954",
+   "facility": "RHODE ISLAND HOSPITAL",
+   "fap_site": "https://WWW.RHODEISLANDHOSPITAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/050258954",
+   "provenance": "schedule_h",
+   "state": "RI",
+   "tax_year": 2024
+  }
+ },
+ "410009": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "050258896",
+   "facility": "KENT COUNTY MEMORIAL HOSPITAL",
+   "fap_site": "https://WWW.KENTRI.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/050258896",
+   "provenance": "schedule_h",
+   "state": "RI",
+   "tax_year": 2024
+  }
+ }
+}

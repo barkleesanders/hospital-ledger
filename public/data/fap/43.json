@@ -1,0 +1,41 @@
+{
+ "430016": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "460224743",
+   "facility": "Avera McKennan",
+   "fap_site": null,
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/460224743",
+   "provenance": "schedule_h",
+   "state": "SD",
+   "tax_year": 2024
+  }
+ },
+ "430027": {
+  "pilot": {
+   "discount_fpg_pct": 375,
+   "ein": "453791176",
+   "facility": "SANFORD MEDICAL CENTER",
+   "fap_site": "https://WWW.SANFORDHEALTH.ORG",
+   "free_fpg_pct": 225,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/453791176",
+   "provenance": "schedule_h",
+   "state": "SD",
+   "tax_year": 2024
+  }
+ },
+ "430077": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "460319070",
+   "facility": "Monument Health Rapid City Hospital",
+   "fap_site": "https://www.monument.health",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/460319070",
+   "provenance": "schedule_h",
+   "state": "SD",
+   "tax_year": 2024
+  }
+ }
+}

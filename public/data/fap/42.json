@@ -1,0 +1,67 @@
+{
+ "420018": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "582296052",
+   "facility": "PRISMA HEALTH RICHLAND",
+   "fap_site": "https://WWW.PRISMAHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/582296052",
+   "provenance": "schedule_h",
+   "state": "SC",
+   "tax_year": 2024
+  }
+ },
+ "420027": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "570359174",
+   "facility": "AnMed Health Medical Center",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/570359174",
+   "provenance": "schedule_h",
+   "state": "SC",
+   "tax_year": 2024
+  }
+ },
+ "420051": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "473712858",
+   "facility": "MCLEOD HEALTH CHERAW",
+   "fap_site": "https://WWW.MCLEODHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/473712858",
+   "provenance": "schedule_h",
+   "state": "SC",
+   "tax_year": 2024
+  }
+ },
+ "420073": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "852276567",
+   "facility": "LEXINGTON HEALTH INC",
+   "fap_site": "https://LEXHEALTH.COM/MEDICAL-SERVICES/COMMUNI",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/852276567",
+   "provenance": "schedule_h",
+   "state": "SC",
+   "tax_year": 2024
+  }
+ },
+ "420078": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "811723202",
+   "facility": "PRISMA HEALTH GREENVILLE MEMORIAL HOSPITAL",
+   "fap_site": "https://WWW.PRISMAHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/811723202",
+   "provenance": "schedule_h",
+   "state": "SC",
+   "tax_year": 2024
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "060028": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "840417134",
+   "facility": "SAINT JOSEPH HOSPITAL INC",
+   "fap_site": null,
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/840417134",
+   "provenance": "schedule_h",
+   "state": "CO",
+   "tax_year": 2024
+  }
+ },
+ "060031": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "840405257",
+   "facility": "PENROSE HOSPITAL",
+   "fap_site": "HTTPS://WWW.MOUNTAIN.COMMONSPIRIT.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/840405257",
+   "provenance": "schedule_h",
+   "state": "CO",
+   "tax_year": 2024
+  }
+ },
+ "063301": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "840166760",
+   "facility": "CHILDREN'S HOSPITAL COLORADO (CHCO) - ANSCHUTZ MEDICAL CAMPUS",
+   "fap_site": "https://WWW.CHILDRENSCOLORADO.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/840166760",
+   "provenance": "schedule_h",
+   "state": "CO",
+   "tax_year": 2024
+  }
+ }
+}

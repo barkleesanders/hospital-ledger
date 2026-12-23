@@ -1,0 +1,15 @@
+{
+ "300003": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "020222140",
+   "facility": "MARY HITCHCOCK MEMORIAL HOSPITAL",
+   "fap_site": "https://WWW.DARTMOUTH-HITCHCOCK.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/020222140",
+   "provenance": "schedule_h",
+   "state": "NH",
+   "tax_year": 2025
+  }
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "150002": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "350868133",
+   "facility": "THE METHODIST HOSPITALS INC (NORTHLAKE)",
+   "fap_site": "https://WWW.METHODISTHOSPITALS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/350868133",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ },
+ "150021": {
+  "pilot": {
+   "discount_fpg_pct": 275,
+   "ein": "350868085",
+   "facility": "PARKVIEW HOSPITAL INC",
+   "fap_site": "https://WWW.PARKVIEW.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/350868085",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ },
+ "150056": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "351955872",
+   "facility": "INDIANA UNIVERSITY HEALTH",
+   "fap_site": "HTTPS://IUHEALTH.ORG/",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/351955872",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ },
+ "150058": {
+  "pilot": {
+   "discount_fpg_pct": 350,
+   "ein": "350868132",
+   "facility": "Memorial Hospital of South Bend Inc",
+   "fap_site": "https://www.beaconhealthsystem.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/350868132",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ },
+ "150074": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "350983617",
+   "facility": "COMMUNITY HOSPITAL EAST",
+   "fap_site": "https://WWW.ECOMMUNITY.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/350983617",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ },
+ "150082": {
+  "pilot": {
+   "discount_fpg_pct": 350,
+   "ein": "350593390",
+   "facility": "DEACONESS HOSPITAL INC",
+   "fap_site": "https://WWW.DEACONESS.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/350593390",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ },
+ "150084": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "350869066",
+   "facility": "Ascension St Vincent Hospital Indianapolis",
+   "fap_site": "https://healthcare.ascension.org/locations/indiana/inasc/indianapolis-ascension-st-vincent-hospital",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/350869066",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ },
+ "150089": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "350867958",
+   "facility": "IU HEALTH BALL MEMORIAL HOSPITAL",
+   "fap_site": "HTTPS://IUHEALTH.ORG/FIND-LOCATIONS/IU-HEALTH-BALL-MEMORIAL-HOSPITAL",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/350867958",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ },
+ "150100": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "350869065",
+   "facility": "Ascension St Vincent Evansville",
+   "fap_site": "https://healthcare.ascension.org/locations/indiana/inasc/evansville-ascension-st-vincent-evansville",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/350869065",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ },
+ "150125": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "351107009",
+   "facility": "COMMUNITY HOSPITAL",
+   "fap_site": "https://www.powershealth.org/locations/c/community-hospital",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/351107009",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ },
+ "150162": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "351330472",
+   "facility": "FRANCISCAN HEALTH INDIANAPOLIS",
+   "fap_site": "https://WWW.FRANCISCANALLIANCE.ORG/HOSPITALS",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/351330472",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ },
+ "150169": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "350983617",
+   "facility": "COMMUNITY HOSPITAL NORTH",
+   "fap_site": "https://WWW.ECOMMUNITY.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/350983617",
+   "provenance": "schedule_h",
+   "state": "IN",
+   "tax_year": 2024
+  }
+ }
+}

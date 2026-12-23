@@ -1,0 +1,28 @@
+{
+ "670023": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "750800661",
+   "facility": "METHODIST MANSFIELD MEDICAL CENTER",
+   "fap_site": "https://www.methodisthealthsystem.org/methodist-mansfield-medical-center/?L=true",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/750800661",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ },
+ "670122": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "352410801",
+   "facility": "HOUSTON METHODIST THE WOODLANDS HOSPITAL",
+   "fap_site": "https://WWW.HOUSTONMETHODIST.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/352410801",
+   "provenance": "schedule_h",
+   "state": "TX",
+   "tax_year": 2024
+  }
+ }
+}

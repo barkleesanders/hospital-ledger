@@ -1,0 +1,54 @@
+{
+ "010056": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "630288864",
+   "facility": "St Vincent's Birmingham",
+   "fap_site": "https://uabstvincents.org/locations/uab-st-vincents-birmingham/",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/630288864",
+   "provenance": "schedule_h",
+   "state": "AL",
+   "tax_year": 2024
+  }
+ },
+ "010078": {
+  "pilot": {
+   "discount_fpg_pct": 250,
+   "ein": "636000090",
+   "facility": "NORTHEAST ALABAMA REGIONAL MEDICAL CTR",
+   "fap_site": null,
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/636000090",
+   "provenance": "schedule_h",
+   "state": "AL",
+   "tax_year": 2024
+  }
+ },
+ "010139": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "630312913",
+   "facility": "BAPTIST HEALTH BROOKWOOD HOSPITAL",
+   "fap_site": "https://WWW.BAPTISTHEALTHAL.COM/",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/630312913",
+   "provenance": "schedule_h",
+   "state": "AL",
+   "tax_year": 2025
+  }
+ },
+ "013300": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "630307306",
+   "facility": "Children's Hospital of Alabama",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/630307306",
+   "provenance": "schedule_h",
+   "state": "AL",
+   "tax_year": 2024
+  }
+ }
+}

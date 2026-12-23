@@ -1,0 +1,41 @@
+{
+ "170086": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "480543789",
+   "facility": "STORMONT VAIL HEALTHCARE INC",
+   "fap_site": "https://www.stormontvail.org/",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/480543789",
+   "provenance": "schedule_h",
+   "state": "KS",
+   "tax_year": 2024
+  }
+ },
+ "170104": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "480637331",
+   "facility": "ADVENTHEALTH SHAWNEE MISSION",
+   "fap_site": "https://WWW.ADVENTHEALTH.COM/HOSPITAL/ADVENTHE",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/480637331",
+   "provenance": "schedule_h",
+   "state": "KS",
+   "tax_year": 2024
+  }
+ },
+ "170122": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "481172106",
+   "facility": "ASCENSION VIA CHRISTI HOSPITALS WICHITA INC",
+   "fap_site": null,
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/481172106",
+   "provenance": "schedule_h",
+   "state": "KS",
+   "tax_year": 2024
+  }
+ }
+}

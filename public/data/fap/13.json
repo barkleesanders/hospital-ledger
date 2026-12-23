@@ -1,0 +1,28 @@
+{
+ "130006": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "820161600",
+   "facility": "St Luke's Regional Medical Center",
+   "fap_site": "https://www.stlukesonline.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/820161600",
+   "provenance": "schedule_h",
+   "state": "ID",
+   "tax_year": 2024
+  }
+ },
+ "130007": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "820200895",
+   "facility": "SAINT ALPHONSUS REGIONAL MEDICAL CENTER",
+   "fap_site": "https://WWW.SAINTALPHONSUS.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/820200895",
+   "provenance": "schedule_h",
+   "state": "ID",
+   "tax_year": 2024
+  }
+ }
+}

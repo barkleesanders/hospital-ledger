@@ -9,6 +9,7 @@ import type { Context } from "hono";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { Layout } from "../components/Layout";
 import type { Env } from "../index";
+import type { FapMeta } from "../lib/fap";
 import { breadcrumbListNode, type Crumb, graphJsonLd, webPageNode } from "../lib/seo";
 
 type Source = { name: string; vintage: string; url: string };
@@ -66,11 +67,29 @@ const LAYERS: { key: string; title: string; body: string }[] = [
 	},
 ];
 
+const FAP_LAYERS: { key: string; title: string; body: string }[] = [
+	{
+		key: "badge",
+		title: "Financial assistance: federal badge",
+		body: "Federal 501(r) duties — a published financial assistance policy and plain-language summary, charges capped at amounts generally billed for eligible patients, at least 240 days after the first post-discharge bill to apply, and no extraordinary collections in the first 120 days — bind only 501(c)(3) hospital organizations, and federal law sets no income cutoff. The badge claims those duties only where nonprofit status is corroborated by three signals together: a Medicare ownership match, a cost-report control type of Nonprofit, and an IRS Form 990 Schedule H filing link. A for-profit or government badge likewise requires an ownership match and that control type with no Schedule H link; conflicting or missing signals render as unverified, and hospitals with no ownership match make no federal claim at all.",
+	},
+	{
+		key: "state_law",
+		title: "Financial assistance: state-law badges",
+		body: "State badges cover 16 states whose hospital financial-assistance statutes were read in primary text and hand-encoded with the citation, scope, and complaint route shown on each hospital page. Tiered rules (for example a lower free-care line for rural hospitals) are shown as tier notes with their numbers; where a state sets no statewide income line, the badge says so instead of inventing one. A future duty is dated and labelled as future, and a program condition is never presented as a statute.",
+	},
+	{
+		key: "pilot",
+		title: "Financial assistance: what the hospital reported (pilot)",
+		body: "For pilot hospitals, the free-care and discounted-care income thresholds the hospital itself reported to the IRS on Form 990 Schedule H, shown with the filing tax year because Schedule H lags live policy at some hospitals. \u201cNo separate discounted tier reported\u201d means the filing reported free care with no discount tier above it — it is not a zero. Rows whose extraction could not be verified are withheld rather than shown, and a hospital outside the pilot shows no reported thresholds, which does not mean it has no financial assistance policy. The hospital's current policy and determination control.",
+	},
+];
+
 function pct(x: number | undefined) {
 	return x === undefined ? "—" : `${(x * 100).toFixed(1)}%`;
 }
 
-export function fairnessMethodologyPage(url: string, meta: Meta | null) {
+export function fairnessMethodologyPage(url: string, meta: Meta | null, fapMeta: FapMeta | null = null) {
 	const crumbs: Crumb[] = [
 		{ name: "Home", path: "/" },
 		{ name: "Fairness methodology", path: "/fairness-methodology" },
@@ -80,6 +99,7 @@ export function fairnessMethodologyPage(url: string, meta: Meta | null) {
 		breadcrumbListNode(crumbs),
 	);
 	const live = LAYERS.filter((l) => meta?.layers?.[l.key]);
+	const fapLive = FAP_LAYERS.filter((l) => fapMeta?.layers?.[l.key]);
 	const openpipeUses = [
 		meta?.layers?.finance ? "to cross-check the cost-report figures" : "",
 		meta?.layers?.charity ? "for the IRS Schedule H facility-to-hospital links" : "",
@@ -87,7 +107,7 @@ export function fairnessMethodologyPage(url: string, meta: Meta | null) {
 	return (
 		<Layout
 			title="Fairness & finances: sources and method — Hospital Ledger"
-			description="Where the quality, penalty, finance, ownership and nearby-clinic figures on Hospital Ledger hospital pages come from: federal sources, vintages and coverage."
+			description="Where the quality, penalty, finance, ownership, nearby-clinic and financial-assistance figures on Hospital Ledger hospital pages come from: sources, vintages and coverage."
 			url={url}
 			jsonLd={jsonLd}
 		>
@@ -133,6 +153,47 @@ export function fairnessMethodologyPage(url: string, meta: Meta | null) {
 						</section>
 					);
 				})}
+				{fapLive.map((l) => {
+					const m = fapMeta?.layers?.[l.key];
+					const c = fapMeta?.coverage?.[l.key];
+					const tiers = l.key === "badge" ? fapMeta?.badge_tiers : undefined;
+					return (
+						<section class="mt-10" id={`fap-${l.key}`}>
+							<h2 class="text-xl font-semibold tracking-tight">{l.title}</h2>
+							<p class="mt-3 text-zinc-300 leading-relaxed">{l.body}</p>
+							{c?.hospitals !== undefined && fapMeta ? (
+								<p class="mt-2 text-sm text-zinc-400">
+									Coverage: {c.hospitals.toLocaleString("en-US")} hospitals (
+									{pct(c.match_rate_vs_universe)} of the{" "}
+									{fapMeta.universe.hospitals.toLocaleString("en-US")} hospitals in
+									the price index), built {fapMeta.generated_at.slice(0, 10)}.
+								</p>
+							) : null}
+							{tiers ? (
+								<p class="mt-2 text-sm text-zinc-400">
+									Badge tiers in that build: corroborated nonprofit{" "}
+									{(tiers.corroborated_nonprofit ?? 0).toLocaleString("en-US")},
+									corroborated for-profit{" "}
+									{(tiers.corroborated_for_profit ?? 0).toLocaleString("en-US")},
+									corroborated government{" "}
+									{(tiers.corroborated_government ?? 0).toLocaleString("en-US")},
+									uncorroborated {(tiers.uncorroborated ?? 0).toLocaleString("en-US")},
+									ownership unmatched {(tiers.unmatched ?? 0).toLocaleString("en-US")}.
+								</p>
+							) : null}
+							<ul class="mt-3 space-y-1 text-sm">
+								{m?.sources.map((s) => (
+									<li>
+										<a href={s.url} target="_blank" rel="noopener" class="text-emerald-300 hover:underline">
+											{s.name}
+										</a>{" "}
+										<span class="text-zinc-400">· {s.vintage}</span>
+									</li>
+								))}
+							</ul>
+						</section>
+					);
+				})}
 				<section class="mt-10">
 					<h2 class="text-xl font-semibold tracking-tight">Credits</h2>
 					<p class="mt-3 text-zinc-300 leading-relaxed">
@@ -149,19 +210,25 @@ export function fairnessMethodologyPage(url: string, meta: Meta | null) {
 }
 
 export async function fairnessMethodologyPageHandler(c: Context<Env>): Promise<Response> {
-	let meta: Meta | null = null;
-	try {
-		if (c.env.ASSETS && typeof c.env.ASSETS.fetch === "function") {
-			const u = new URL(c.req.url);
-			u.pathname = "/data/fairness/meta.json";
-			u.search = "";
-			const r = await c.env.ASSETS.fetch(u.toString());
-			if (r.ok && !(r.headers.get("content-type") ?? "").includes("text/html")) meta = (await r.json()) as Meta;
+	async function assetMeta<T>(pathname: string): Promise<T | null> {
+		try {
+			if (c.env.ASSETS && typeof c.env.ASSETS.fetch === "function") {
+				const u = new URL(c.req.url);
+				u.pathname = pathname;
+				u.search = "";
+				const r = await c.env.ASSETS.fetch(u.toString());
+				if (r.ok && !(r.headers.get("content-type") ?? "").includes("text/html")) return (await r.json()) as T;
+			}
+		} catch {
+			return null;
 		}
-	} catch {
-		meta = null;
+		return null;
 	}
-	return c.html(fairnessMethodologyPage("https://hospitalledger.com/fairness-methodology", meta), 200, {
+	const [meta, fapMeta] = await Promise.all([
+		assetMeta<Meta>("/data/fairness/meta.json"),
+		assetMeta<FapMeta>("/data/fap/meta.json"),
+	]);
+	return c.html(fairnessMethodologyPage("https://hospitalledger.com/fairness-methodology", meta, fapMeta), 200, {
 		"cache-control": "public, max-age=300",
 		"x-hl-template": "fairness-methodology-ssr",
 	});

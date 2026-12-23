@@ -1,0 +1,301 @@
+{
+ "390006": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "240795959",
+   "facility": "GEISINGER MEDICAL CENTER",
+   "fap_site": "https://WWW.GEISINGER.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/240795959",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390009": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "821406555",
+   "facility": "AHN ST VINCENT HOSPITAL",
+   "fap_site": "HTTPS://WWW.AHN.ORG/LOCATIONS/SAINT-VINCENT-HOSPITAL",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/821406555",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390027": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "232825878",
+   "facility": "Temple University Hospital Inc",
+   "fap_site": "http://tuh.templehealth.org",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/232825878",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390028": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "208295721",
+   "facility": "UPMC MERCY",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390044": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "231352204",
+   "facility": "READING HOSPITAL",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/231352204",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390046": {
+  "pilot": {
+   "discount_fpg_pct": 350,
+   "ein": "231352222",
+   "facility": "YORK HOSPITAL",
+   "fap_site": "https://WWW.WELLSPAN.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/231352222",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390063": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "208295721",
+   "facility": "UPMC HAMOT",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390073": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "208295721",
+   "facility": "UPMC ALTOONA",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390100": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "231365353",
+   "facility": "LANCASTER GENERAL HOSPITAL",
+   "fap_site": "https://WWW.PENNMEDICINE.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/231365353",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390107": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "208295721",
+   "facility": "UPMC PASSAVANT",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390111": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "231352685",
+   "facility": "THE HOSPITAL OF THE UNIV OF PENN",
+   "fap_site": "https://WWW.PENNMEDICINE.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/231352685",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390114": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "208295721",
+   "facility": "UPMC MAGEE-WOMENS HOSPITAL",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390133": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "231689692",
+   "facility": "LEHIGH VALLEY HOSPITAL",
+   "fap_site": "https://WWW.LVHN.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/231689692",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390142": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "465338502",
+   "facility": "ALBERT EINSTEIN MEDICAL CENTER",
+   "fap_site": "https://www.jeffersonhealth.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/465338502",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390164": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "208295721",
+   "facility": "UPMC PRESBYTERIAN SHADYSIDE",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390223": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "232810852",
+   "facility": "PENN PRESBYTERIAN MEDICAL CTR",
+   "fap_site": "https://WWW.PENNMEDICINE.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/232810852",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390226": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "311538725",
+   "facility": "PENNSYLVANIA HOSPITAL OF UPHS",
+   "fap_site": "https://WWW.PENNMEDICINE.ORG/PAHOSP",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/311538725",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390228": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "611663540",
+   "facility": "St Clair Memorial Hospital",
+   "fap_site": "https://www.stclair.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/611663540",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390231": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "231352152",
+   "facility": "ABINGTON MEMORIAL HOSPITAL",
+   "fap_site": "https://WWW.JEFFERSONHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/231352152",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390256": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "251854772",
+   "facility": "THE MILTON S HERSHEY MEDICAL CENTER",
+   "fap_site": "https://WWW.PENNSTATEHEALTH.ORG/LOCATIONS",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/251854772",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "390258": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "231913910",
+   "facility": "ST MARY REHABILITATION HOSPITAL",
+   "fap_site": "https://WWW.TRINITYHEALTHMA.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/231913910",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "393302": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "208295721",
+   "facility": "UPMC CHILDREN'S HOSPITAL OF PGH",
+   "fap_site": null,
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/208295721",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ },
+ "393303": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "231352166",
+   "facility": "THE CHILDREN'S HOSPITAL OF PHILA",
+   "fap_site": "https://WWW.CHOP.EDU",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/231352166",
+   "provenance": "schedule_h",
+   "state": "PA",
+   "tax_year": 2024
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "090004": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "522218584",
+   "facility": "DBA GEORGETOWN UNIVERSITY HOSPITAL",
+   "fap_site": "https://WWW.GEORGETOWNUNIVERSITYHOSPITAL.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/522218584",
+   "provenance": "schedule_h",
+   "state": "DC",
+   "tax_year": 2024
+  }
+ },
+ "090011": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "521272129",
+   "facility": "MEDSTAR WASHINGTON HOSPITAL CENTER",
+   "fap_site": "https://WWW.MEDSTARWASHINGTON.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/521272129",
+   "provenance": "schedule_h",
+   "state": "DC",
+   "tax_year": 2024
+  }
+ },
+ "093300": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "530196580",
+   "facility": "CHILDREN'S HOSPITAL",
+   "fap_site": "https://WWW.CHILDRENSNATIONAL.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/530196580",
+   "provenance": "schedule_h",
+   "state": "DC",
+   "tax_year": 2024
+  }
+ }
+}

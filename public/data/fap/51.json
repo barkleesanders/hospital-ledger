@@ -1,0 +1,28 @@
+{
+ "510007": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "550357050",
+   "facility": "ST MARY'S MEDICAL CENTER INC",
+   "fap_site": null,
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/550357050",
+   "provenance": "schedule_h",
+   "state": "WV",
+   "tax_year": 2024
+  }
+ },
+ "510022": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "550526150",
+   "facility": "CAMC GENERAL HOSPITAL",
+   "fap_site": "https://WWW.CAMC.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/550526150",
+   "provenance": "schedule_h",
+   "state": "WV",
+   "tax_year": 2024
+  }
+ }
+}

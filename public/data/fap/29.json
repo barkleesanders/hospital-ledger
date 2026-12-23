@@ -1,0 +1,28 @@
+{
+ "290001": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "880213754",
+   "facility": "Renown Regional Medical Center",
+   "fap_site": "https://www.renown.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/880213754",
+   "provenance": "schedule_h",
+   "state": "NV",
+   "tax_year": 2024
+  }
+ },
+ "290045": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "941196203",
+   "facility": "ST ROSE DOMINICAN HOSPITAL-SIENA",
+   "fap_site": "https://WWW.DIGNITYHEALTH.ORG/LAS-VEGAS/LOCAT",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/941196203",
+   "provenance": "schedule_h",
+   "state": "NV",
+   "tax_year": 2024
+  }
+ }
+}

@@ -1,0 +1,379 @@
+{
+ "330005": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "161533232",
+   "facility": "BUFFALO GENERAL MEDICAL CENTER",
+   "fap_site": "https://WWW.KALEIDAHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/161533232",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330013": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "473869194",
+   "facility": "ALBANY MEDICAL CENTER HOSPITAL",
+   "fap_site": "https://WWW.ALBANYMED.ORG",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/473869194",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330023": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "141338586",
+   "facility": "VASSAR BROTHERS MEDICAL CENTER",
+   "fap_site": "https://WWW.NUVANCEHEALTH.ORG",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/141338586",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330024": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "131624096",
+   "facility": "MOUNT SINAI HOSPITAL",
+   "fap_site": "HTTP://WWW.MOUNTSINAI.ORG",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/131624096",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330043": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "111667761",
+   "facility": "SOUTH SHORE UNIVERSITY HOSPITAL",
+   "fap_site": "https://WWW.NORTHWELL.EDU",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/111667761",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330046": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "132997301",
+   "facility": "ROOSEVELT HOSPITAL",
+   "fap_site": "https://WWW.ROOSEVELTHOSPITALNYC.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/132997301",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330055": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "111839362",
+   "facility": "NEWYORK-PRESBYTERIANQUEENS",
+   "fap_site": "https://www.nyp.org/queens",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/111839362",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330057": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "141348692",
+   "facility": "ST PETER'S HOSPITAL",
+   "fap_site": "https://SPHP.COM/LOCATION/ST-PETERS-HOSPITAL",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/141348692",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330059": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "131740114",
+   "facility": "MONTEFIORE MEDICAL CENTER",
+   "fap_site": "https://WWW.MONTEFIORE.ORG",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/131740114",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330101": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "133957095",
+   "facility": "NEWYORK-PRESBYTERIAN HOSPITAL",
+   "fap_site": "https://WWW.NYP.ORG",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/133957095",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330106": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "111562701",
+   "facility": "NORTH SHORE UNIVERSITY HOSPITAL",
+   "fap_site": "https://WWW.NORTHWELL.EDU",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/111562701",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330119": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "131624070",
+   "facility": "LENOX HILL HOSPITAL",
+   "fap_site": "https://WWW.NORTHWELL.EDU",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/131624070",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330125": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "160743134",
+   "facility": "ROCHESTER GENERAL HOSPITAL",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/160743134",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330126": {
+  "pilot": {
+   "discount_fpg_pct": 350,
+   "ein": "141364536",
+   "facility": "GARNET HEALTH MEDICAL CENTER",
+   "fap_site": "https://WWW.GARNETHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/141364536",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330140": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "150532254",
+   "facility": "ST JOSEPH'S HOSPITAL HEALTH CENTER",
+   "fap_site": "https://WWW.SJHSYR.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/150532254",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330154": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "912154267",
+   "facility": "MEMORIAL HOSPITAL FOR CANCER AND ALLIED DISEASES",
+   "fap_site": "https://WWW.MSKCC.ORG",
+   "free_fpg_pct": 500,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/912154267",
+   "provenance": "schedule_h",
+   "state": null,
+   "tax_year": 2024
+  }
+ },
+ "330158": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "452964467",
+   "facility": "GOOD SAMARITAN HOSPITAL OF SUFFERNNY",
+   "fap_site": "https://GOODSAMHOSP.ORG",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/452964467",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330182": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "112050523",
+   "facility": "ST FRANCIS HOSPITAL",
+   "fap_site": "HTTP://STFRANCISHEARTCENTER.CHSLI.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/112050523",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330191": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "473869194",
+   "facility": "GLENS FALLS HOSPITAL",
+   "fap_site": "https://WWW.GLENSFALLSHOSPITAL.ORG",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/473869194",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330194": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "111635081",
+   "facility": "MAIMONIDES MEDICAL CENTER",
+   "fap_site": "https://www.maimonidesmed.org",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/111635081",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330195": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "112241326",
+   "facility": "LONG ISLAND JEWISH MEDICAL CENTER",
+   "fap_site": "https://WWW.NORTHWELL.EDU",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/112241326",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330198": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "111352310",
+   "facility": "SOUTH NASSAU COMMUNITIES HOSPITAL",
+   "fap_site": "https://www.southnassau.org/sn",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/111352310",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330203": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "160960470",
+   "facility": "CROUSE HEALTH HOSPITAL INC",
+   "fap_site": null,
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/160960470",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330214": {
+  "pilot": {
+   "discount_fpg_pct": 800,
+   "ein": "133971298",
+   "facility": "NYU LANGONE HOSPITALS",
+   "fap_site": "https://WWW.NYULANGONE.ORG",
+   "free_fpg_pct": 600,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/133971298",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330250": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "141338471",
+   "facility": "CHAMPLAIN VALLEY PHYSICIANS HOSPITAL MED",
+   "fap_site": null,
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/141338471",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330279": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "160756336",
+   "facility": "Mercy Hospital of Buffalo",
+   "fap_site": "https://www.chsbuffalo.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/160756336",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330285": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "160743209",
+   "facility": "STRONG MEMORIAL HOSPITAL & EXT CLINICS",
+   "fap_site": "https://WWW.URMC.ROCHESTER.EDU/STRONG-MEMORIAL",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/160743209",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330286": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "111888924",
+   "facility": "GOOD SAMARITAN HOSPITAL MEDICAL CTR",
+   "fap_site": "HTTP://GOODSAMARITAN.CHSLI.ORG/",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/111888924",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ },
+ "330304": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "131740130",
+   "facility": "WHITE PLAINS HOSPITAL MEDICAL CENTER",
+   "fap_site": "https://WWW.WPHOSPITAL.ORG",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/131740130",
+   "provenance": "schedule_h",
+   "state": "NY",
+   "tax_year": 2024
+  }
+ }
+}

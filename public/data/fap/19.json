@@ -1,0 +1,67 @@
+{
+ "190002": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "720535375",
+   "facility": "LAFAYETTE GENERAL MEDICAL CENTER INC",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/720535375",
+   "provenance": "schedule_h",
+   "state": "LA",
+   "tax_year": 2024
+  }
+ },
+ "190005": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "251925187",
+   "facility": "UNIVERSITY MEDICAL CENTER NEW ORLEANS",
+   "fap_site": "https://LCMCHEALTH.ORG/UNIVERSITY-MEDICAL-CENT",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/251925187",
+   "provenance": "schedule_h",
+   "state": "LA",
+   "tax_year": 2024
+  }
+ },
+ "190026": {
+  "pilot": {
+   "discount_fpg_pct": 800,
+   "ein": "720423603",
+   "facility": "RAPIDES REGIONAL MEDICAL CENTER",
+   "fap_site": "https://WWW.RAPIDESREGIONAL.COM",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/720423603",
+   "provenance": "schedule_h",
+   "state": "LA",
+   "tax_year": 2024
+  }
+ },
+ "190102": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "720423635",
+   "facility": "OUR LADY OF LOURDES RMC",
+   "fap_site": "https://WWW.LOURDESRMC.COM",
+   "free_fpg_pct": 275,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/720423635",
+   "provenance": "schedule_h",
+   "state": "LA",
+   "tax_year": 2024
+  }
+ },
+ "190176": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "943480131",
+   "facility": "UNIVERSITY HEALTHCARE SYSTEM",
+   "fap_site": "https://WWW.EJGH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/943480131",
+   "provenance": "schedule_h",
+   "state": "LA",
+   "tax_year": 2024
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "040004": {
+  "pilot": {
+   "discount_fpg_pct": 200,
+   "ein": "710664687",
+   "facility": "WASHINGTON REGIONAL MEDICAL CENTER",
+   "fap_site": "https://WREGIONAL.COM",
+   "free_fpg_pct": 138,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/710664687",
+   "provenance": "schedule_h",
+   "state": "AR",
+   "tax_year": 2024
+  }
+ },
+ "040007": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "710236917",
+   "facility": "ST VINCENT INFIRMARY MEDICAL CENTER",
+   "fap_site": "HTTP://WWW.CHISTVINCENT.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/710236917",
+   "provenance": "schedule_h",
+   "state": "AR",
+   "tax_year": 2024
+  }
+ },
+ "040020": {
+  "pilot": {
+   "discount_fpg_pct": 350,
+   "ein": "710290019",
+   "facility": "ST BERNARDS MEDICAL CENTER",
+   "fap_site": "https://WWW.STBERNARDS.INFO",
+   "free_fpg_pct": 100,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/710290019",
+   "provenance": "schedule_h",
+   "state": "AR",
+   "tax_year": 2024
+  }
+ },
+ "040062": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "710240352",
+   "facility": "MERCY HOSPITAL FORT SMITH",
+   "fap_site": "https://WWW.MERCY.NET",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/710240352",
+   "provenance": "schedule_h",
+   "state": "AR",
+   "tax_year": 2024
+  }
+ },
+ "040114": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "710236856",
+   "facility": "BAPTIST HEALTH REHAB INSTITUTE LR",
+   "fap_site": "https://WWW.BAPTIST-HEALTH.COM",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/710236856",
+   "provenance": "schedule_h",
+   "state": "AR",
+   "tax_year": 2024
+  }
+ }
+}

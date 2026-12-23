@@ -1,0 +1,158 @@
+{
+ "240001": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "410729979",
+   "facility": "NORTH MEMORIAL HEALTH",
+   "fap_site": "https://WWW.NORTHMEMORIAL.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/410729979",
+   "provenance": "schedule_h",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ },
+ "240004": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "421707837",
+   "facility": "HENNEPIN HEALTHCARE SYSTEM INC",
+   "fap_site": "HTTPS://WWW.HENNEPINHEALTHCARE.ORG",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/421707837",
+   "provenance": "schedule_h",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ },
+ "240010": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "383952644",
+   "facility": "MAYO CLINIC HOSPITAL ROCHESTER",
+   "fap_site": "https://WWW.MAYOCLINIC.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/383952644",
+   "provenance": "schedule_h",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ },
+ "240036": {
+  "pilot": {
+   "discount_fpg_pct": 250,
+   "ein": "410695596",
+   "facility": "ST CLOUD HOSPITAL",
+   "fap_site": "https://WWW.CENTRACARE.COM/LOCATIONS/CENTRACAR",
+   "free_fpg_pct": 175,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/410695596",
+   "provenance": "schedule_h",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ },
+ "240038": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "363261413",
+   "facility": "UNITED HOSPITAL",
+   "fap_site": "HTTP://WWW.ALLINAHEALTH.ORG/UNITED-HOS",
+   "free_fpg_pct": 275,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/363261413",
+   "provenance": "schedule_h",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ },
+ "240053": {
+  "pilot": {
+   "discount_fpg_pct": 385,
+   "ein": "455023260",
+   "facility": "PARK NICOLLET METHODIST HOSPITAL",
+   "fap_site": "https://PARKNICOLLET.COM",
+   "free_fpg_pct": 275,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/455023260",
+   "provenance": "schedule_h",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ },
+ "240057": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "363261413",
+   "facility": "ABBOTT NORTHWESTERN HOSPITAL",
+   "fap_site": "HTTP://WWW.ALLINAHEALTH.ORG/ABBOTT-NOR",
+   "free_fpg_pct": 275,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/363261413",
+   "provenance": "schedule_h",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ },
+ "240078": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "410991680",
+   "facility": "Fairview Southdale Hospital",
+   "fap_site": "https://www.mhealthfairview.org/",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/410991680",
+   "provenance": "schedule_h",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ },
+ "240080": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "410991680",
+   "facility": "University of Minnesota Medical Center",
+   "fap_site": "https://www.mhealthfairview.org/",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/410991680",
+   "provenance": "schedule_h",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ },
+ "240106": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "410956618",
+   "facility": "REGIONS HOSPITAL",
+   "fap_site": "https://WWW.REGIONSHOSPITAL.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/410956618",
+   "provenance": "policy_verified",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ },
+ "240115": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "363261413",
+   "facility": "MERCY HOSPITAL",
+   "fap_site": "HTTP://WWW.ALLINAHEALTH.ORG/MERCY-HOSP",
+   "free_fpg_pct": 275,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/363261413",
+   "provenance": "schedule_h",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ },
+ "243302": {
+  "pilot": {
+   "discount_fpg_pct": 350,
+   "ein": "411754276",
+   "facility": "CHILDREN'S HEALTH CARE",
+   "fap_site": "HTTP://WWW.CHILDRENSMN.ORG/",
+   "free_fpg_pct": 275,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/411754276",
+   "provenance": "schedule_h",
+   "state": "MN",
+   "tax_year": 2024
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "270004": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "810231784",
+   "facility": "BILLINGS CLINIC",
+   "fap_site": "https://WWW.BILLINGSCLINIC.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/810231784",
+   "provenance": "schedule_h",
+   "state": "MT",
+   "tax_year": 2024
+  }
+ }
+}

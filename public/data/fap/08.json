@@ -1,0 +1,15 @@
+{
+ "080001": {
+  "pilot": {
+   "discount_fpg_pct": null,
+   "ein": "510103684",
+   "facility": "CHRISTIANA HOSPITAL",
+   "fap_site": "https://www.christianacare.org",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/510103684",
+   "provenance": "schedule_h",
+   "state": "DE",
+   "tax_year": 2024
+  }
+ }
+}

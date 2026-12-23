@@ -1,0 +1,197 @@
+{
+ "310001": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "010649794",
+   "facility": "HACKENSACK UNIVERSITY MEDICAL CENTER",
+   "fap_site": "https://WWW.HACKENSACKUMC.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/010649794",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310008": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "221487322",
+   "facility": "HOLY NAME MEDICAL CENTER INC",
+   "fap_site": "https://WWW.HOLYNAME.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/221487322",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310012": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "221487307",
+   "facility": "THE VALLEY HOSPITAL",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/221487307",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310014": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "210634462",
+   "facility": "COOPER HEALTH SYSTEM",
+   "fap_site": "https://WWW.COOPERHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/210634462",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310015": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "651301877",
+   "facility": "Morristown Medical Center",
+   "fap_site": "https://www.atlantichealth.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/651301877",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310019": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "271344467",
+   "facility": "ST JOSEPH'S UNIVERSITY MEDICAL CTR",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/271344467",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310022": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "210634532",
+   "facility": "VIRTUA - VOORHEES",
+   "fap_site": "https://WWW.VIRTUA.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/210634532",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310039": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "010649794",
+   "facility": "RARITAN BAY MEDICAL CENTER",
+   "fap_site": "https://WWW.RBMC.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/010649794",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310051": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "651301877",
+   "facility": "Overlook Medical Center",
+   "fap_site": "https://www.atlantichealth.org",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/651301877",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310052": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "010649794",
+   "facility": "JOHNSON REHABILITATION INSTITUTE AT OCEAN",
+   "fap_site": "https://WWW.HACKENSACKMERIDIANHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/010649794",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310057": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "210634562",
+   "facility": "VIRTUA MEMORIAL HOSPITAL",
+   "fap_site": "https://WWW.VIRTUA.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/210634562",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310070": {
+  "pilot": {
+   "discount_fpg_pct": 500,
+   "ein": "221487330",
+   "facility": "SAINT PETER'S UNIVERSITY HOSPITAL",
+   "fap_site": "https://WWW.SAINTPETERSHCS.COM",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/221487330",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310073": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "010649794",
+   "facility": "K HOVNANIAN CHILDREN'S HOSPITAL",
+   "fap_site": "https://WWW.HACKENSACKMERIDIANHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/010649794",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310076": {
+  "pilot": {
+   "discount_fpg_pct": 299,
+   "ein": "851296795",
+   "facility": "COOPERMAN BARNABAS MEDICAL CENTER",
+   "fap_site": "https://WWW.RWJBH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/851296795",
+   "provenance": "policy_verified",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ },
+ "310108": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "010649794",
+   "facility": "JFK JOHNSON REHABILITATION INSTITUTE",
+   "fap_site": "https://WWW.JFKMC.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/010649794",
+   "provenance": "schedule_h",
+   "state": "NJ",
+   "tax_year": 2024
+  }
+ }
+}

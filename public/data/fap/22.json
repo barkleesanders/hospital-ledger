@@ -1,0 +1,158 @@
+{
+ "220031": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "043314093",
+   "facility": "BOSTON MEDICAL CENTER",
+   "fap_site": "HTTP://WWW.BMC.ORG",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/043314093",
+   "provenance": "schedule_h",
+   "state": "MA",
+   "tax_year": 2024
+  }
+ },
+ "220063": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "042103590",
+   "facility": "THE LOWELL GENERAL HOSPITAL",
+   "fap_site": null,
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/042103590",
+   "provenance": "schedule_h",
+   "state": "MA",
+   "tax_year": 2024
+  }
+ },
+ "220071": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "900656139",
+   "facility": "THE GENERAL HOSPITAL CORPORATION",
+   "fap_site": "HTTPS://WWW.MASSGENERAL.ORG/",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/900656139",
+   "provenance": "schedule_h",
+   "state": "MA",
+   "tax_year": 2024
+  }
+ },
+ "220077": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "042790311",
+   "facility": "BAYSTATE MEDICAL CENTER INC",
+   "fap_site": null,
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/042790311",
+   "provenance": "schedule_h",
+   "state": "MA",
+   "tax_year": 2024
+  }
+ },
+ "220080": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "994230642",
+   "facility": "LG NEWCORP INC (DBA MERRIMACK HEALTH METHUEN HOSPITAL)",
+   "fap_site": "HTTPS://METHUEN-HAVERHILL.MERRIMACKHEALTH.ORG/",
+   "free_fpg_pct": 300,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/994230642",
+   "provenance": "schedule_h",
+   "state": "MA",
+   "tax_year": 2024
+  }
+ },
+ "220100": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "042769210",
+   "facility": "SOUTH SHORE HOSPITAL INC",
+   "fap_site": "https://SOUTHSHOREHEALTH.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/042769210",
+   "provenance": "schedule_h",
+   "state": "MA",
+   "tax_year": 2024
+  }
+ },
+ "220110": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "900656139",
+   "facility": "THE BRIGHAM AND WOMEN'S HOSPITAL INC",
+   "fap_site": "HTTPS://WWW.BRIGHAMANDWOMENS.ORG/",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/900656139",
+   "provenance": "schedule_h",
+   "state": "MA",
+   "tax_year": 2024
+  }
+ },
+ "220116": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "270440772",
+   "facility": "TUFTS MEDICAL CENTER INC",
+   "fap_site": null,
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/270440772",
+   "provenance": "schedule_h",
+   "state": "MA",
+   "tax_year": 2024
+  }
+ },
+ "220163": {
+  "pilot": {
+   "discount_fpg_pct": 600,
+   "ein": "912155626",
+   "facility": "UMASS MEMORIAL MEDICAL CENTER INC",
+   "fap_site": "https://www.ummhealth.org/umass-memorial-medical-center",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/912155626",
+   "provenance": "schedule_h",
+   "state": "MA",
+   "tax_year": 2024
+  }
+ },
+ "222007": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "042104298",
+   "facility": "HEBREW REHABILITATION CENTER",
+   "fap_site": "https://WWW.HEBREWSENIORLIFE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/042104298",
+   "provenance": "schedule_h",
+   "state": null,
+   "tax_year": 2024
+  }
+ },
+ "223302": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "042774441",
+   "facility": "Boston Children's Hospital",
+   "fap_site": "https://www.childrenshospital.org",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/042774441",
+   "provenance": "schedule_h",
+   "state": "MA",
+   "tax_year": 2024
+  }
+ },
+ "224007": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "900656139",
+   "facility": "THE MCLEAN HOSPITAL CORPORATION",
+   "fap_site": "HTTPS://WWW.MCLEANHOSPITAL.ORG/",
+   "free_fpg_pct": 150,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/900656139",
+   "provenance": "schedule_h",
+   "state": "MA",
+   "tax_year": 2024
+  }
+ }
+}

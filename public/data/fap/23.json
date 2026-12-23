@@ -1,0 +1,158 @@
+{
+ "230019": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "381358212",
+   "facility": "HENRY FORD PROVIDENCE SOUTHFIELD HOSPITAL",
+   "fap_site": null,
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/381358212",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ },
+ "230029": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "382113393",
+   "facility": "TRINITY HEALTH OAKLAND HOSPITAL",
+   "fap_site": "https://WWW.TRINITYHEALTHMICHIGAN.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/382113393",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ },
+ "230047": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "382947657",
+   "facility": "HENRY FORD HEALTH MACOMB HOSPITAL",
+   "fap_site": null,
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/382947657",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ },
+ "230053": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "381357020",
+   "facility": "HENRY FORD HEALTH HOSPITAL",
+   "fap_site": "HTTPS://WWW.HENRYFORD.COM/LOCATIONS",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/381357020",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ },
+ "230070": {
+  "pilot": {
+   "discount_fpg_pct": 300,
+   "ein": "383369438",
+   "facility": "COVENANT MEDICAL CENTER INC (HARRISON)",
+   "fap_site": "HTTP://WWW.COVENANTHEALTHCARE.COM/MAIN",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/383369438",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ },
+ "230092": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "382027689",
+   "facility": "HENRY FORD HEALTH JACKSON HOSPITAL",
+   "fap_site": "https://WWW.HENRYFORD.COM",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/382027689",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ },
+ "230097": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "381362830",
+   "facility": "MUNSON MEDICAL CENTER",
+   "fap_site": "HTTP://WWW.MUNSONHEALTHCARE.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/381362830",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ },
+ "230141": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "382383119",
+   "facility": "MCLAREN FLINT",
+   "fap_site": "https://WWW.MCLAREN.ORG/FLINT",
+   "free_fpg_pct": 400,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/382383119",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ },
+ "230156": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "382113393",
+   "facility": "TRINITY HEALTH ANN ARBOR HOSPITAL",
+   "fap_site": "https://WWW.TRINITYHEALTHMICHIGAN.ORG",
+   "free_fpg_pct": 200,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/382113393",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ },
+ "230165": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "381359063",
+   "facility": "HENRY FORD ST JOHN HOSPITAL",
+   "fap_site": "https://WWW.HENRYFORD.COM/LOCATIONS/ST-JOHN-HO",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/381359063",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ },
+ "230195": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "383322109",
+   "facility": "HENRY FORD WARREN HOSPITAL",
+   "fap_site": "HTTPS://WWW.HENRYFORD.COM/LOCATIONS/WA",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/383322109",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ },
+ "230197": {
+  "pilot": {
+   "discount_fpg_pct": 400,
+   "ein": "382377821",
+   "facility": "HENRY FORD GENESYS HOSPITAL",
+   "fap_site": "https://WWW.HENRYFORD.COM/LOCATIONS/GENESYS-HO",
+   "free_fpg_pct": 250,
+   "propublica": "https://projects.propublica.org/nonprofits/organizations/382377821",
+   "provenance": "schedule_h",
+   "state": "MI",
+   "tax_year": 2024
+  }
+ }
+}
