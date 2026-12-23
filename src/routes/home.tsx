@@ -585,13 +585,97 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 					</div>
 				</section>
 
+
+				<section
+					id="financial-assistance"
+					class="rounded-xl border border-emerald-700/30 bg-gradient-to-br from-emerald-950/30 to-zinc-900/40 p-4 sm:p-6 fade-in"
+				>
+					<div class="section-rule">
+						<span class="num">03</span>
+						<span class="label">Financial assistance</span>
+						<span class="line" />
+					</div>
+					<h2 class="serif text-2xl sm:text-3xl md:text-4xl mb-2">
+						You may not have to pay that hospital bill in full. Ask before
+						you pay.
+					</h2>
+					<div class="space-y-3 text-zinc-300 leading-relaxed max-w-3xl">
+						<p>
+							Most hospitals have to help patients who can't pay. Nonprofit
+							hospitals are required to have a written financial assistance
+							policy — often called charity care or a Financial Assistance
+							Policy (FAP) — and to tell patients about it. Many other
+							hospitals offer help too, even when the law does not require
+							the same policy.
+						</p>
+						<p>
+							Under those policies, care can be free for patients below an
+							income limit, and discounted for patients somewhat above it.
+							The limit is usually stated as a percentage of the Federal
+							Poverty Guidelines (%FPG) and depends on your household size
+							and income. As of Dec 23, 2026, 47.8% of the 5,612 hospitals
+							in Hospital Ledger show a verified free-care %FPG threshold —
+							for those hospitals, you can see the actual number before you
+							apply, not just a promise that help exists.
+						</p>
+						<p>
+							Timing matters. At nonprofit hospitals, you usually have 240
+							days from your first bill to apply for financial assistance.
+							Do not wait for a collections notice, and do not put the bill
+							on a credit card or sign a payment plan before you ask —
+							applying first can reduce or erase the balance, and a payment
+							plan can lock in an amount you never owed.
+						</p>
+					</div>
+					<ul class="mt-4 space-y-2 text-zinc-300 leading-relaxed max-w-3xl list-disc pl-5">
+						<li>
+							<strong>Check the hospital first.</strong> Look up the hospital
+							that billed you and see its free-care and discount thresholds,
+							if verified.
+						</li>
+						<li>
+							<strong>Apply in writing and keep copies.</strong> A written
+							application creates a record. Keep copies of everything you
+							send and note every name, date, and call.
+						</li>
+						<li>
+							<strong>Ask for a pause.</strong> While your application is
+							pending, ask the hospital to pause billing and collections
+							activity on the account.
+						</li>
+						<li>
+							<strong>If you are denied, ask why — in writing.</strong> You
+							can appeal, add missing documents, and ask what income limit
+							was applied to you.
+						</li>
+					</ul>
+					<p class="mt-5">
+						<a
+							href="#search"
+							class="inline-block rounded-md bg-emerald-600 hover:bg-emerald-500 px-4 py-2 text-sm font-medium text-white"
+						>
+							Search for your hospital →
+						</a>
+					</p>
+					<p class="mt-2 text-sm text-zinc-400">
+						Find your hospital, see what help it offers, and get step-by-step
+						instructions to apply.
+					</p>
+					<p class="mt-3 text-xs text-zinc-400 leading-relaxed max-w-3xl">
+						Policies change, and the hospital's determination controls.
+						Hospital Ledger shows verified policy terms where held and
+						explains how to ask where they are not. This is general
+						information, not legal or financial advice.
+					</p>
+				</section>
+
 				<section
 					id="why"
 					class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6"
 				>
 					<div class="md:col-span-2">
 						<div class="section-rule">
-							<span class="num">03</span>
+							<span class="num">04</span>
 							<span class="label">Why this exists</span>
 							<span class="line" />
 						</div>
@@ -689,7 +773,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 					class="rounded-xl border border-emerald-700/30 bg-gradient-to-br from-emerald-950/30 to-zinc-900/40 p-4 sm:p-6 fade-in"
 				>
 					<div class="section-rule">
-						<span class="num">04</span>
+						<span class="num">05</span>
 						<span class="label">How we built this</span>
 						<span class="line" />
 					</div>
@@ -1099,7 +1183,7 @@ export function homePage(url: string, SITE_COUNTS: Summary = bundledSummary) {
 					class="rounded-xl border border-emerald-700/30 bg-gradient-to-br from-emerald-950/30 to-zinc-900/40 p-4 sm:p-6 fade-in"
 				>
 					<div class="section-rule">
-						<span class="num">05</span>
+						<span class="num">06</span>
 						<span class="label">For hospitals</span>
 						<span class="line" />
 					</div>

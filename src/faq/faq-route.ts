@@ -174,16 +174,17 @@ export const MAX_QUESTION_CHARS = 600;
 /**
  * ceiling: both supported models have a 128,000-token context window (model pages above),
  *   roughly 500,000 chars; the skill's 24,000 default is a prompt-size habit, not a limit.
- * corpus: measured 2026-09-18 (src/faq/faq-corpus.test.ts pins the sum) — the site pages
- *   render to 16,767 chars (home 12,779; /about-the-numbers 3,003; the procedure-page price
- *   caveats 985), and a record document is at most ~3,500 chars (top-10 rows of a hospital,
- *   procedure or payer page). 30,000 carries all of it whole with room for a page rewrite;
+ * corpus: measured 2026-12-23 (src/faq/faq-corpus.test.ts pins the sum) — the site pages
+ *   render to 27,815 chars (home 17,058 incl. the financial-assistance section;
+ *   /about-the-numbers 8,257; the procedure-page price caveats 985; grade explainer 1,515),
+ *   and a record document is at most ~3,500 chars (top-10 rows of a hospital,
+ *   procedure or payer page). 34,000 carries all of it whole with room for a page rewrite;
  *   the record document goes FIRST so the tail that would be cut if a page outgrows the
  *   budget is the methodology page, and the route logs faq.corpus.truncated naming it.
  */
 // The binding's own cap is 24,000 TOKENS of context (Workers AI error 5021, measured on
 // a sibling site 2026-09-18) — about 90,000 chars; 30,000 chars is ~7,500 tokens.
-export const MAX_CORPUS_CHARS = 30_000;
+export const MAX_CORPUS_CHARS = 34_000;
 
 /**
  * Per-isolate fallback bucket when no Rate Limiting binding is wired. Best effort only:

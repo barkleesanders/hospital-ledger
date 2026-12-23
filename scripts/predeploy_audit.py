@@ -349,6 +349,24 @@ CLAIMS: list[Claim] = [
         r"a ([\d,]+)-code CPT\s+index",
         lambda: f"{len(_cpt_index()):,}",
     ),
+    Claim(
+        "home.tsx: FAP verified-threshold share",
+        "src/routes/home.tsx",
+        r"As of Dec 23, 2026, ([\d.]+)% of the [\d,]+ hospitals",
+        lambda: f"{_fap_meta()['coverage']['terms']['hospitals'] / _fap_meta()['universe']['hospitals'] * 100:.1f}",
+    ),
+    Claim(
+        "home.tsx: FAP universe hospitals",
+        "src/routes/home.tsx",
+        r"As of Dec 23, 2026, [\d.]+% of the ([\d,]+) hospitals",
+        lambda: f"{_fap_meta()['universe']['hospitals']:,}",
+    ),
+    Claim(
+        "home.tsx: nonprofit FAP application window days",
+        "src/routes/home.tsx",
+        r"you usually have (\d+)\s+days from your first bill",
+        lambda: "240",
+    ),
 ]
 
 

@@ -209,6 +209,33 @@ export function fairnessMethodologyPage(url: string, meta: Meta | null, fapMeta:
 						</section>
 					);
 				})}
+
+				<section class="mt-10" id="fap-apply">
+					<h2 class="text-xl font-semibold tracking-tight">
+						Financial assistance: how-to-apply guidance
+					</h2>
+					<p class="mt-3 text-zinc-300 leading-relaxed">
+						Each hospital page turns the badge, state-law, and reported-terms
+						layers above into step-by-step application guidance, a document
+						list, a financial-counselor script, appeal steps, and a
+						copy-paste prompt the patient can give an AI assistant. The
+						variant is chosen from that hospital's own data only: a
+						corroborated nonprofit with held thresholds shows those
+						thresholds; an Oregon hospital with the encoded pre-bill
+						screening duty leads with the screening question (thresholds
+						only where also held); every other hospital gets clearly
+						labelled general how-to-ask guidance that claims no threshold,
+						badge, deadline right, or state right for that hospital. The
+						prompt is generated from the same held terms, links, and
+						encoded state right shown on the page — a value Hospital Ledger
+						does not hold is written as not held, never estimated — and the
+						patient's own bill date, household income, household size, and
+						insurance status stay as bracketed placeholders for the patient
+						to fill in. Policies change, and the hospital's determination
+						controls; the guidance is general information, not legal or
+						financial advice.
+					</p>
+				</section>
 				<section class="mt-10">
 					<h2 class="text-xl font-semibold tracking-tight">Credits</h2>
 					<p class="mt-3 text-zinc-300 leading-relaxed">

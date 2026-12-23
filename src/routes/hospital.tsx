@@ -27,6 +27,7 @@ import { HOSPITAL_ID_PATTERN } from "../lib/hospital-id";
 import { grossChargeDate } from "../lib/price-provenance";
 import { FairnessSection } from "../components/FairnessSection";
 import { FapSection } from "../components/FapSection";
+import { FAP_COPY_SCRIPT } from "../lib/fap-apply";
 import { type FapMeta, loadFap, type FapTerms } from "../lib/fap";
 import { type FairnessMeta, type FairnessRecord, loadFairness } from "../lib/fairness";
 
@@ -175,6 +176,7 @@ function hospitalPage(
 			jsonLd={jsonLd}
 			stylesheets={["/faq.css"]}
 			moduleScripts={["/faq-island.js"]}
+			inlineScript={FAP_COPY_SCRIPT}
 		>
 			<header class="border-b border-zinc-800 bg-gradient-to-b from-zinc-900 to-zinc-950">
 				<div class="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-8">
@@ -395,6 +397,7 @@ function hospitalPage(
 				</section>
 
 				<FapSection
+					hospitalName={name}
 					record={fairness?.record ?? null}
 					terms={fap?.terms ?? null}
 					meta={fap?.meta ?? null}
