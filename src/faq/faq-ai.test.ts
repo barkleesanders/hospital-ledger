@@ -3,7 +3,7 @@ import { agentProfileBackend, FRONT_DOOR_URL } from "./faq-ai";
 import type { FaqAi } from "./faq-route";
 
 /**
- * The ask box's model backend (src/faq/faq-ai.ts): gpt-6.2-astra through the
+ * The ask box's model backend (src/faq/faq-ai.ts): auto-quick through the
  * agentprofile front door when a token is configured, Workers AI otherwise —
  * and a front-door failure falls back per call instead of failing the ask.
  */
@@ -38,7 +38,7 @@ describe("agentProfileBackend", () => {
 		expect(agentProfileBackend({ AI: fallbackAi([]) })).toBeUndefined();
 	});
 
-	it("posts the question to the front door as gpt-6.2-astra and returns its stream", async () => {
+	it("posts the question to the front door as auto-quick and returns its stream", async () => {
 		const body = new ReadableStream<Uint8Array>();
 		const fetchMock = vi.fn(async () => ({ ok: true, status: 200, body }));
 
@@ -48,8 +48,8 @@ describe("agentProfileBackend", () => {
 			AI: fallbackAi([]),
 		});
 
-		expect(backend?.model).toBe("gpt-6.2-astra");
-		const out = await backend?.ai.run("gpt-6.2-astra", INPUT as never);
+		expect(backend?.model).toBe("auto-quick");
+		const out = await backend?.ai.run("auto-quick", INPUT as never);
 
 		expect(out).toBe(body);
 		const [url, init] = fetchMock.mock.calls[0] as unknown as [
@@ -69,9 +69,9 @@ describe("agentProfileBackend", () => {
 			temperature?: number;
 		};
 
-		expect(sent.model).toBe("gpt-6.2-astra");
+		expect(sent.model).toBe("auto-quick");
 		expect(sent.stream).toBe(true);
-		// The Astra lane rejects max_tokens and any non-default temperature.
+		// The front door contract: max_completion_tokens, no temperature sent.
 		expect(sent.max_completion_tokens).toBe(1200);
 		expect(sent.max_tokens).toBeUndefined();
 		expect(sent.temperature).toBeUndefined();
@@ -88,7 +88,7 @@ describe("agentProfileBackend", () => {
 			AGENTPROFILE_TOKEN: "ap_test",
 			AI: fallbackAi(seen),
 		});
-		const out = await backend?.ai.run("gpt-6.2-astra", INPUT as never);
+		const out = await backend?.ai.run("auto-quick", INPUT as never);
 
 		expect(seen).toEqual(["@cf/meta/llama-3.3-70b-instruct-fp8-fast"]);
 		expect(out).toEqual({ response: "fallback answer" });
@@ -108,7 +108,7 @@ describe("agentProfileBackend", () => {
 			AI: fallbackAi(seen),
 		});
 
-		await backend?.ai.run("gpt-6.2-astra", INPUT as never);
+		await backend?.ai.run("auto-quick", INPUT as never);
 		expect(seen).toEqual(["@cf/meta/llama-3.3-70b-instruct-fp8-fast"]);
 	});
 });

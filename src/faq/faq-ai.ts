@@ -3,18 +3,19 @@ import type { FaqAi, FaqModel, FaqRunOutput } from "./faq-route";
 /**
  * The "Ask anything" model backend. When an agentprofile token is configured
  * (the Worker secret AGENTPROFILE_TOKEN, a dedicated agent token with the
- * llm:invoke scope), questions are answered by gpt-6.2-astra through the
+ * llm:invoke scope), questions are answered by auto-quick through the
  * agentprofile LLM front door — OpenAI-compatible, and its streamed chunks are
  * the `choices[0].delta.content` shape the route's parser already accepts.
  * Without a token the Workers AI binding answers with llama, exactly as
  * before; and if the front door refuses a call (HTTP error, no body), that
  * call falls back to the binding rather than failing the visitor's question.
  *
- * The Astra lane's parameter contract (measured against the front door,
- * 2026-11-21): it rejects `max_tokens` (use `max_completion_tokens`) and
- * rejects any temperature but the default — so neither is sent.
+ * auto-quick (Gemini Flash-Lite via the front door; measured 200 in 1.5 s,
+ * 2026-12-23) replaced gpt-6.2-astra, whose Azure lane returned 401 on every
+ * ask after Azure retirement. The request keeps the front door's measured
+ * parameter contract: `max_completion_tokens`, no temperature.
  */
-export const FRONT_DOOR_MODEL: FaqModel = "gpt-6.2-astra";
+export const FRONT_DOOR_MODEL: FaqModel = "auto-quick";
 
 export const FRONT_DOOR_URL =
 	"https://profile.barkleesanders.com/llm/v1/chat/completions";

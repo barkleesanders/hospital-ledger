@@ -796,13 +796,13 @@ describe("POST /api/faq/ask — alternate model backend", () => {
 			},
 		};
 		const { ask, calls } = build({
-			backend: () => ({ ai: backendAi, model: "gpt-6.2-astra" }),
+			backend: () => ({ ai: backendAi, model: "auto-quick" }),
 		});
 		const res = await ask("How does this site count hospitals?");
 
 		expect(res.status).toBe(200);
 		expect(await res.text()).toContain("Front door answer");
-		expect(seen).toEqual(["gpt-6.2-astra"]);
+		expect(seen).toEqual(["auto-quick"]);
 		// The env binding's ai (which records into `calls`) was never used.
 		expect(calls).toHaveLength(0);
 	});

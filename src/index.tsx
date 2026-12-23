@@ -62,7 +62,7 @@ export type Env = {
 		/** Workers AI (wrangler.jsonc `ai`) — the "Ask anything" row's fallback model. */
 		AI: FaqAi;
 		/** Agentprofile front-door token (secret) — when set, the ask row is
-		 * answered by gpt-6.2-astra via the front door (src/faq/faq-ai.ts). */
+		 * answered by auto-quick via the front door (src/faq/faq-ai.ts). */
 		AGENTPROFILE_TOKEN?: string;
 		/** Cloudflare Rate Limiting (wrangler.jsonc `ratelimits`) for /api/faq/ask: per IP. */
 		FAQ_RATE_LIMITER?: FaqRateLimiter;
@@ -176,7 +176,7 @@ app.use("*", async (c, next) => {
 // "Ask anything" — POST /api/faq/ask streams a model answer grounded in the
 // site's own pages (src/faq/faq-corpus.ts), in a live search of the site's price
 // data run for the question itself (src/faq/faq-search.ts), and, on a detail page,
-// in the record on screen. The model is gpt-6.2-astra via the agentprofile front
+// in the record on screen. The model is auto-quick via the agentprofile front
 // door when its token is configured, else Workers AI (src/faq/faq-ai.ts).
 // Registered with the API routes, above every SSR handler. The rules below
 // are the site's anti-fabrication contract: this is a price database, so a number the
