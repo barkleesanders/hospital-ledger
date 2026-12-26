@@ -1,5 +1,6 @@
 """Publish-volatile README figures must be live links, never hardcoded numbers."""
 import importlib.util
+import json
 from pathlib import Path
 import re
 import sys
@@ -16,7 +17,7 @@ spec.loader.exec_module(audit)
 
 # The hardcoded forms the README carried until 2026-12-26, one per LIVE_ONLY entry.
 OLD_FORMS = {
-    'price-preview hospitals': '| Hospitals with a standardized on-site price preview | **5,609** (5,567 index entries) |',
+    'price-preview hospitals': '| Hospitals with a standardized on-site price preview | **5,609** (5,567 index entries, including 3 zero-row entries) |',
     'standardized price rows': '| Standardized price rows across those hospitals | **89,810,584** |',
     'CPT/HCPCS-coded rows': '| CPT- / HCPCS-coded rows (patient-comparable) | **20.1 M** |',
     'CMS-required hospitals with a live MRF': '| CMS-required hospitals with a verified live MRF | **3,985 (86.2%)** |',
@@ -32,6 +33,19 @@ class LiveOnlyFigures(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertIsNotNone(re.search(pattern, OLD_FORMS[label]))
 
+    def test_qualified_and_unbolded_numbers_are_flagged_too(self):
+        variants = {
+            'price-preview hospitals': '| Hospitals with a standardized on-site price preview | about 5,609 | x |',
+            'standardized price rows': '| Standardized price rows across those hospitals | **~90,121,823** | x |',
+            'CPT/HCPCS-coded rows': '| CPT- / HCPCS-coded rows (patient-comparable) | 20.2 M | x |',
+            'CMS-required hospitals with a live MRF': '| CMS-required hospitals with a verified live MRF | **live** (4,090) | x |',
+            'Stage 4 coverage line': 'live (nonempty on-site price previews: 5,609)',
+            'closing-paragraph parsed count': "Stage 4 is live, and about 5,612 hospitals' MRFs have been",
+        }
+        for label, _where, pattern, _field in audit.LIVE_ONLY:
+            with self.subTest(label=label):
+                self.assertIsNotNone(re.search(pattern, variants[label]))
+
     def test_readme_carries_no_hardcoded_live_figure(self):
         for label, where, pattern, _field in audit.LIVE_ONLY:
             with self.subTest(label=label):
@@ -39,7 +53,7 @@ class LiveOnlyFigures(unittest.TestCase):
 
     def test_fields_exist_in_the_summary_contract(self):
         # Offline fallback copy; the field names are the publish contract.
-        summary = __import__('json').load(open(ROOT / 'public/data/summary.json'))
+        summary = json.loads((ROOT / 'public/data/summary.json').read_text())
         for label, _where, _pattern, field in audit.LIVE_ONLY:
             with self.subTest(label=label):
                 self.assertIn(field, summary)

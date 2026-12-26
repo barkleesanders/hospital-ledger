@@ -329,7 +329,10 @@ not with this runbook's calendar.
    `npm run audit:copy` (`scripts/predeploy_audit.py`). It verifies README
    and home.tsx claims against live `summary.json` ground truth. On FAIL,
    set each flagged claim to the audit's expected value — the audit's
-   numbers come from the data, never hand-pick replacements. (2026-11-06:
+   numbers come from the data, never hand-pick replacements. A
+   `LIVE-ONLY figure hardcoded` FAIL is the exception: remove the number
+   and link the live `/data/summary.json` field it names (figures that
+   move with every publish are not written into the README). (2026-11-06:
    5 README claims were stale this way — 5,025→5,398 hospitals,
    81,783,100→84,697,056 rows, 17.7M→18.8M CPT rows, 5,040→5,406 index.)
 2. **Carousel basis check — basis-aware, never cross-compare.**

@@ -6,7 +6,8 @@ canonical ground truth. Ground truth is R2, not local files (2026-10-13 fix —
 local copies go stale: the laptop's payer data was 2026-09-11 vintage and the
 VM bundle ships a stub _payer_raw.jsonl, so local-truth mode false-failed):
 
-  * Summary claims read R2 meta/summary.json via the public route
+  * Summary-derived figures in the README are live links, not numbers (see
+    LIVE_ONLY); the --check-live pass reads R2 meta/summary.json via the public route
     https://hospitalledger.com/data/summary.json (local public/data/summary.json
     is only an offline fallback; force it with --offline).
   * Payer claims read R2 /data/payer-stats.json (shape
@@ -363,25 +364,27 @@ FORBIDDEN: list[tuple[str, str]] = [
 # summary field instead; a hardcoded value in one of these places FAILS the
 # audit. `--fix` cannot repair these: replace the number with the live link.
 # A dated snapshot sentence elsewhere in the README is fine.
+# Each regex flags ANY digit in the value position (bold or not, with or
+# without a qualifier such as "~" or "about").
 # (label, file, regex that matches the hardcoded form, live summary field)
 LIVE_ONLY: list[tuple[str, str, str, str]] = [
     ("price-preview hospitals", "README.md",
-     r"\| Hospitals with a standardized on-site price preview \| \*\*\d[\d,]*",
+     r"\| Hospitals with a standardized on-site price preview \|[^|\n]*\d[^|\n]*",
      "standardized_price_hospitals"),
     ("standardized price rows", "README.md",
-     r"\| Standardized price rows across those hospitals \| \*\*\d[\d,]*",
+     r"\| Standardized price rows across those hospitals \|[^|\n]*\d[^|\n]*",
      "standardized_price_rows"),
     ("CPT/HCPCS-coded rows", "README.md",
-     r"\| CPT- / HCPCS-coded rows \(patient-comparable\) \| \*\*\d[\d.,]*",
+     r"\| CPT- / HCPCS-coded rows \(patient-comparable\) \|[^|\n]*\d[^|\n]*",
      "cpt_indexed_rows"),
     ("CMS-required hospitals with a live MRF", "README.md",
-     r"\| CMS-required hospitals with a verified live MRF \| \*\*\d[\d,]*",
+     r"\| CMS-required hospitals with a verified live MRF \|[^|\n]*\d[^|\n]*",
      "compliant"),
     ("Stage 4 coverage line", "README.md",
-     r"live \(\d[\d,]* nonempty on-site price previews",
+     r"live \([^)`\n]*\d[^)`\n]*nonempty on-site price previews|nonempty on-site price previews[^)`\n]*\d[\d,.]*",
      "standardized_price_hospitals"),
     ("closing-paragraph parsed count", "README.md",
-     r"Stage 4 is live, and \d[\d,]* hospitals' MRFs",
+     r"Stage 4 is live, and [^.\n]*?\d[\d,.]*[^.\n]*? hospitals' MRFs",
      "standardized_price_index_hospitals"),
 ]
 
@@ -545,6 +548,9 @@ def main() -> int:
         for claim, claimed, expected, _ in stale:
             if claimed == "(pattern not matched)":
                 print(f"SKIP {claim.label}: pattern not found in {claim.where}")
+                continue
+            if not claim.pattern:
+                print(f"MANUAL {claim.where}: {claim.label}: {expected}")
                 continue
             if apply_fix(claim, claimed, expected):
                 print(f"FIXED {claim.where}: {claim.label}: {claimed} → {expected}")
