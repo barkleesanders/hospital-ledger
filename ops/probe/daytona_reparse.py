@@ -4,7 +4,7 @@
 Shards RUN_DIR/jobs.json by declared size, one sandbox per shard, pulls canonicals,
 receipts and reparse lines back into RUN_DIR. Sandboxes are always deleted.
 """
-import argparse, json, os, subprocess, tarfile, time
+import argparse, json, os, subprocess, sys, tarfile, time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
