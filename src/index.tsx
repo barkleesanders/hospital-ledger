@@ -20,6 +20,7 @@ import {
 import { agentProfileBackend } from "./faq/faq-ai";
 import { askSearchDoc } from "./faq/faq-search";
 import { r2Passthrough, readR2Json } from "./lib/r2";
+import { mountTraks } from "./lib/traks";
 import { wideEvent } from "./lib/wide-event";
 import { aboutNumbersPageHandler } from "./routes/about-the-numbers";
 import { aboutPageHandler } from "./routes/about";
@@ -437,6 +438,9 @@ app.get("/payer/:slug", payerPageHandler);
 app.get("/hospital/:ccn", hospitalPageHandler);
 app.get("/hospitals", hospitalsIndexHandler);
 app.get("/hospitals/:state", hospitalsStateHandler);
+
+// Same-origin Traks routes; see src/lib/traks.ts for why they live in the build.
+mountTraks(app);
 
 // SSR home page.
 app.get("/", homePageHandler);

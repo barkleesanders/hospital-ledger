@@ -9,6 +9,7 @@
 import { raw } from "hono/html";
 import type { FC, PropsWithChildren } from "hono/jsx";
 import { bundledSummary, type Summary } from "../lib/site-data";
+import { TRAKS_SITE_KEY } from "../lib/traks";
 
 const n = (v: number | undefined) => (v ?? 0).toLocaleString("en-US");
 
@@ -351,7 +352,13 @@ export const Layout: FC<LayoutProps> = ({
 				<script
 					defer
 					src="https://analytics-collect.hospitalledger.com/t.js"
-					data-site="pb_live_yx6qihmu9eceff3n9wcubpmr"
+					data-site={TRAKS_SITE_KEY}
+				/>
+				<script
+					defer
+					src="/__traks/attribution.js"
+					data-traks-attribution="1"
+					data-traks-source="1"
 				/>
 			</head>
 			<body class={bodyClass ?? "min-h-screen"}>
