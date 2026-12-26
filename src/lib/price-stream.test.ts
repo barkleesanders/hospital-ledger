@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { type HospitalData, loadHospital, STREAM_ABOVE_BYTES } from "./data";
+import {
+	type HospitalData,
+	loadHospital,
+	STREAM_ABOVE_BYTES,
+	STREAM_ABOVE_BYTES_FANOUT,
+} from "./data";
 import { reduceHospital, splitItems } from "./price-stream";
 import { priceTotals } from "./price-totals";
 
@@ -143,6 +148,18 @@ describe("loadHospital", () => {
 		await loadHospital(env(big, "e2").env, req, "420033");
 		await loadHospital(env(big).env, req, "420033", new Set(["27447"]));
 		expect(m.size).toBe(3);
+	});
+
+	it("streams a mid-size file only for callers that read several", async () => {
+		stubCache();
+		const mid = JSON.stringify({
+			...doc,
+			pad: "x".repeat(STREAM_ABOVE_BYTES_FANOUT),
+		});
+		const whole = await loadHospital(env(mid).env, req, "420033");
+		expect(whole?.items).toHaveLength(120);
+		const cut = await loadHospital(env(mid).env, req, "420033", new Set(["x"]));
+		expect(cut?.items).toHaveLength(50);
 	});
 
 	it("never memoises a truncated file", async () => {

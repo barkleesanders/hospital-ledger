@@ -6,8 +6,14 @@
 import { reduceHospital } from "./price-stream";
 import { getR2, readR2Json } from "./r2";
 
-/** Price files above this are read as a stream (src/lib/price-stream.ts). */
-export const STREAM_ABOVE_BYTES = 8 * 1024 * 1024;
+/**
+ * Price files above this are read as a stream (src/lib/price-stream.ts).
+ * A whole parse takes about 3x the file size in memory and streaming takes 2-3x
+ * the CPU (measured 2026-12-26), so one file is parsed whole up to 24 MB, and
+ * only up to 8 MB when a caller reads several at once (it passes `codes`).
+ */
+export const STREAM_ABOVE_BYTES = 24 * 1024 * 1024;
+export const STREAM_ABOVE_BYTES_FANOUT = 8 * 1024 * 1024;
 
 export type PriceTotals = {
 	items: number;
@@ -231,7 +237,8 @@ export async function loadHospital(
 	codes: ReadonlySet<string> = new Set(),
 ): Promise<HospitalData | null> {
 	const obj = await getR2(env.HL_MRF_PARSED, `prices/${ccn}.json`);
-	if (obj && obj.size > STREAM_ABOVE_BYTES) {
+	const limit = codes.size ? STREAM_ABOVE_BYTES_FANOUT : STREAM_ABOVE_BYTES;
+	if (obj && obj.size > limit) {
 		const large = await loadLarge(obj, ccn, codes);
 		if (large) return large;
 	} else if (obj) {
