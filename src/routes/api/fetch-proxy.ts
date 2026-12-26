@@ -360,7 +360,13 @@ export async function fetchProxyHandler(
 		if (!noBody && upstream.body) {
 			// An error page: stored only if it was read to its end. A longer or
 			// broken one streams through untouched.
-			const read = await readHead(upstream.body, MAX_NEGATIVE_BODY);
+			const read = await readHead(upstream.body, MAX_NEGATIVE_BODY).catch(
+				() => null,
+			);
+			// A bare 500 would read to the client as "no proxy at this URL".
+			if (!read) {
+				return proxyError(502, "connect", "the error page broke off");
+			}
 			complete = read.complete;
 			if (complete) {
 				await read.rest.cancel();

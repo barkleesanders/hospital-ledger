@@ -442,6 +442,24 @@ describe("probe memo", () => {
 		expect(f).toHaveBeenCalledTimes(1);
 	});
 
+	it("marks an error page that breaks off as a proxy error", async () => {
+		const m = stubCache();
+		vi.stubGlobal("fetch", async () =>
+			upstream(
+				new ReadableStream({
+					pull(c) {
+						c.error(new TypeError("reset"));
+					},
+				}),
+				{ status: 404 },
+			),
+		);
+		const res = await app()(q(MRF), { headers: auth });
+		expect(res.status).toBe(502);
+		expect(res.headers.get("x-hl-proxy-error")).toBe("connect");
+		expect(m.size).toBe(0);
+	});
+
 	it("streams a large GET error page whole and does not store it", async () => {
 		const m = stubCache();
 		const big = "x".repeat(200_000);
