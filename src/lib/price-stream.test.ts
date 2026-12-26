@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
 	type HospitalData,
 	loadHospital,
+	PRICE_SUMMARY_VERSION,
+	priceSummaryKey,
 	STREAM_ABOVE_BYTES,
 	STREAM_ABOVE_BYTES_FANOUT,
 } from "./data";
@@ -169,5 +171,95 @@ describe("loadHospital", () => {
 			loadHospital(env(half).env, req, "420033"),
 		).rejects.toThrow();
 		expect(m.size).toBe(0);
+	});
+
+	/** A bucket holding the price file and whatever the loader stores. */
+	function bucket(body: string, etag: string) {
+		const source = { body, etag };
+		const stored = new Map<string, { text: string; etag?: string }>();
+		const api = {
+			get: vi.fn(async (key: string) => {
+				if (key === "prices/420033.json") {
+					return env(source.body, source.etag).env.HL_MRF_PARSED.get(key);
+				}
+				const o = stored.get(key);
+				if (!o) return null;
+				return {
+					customMetadata: { sourceEtag: o.etag },
+					text: async () => o.text,
+					body: { cancel: async () => {} },
+				};
+			}),
+			put: vi.fn(
+				async (
+					key: string,
+					value: string,
+					o: { customMetadata: { sourceEtag: string } },
+				) => {
+					stored.set(key, { text: value, etag: o.customMetadata.sourceEtag });
+				},
+			),
+		};
+		const bindings = {
+			HL_MRF_PARSED: api as unknown as R2Bucket,
+			ASSETS: {} as Fetcher,
+		};
+		return { source, stored, api, env: bindings };
+	}
+	const KEY = priceSummaryKey("420033");
+
+	it("serves another data centre the stored copy, identical to a parse", async () => {
+		stubCache();
+		const b = bucket(big, "e1");
+		const parsed = await loadHospital(b.env, req, "420033");
+		expect([...b.stored.keys()]).toEqual([KEY]);
+		stubCache(); // a data centre that has never seen the page
+		const again = await loadHospital(b.env, req, "420033");
+		expect(JSON.stringify(again)).toBe(JSON.stringify(parsed));
+		expect(b.api.put).toHaveBeenCalledTimes(1);
+	});
+
+	it("never serves a stored copy of an older price file", async () => {
+		stubCache();
+		const b = bucket(big, "e1");
+		await loadHospital(b.env, req, "420033");
+		b.source.body = big.replace('"gross":1000,', '"gross":4242,');
+		b.source.etag = "e2";
+		stubCache();
+		const fresh = await loadHospital(b.env, req, "420033");
+		expect(fresh?.items[0].gross).toBe(4242);
+		expect(b.stored.get(KEY)?.etag).toBe("e2");
+	});
+
+	it("parses the price file when the stored copy is unreadable", async () => {
+		stubCache();
+		const b = bucket(big, "e1");
+		b.stored.set(KEY, { text: "{broken", etag: "e1" });
+		const r = await loadHospital(b.env, req, "420033");
+		expect(r?.items[0].gross).toBe(1000);
+		expect(JSON.parse(b.stored.get(KEY)?.text ?? "")).toEqual(r);
+	});
+
+	it("keeps per-question records out of R2, and stores nothing truncated", async () => {
+		stubCache();
+		const b = bucket(big, "e1");
+		await loadHospital(b.env, req, "420033", new Set(["27447"]));
+		b.source.body = big.slice(0, -10);
+		b.source.etag = "e2";
+		await expect(loadHospital(b.env, req, "420033")).rejects.toThrow();
+		expect(b.api.put).not.toHaveBeenCalled();
+	});
+
+	it("pins the reduced record to PRICE_SUMMARY_VERSION", async () => {
+		const r = await reduceHospital(chunks(text, 4096), new Set());
+		const digest = await crypto.subtle.digest(
+			"SHA-256",
+			new TextEncoder().encode(JSON.stringify(r)),
+		);
+		const hex = [...new Uint8Array(digest).slice(0, 8)]
+			.map((x) => x.toString(16).padStart(2, "0"))
+			.join("");
+		// A changed hash means stored copies are wrong: bump the version too.
+		expect([PRICE_SUMMARY_VERSION, hex]).toEqual([1, "06e65b53479ad84a"]);
 	});
 });

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — Large hospital pages no longer re-parse per data centre
+
+- A price file over 24 MB is reduced once and the result stored at
+  `derived/price-summary/v1/{ccn}.json` in the parsed bucket, stamped with the
+  price file's ETag. Any data centre serves it only while that ETag is current,
+  so a republished file is read again. Never deleted; overwritten in place.
+
 ## 2026-11-22 — One gate battery, no orphaned tests (G0)
 
 - `scripts/verify.sh` is the only gate battery (there is no CI since `fa6142a`).

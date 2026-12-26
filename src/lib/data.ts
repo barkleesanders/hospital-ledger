@@ -182,35 +182,96 @@ export async function loadPayer(
 type SummaryCache = Pick<Cache, "match" | "put">;
 
 /**
- * A large file's reduced record, memoised per data centre under the object's
- * ETag: a republished file has a new ETag, so the memo is never stale.
+ * Names the reduced shape; bump it when reduceHospital's output changes
+ * (price-stream.test.ts pins the output to this number).
+ */
+export const PRICE_SUMMARY_VERSION = 1;
+
+/**
+ * The stored copy shared by every data centre: one object per hospital,
+ * overwritten when the price file changes, served only while its recorded ETag
+ * is the price file's current ETag.
+ */
+export const priceSummaryKey = (ccn: string) =>
+	`derived/price-summary/v${PRICE_SUMMARY_VERSION}/${ccn}.json`;
+
+async function readStoredSummary(
+	bucket: R2Bucket,
+	ccn: string,
+	etag: string,
+): Promise<HospitalData | null> {
+	try {
+		const stored = await bucket.get(priceSummaryKey(ccn));
+		if (!stored) return null;
+		if (stored.customMetadata?.sourceEtag !== etag) {
+			await stored.body.cancel();
+			return null;
+		}
+		return JSON.parse(await stored.text()) as HospitalData;
+	} catch {
+		return null; // only a shortcut: the price file is still there to read
+	}
+}
+
+/**
+ * A large file's reduced record, memoised under the price file's ETag, so a
+ * republished file is read again. Two layers: this data centre's cache, then
+ * (for the page's own record, not per-question `codes`) a copy in R2, without
+ * which every data centre re-parses the whole file (measured 2026-12-26:
+ * 420033, 121 MB, 2.6-7.8 s).
  */
 async function loadLarge(
+	bucket: R2Bucket,
 	obj: R2ObjectBody,
 	ccn: string,
 	codes: ReadonlySet<string>,
 ): Promise<HospitalData | null> {
 	const cache = (globalThis as { caches?: { default?: SummaryCache } }).caches
 		?.default;
-	// v1 names the reduced shape; bump it when reduceHospital changes.
 	const key = new Request(
-		`https://hospitalledger.com/__hl/price-summary/v1/${ccn}?etag=${encodeURIComponent(obj.etag)}&codes=${encodeURIComponent([...codes].sort().join(","))}`,
+		`https://hospitalledger.com/__hl/price-summary/v${PRICE_SUMMARY_VERSION}/${ccn}?etag=${encodeURIComponent(obj.etag)}&codes=${encodeURIComponent([...codes].sort().join(","))}`,
 	);
+	const started = Date.now();
+	const log = (source: "cache" | "r2" | "parsed") =>
+		console.log({
+			event: "price_summary",
+			ccn,
+			source,
+			ms: Date.now() - started,
+		});
 	const hit = await cache?.match(key).catch(() => undefined);
 	if (hit) {
+		log("cache");
 		await obj.body.cancel();
 		return (await hit.json()) as HospitalData;
 	}
-	let data: HospitalData;
-	try {
-		data = await reduceHospital(
-			obj.body.pipeThrough(new TextDecoderStream()),
-			codes,
-		);
-	} catch (error) {
-		// Same outcome as unparseable JSON on the small-file path: not found.
-		if (!(error instanceof SyntaxError)) throw error;
-		return null;
+	const shared = codes.size === 0;
+	let data = shared ? await readStoredSummary(bucket, ccn, obj.etag) : null;
+	if (data) {
+		await obj.body.cancel();
+		log("r2");
+	} else {
+		try {
+			data = await reduceHospital(
+				obj.body.pipeThrough(new TextDecoderStream()),
+				codes,
+			);
+		} catch (error) {
+			// Same outcome as unparseable JSON on the small-file path: not found.
+			if (!(error instanceof SyntaxError)) throw error;
+			return null;
+		}
+		log("parsed");
+		if (shared) {
+			try {
+				await bucket.put(priceSummaryKey(ccn), JSON.stringify(data), {
+					httpMetadata: { contentType: "application/json" },
+					customMetadata: { sourceEtag: obj.etag },
+				});
+			} catch {
+				/* the page is already built; the next cold read stores it */
+			}
+		}
 	}
 	await cache
 		?.put(
@@ -239,7 +300,7 @@ export async function loadHospital(
 	const obj = await getR2(env.HL_MRF_PARSED, `prices/${ccn}.json`);
 	const limit = codes.size ? STREAM_ABOVE_BYTES_FANOUT : STREAM_ABOVE_BYTES;
 	if (obj && obj.size > limit) {
-		const large = await loadLarge(obj, ccn, codes);
+		const large = await loadLarge(env.HL_MRF_PARSED, obj, ccn, codes);
 		if (large) return large;
 	} else if (obj) {
 		// A failed read throws; only unparseable JSON falls back.
