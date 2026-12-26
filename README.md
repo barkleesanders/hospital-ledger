@@ -30,8 +30,8 @@ their 2026-05-19 snapshot; re-derive them with the queries in [Verify](#verify).
 | CMS-required hospitals (the denominator for compliance) | **4,625** | `summary.json#cms_required_total` |
 | CMS-required hospitals with a verified live MRF | **3,985 (86.2%)** | `summary.json#compliant` / `#compliance_pct` |
 | Hospitals with a standardized on-site price preview | **5,609** (5,567 index entries, including 3 zero-row entries) | live `/data/summary.json#standardized_price_hospitals` |
-| Standardized price rows across those hospitals | **89,196,898** | live `/data/summary.json#standardized_price_rows` |
-| CPT- / HCPCS-coded rows (patient-comparable) | **19.9 M** | sum of `cpt_indexed` in prices index |
+| Standardized price rows across those hospitals | **89,810,584** | live `/data/summary.json#standardized_price_rows` |
+| CPT- / HCPCS-coded rows (patient-comparable) | **20.1 M** | sum of `cpt_indexed` in prices index |
 | Distinct CPT / HCPCS codes in the cross-hospital index | **5,000** | `/api/cpt-index` keys |
 | Payer-negotiated rate cells | **147.1 M** | sum of `n_rates` in `data/_payer_raw.jsonl` |
 | Hospitals with at least one payer-rate row | **2,923** | distinct CCN in `_payer_raw.jsonl` |
