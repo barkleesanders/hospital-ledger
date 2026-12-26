@@ -341,6 +341,19 @@ describe("probe memo", () => {
 		expect(b.headers.get("x-hl-status")).toBeNull();
 	});
 
+	it("asks again once the stated window has passed", async () => {
+		stubCache();
+		const f = origin(404);
+		vi.stubGlobal("fetch", f);
+		const call = app();
+		await call(q(MRF), head);
+		vi.useFakeTimers({ now: Date.now() + 16 * 60_000, toFake: ["Date"] });
+		const res = await call(q(MRF), head);
+		vi.useRealTimers();
+		expect(res.headers.get("x-hl-cache")).toBe("MISS");
+		expect(f).toHaveBeenCalledTimes(2);
+	});
+
 	it("never merges different URLs, methods, accept or user-agent", async () => {
 		stubCache();
 		const f = origin(404);

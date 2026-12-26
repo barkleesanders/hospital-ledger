@@ -60,10 +60,13 @@ export async function readCached(key: Request): Promise<Response | null> {
 	if (!hit) return null;
 	const status = Number(hit.headers.get("x-hl-status"));
 	const storedAt = Number(hit.headers.get("x-hl-stored-at"));
-	if (!status || !storedAt) return null;
+	const ttl = Number(hit.headers.get("x-hl-ttl"));
+	if (!status || !storedAt || !ttl) return null;
 	const age = Math.max(0, Math.floor((Date.now() - storedAt) / 1000));
+	// The stated window holds even if the cache keeps an entry longer.
+	if (age >= ttl) return null;
 	const headers = new Headers(hit.headers);
-	for (const h of ["x-hl-status", "x-hl-stored-at", "cf-cache-status", "date"]) {
+	for (const h of ["x-hl-status", "x-hl-stored-at", "x-hl-ttl", "cf-cache-status", "date"]) {
 		headers.delete(h);
 	}
 	headers.set("cache-control", "no-store");
@@ -88,6 +91,7 @@ export function writeCached(
 	h.delete("x-hl-cache");
 	h.set("cache-control", `public, max-age=${ttl}`);
 	h.set("x-hl-status", String(status));
+	h.set("x-hl-ttl", String(ttl));
 	h.set("x-hl-stored-at", String(Date.now()));
 	if (!body) h.set("x-hl-bodyless", "1");
 	return cache
