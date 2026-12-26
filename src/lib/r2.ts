@@ -40,6 +40,15 @@ async function getWithRetry(bucket: R2Bucket, key: string) {
 	}
 }
 
+/** The object with its body unread, so a caller can look at `size` first. */
+export async function getR2(
+	bucket: R2Bucket | undefined,
+	key: string,
+): Promise<R2ObjectBody | null> {
+	if (!bucket || typeof bucket.get !== "function") return null;
+	return getWithRetry(bucket, key);
+}
+
 export async function readR2Text(
 	bucket: R2Bucket | undefined,
 	key: string,

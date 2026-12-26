@@ -30,6 +30,7 @@ import type {
 	ProcedureData,
 } from "../lib/data";
 import { loadHospital, loadPayer, loadProcedure } from "../lib/data";
+import { priceTotals } from "../lib/price-totals";
 import { fmtMoney } from "../lib/format";
 import { grossChargeDate } from "../lib/price-provenance";
 import { bundledSummary, loadSummary, type Summary } from "../lib/site-data";
@@ -314,15 +315,7 @@ export function hospitalDoc(_ccn: string, data: HospitalData): FaqCorpusDoc {
 	const rating = complianceRating(compliance);
 	const elements = compliance.elements ?? {};
 	const items = data.items ?? [];
-	const cptCount = items.filter(
-		(it) => it.type === "CPT" || it.type === "HCPCS",
-	).length;
-	const payerSet = new Set<string>();
-	for (const it of items) {
-		for (const p of it.payers ?? []) {
-			if (p.p) payerSet.add(p.p);
-		}
-	}
+	const totals = priceTotals(data);
 
 	const lines = [
 		`The hospital page the visitor is reading on ${SITE_NAME} (this page).`,
@@ -335,14 +328,14 @@ export function hospitalDoc(_ccn: string, data: HospitalData): FaqCorpusDoc {
 		...Object.entries(ELEMENT_LABELS).map(
 			([k, label]) => `- ${label}: ${complianceElementStatus(elements[k])}`,
 		),
-		`Procedures listed: ${n(items.length)}`,
-		`Insurances with rates: ${n(payerSet.size)}`,
-		`CPT / HCPCS codes: ${n(cptCount)}`,
+		`Procedures listed: ${n(totals.items)}`,
+		`Insurances with rates: ${n(totals.payers)}`,
+		`CPT / HCPCS codes: ${n(totals.cpt)}`,
 		`Source machine-readable file: ${data.source_url ? `linked on the page (format: ${quoted(data.format, 20) || "file"})` : "not linked"}`,
 	];
 
 	const top = items.slice(0, RECORD_ROWS);
-	if (items.some((it) => grossChargeDate(it.gross_charge_source))) {
+	if (totals.newestChargeDate !== null) {
 		lines.push(
 			"Historical charges: source-column dates are price effective dates, not retrieval dates. These amounts are not verified current prices.",
 		);
@@ -350,7 +343,7 @@ export function hospitalDoc(_ccn: string, data: HospitalData): FaqCorpusDoc {
 
 	if (top.length) {
 		lines.push(
-			`Most expensive procedures by gross charge (the page shows the top ${Math.min(50, items.length)} of ${n(items.length)}; the first ${top.length} are):`,
+			`Most expensive procedures by gross charge (the page shows the top ${Math.min(50, totals.items)} of ${n(totals.items)}; the first ${top.length} are):`,
 			...top.map(
 				(it) =>
 					`- ${quoted(it.code, 12)} ${quoted(it.desc, 80)}: gross ${fmtMoney(it.gross)}${grossChargeDate(it.gross_charge_source) ? ` (source date ${grossChargeDate(it.gross_charge_source)})` : ""}, cash ${fmtMoney(it.cash)}, min payer ${fmtMoney(it.min)}, max payer ${fmtMoney(it.max)}, ${it.pc ?? 0} insurers`,

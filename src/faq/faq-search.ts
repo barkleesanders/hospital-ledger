@@ -33,6 +33,7 @@
 import HOSPITAL_GEO from "../../public/data/hospital-geo.json";
 import type { Bindings, HospitalData } from "../lib/data";
 import { loadHospital, loadProcedure } from "../lib/data";
+import { priceTotals } from "../lib/price-totals";
 import { readR2Json } from "../lib/r2";
 import { SITE_ORIGIN } from "./faq-corpus";
 import type { FaqCorpusDoc } from "./faq-route";
@@ -429,6 +430,8 @@ export const BASKET: ReadonlyArray<readonly [string, string]> = [
 	["74177", "CT scan of the abdomen and pelvis"],
 ];
 
+const BASKET_CODES: ReadonlySet<string> = new Set(BASKET.map(([c]) => c));
+
 /** A hospital needs cash prices for at least this many basket services to be ranked. */
 export const BASKET_MIN_PRICES = 4;
 
@@ -473,7 +476,7 @@ async function hospitalSection(
 	codes: string[],
 	descs: Map<string, string>,
 ): Promise<Section | null> {
-	const data = await loadHospital(env, request, ccn);
+	const data = await loadHospital(env, request, ccn, new Set(codes));
 
 	if (!data) return null;
 	const lines = [`Hospital asked about: ${name}`];
@@ -534,7 +537,7 @@ async function citySection(
 		const batch = await Promise.all(
 			checked
 				.slice(i, i + FANOUT_BATCH)
-				.map((g) => loadHospital(env, request, g.ccn)),
+				.map((g) => loadHospital(env, request, g.ccn, new Set([code]))),
 		);
 
 		for (let j = 0; j < batch.length; j++) {
@@ -628,7 +631,7 @@ async function basketSection(
 		const batch = await Promise.all(
 			checked
 				.slice(i, i + FANOUT_BATCH)
-				.map((g) => loadHospital(env, request, g.ccn)),
+				.map((g) => loadHospital(env, request, g.ccn, BASKET_CODES)),
 		);
 
 		for (let j = 0; j < batch.length; j++) {
@@ -677,7 +680,7 @@ async function hospitalProfileSection(
 	ccn: string,
 	name: string,
 ): Promise<Section | null> {
-	const data = await loadHospital(env, request, ccn);
+	const data = await loadHospital(env, request, ccn, BASKET_CODES);
 
 	if (!data) return null;
 	const { cashes, cashPct } = basketPrices(data);
@@ -687,7 +690,7 @@ async function hospitalProfileSection(
 	const lines = [`Hospital asked about: ${name}`];
 
 	lines.push(
-		`Its published file lists ${(data.items ?? []).length.toLocaleString("en-US")} priced items.`,
+		`Its published file lists ${priceTotals(data).items.toLocaleString("en-US")} priced items.`,
 	);
 
 	if (cashPct !== undefined)

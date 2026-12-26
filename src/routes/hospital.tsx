@@ -25,6 +25,7 @@ import { loadSummary } from "../lib/site-data";
 import { fmtMoney } from "../lib/format";
 import { HOSPITAL_ID_PATTERN } from "../lib/hospital-id";
 import { grossChargeDate } from "../lib/price-provenance";
+import { priceTotals } from "../lib/price-totals";
 import { FairnessSection } from "../components/FairnessSection";
 import { FapPromptTop, FapSection } from "../components/FapSection";
 import { FAP_COPY_SCRIPT } from "../lib/fap-apply";
@@ -102,33 +103,18 @@ function hospitalPage(
 	const colorClass = rating ? GRADE_COLOR[rating.grade] : "text-zinc-400";
 	const elements = compliance.elements ?? {};
 	const items = data.items ?? [];
-	const cptCount = items.filter(
-		(it) => it.type === "CPT" || it.type === "HCPCS",
-	).length;
-	const payerSet = new Set<string>();
-	for (const it of items) {
-		for (const p of it.payers ?? []) {
-			if (p.p) payerSet.add(p.p);
-		}
-	}
+	const totals = priceTotals(data);
+	const cptCount = totals.cpt;
 	const top = items.slice(0, 50);
-	const hasDatedCharges = items.some((it) =>
-		grossChargeDate(it.gross_charge_source),
-	);
-	const chargeDates = items
-		.map((it) => grossChargeDate(it.gross_charge_source))
-		.filter((d): d is string => !!d)
-		.sort();
-	const newestChargeDate = chargeDates.length
-		? chargeDates[chargeDates.length - 1]
-		: null;
+	const newestChargeDate = totals.newestChargeDate;
+	const hasDatedCharges = newestChargeDate !== null;
 	const retrievedDate = data.fetched_at ? data.fetched_at.slice(0, 10) : null;
 	const explainer = rating
 		? complianceExplainer(rating.score)
 		: "No grade or score is available for this record. Missing assessment data does not mean the hospital failed to comply.";
 	const geo = geoFor(ccn);
 	const where = geo ? ` (${geo})` : "";
-	const priceCount = items.length;
+	const priceCount = totals.items;
 	const procPhrase =
 		cptCount > 0
 			? `across ${cptCount.toLocaleString("en-US")} procedures, `
@@ -250,7 +236,7 @@ function hospitalPage(
 							Procedures listed
 						</div>
 						<div class="mt-1 text-2xl font-semibold tab-num text-zinc-100">
-							{items.length.toLocaleString("en-US")}
+							{totals.items.toLocaleString("en-US")}
 						</div>
 					</div>
 					<div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
@@ -258,7 +244,7 @@ function hospitalPage(
 							Insurances with rates
 						</div>
 						<div class="mt-1 text-2xl font-semibold tab-num text-emerald-300">
-							{payerSet.size.toLocaleString("en-US")}
+							{totals.payers.toLocaleString("en-US")}
 						</div>
 					</div>
 					<div class="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
@@ -396,8 +382,8 @@ function hospitalPage(
 						</table>
 					</div>
 					<div class="mt-2 text-xs text-zinc-400">
-						Showing top {Math.min(50, items.length)} of{" "}
-						{items.length.toLocaleString("en-US")} priced procedures, sorted by
+						Showing top {Math.min(50, totals.items)} of{" "}
+						{totals.items.toLocaleString("en-US")} priced procedures, sorted by
 						gross charge.
 					</div>
 				</section>

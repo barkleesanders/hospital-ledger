@@ -3,7 +3,19 @@
  * then return null (route layer renders the 404 panel).
  */
 
-import { readR2Json } from "./r2";
+import { reduceHospital } from "./price-stream";
+import { getR2, readR2Json } from "./r2";
+
+/** Price files above this are read as a stream (src/lib/price-stream.ts). */
+export const STREAM_ABOVE_BYTES = 8 * 1024 * 1024;
+
+export type PriceTotals = {
+	items: number;
+	/** Rows typed CPT or HCPCS. */
+	cpt: number;
+	payers: number;
+	newestChargeDate: string | null;
+};
 
 export type ProcedureStats = {
 	hospital_count: number;
@@ -97,6 +109,8 @@ export type HospitalData = {
 		elements?: Record<string, boolean>;
 	};
 	items: HospitalItem[];
+	/** Set when `items` was cut down from a large file; see priceTotals(). */
+	totals?: PriceTotals;
 };
 
 export type Bindings = {
@@ -159,16 +173,74 @@ export async function loadPayer(
 	);
 }
 
+type SummaryCache = Pick<Cache, "match" | "put">;
+
+/**
+ * A large file's reduced record, memoised per data centre under the object's
+ * ETag: a republished file has a new ETag, so the memo is never stale.
+ */
+async function loadLarge(
+	obj: R2ObjectBody,
+	ccn: string,
+	codes: ReadonlySet<string>,
+): Promise<HospitalData | null> {
+	const cache = (globalThis as { caches?: { default?: SummaryCache } }).caches
+		?.default;
+	// v1 names the reduced shape; bump it when reduceHospital changes.
+	const key = new Request(
+		`https://hospitalledger.com/__hl/price-summary/v1/${ccn}?etag=${encodeURIComponent(obj.etag)}&codes=${encodeURIComponent([...codes].sort().join(","))}`,
+	);
+	const hit = await cache?.match(key).catch(() => undefined);
+	if (hit) {
+		await obj.body.cancel();
+		return (await hit.json()) as HospitalData;
+	}
+	let data: HospitalData;
+	try {
+		data = await reduceHospital(
+			obj.body.pipeThrough(new TextDecoderStream()),
+			codes,
+		);
+	} catch (error) {
+		// Same outcome as unparseable JSON on the small-file path: not found.
+		if (!(error instanceof SyntaxError)) throw error;
+		return null;
+	}
+	await cache
+		?.put(
+			key,
+			new Response(JSON.stringify(data), {
+				headers: {
+					"content-type": "application/json",
+					"cache-control": "public, max-age=86400",
+				},
+			}),
+		)
+		.catch(() => {});
+	return data;
+}
+
+/**
+ * `codes` names the procedure codes the caller looks up in `items`; a large
+ * file's record keeps only those rows and the first ones the page lists.
+ */
 export async function loadHospital(
 	env: Bindings,
 	request: Request,
 	ccn: string,
+	codes: ReadonlySet<string> = new Set(),
 ): Promise<HospitalData | null> {
-	const r2 = await readR2Json<HospitalData>(
-		env.HL_MRF_PARSED,
-		`prices/${ccn}.json`,
-	);
-	if (r2) return r2;
+	const obj = await getR2(env.HL_MRF_PARSED, `prices/${ccn}.json`);
+	if (obj && obj.size > STREAM_ABOVE_BYTES) {
+		const large = await loadLarge(obj, ccn, codes);
+		if (large) return large;
+	} else if (obj) {
+		try {
+			return JSON.parse(await obj.text()) as HospitalData;
+		} catch {
+			/* fall through to the bundled copy */
+		}
+	}
 	return await fetchAssetJson<HospitalData>(
 		env,
 		request,
