@@ -17,6 +17,18 @@ OUT = os.path.join(PUBLIC_DATA, 'hospitals.json')
 SUMMARY_OUT = os.path.join(PUBLIC_DATA, 'summary.json')
 PRICE_INDEX = os.path.join(PUBLIC_DATA, 'prices', 'index.json')
 
+# A reparse-only publish (ops/probe/mini_consume.py) has just synced the live
+# hospitals.json/summary.json from R2; rebuilding them from a publish tree's older
+# ledger DB would roll the live registry back. Opt-in; default behaviour unchanged.
+if os.environ.get('HL_KEEP_BASE_REGISTRY') == '1':
+    with open(SUMMARY_OUT) as f:
+        kept = json.load(f)
+    kept['generated_at'] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
+    with open(SUMMARY_OUT, 'w') as f:
+        json.dump(kept, f, separators=(',', ':'))
+    print('kept live registry; only summary generated_at advanced')
+    raise SystemExit(0)
+
 REQUIRED_TYPES = (
     'Acute Care Hospitals', 'Critical Access Hospitals',
     'Childrens', 'Rural Emergency Hospital',

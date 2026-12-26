@@ -62,6 +62,11 @@ def main():
     except (FileNotFoundError, ValueError):
         report = None
     found = problems(manifest, report, datetime.datetime.now(datetime.timezone.utc))
+    try:
+        with open(os.path.join(state_dir, "consume-failed")) as f:
+            found["consume_failed"] = "last consumer run failed (rc, time): " + f.read().strip()
+    except FileNotFoundError:
+        pass
     result = step(found, os.path.join(state_dir, "alert-state.json"))
     print(json.dumps({"result": result, "problems": found}))
     return 1 if result == "send-failed" else 0

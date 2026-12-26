@@ -12,5 +12,9 @@ detect)
   [ $rc -eq 0 ] || python3 monitor.py "$S"
   exit $rc ;;
 monitor) exec python3 monitor.py "$S" ;;
-*) echo "usage: run.sh detect|monitor" >&2; exit 2 ;;
+consume)
+  python3 consume.py --limit "${HL_CONSUME_LIMIT:-40}" --live; rc=$?
+  [ $rc -eq 0 ] || { echo "$rc $(date -u +%FT%TZ)" > "$S/consume-failed"; python3 monitor.py "$S"; exit $rc; }
+  rm -f "$S/consume-failed" ;;
+*) echo "usage: run.sh detect|monitor|consume" >&2; exit 2 ;;
 esac
