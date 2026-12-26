@@ -650,7 +650,12 @@ def main(argv: list[str]) -> int:
         return 2
     ok = True
     for local, key in zip(args[0::2], args[1::2]):
-        ok = put(local, key, if_none_match=if_none_match) and ok
+        ok = put(local, key, if_none_match=if_none_match)
+        if not ok:
+            # Callers list meta/manifest.json last: carrying on past a failed
+            # key would publish meta that describes a price file never stored.
+            print(f"stopping at failed key {key}; later keys not uploaded", file=sys.stderr)
+            break
     return 0 if ok else 1
 
 
