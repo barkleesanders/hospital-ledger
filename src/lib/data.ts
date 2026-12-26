@@ -235,8 +235,10 @@ export async function loadHospital(
 		const large = await loadLarge(obj, ccn, codes);
 		if (large) return large;
 	} else if (obj) {
+		// A failed read throws; only unparseable JSON falls back.
+		const text = await obj.text();
 		try {
-			return JSON.parse(await obj.text()) as HospitalData;
+			return JSON.parse(text) as HospitalData;
 		} catch {
 			/* fall through to the bundled copy */
 		}
