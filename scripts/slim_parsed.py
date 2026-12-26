@@ -14,6 +14,8 @@ Also builds:
 import json, os, sys, glob, re, gzip, subprocess, tempfile, atexit, io
 from collections import defaultdict
 from site_data_metrics import price_index_metrics, refresh_summary_metrics, rows_by_ccn
+import shutil
+import slim_kernel
 
 # zstd binary for compressing the multi-GB CPT temp spill files (~6x smaller).
 # Without it the uncompressed spills (~9 GB transient) overrun a disk-tight box
@@ -289,8 +291,34 @@ if requested_ccns:
 # accumulator. Disable with SLIM_NO_GZIP=1 for debug runs.
 _auto_gzip = not env_bool('SLIM_NO_GZIP', False)
 
-for path in parsed_paths:
+# Rust kernel (hl-slim) does parse/slim/hash for the files it can reproduce
+# exactly; every other file runs through the Python body below.
+_kernel = None
+if not index_from_prices:
+    _kernel = slim_kernel.Kernel(parsed_paths, _ccn_from_path, os.path.dirname(PAYER_RAW_JSONL),
+                                 _stream_cpt, os.path.abspath(__file__))
+
+for _file_index, path in enumerate(parsed_paths):
     ccn = _ccn_from_path(path)
+    _cpt_seq = _file_index * slim_kernel.SEQ_STRIDE
+    done = _kernel.take(_file_index, OUT_DIR) if _kernel else None
+    if done:
+        generated_ccns.add(ccn)
+        print(f"  {ccn}: {done['n']:>6} items {done['grade']}/{done['score']:>3}, {done['size']/1024:.1f} KB")
+        if _auto_gzip and not path.endswith('.gz'):
+            subprocess.run(['gzip', '-9', '-f', path], check=False)
+        summary_by_ccn[ccn] = done['summary']
+        compliance_handle.write(done['compliance_line'])
+        with open(done['payer_file']) as handle:
+            shutil.copyfileobj(handle, payer_raw_handle)
+        os.remove(done['payer_file'])
+        if _stream_cpt:
+            with open(done['cpt_file']) as handle:
+                shutil.copyfileobj(handle, _cpt_stream_handle, 1 << 20)
+            os.remove(done['cpt_file'])
+            for code, count in done['coverage']:
+                _cpt_coverage[code] = _cpt_coverage.get(code, 0) + count
+        continue
     try:
         opener = gzip.open if path.endswith('.gz') else open
         with opener(path, 'rt') as f:
@@ -406,7 +434,7 @@ for path in parsed_paths:
     }
     out_path = os.path.join(OUT_DIR, f"{ccn}.json")
     with open(out_path, 'w') as f:
-        json.dump(out, f, separators=(',', ':'))
+        f.write(json.dumps(out, separators=(',', ':')))
     generated_ccns.add(ccn)
     sz = os.path.getsize(out_path)
     print(f"  {ccn}: {len(slim):>6} items {compliance['grade']}/{compliance['score']:>3}, {sz/1024:.1f} KB")
@@ -523,7 +551,7 @@ if index_from_prices:
             try:
                 price_data['compliance'] = compliance
                 with open(price_path, 'w') as wh:
-                    json.dump(price_data, wh, separators=(',', ':'))
+                    wh.write(json.dumps(price_data, separators=(',', ':')))
             except OSError:
                 pass
         summary['compliance'] = compliance
@@ -554,7 +582,7 @@ if index_from_prices:
 ccn_summaries = [summary_by_ccn[ccn] for ccn in sorted(summary_by_ccn)]
 price_index_metrics([], ccn_summaries)
 with open(INDEX, 'w') as f:
-    json.dump({'hospitals': ccn_summaries}, f, separators=(',', ':'))
+    f.write(json.dumps({'hospitals': ccn_summaries}, separators=(',', ':')))
 refresh_summary_metrics(os.path.dirname(OUT_DIR), ccn_summaries)
 
 if not keep_stale:
@@ -648,7 +676,7 @@ def _emit_cpt_outputs(grouped):
             else:
                 break
     with open(CPT_INDEX, 'w') as f:
-        json.dump(trimmed_local, f, separators=(',', ':'))
+        f.write(json.dumps(trimmed_local, separators=(',', ':')))
     return trimmed_local
 
 

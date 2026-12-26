@@ -202,7 +202,7 @@ class RealProducers(unittest.TestCase):
             root = Path(directory)
             scripts = root / 'scripts'
             scripts.mkdir()
-            for name in ('build_site_data.py', 'slim_parsed.py', 'patch_index_from_prices.py',
+            for name in ('build_site_data.py', 'slim_parsed.py', 'slim_kernel.py', 'patch_index_from_prices.py',
                          'site_data_metrics.py'):
                 shutil.copy2(REPO / 'scripts' / name, scripts / name)
             (root / 'db').mkdir()

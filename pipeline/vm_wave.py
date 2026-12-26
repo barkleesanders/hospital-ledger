@@ -570,6 +570,7 @@ if parse_fail_rate > 0.20:
 wscripts = os.path.join(WDIR, "scripts")
 os.makedirs(wscripts, exist_ok=True)
 shutil.copy(os.path.join(SCRIPTS, "slim_parsed.py"), wscripts)
+shutil.copy(os.path.join(SCRIPTS, "slim_kernel.py"), wscripts)  # imported by slim_parsed.py
 shutil.copy(os.path.join(SCRIPTS, "site_data_metrics.py"), wscripts)
 os.makedirs(os.path.join(WDIR, "tmp"), exist_ok=True)
 prices_dir = os.path.join(WDIR, "public", "data", "prices")
