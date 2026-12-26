@@ -4,15 +4,17 @@ main() ends with sys.exit(1) when any shard reports an "error"; the caller then
 builds the whole batch locally. That line once ran without `sys` imported, so a
 failed shard raised NameError instead of the exit code the caller checks.
 
-These tests stub one(), so no Daytona sandbox is created and nothing touches the
-network.
+These tests stub one() and subprocess.run, so no Daytona sandbox is created and
+nothing touches the network. Written as unittest.TestCase so both bare `pytest`
+and the `unittest discover -s tests` line in scripts/verify.sh run them.
 """
 import importlib.util
 import json
 import os
 import sys
-
-import pytest
+import tempfile
+import unittest
+from unittest import mock
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(REPO, "ops", "probe", "daytona_reparse.py")
@@ -29,49 +31,68 @@ def _no_subprocess(*a, **k):
     raise AssertionError("daytona_reparse tried to run a subprocess (sandbox) in a test")
 
 
-def _setup(tmp_path, monkeypatch, result):
-    mod = _load()
-    here = tmp_path / "here"
-    here.mkdir()
-    for n in ("reparse.py", "mini_consume.py", "normhash.py"):
-        (here / n).write_text("# stub\n")
-    lib = tmp_path / "lib"
-    lib.mkdir()
-    (lib / "hl-ingest.x86_64").write_text("stub\n")
-    aliases = tmp_path / "header_aliases.json"
-    aliases.write_text("{}\n")
-    run = tmp_path / "run"
-    run.mkdir()
-    (run / "jobs.json").write_text(json.dumps([{"ccn": "010001", "total": 10}]))
+class DaytonaReparseExit(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.tmp = self._tmp.name
+        self.mod = _load()
 
-    calls = []
+        here = os.path.join(self.tmp, "here")
+        os.mkdir(here)
+        for n in ("reparse.py", "mini_consume.py", "normhash.py"):
+            with open(os.path.join(here, n), "w") as f:
+                f.write("# stub\n")
+        lib = os.path.join(self.tmp, "lib")
+        os.mkdir(lib)
+        with open(os.path.join(lib, "hl-ingest.x86_64"), "w") as f:
+            f.write("stub\n")
+        aliases = os.path.join(self.tmp, "header_aliases.json")
+        with open(aliases, "w") as f:
+            f.write("{}\n")
+        self.run_dir = os.path.join(self.tmp, "run")
+        os.mkdir(self.run_dir)
+        with open(os.path.join(self.run_dir, "jobs.json"), "w") as f:
+            json.dump([{"ccn": "010001", "total": 10}], f)
 
-    def fake_one(i, jobs, run_dir, app, validate, srcdir):
-        calls.append(i)
-        return dict({"sandbox": i, "jobs": len(jobs)}, **result)
+        for p in (
+            mock.patch.object(self.mod, "HERE", here),
+            mock.patch.object(self.mod, "LIB", lib),
+            mock.patch.object(self.mod.subprocess, "run", _no_subprocess),
+            mock.patch.object(sys, "argv", ["daytona_reparse.py", self.run_dir,
+                                            "--sandboxes", "1", "--aliases", aliases]),
+        ):
+            p.start()
+            self.addCleanup(p.stop)
+        self.calls = []
 
-    monkeypatch.setattr(mod, "HERE", str(here))
-    monkeypatch.setattr(mod, "LIB", str(lib))
-    monkeypatch.setattr(mod, "one", fake_one)
-    monkeypatch.setattr(mod.subprocess, "run", _no_subprocess)
-    monkeypatch.setattr(sys, "argv", ["daytona_reparse.py", str(run),
-                                      "--sandboxes", "1", "--aliases", str(aliases)])
-    return mod, run, calls
+    def _stub_one(self, result):
+        def fake_one(i, jobs, run_dir, app, validate, srcdir):
+            self.calls.append(i)
+            return dict({"sandbox": i, "jobs": len(jobs)}, **result)
+        p = mock.patch.object(self.mod, "one", fake_one)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def _report(self):
+        with open(os.path.join(self.run_dir, "daytona.json")) as f:
+            return json.load(f)
+
+    def test_failed_shard_exits_1(self):
+        self._stub_one({"error": "dt create rc=1: boom"})
+        with mock.patch("sys.stdout"), self.assertRaises(SystemExit) as cm:
+            self.mod.main()
+        self.assertEqual(cm.exception.code, 1)
+        self.assertEqual(self.calls, [0])
+        self.assertEqual(self._report()["sandboxes"][0]["error"], "dt create rc=1: boom")
+
+    def test_clean_run_returns_normally(self):
+        self._stub_one({"run_s": 1.0})
+        with mock.patch("sys.stdout"):
+            self.assertIsNone(self.mod.main())
+        self.assertEqual(self.calls, [0])
+        self.assertNotIn("error", self._report()["sandboxes"][0])
 
 
-def test_failed_shard_exits_1(tmp_path, monkeypatch):
-    mod, run, calls = _setup(tmp_path, monkeypatch, {"error": "dt create rc=1: boom"})
-    with pytest.raises(SystemExit) as exc:
-        mod.main()
-    assert exc.value.code == 1
-    assert calls == [0]
-    out = json.loads((run / "daytona.json").read_text())
-    assert out["sandboxes"][0]["error"] == "dt create rc=1: boom"
-
-
-def test_clean_run_returns_normally(tmp_path, monkeypatch):
-    mod, run, calls = _setup(tmp_path, monkeypatch, {"run_s": 1.0})
-    assert mod.main() is None
-    assert calls == [0]
-    out = json.loads((run / "daytona.json").read_text())
-    assert "error" not in out["sandboxes"][0]
+if __name__ == "__main__":
+    unittest.main()
