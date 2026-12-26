@@ -18,6 +18,21 @@ wave already uses for `/api/manifest`.
 
 Unset `HL_FETCH_PROXY` and nothing changes: every caller fetches directly, as before.
 
+## Probe memo
+
+The sweeps ask about the same URLs again and again, so the Worker remembers
+some answers in its data centre's cache (`src/lib/fetch-cache.ts`):
+
+| Answer | Stored | Stated staleness |
+|---|---|---|
+| HEAD 200 | status and headers | up to 3 hours |
+| HEAD or GET 403/404/410 | plus the error page if 64 KB or less | up to 15 minutes |
+| GET 2xx (the files), 429, 5xx, proxy errors, origin `no-store`/`private` | never | none |
+
+`x-hl-cache` says `HIT` (with `age`), `MISS` or `BYPASS`. To force a fresh
+answer, send `Cache-Control: no-cache`. Requests with `Range` or conditional
+headers always reach the hospital.
+
 ## Turn it on
 
 1. Deploy the fetch Worker (via `/ship`) and set its secret:
