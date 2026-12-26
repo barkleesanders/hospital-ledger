@@ -154,7 +154,8 @@ _CONTENT_RANGE = re.compile(r"bytes (\d+)-(\d+)/(\d+)")
 _PLAIN_MD5_ETAG = re.compile(r'^"?([0-9a-f]{32})"?$')
 
 
-def _get_with_retry(key: str, sink, *, timeout: int, reset=None):
+def _get_with_retry(key: str, sink, *, timeout: int, reset=None,
+                    info: dict | None = None):
     """Signed GET of key into sink(chunk); True only once the whole object arrived.
 
     The muse.ai VM's egress proxy ends R2 GET bodies early with a clean EOF:
@@ -211,6 +212,8 @@ def _get_with_retry(key: str, sink, *, timeout: int, reset=None):
                     restart()
                     stalls += 1
                     continue
+                if info is not None:
+                    info["etag"] = etag
                 return True
             raise http.client.IncompleteRead(b"", total - got)
         except urllib.error.HTTPError as e:
@@ -221,8 +224,11 @@ def _get_with_retry(key: str, sink, *, timeout: int, reset=None):
                 stalls += 1
                 continue
             print(f"GET {key} -> {e.code}", file=sys.stderr)
+            if info is not None and not got:  # mid-download errors are not "absent"
+                info["status"] = e.code
             return False
-        except (http.client.IncompleteRead, ConnectionError, TimeoutError) as e:
+        except (http.client.IncompleteRead, ConnectionError, TimeoutError,
+                urllib.error.URLError) as e:
             if got > before:
                 print(f"GET {key}: body ended at {got}/{total} bytes, resuming",
                       file=sys.stderr)
@@ -597,18 +603,17 @@ def lock_release(owner: str, lock_key: str = LOCK_KEY) -> bool:
 # ---------------------------------------------------------------- live-data guard (hl_r2_guard)
 
 def _fetch_live(key: str) -> tuple[bytes | None, str | None]:
-    """(body, etag); (None, None) only for a real 404. Everything else raises."""
-    try:
-        with _open_signed("GET", key, timeout=600) as r:
-            body = r.read()
-            want = r.headers.get("Content-Length")
-            if want is not None and int(want) != len(body):
-                raise OSError(f"GET {key}: truncated ({len(body)}/{want})")
-            return body, r.headers.get("ETag")
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return None, None
-        raise
+    """(body, etag); (None, None) only for a real 404. Everything else raises.
+
+    Uses the resumable GET (Range + If-Match, bounded stalls): the VM's proxy cuts
+    large bodies short, so a single read never completes there."""
+    parts: list[bytes] = []
+    info: dict = {}
+    if _get_with_retry(key, parts.append, timeout=600, reset=parts.clear, info=info):
+        return b"".join(parts), info.get("etag")
+    if info.get("status") == 404:
+        return None, None
+    raise OSError(f"GET {key}: could not read the whole live object")
 
 
 def guard(pairs: list[tuple[str, str]]) -> dict | None:

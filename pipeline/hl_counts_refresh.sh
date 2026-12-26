@@ -321,6 +321,11 @@ phase7_publish() {
   echo "[phase7] publish to R2"
   export R2_BUCKET="${PARSED_R2_BUCKET:-hl-mrf-parsed}"
   "$ROOT/.venv/bin/python" "$ROOT/scripts/r2_put.py" --check || { echo "[phase7] FAIL: r2 --check"; return 1; }
+  # hl_r2_guard batch check: judge the whole batch before the first PUT.
+  "$ROOT/.venv/bin/python" "$ROOT/scripts/r2_put.py" --guard-check \
+    "$OUT/prices/index.json" prices/index.json "$OUT/meta/hospitals.json" meta/hospitals.json \
+    "$OUT/meta/summary.json" meta/summary.json "$OUT/meta/manifest.json" meta/manifest.json \
+    || { echo "[phase7] FAIL: guard check, nothing uploaded"; return 1; }
   local k attempt
   for k in prices/index.json meta/hospitals.json meta/summary.json meta/manifest.json; do
     # Per-key bounded retry (2026-10-23): the 2026-10-18 run died here when

@@ -1818,7 +1818,8 @@ def publish(out, updated_ccns, penv, lock_owner=None, lock_ttl=LOCK_TTL,
 
 def _publish_locked(out, updated_ccns, penv):
     keys = [f"prices/{ccn}.json" for ccn in updated_ccns]
-    keys += ["prices/index.json", "meta/summary.json", "meta/hospitals.json",
+    # hl_r2_guard judges each PUT against live: hospitals must land before summary.
+    keys += ["prices/index.json", "meta/hospitals.json", "meta/summary.json",
              "meta/manifest.json"]
     # 2026-10-13: upload ONE key per r2_put invocation, retrying each key.
     # The old single invocation uploaded all 12 keys in one process; the
@@ -1826,6 +1827,25 @@ def _publish_locked(out, updated_ccns, penv):
     # which discarded every key's progress and burned the wave's publish
     # attempts inside one flap window. PUTs are idempotent (same bytes),
     # so per-key retry is safe; order is preserved (manifest LAST).
+    # hl_r2_guard batch check: judge the whole batch before the first PUT.
+    batch = [x for k in keys for x in (str(out / k), k)]
+    last_err = ""
+    for attempt in range(3):
+        try:
+            r = subprocess.run([VENV_PY, "scripts/r2_put.py", "--guard-check", *batch],
+                               cwd=str(ROOT), env=penv, capture_output=True,
+                               text=True, timeout=1800)
+        except subprocess.TimeoutExpired as e:
+            last_err = f"guard check timed out after {e.timeout}s"
+            continue
+        if r.returncode == 0:
+            break
+        last_err = (r.stdout.strip() or r.stderr)[-600:]  # REFUSED lines are on stdout
+        log(f"guard check failed (attempt {attempt + 1}/3): {last_err[-300:]}")
+        if attempt < 2:
+            time.sleep(20)
+    else:
+        return False, f"guard check refused the batch, nothing uploaded: {last_err}"
     for k in keys:
         local = out / k
         last_err = ""

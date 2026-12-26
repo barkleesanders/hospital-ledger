@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """hl_r2_guard: a publish built on an older copy of live is refused; a newer one passes."""
-import json, os, sys, tempfile, unittest
+import io, json, os, sys, tempfile, unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hl_r2_guard as G
+import r2_put
 
 
 class Guard(unittest.TestCase):
@@ -36,6 +38,34 @@ class Guard(unittest.TestCase):
         def boom(key):
             raise OSError("no route")
         self.assertTrue(G.check([(__file__, "prices/index.json")], boom, {})[0])
+
+
+class GuardFetch(unittest.TestCase):
+    """The VM proxy cuts GET bodies short; the guard's read resumes, stays bounded, fails closed."""
+
+    def fetch(self, piece):
+        body = b"x" * 1000
+
+        class R(io.BytesIO):
+            def __init__(self, start):
+                super().__init__(body[start:start + piece])
+                self.status = 206 if start else 200
+                self.headers = {"Content-Length": str(len(body) - start), "ETag": '"e-1"',
+                                "Content-Range": f"bytes {start}-999/1000"}
+
+        def opened(method, key, **kw):
+            return R(int((kw.get("extra_headers") or {}).get("range", "bytes=0-")[6:-1]))
+
+        with mock.patch.object(r2_put, "_open_signed", opened), mock.patch.object(r2_put.time, "sleep"):
+            return body, r2_put._fetch_live("meta/summary.json")
+
+    def test_cut_off_download_is_resumed(self):
+        body, got = self.fetch(300)
+        self.assertEqual(got, (body, '"e-1"'))
+
+    def test_no_progress_raises(self):
+        with self.assertRaises(OSError):
+            self.fetch(0)
 
 
 if __name__ == "__main__":
