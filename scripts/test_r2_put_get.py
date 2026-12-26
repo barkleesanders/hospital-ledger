@@ -164,5 +164,19 @@ class GetTests(unittest.TestCase):
         self.assertEqual(r2_put.get_bytes("k"), BODY)
 
 
+class PutOrderTests(unittest.TestCase):
+    def test_failed_key_stops_before_later_keys(self):
+        calls = []
+        env = {"AWS_ACCESS_KEY_ID": "a", "AWS_SECRET_ACCESS_KEY": "b", "R2_ENDPOINT": "https://r2.test"}
+        def fake_put(local, key, **kw):
+            calls.append(key)
+            return key != "prices/000002.json"
+        with mock.patch.dict(os.environ, env), mock.patch.object(r2_put, "put", fake_put):
+            rc = r2_put.main(["a", "prices/000001.json", "b", "prices/000002.json",
+                              "c", "meta/manifest.json"])
+        self.assertEqual(rc, 1)
+        self.assertEqual(calls, ["prices/000001.json", "prices/000002.json"])
+
+
 if __name__ == "__main__":
     unittest.main()

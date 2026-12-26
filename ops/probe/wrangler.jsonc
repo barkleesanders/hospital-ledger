@@ -1,0 +1,11 @@
+{
+	"name": "hl-probe",
+	"main": "worker.js",
+	"compatibility_date": "2026-11-01",
+	"account_id": "370916317cb5ba9f1162c8e420fa86b4",
+	"workers_dev": true,
+	"preview_urls": false,
+	"r2_buckets": [{ "binding": "PARSED", "bucket_name": "hl-mrf-parsed" }],
+	"placement": { "region": "aws:us-east-1" },
+	"observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "invocation_logs": false }, "traces": { "enabled": false } }
+}
