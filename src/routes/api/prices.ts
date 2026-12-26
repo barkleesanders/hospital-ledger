@@ -227,8 +227,9 @@ async function fetchR2(
 	if (!obj) return null;
 	return new Response(obj.body, {
 		headers: {
-			"content-type":
-				obj.httpMetadata?.contentType ?? "application/json; charset=utf-8",
+			// Every key read here is prices/*.json. The stored type is not trusted:
+			// a non-JSON type stops the edge compressing a file of 100 MB or more.
+			"content-type": "application/json; charset=utf-8",
 			"cache-control": "public, max-age=300",
 			etag: obj.httpEtag,
 		},

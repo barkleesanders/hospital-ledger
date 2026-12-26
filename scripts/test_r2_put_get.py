@@ -179,5 +179,24 @@ class PutOrderTests(unittest.TestCase):
         self.assertEqual(calls, ["prices/000001.json", "prices/000002.json"])
 
 
+class MultipartContentType(unittest.TestCase):
+    """A multipart upload with no type was stored as
+    application/x-www-form-urlencoded (urllib's default for a body)."""
+
+    def test_multipart_initiate_names_the_json_type(self):
+        seen = []
+
+        def initiate(key, content_type):
+            seen.append(content_type)
+            raise RuntimeError("stop before any upload")
+
+        with tempfile.NamedTemporaryFile() as fh, \
+                mock.patch.object(r2_put, "_mp_initiate", initiate), \
+                contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            r2_put.put_multipart(fh.name, "prices/000001.json")
+        self.assertEqual(seen, ["application/json"])
+
+
 if __name__ == "__main__":
     unittest.main()

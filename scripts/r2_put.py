@@ -429,7 +429,7 @@ def put_multipart(local: str, key: str, content_type: str | None = None,
     size = os.path.getsize(local)
     log = lambda *a: print("[multipart]", *a, flush=True)
     try:
-        upload_id = _mp_initiate(key, content_type)
+        upload_id = _mp_initiate(key, content_type or _content_type_for(key))
     except RuntimeError as e:
         print(f"FAIL multipart {key}: {e}", file=sys.stderr)
         return False
