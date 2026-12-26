@@ -16,11 +16,21 @@
  * no Worker CPU. Proxy-side failures are marked with `x-hl-proxy-error` so a
  * client never mistakes them for a hospital's own status.
  *
+ * HEAD probes and small 403/404/410 answers are memoised for a stated window
+ * (src/lib/fetch-cache.ts); file downloads always go to the hospital.
+ *
  * Owner-gated: Authorization: Bearer <FETCH_PROXY_TOKEN> (a Worker secret).
  * Without the secret configured the route answers 503 — never open.
  */
 
 import type { Context } from "hono";
+import {
+	cacheKey,
+	MAX_NEGATIVE_BODY,
+	readCached,
+	ttlFor,
+	writeCached,
+} from "../../lib/fetch-cache";
 
 export type FetchEnv = {
 	Bindings: {
@@ -116,7 +126,12 @@ async function tokenMatches(given: string, expected: string): Promise<boolean> {
 async function readHead(
 	body: ReadableStream<Uint8Array>,
 	max: number,
-): Promise<{ head: Uint8Array; rest: ReadableStream<Uint8Array> }> {
+): Promise<{
+	head: Uint8Array;
+	rest: ReadableStream<Uint8Array>;
+	/** True when `head` is the whole body. */
+	complete: boolean;
+}> {
 	const reader = body.getReader();
 	const chunks: Uint8Array[] = [];
 	let size = 0;
@@ -150,7 +165,11 @@ async function readHead(
 			return reader.cancel(reason);
 		},
 	});
-	return { head: head.subarray(0, Math.min(size, max)), rest };
+	return {
+		head: head.subarray(0, Math.min(size, max)),
+		rest,
+		complete: done && size <= max,
+	};
 }
 
 function proxyError(status: number, kind: string, detail: string): Response {
@@ -209,6 +228,28 @@ export async function fetchProxyHandler(
 	}
 	if (!headers.has("user-agent")) headers.set("user-agent", UA);
 
+	// Looked up only after the bearer check above.
+	const cacheable =
+		!headers.has("range") &&
+		!headers.has("if-none-match") &&
+		!headers.has("if-modified-since") &&
+		!/no-cache|no-store/i.test(c.req.header("cache-control") ?? "");
+	const key = cacheable
+		? await cacheKey([
+				expected,
+				method,
+				target.toString(),
+				headers.get("accept") ?? "",
+				headers.get("user-agent") ?? "",
+			])
+		: null;
+	if (key) {
+		const hit = await readCached(key);
+		if (hit) return hit;
+	}
+	// Cleared when the answer could not be verified, so it is never stored.
+	let verified = true;
+
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), HEADERS_TIMEOUT_MS);
 	let upstream: Response;
@@ -240,6 +281,7 @@ export async function fetchProxyHandler(
 			headers,
 			redirect: "follow",
 		}).catch(() => null);
+		verified = Boolean(probe?.body);
 		if (probe?.body) {
 			const { head, rest } = await readHead(probe.body, SNIFF_MAX_BYTES);
 			await rest.cancel();
@@ -288,6 +330,7 @@ export async function fetchProxyHandler(
 
 	const out = new Headers({
 		"cache-control": "no-store",
+		"x-hl-cache": key ? "MISS" : "BYPASS",
 		"x-hl-proxy": "1",
 		"x-hl-final-url": (upstream.url || target.toString()).slice(0, 2000),
 	});
@@ -305,7 +348,45 @@ export async function fetchProxyHandler(
 	const noBody =
 		method === "HEAD" || upstream.status === 204 || upstream.status === 304;
 	if (noBody) await upstream.body?.cancel();
-	return new Response(noBody ? null : upstream.body, {
+
+	let responseBody: BodyInit | null = noBody ? null : upstream.body;
+	const ttl = key && verified ? ttlFor(method, upstream.status) : 0;
+	const originForbids = /no-store|private/i.test(
+		upstream.headers.get("cache-control") ?? "",
+	);
+	if (key && ttl && !originForbids) {
+		let stored: Uint8Array | null = null;
+		let complete = noBody || !upstream.body;
+		if (!noBody && upstream.body) {
+			// An error page: stored only if it was read to its end. A longer or
+			// broken one streams through untouched.
+			const read = await readHead(upstream.body, MAX_NEGATIVE_BODY).catch(
+				() => null,
+			);
+			// A bare 500 would read to the client as "no proxy at this URL".
+			if (!read) {
+				return proxyError(502, "connect", "the error page broke off");
+			}
+			complete = read.complete;
+			if (complete) {
+				await read.rest.cancel();
+				stored = read.head;
+				responseBody = read.head;
+			} else {
+				responseBody = read.rest;
+			}
+		}
+		if (complete) {
+			const write = writeCached(key, upstream.status, out, stored, ttl);
+			try {
+				c.executionCtx.waitUntil(write);
+			} catch {
+				await write; // no execution context (tests)
+			}
+		}
+	}
+
+	return new Response(responseBody, {
 		status: upstream.status,
 		headers: out,
 	});

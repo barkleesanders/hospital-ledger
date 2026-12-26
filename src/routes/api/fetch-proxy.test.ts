@@ -304,3 +304,168 @@ describe("HEAD against a bot shield", () => {
 		expect(fetchSpy).toHaveBeenCalledTimes(1);
 	});
 });
+
+describe("probe memo", () => {
+	function stubCache() {
+		const m = new Map<string, Response>();
+		vi.stubGlobal("caches", {
+			default: {
+				match: async (k: Request) => m.get(k.url)?.clone(),
+				put: async (k: Request, r: Response) => {
+					m.set(k.url, r);
+				},
+			},
+		});
+		return m;
+	}
+	const head = { method: "HEAD", headers: auth };
+	const origin = (status: number, headers: Record<string, string> = {}) =>
+		vi.fn(async () => upstream(null, { status, headers }));
+
+	it("answers a repeated HEAD from the memo with the same status and headers", async () => {
+		stubCache();
+		const f = origin(200, { etag: '"v1"', "content-length": "42" });
+		vi.stubGlobal("fetch", f);
+		const call = app();
+		const a = await call(q(MRF), head);
+		const b = await call(q(MRF), head);
+		expect(f).toHaveBeenCalledTimes(1);
+		expect(a.headers.get("x-hl-cache")).toBe("MISS");
+		expect(b.headers.get("x-hl-cache")).toBe("HIT");
+		expect(b.status).toBe(200);
+		expect(b.headers.get("x-hl-proxy")).toBe("1");
+		expect(b.headers.get("x-hl-final-url")).toBe(MRF);
+		expect(b.headers.get("etag")).toBe('"v1"');
+		expect(b.headers.get("x-hl-upstream-content-length")).toBe("42");
+		expect(b.headers.get("cache-control")).toBe("no-store");
+		expect(b.headers.get("x-hl-status")).toBeNull();
+	});
+
+	it("asks again once the stated window has passed", async () => {
+		stubCache();
+		const f = origin(404);
+		vi.stubGlobal("fetch", f);
+		const call = app();
+		await call(q(MRF), head);
+		vi.useFakeTimers({ now: Date.now() + 16 * 60_000, toFake: ["Date"] });
+		const res = await call(q(MRF), head);
+		vi.useRealTimers();
+		expect(res.headers.get("x-hl-cache")).toBe("MISS");
+		expect(f).toHaveBeenCalledTimes(2);
+	});
+
+	it("never merges different URLs, methods, accept or user-agent", async () => {
+		stubCache();
+		const f = origin(404);
+		vi.stubGlobal("fetch", f);
+		const call = app();
+		await call(q(MRF), head);
+		await call(q(`${MRF}?v=2`), head);
+		await call(q(MRF), { headers: auth });
+		await call(q(MRF), { method: "HEAD", headers: { ...auth, accept: "a/b" } });
+		await call(q(MRF), {
+			method: "HEAD",
+			headers: { ...auth, "user-agent": "x" },
+		});
+		expect(f).toHaveBeenCalledTimes(5);
+	});
+
+	it("checks the bearer before the memo", async () => {
+		stubCache();
+		vi.stubGlobal("fetch", origin(200));
+		const call = app();
+		await call(q(MRF), head);
+		const res = await call(q(MRF), {
+			method: "HEAD",
+			headers: { authorization: "Bearer nope" },
+		});
+		expect(res.status).toBe(401);
+		expect(res.headers.get("x-hl-cache")).toBeNull();
+	});
+
+	it.each([
+		["range", { range: "bytes=0-1023" }],
+		["if-none-match", { "if-none-match": '"v1"' }],
+		["if-modified-since", { "if-modified-since": "x" }],
+		["no-cache", { "cache-control": "no-cache" }],
+	])("always asks the origin with %s", async (_, extra) => {
+		const m = stubCache();
+		const f = origin(200);
+		vi.stubGlobal("fetch", f);
+		const call = app();
+		const init = { method: "HEAD", headers: { ...auth, ...extra } };
+		await call(q(MRF), init);
+		const res = await call(q(MRF), init);
+		expect(res.headers.get("x-hl-cache")).toBe("BYPASS");
+		expect(f).toHaveBeenCalledTimes(2);
+		expect(m.size).toBe(0);
+	});
+
+	it.each([202, 429, 500, 503, 522, 526])("never stores HTTP %i", async (s) => {
+		const m = stubCache();
+		vi.stubGlobal("fetch", origin(s));
+		await app()(q(MRF), head);
+		expect(m.size).toBe(0);
+	});
+
+	it("never stores a failed connection", async () => {
+		const m = stubCache();
+		vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("x")));
+		await app()(q(MRF), head);
+		expect(m.size).toBe(0);
+	});
+
+	it("never stores a downloaded file", async () => {
+		const m = stubCache();
+		vi.stubGlobal("fetch", async () => upstream("a,b,c", { status: 200 }));
+		const res = await app()(q(MRF), { headers: auth });
+		expect(await res.text()).toBe("a,b,c");
+		expect(m.size).toBe(0);
+	});
+
+	it("respects an origin's no-store", async () => {
+		const m = stubCache();
+		vi.stubGlobal("fetch", origin(200, { "cache-control": "no-store" }));
+		await app()(q(MRF), head);
+		expect(m.size).toBe(0);
+	});
+
+	it("replays a small GET error page whole", async () => {
+		stubCache();
+		const f = vi.fn(async () => upstream("gone", { status: 404 }));
+		vi.stubGlobal("fetch", f);
+		const call = app();
+		expect(await (await call(q(MRF), { headers: auth })).text()).toBe("gone");
+		const b = await call(q(MRF), { headers: auth });
+		expect(b.status).toBe(404);
+		expect(await b.text()).toBe("gone");
+		expect(f).toHaveBeenCalledTimes(1);
+	});
+
+	it("marks an error page that breaks off as a proxy error", async () => {
+		const m = stubCache();
+		vi.stubGlobal("fetch", async () =>
+			upstream(
+				new ReadableStream({
+					pull(c) {
+						c.error(new TypeError("reset"));
+					},
+				}),
+				{ status: 404 },
+			),
+		);
+		const res = await app()(q(MRF), { headers: auth });
+		expect(res.status).toBe(502);
+		expect(res.headers.get("x-hl-proxy-error")).toBe("connect");
+		expect(m.size).toBe(0);
+	});
+
+	it("streams a large GET error page whole and does not store it", async () => {
+		const m = stubCache();
+		const big = "x".repeat(200_000);
+		vi.stubGlobal("fetch", async () => upstream(big, { status: 404 }));
+		const res = await app()(q(MRF), { headers: auth });
+		expect((await res.text()).length).toBe(big.length);
+		expect(m.size).toBe(0);
+	});
+});
