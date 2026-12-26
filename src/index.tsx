@@ -4,7 +4,6 @@ import { Hono } from "hono";
 // CPT index at build time (public/data/cpt-codes.json). Codes change rarely;
 // regenerate when the index meaningfully changes.
 import CPT_CODES from "../public/data/cpt-codes.json";
-import HOSPITAL_GEO from "../public/data/hospital-geo.json";
 import summaryJson from "../public/data/summary.json";
 import {
 	loadFaqCorpus,
@@ -47,8 +46,10 @@ import {
 import { homePageHandler } from "./routes/home";
 import { hospitalPageHandler } from "./routes/hospital";
 import {
+	directoryStates,
 	hospitalsIndexHandler,
 	hospitalsStateHandler,
+	loadEntries,
 } from "./routes/hospitals";
 import { payerPageHandler } from "./routes/payer";
 import { procedurePageHandler } from "./routes/procedure";
@@ -338,33 +339,12 @@ app.get("/sitemap.xml", async (c) => {
 		10,
 	);
 
-	// Hospitals: try R2 prices/index.json first; fall back to static
-	// /data/hospitals.json filtered to has_live_mrf=true. No cap — every
-	// hospital page belongs in the sitemap (Google allows 50,000 URLs/file).
-	let hospitalCcns: string[] = [];
-	const pricesIndex = await readR2Json<{ hospitals?: { ccn?: string }[] }>(
-		c.env.HL_MRF_PARSED,
-		"prices/index.json",
-	);
-	if (pricesIndex?.hospitals?.length) {
-		hospitalCcns = pricesIndex.hospitals
-			.map((h) => String(h.ccn ?? ""))
-			.filter(Boolean);
-	} else if (c.env.ASSETS && typeof c.env.ASSETS.fetch === "function") {
-		const url = new URL(c.req.url);
-		url.pathname = "/data/hospitals.json";
-		url.search = "";
-		const resp = await c.env.ASSETS.fetch(url.toString());
-		if (resp.ok) {
-			const arr = (await resp.json()) as Array<{
-				ccn?: string;
-				has_live_mrf?: boolean;
-			}>;
-			hospitalCcns = arr
-				.filter((h) => h.has_live_mrf && h.ccn)
-				.map((h) => String(h.ccn));
-		}
-	}
+	// Hospital and state URLs come from the same loader the /hospitals pages
+	// render from (R2 prices/index.json, else the bundled live-MRF snapshot), so
+	// the sitemap cannot list a state page that has nothing on it. No cap —
+	// every hospital page belongs in the sitemap (Google allows 50,000 URLs/file).
+	const entries = (await loadEntries(c.env, c.req.raw)) ?? [];
+	const hospitalCcns = entries.map((e) => e.ccn);
 
 	// Payers: R2 only (no static fallback); skip silently if missing.
 	let payerSlugs: string[] = [];
@@ -384,12 +364,6 @@ app.get("/sitemap.xml", async (c) => {
 	// curated homepage codes. Every listed code has a /procedure/:code page.
 	const cptCodes = CPT_CODES as string[];
 
-	// States present in the hospital directory (for /hospitals/:state URLs).
-	const states = new Set<string>();
-	for (const g of Object.values(HOSPITAL_GEO)) {
-		if (g?.[1]) states.add(g[1]);
-	}
-
 	const urls: string[] = [
 		`<url><loc>${SITE}/</loc><lastmod>${lastmod}</lastmod><priority>1.0</priority></url>`,
 		`<url><loc>${SITE}/about-the-numbers</loc><lastmod>${lastmod}</lastmod><priority>0.8</priority></url>`,
@@ -398,7 +372,7 @@ app.get("/sitemap.xml", async (c) => {
 		`<url><loc>${SITE}/submit</loc><lastmod>${lastmod}</lastmod><priority>0.6</priority></url>`,
 		`<url><loc>${SITE}/hospitals</loc><lastmod>${lastmod}</lastmod><priority>0.9</priority></url>`,
 	];
-	for (const st of [...states].sort()) {
+	for (const st of directoryStates(entries)) {
 		urls.push(
 			`<url><loc>${SITE}/hospitals/${st}</loc><lastmod>${lastmod}</lastmod><priority>0.8</priority></url>`,
 		);

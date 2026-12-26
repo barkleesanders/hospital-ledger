@@ -32,7 +32,16 @@ type HospitalEntry = { ccn: string; name: string; city: string; state: string };
 const GEO: Record<string, string[]> = HOSPITAL_GEO;
 const VALID_STATE = /^[A-Z]{2}$/;
 
-async function loadEntries(
+/**
+ * State codes the directory has a page for. The sitemap lists exactly these:
+ * HOSPITAL_GEO also covers hospitals with no published price data (all of GU
+ * and MP), and listing states from it advertised pages that 404.
+ */
+export function directoryStates(entries: HospitalEntry[]): string[] {
+	return [...new Set(entries.map((e) => e.state))].filter(Boolean).sort();
+}
+
+export async function loadEntries(
 	env: Bindings,
 	req: Request,
 ): Promise<HospitalEntry[] | null> {
@@ -268,6 +277,11 @@ export async function hospitalsStateHandler(c: Context<Env>) {
 		);
 	}
 	const list = byState(entries).get(st) ?? [];
+	// A real state or territory with no priced hospital yet (GU, MP) is linked
+	// from hospital pages and old sitemaps. Temporary: it renders once priced.
+	if (!list.length && Object.hasOwn(stateName, st)) {
+		return c.redirect("/hospitals", 302);
+	}
 	const label = st === "UNKNOWN" ? "Unknown state" : (stateName[st] ?? st);
 	if (!list.length) {
 		return c.html(
