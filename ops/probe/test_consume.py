@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline checks for the consumer's selection and publish-diff gates."""
-import json, os, tempfile, unittest
+import json, os, subprocess, tempfile, unittest
 import consume, mini_consume
 
 
@@ -84,7 +84,7 @@ class Recovery(unittest.TestCase):
             self.assertEqual(consume.ack(jobs("000002"), {"000002"}), 1)
 
     def test_timeout_skips_one_file(self):
-        def build(job, run): raise TimeoutError("slow")
+        def build(job, run): raise subprocess.TimeoutExpired("x", 1)
         self.assertIn("skip", mini_consume.guarded(build, {}, ""))
 
     def test_failed_upload_keeps_pending_for_resume(self):
@@ -93,6 +93,25 @@ class Recovery(unittest.TestCase):
         with mock.patch.object(mini_consume, "publisher", return_value=(1, None, "boom")):
             self.assertEqual(mini_consume.upload(run, ["000001"], {}, {}, {}, lambda e: None), [])
         self.assertTrue(os.path.exists(os.path.join(run, "pending.json")))
+
+
+class Resume(unittest.TestCase):
+    def run_resume(self, dry, problems=([], {})):
+        import unittest.mock as mock
+        run = tempfile.mkdtemp()
+        dump(os.path.join(run, "pending.json"), {"good": ["000001"], "res": {"000001": {"source_updated": "2026-02-01"}}, "counts": {}})
+        m = mini_consume
+        with mock.patch.object(m, "get", return_value=b'{"source_updated": "2026-01-01"}'), mock.patch.object(m, "backup_tree"), \
+             mock.patch.object(m, "restore_tree"), mock.patch.object(m, "live_state"), mock.patch.object(m, "publisher", return_value=dry), \
+             mock.patch.object(m, "diff_check", return_value=problems), mock.patch.object(m, "upload") as up:
+            rc = m.resume(run, set(), lambda res: lambda e: None)
+        return rc, up.called, os.path.exists(os.path.join(run, "pending.json"))
+
+    def test_gate_refusal_clears_pending_without_upload(self):
+        self.assertEqual(self.run_resume((2, None, "nothing accepted")), (0, False, False))
+
+    def test_diff_problem_blocks_upload(self):
+        self.assertEqual(self.run_resume((0, "/x", ""), (["drift"], {})), (1, False, True))
 
 
 if __name__ == "__main__":

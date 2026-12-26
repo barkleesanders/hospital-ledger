@@ -112,6 +112,8 @@ def build(job, run):
 def guarded(step, job, run):
     try:
         return step(job, run)
+    except OSError as e:                          # disk or host trouble: not the file's fault
+        return {"defer": f"{step.__name__} host error {e}"[:300]}
     except Exception as e:                        # timeouts included: record it, move on
         return {"skip": f"{step.__name__} error {type(e).__name__}: {e}"[:300]}
 
@@ -246,7 +248,7 @@ def main():
     t = time.time()
     for j in todo:                                  # one native import at a time, by design
         c = j["ccn"]
-        if "skip" in res[c]: continue
+        if "skip" in res[c] or "defer" in res[c]: continue
         res[c].update(guarded(build, j, run))
         if "skip" not in res[c] and "defer" not in res[c]:
             try: res[c].update(validate(j, run))
@@ -292,8 +294,9 @@ def main():
             report({"published": [], "status": "dry run ok", "would_publish": good, "counts": counts}); return 0
         if live_state()["manifest"]["generated_at"] != base["manifest"]["generated_at"]:
             report({"published": [], "status": "live changed under us; rerun"}); return 1
-        with open(os.path.join(run, "pending.json"), "w") as f:
-            json.dump({"good": good, "res": res, "counts": counts}, f)
+        pending = os.path.join(run, "pending.json")
+        with open(pending + ".tmp", "w") as f: json.dump({"good": good, "res": res, "counts": counts}, f)
+        os.replace(pending + ".tmp", pending)
         published = upload(run, good, res, counts, timing, report)
         return 0 if published else 1
     finally:
@@ -330,9 +333,9 @@ def upload(run, good, res, counts, timing, report):
                     shutil.copy2(old, os.path.join(run, "store-backup", name))
             shutil.copy2(os.path.join(run, "out", name), old + ".tmp")
             os.replace(old + ".tmp", old)
-    os.remove(os.path.join(run, "pending.json"))
     report({"published": good, "status": "published and verified live", "counts": counts,
             "live_generated_at": now["manifest"]["generated_at"], "outdir": outdir})
+    os.remove(os.path.join(run, "pending.json"))
     return good
 
 
@@ -349,7 +352,22 @@ def resume(run, holds, report_to):
         os.remove(os.path.join(run, "pending.json"))
         report({"published": [], "status": "nothing left to resume"}); return 0
     backup_tree(good, run)
-    return 0 if upload(run, good, res, p["counts"], {}, report) else 1
+    base = live_state()
+    rc, outdir, text = publisher(good, run, dry=True)
+    if rc == 2 and "nothing accepted" in text:
+        for c in good: res[c]["hold"] = "refused by publisher gate: " + gate_reason(text, c)
+        restore_tree(good, run)
+        report({"published": [], "status": "every candidate held"})
+        os.remove(os.path.join(run, "pending.json"))
+        return 0
+    if rc not in (0, 10) or not outdir:
+        report({"published": [], "status": f"resume dry run failed rc={rc}", "log_tail": text[-1500:]}); return 1
+    accepted = [c for c in good if os.path.exists(os.path.join(outdir, "prices", c + ".json"))]
+    problems, bad = diff_check(outdir, base, accepted)
+    if problems or bad:     # pending stays: part of this may already be uploaded, so a person looks
+        report({"published": [], "status": f"resume blocked by diff check: {problems} {bad}", "outdir": outdir}); return 1
+    for c in set(good) - set(accepted): res[c]["hold"] = "refused by publisher gate: " + gate_reason(text, c)
+    return 0 if upload(run, accepted, res, p["counts"], {}, report) else 1
 
 
 if __name__ == "__main__":

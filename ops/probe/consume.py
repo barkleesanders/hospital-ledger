@@ -128,7 +128,9 @@ def recover():
         if r.returncode != 1: raise SystemExit(f"publish still unfinished, no new batch until it is: {run}")
     elif r.returncode != 1:
         raise SystemExit("cannot reach the Mini")
-    if mini(f"test -f {run}/report.json").returncode == 0: settle(run, last["batch"], True, rc)
+    r = mini(f"test -f {run}/report.json")
+    if r.returncode not in (0, 1): raise SystemExit("cannot reach the Mini")   # keep inflight
+    if r.returncode == 0: settle(run, last["batch"], True, rc)
     os.remove(os.path.join(S, "inflight.json"))
 
 
