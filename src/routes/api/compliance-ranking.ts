@@ -7,20 +7,14 @@
 
 import type { Context } from "hono";
 import type { Env } from "../../index";
-import { r2Passthrough } from "../../lib/r2";
+import { aggregateResponse } from "../../lib/published";
 import { json } from "../../lib/responses";
 
 export async function complianceRankingHandler(
 	c: Context<Env>,
 ): Promise<Response> {
 	const env = c.env;
-	const fromR2 = await r2Passthrough(
-		env.HL_MRF_PARSED,
-		"aggregates/compliance-ranking.json",
-		{
-			source: "r2",
-		},
-	);
+	const fromR2 = await aggregateResponse(env.HL_MRF_PARSED, "aggregates/compliance-ranking.json", "r2");
 	if (fromR2) return fromR2;
 
 	if (env.ASSETS && typeof env.ASSETS.fetch === "function") {

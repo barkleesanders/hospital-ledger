@@ -13,6 +13,7 @@
 import type { Context } from "hono";
 import type { Env } from "../../index";
 import { HOSPITAL_ID_PATTERN } from "../../lib/hospital-id";
+import { withheld } from "../../lib/published";
 import { badRequest, json } from "../../lib/responses";
 
 const DISPLAY_TYPES = new Set(["CPT", "HCPCS", "DRG", "MS-DRG", "REV", "CDM"]);
@@ -276,6 +277,9 @@ export async function pricesHandler(c: Context<Env>): Promise<Response> {
 	}
 	const env = c.env;
 	const request = c.req.raw;
+	if ((await withheld(env.HL_MRF_PARSED, [ccn])).size) {
+		return json({ error: "price file not found" }, { status: 404 });
+	}
 	return (
 		(await fetchR2(env, `prices/${ccn}.json`)) ||
 		(await fetchAsset(env, request, `/data/prices/${ccn}.json`)) ||

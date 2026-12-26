@@ -7,15 +7,12 @@
 
 import type { Context } from "hono";
 import type { Env } from "../../index";
-import { r2Passthrough } from "../../lib/r2";
+import { aggregateResponse } from "../../lib/published";
 import { json } from "../../lib/responses";
 
 export async function cptIndexHandler(c: Context<Env>): Promise<Response> {
 	const env = c.env;
-	const fromR2 = await r2Passthrough(
-		env.HL_MRF_PARSED,
-		"indexes/cpt-index.json",
-	);
+	const fromR2 = await aggregateResponse(env.HL_MRF_PARSED, "indexes/cpt-index.json");
 	if (fromR2) return fromR2;
 
 	if (env.ASSETS && typeof env.ASSETS.fetch === "function") {

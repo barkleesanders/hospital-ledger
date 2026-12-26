@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-26 — Taken-down hospitals are no longer served; stale aggregates alert
+
+- A CCN that `prices/index.json` does not list now gets 404 from `/hospital/{ccn}` and
+  `/api/prices/{ccn}`, and its rows are left out of the procedure, payer, compliance-ranking
+  and CPT-index responses and pages. R2 objects are untouched. If the index is missing,
+  unreadable or empty, nothing is withheld and `published_index_unavailable` is logged.
+- The four aggregate APIs send `last-modified` (the R2 upload time). `ops/probe/monitor.py`
+  raises `stale_aggregates` when it is over 7 days behind the price publish.
+
 ## 2026-12-26 — Large hospital pages no longer re-parse per data centre
 
 - A price file over 24 MB is reduced once and the result stored at

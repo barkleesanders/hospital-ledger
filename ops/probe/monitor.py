@@ -6,9 +6,13 @@ receipt and the last detection pass. An agent is woken only by the alert.
 A queued alert is not a delivered one: until the reader acks it, it is sent again
 every RESEND_H hours. An ack shows the item was consumed, not that it was read.
 """
-import datetime, json, os, shlex, subprocess, sys, urllib.request
+import datetime, email.utils, json, os, shlex, subprocess, sys, urllib.request
 
-MANIFEST = "https://hospitalledger.com/api/manifest"
+SITE = "https://hospitalledger.com"
+MANIFEST = SITE + "/api/manifest"
+# Copies of hospital prices and grades that a publish does not rebuild (one object per family).
+AGGREGATES = ("/api/procedure/70551", "/api/payer/bcbs", "/api/compliance-ranking", "/api/cpt-index")
+MAX_AGGREGATE_LAG_D = 7
 MAX_PUBLISH_AGE_H = 192     # quiet days publish nothing; the weekly harvest is the floor
 MAX_DETECT_AGE_H = 30       # detection runs daily
 RESEND_H = 2
@@ -17,17 +21,38 @@ ALERT_HOST = os.environ.get("HL_ALERT_HOST", "barkleesanders@100.93.165.20")
 def age_h(iso, now):
     return (now - datetime.datetime.fromisoformat(iso.replace("Z", "+00:00"))).total_seconds() / 3600
 
-def problems(manifest, report, now):
+def problems(manifest, report, now, aggregates=None):
     out = {}
     if manifest is None:
         out["manifest"] = "live manifest unreadable"
     elif age_h(manifest["generated_at"], now) > MAX_PUBLISH_AGE_H:
         out["stale_publish"] = f"last publish {manifest['generated_at']} is over {MAX_PUBLISH_AGE_H}h old"
+    if manifest is not None and aggregates:
+        published = datetime.datetime.fromisoformat(manifest["generated_at"].replace("Z", "+00:00"))
+        limit = datetime.timedelta(days=MAX_AGGREGATE_LAG_D)
+        built = {p: email.utils.parsedate_to_datetime(v) for p, v in aggregates.items() if v}
+        old = [f"{p} ({t:%Y-%m-%d})" for p, t in built.items() if published - t > limit]
+        if old:
+            out["stale_aggregates"] = (f"aggregate copies are over {MAX_AGGREGATE_LAG_D} days older than the "
+                                       f"{published:%Y-%m-%d} price publish, rebuild needed: " + ", ".join(old))
+        unknown = [p for p, v in aggregates.items() if not v]
+        if unknown:
+            out["aggregates_age_unknown"] = "no upload date from " + ", ".join(unknown)
     if report is None or age_h(report["at"], now) > MAX_DETECT_AGE_H:
         out["detect_dead"] = f"no detection pass in {MAX_DETECT_AGE_H}h"
     elif report.get("exception"):
         out["detect_exception"] = report["exception"]
     return out
+
+def upload_date(path):
+    """The stored object's upload time as the site reports it, or None."""
+    req = urllib.request.Request(SITE + path, method="HEAD", headers={"User-Agent": "hl-monitor/1"})
+    for _ in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r: return r.headers.get("Last-Modified")
+        except Exception:
+            pass
+    return None
 
 def remote(cmd):
     try:
@@ -93,7 +118,8 @@ def main():
         with open(os.path.join(state_dir, "report.json")) as f: report = json.load(f)
     except (FileNotFoundError, ValueError):
         report = None
-    found = problems(manifest, report, datetime.datetime.now(datetime.timezone.utc))
+    aggregates = {p: upload_date(p) for p in AGGREGATES}
+    found = problems(manifest, report, datetime.datetime.now(datetime.timezone.utc), aggregates)
     try:
         with open(os.path.join(state_dir, "consume-failed")) as f:
             found["consume_failed"] = "last consumer run failed (rc, time): " + f.read().strip()

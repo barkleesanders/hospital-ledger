@@ -9,7 +9,7 @@
 
 import type { Context } from "hono";
 import type { Env } from "../../index";
-import { r2Passthrough } from "../../lib/r2";
+import { aggregateResponse } from "../../lib/published";
 import { badRequest, json } from "../../lib/responses";
 
 // CPT codes are 5 digits. HCPCS codes are 1 letter + 4 digits.
@@ -22,13 +22,7 @@ export async function procedureHandler(c: Context<Env>): Promise<Response> {
 		return badRequest("invalid procedure code");
 	}
 	const env = c.env;
-	const fromR2 = await r2Passthrough(
-		env.HL_MRF_PARSED,
-		`aggregates/cpt-detail/${code}.json`,
-		{
-			source: "r2",
-		},
-	);
+	const fromR2 = await aggregateResponse(env.HL_MRF_PARSED, `aggregates/cpt-detail/${code}.json`, "r2");
 	if (fromR2) return fromR2;
 
 	if (env.ASSETS && typeof env.ASSETS.fetch === "function") {

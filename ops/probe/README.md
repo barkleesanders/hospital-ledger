@@ -9,6 +9,9 @@ Measured 2026-12-26: 5,408 URLs in ~100 s. The wave's full-download probe did
   under `~/.local/state/hl-probe/`. It never publishes.
 - `run.sh monitor` (hourly) is silent when healthy and sends one alert per new problem,
   prefixed `[Hospital Ledger]`, re-sent every 2 h until the feed shows it acked. An ack is not proof a person saw it.
+- The monitor also alerts (`stale_aggregates`) when the procedure, payer, ranking or CPT-index
+  copies are more than 7 days older than the last price publish. No publish rebuilds them; the
+  alert clears after `build_aggregates.py` output is uploaded by hand through the gated path.
 - Fingerprint = total size + hash of the first 4 KiB. A change that keeps both
   is not seen; the file's own `last_updated_on` sits in those bytes.
 - Mini leg: URLs that the Worker and Oracle cannot read but the Mini can (`unreadable.json`

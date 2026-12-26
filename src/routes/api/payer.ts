@@ -9,7 +9,7 @@
 
 import type { Context } from "hono";
 import type { Env } from "../../index";
-import { r2Passthrough } from "../../lib/r2";
+import { aggregateResponse } from "../../lib/published";
 import { badRequest, json } from "../../lib/responses";
 
 const VALID_SLUG = /^[a-z0-9][a-z0-9-]{0,80}$/;
@@ -20,13 +20,7 @@ export async function payerHandler(c: Context<Env>): Promise<Response> {
 		return badRequest("invalid payer slug");
 	}
 	const env = c.env;
-	const fromR2 = await r2Passthrough(
-		env.HL_MRF_PARSED,
-		`aggregates/payer/${slug}.json`,
-		{
-			source: "r2",
-		},
-	);
+	const fromR2 = await aggregateResponse(env.HL_MRF_PARSED, `aggregates/payer/${slug}.json`, "r2");
 	if (fromR2) return fromR2;
 
 	if (env.ASSETS && typeof env.ASSETS.fetch === "function") {

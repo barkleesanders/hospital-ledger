@@ -13,6 +13,22 @@ class Monitor(unittest.TestCase):
         self.assertIn("stale_publish", monitor.problems({"generated_at": "2026-12-10T00:00:00Z"}, R, NOW))
         self.assertEqual(set(monitor.problems(None, None, NOW)), {"manifest", "detect_dead"})
         self.assertIn("detect_exception", monitor.problems(M, {**R, "exception": "x"}, NOW))
+    def test_aggregate_age(self):
+        fresh, old = "Fri, 25 Dec 2026 00:00:00 GMT", "Sat, 01 Aug 2026 00:00:00 GMT"
+        self.assertEqual(monitor.problems(M, R, NOW, {"/a": fresh}), {})
+        got = monitor.problems(M, R, NOW, {"/a": fresh, "/b": old})
+        self.assertEqual(set(got), {"stale_aggregates"})
+        self.assertIn("/b", got["stale_aggregates"])
+        self.assertNotIn("/a", got["stale_aggregates"])
+        self.assertEqual(set(monitor.problems(M, R, NOW, {"/a": None})), {"aggregates_age_unknown"})
+
+    def test_stale_aggregates_alert_once(self):
+        found = monitor.problems(M, R, NOW, {"/b": "Sat, 01 Aug 2026 00:00:00 GMT"})
+        self.assertEqual(self.step(found), "sent")
+        self.assertEqual(self.step(found, ack=True, hours=1), "acked")
+        self.assertEqual(self.step(found, hours=72), "acked")
+        self.assertEqual(len(self.sent), 1)
+
     def setUp(self):
         self.p = os.path.join(tempfile.mkdtemp(), "a.json"); self.sent = []
 

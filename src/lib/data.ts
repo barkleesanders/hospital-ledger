@@ -4,6 +4,7 @@
  */
 
 import { reduceHospital } from "./price-stream";
+import { dropWithheld, withheld } from "./published";
 import { getR2, readR2Json } from "./r2";
 
 /**
@@ -153,7 +154,10 @@ export async function loadProcedure(
 		env.HL_MRF_PARSED,
 		`aggregates/cpt-detail/${upper}.json`,
 	);
-	if (r2) return r2;
+	if (r2) {
+		await dropWithheld(env.HL_MRF_PARSED, r2);
+		return r2;
+	}
 	return await fetchAssetJson<ProcedureData>(
 		env,
 		request,
@@ -171,7 +175,10 @@ export async function loadPayer(
 		env.HL_MRF_PARSED,
 		`aggregates/payer/${lower}.json`,
 	);
-	if (r2) return r2;
+	if (r2) {
+		await dropWithheld(env.HL_MRF_PARSED, r2);
+		return r2;
+	}
 	return await fetchAssetJson<PayerData>(
 		env,
 		request,
@@ -298,6 +305,13 @@ export async function loadHospital(
 	codes: ReadonlySet<string> = new Set(),
 ): Promise<HospitalData | null> {
 	const obj = await getR2(env.HL_MRF_PARSED, `prices/${ccn}.json`);
+	const hidden = async () =>
+		(await withheld(env.HL_MRF_PARSED, [ccn])).size > 0;
+	// Asked only once there is a record to show: a made-up id costs one read.
+	if (obj && (await hidden())) {
+		await obj.body?.cancel();
+		return null;
+	}
 	const limit = codes.size ? STREAM_ABOVE_BYTES_FANOUT : STREAM_ABOVE_BYTES;
 	if (obj && obj.size > limit) {
 		const large = await loadLarge(env.HL_MRF_PARSED, obj, ccn, codes);
@@ -311,9 +325,10 @@ export async function loadHospital(
 			/* fall through to the bundled copy */
 		}
 	}
-	return await fetchAssetJson<HospitalData>(
+	const bundled = await fetchAssetJson<HospitalData>(
 		env,
 		request,
 		`/data/prices/${ccn}.json`,
 	);
+	return bundled && !(await hidden()) ? bundled : null;
 }
