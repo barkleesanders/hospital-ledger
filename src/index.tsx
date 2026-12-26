@@ -161,10 +161,15 @@ app.use("*", async (c, next) => {
 	if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
 		return c.redirect(url.pathname.slice(0, -1) + url.search, 301);
 	}
-	// Hospital IDs are case-sensitive R2 keys: preserve legacy suffixes such
-	// as 25063E. Keep the existing normalization for procedure/payer URLs.
-	const normalized = /^\/hospital\//i.test(url.pathname)
-		? url.pathname.replace(/^\/hospital\//i, "/hospital/")
+	// Hospital IDs are case-sensitive R2 keys (25063E), and procedure codes are
+	// canonically uppercase (A9500: sitemap, canonical tag, internal links), so
+	// only the prefix is lowercased for those. Payer slugs are lowercase.
+	// Lowercase procedure URLs are served, not redirected: browsers cache the old
+	// uppercase-to-lowercase 301, and a redirect back would loop.
+	const normalized = /^\/(hospital|procedure)\//i.test(url.pathname)
+		? url.pathname.replace(/^\/(hospital|procedure)\//i, (prefix) =>
+				prefix.toLowerCase(),
+			)
 		: url.pathname.toLowerCase();
 	if (
 		normalized !== url.pathname &&

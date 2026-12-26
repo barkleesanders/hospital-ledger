@@ -36,6 +36,28 @@ const statePaths = async (env: ReturnType<typeof environment>) => {
 	].map((m) => m[1]);
 };
 
+describe("sitemap URLs are not redirects", () => {
+	// URL normalization once 301'd every letter-bearing procedure code the
+	// sitemap and canonical tags advertise (A9500 -> a9500).
+	it("serves every advertised path that normalization could rewrite", async () => {
+		const env = environment([ccnIn("CA"), "25063E"]);
+		const xml = await (await app.request(`${origin}/sitemap.xml`, {}, env)).text();
+		const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+			.map((m) => new URL(m[1] ?? "").pathname)
+			.filter((path) => path !== "/" && /[A-Z]|\/$/.test(path));
+		expect(paths).toContain("/procedure/A9500");
+		for (const path of paths) {
+			const res = await app.request(origin + path, {}, env);
+			expect(res.status < 300 || res.status >= 400, path).toBe(true);
+		}
+	});
+
+	it("still normalizes the prefix and keeps the code's case", async () => {
+		const res = await app.request(`${origin}/Procedure/A9500`, {}, {});
+		expect(res.headers.get("location")).toBe("/procedure/A9500");
+	});
+});
+
 describe("sitemap state pages match the directory", () => {
 	// 999999 has no geography, like some priced hospitals in production.
 	const env = environment([ccnIn("CA"), ccnIn("AK"), "999999"]);

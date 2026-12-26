@@ -9,7 +9,8 @@ deploy target. Track work in `bd` (`bd prime` for the workflow).
   `requirements.txt`; point `HOSPITAL_LEDGER_TEST_PYTHON` at an interpreter that has it.
 - `npm run predeploy` = `scripts/predeploy_audit.py` (live copy-truth) + verify.
   On a numeric FAIL run `python3 scripts/predeploy_audit.py --fix`, then re-run.
-  After a deploy, `npm run audit:copy:live` must pass before you report done.
+  After a deploy, `npm run audit:copy:live` and `npm run audit:sitemap:live` (every sitemap URL
+  returns 200, no redirects) must pass before you report done.
 - New number in `README.md` or `src/routes/`: add a `Claim` to `CLAIMS` in
   `scripts/predeploy_audit.py` (shape and anchoring are checked for you).
 - Enforced, so not repeated here: `scripts/check_doc_invariants.py`

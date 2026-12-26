@@ -17,6 +17,7 @@
 		"lint:observability": "node scripts/check-observability.mjs",
 		"deploy": "bash scripts/deploy.sh",
 		"typecheck": "tsc --noEmit && tsc -p tsconfig.island.json && tsc -p tsconfig.test.json",
+		"audit:sitemap:live": "python3 scripts/check_sitemap_live.py",
 		"audit:csp": "python3 scripts/csp_audit.py",
 		"test:faq": "vitest run --config vitest.faq.config.mjs",
 		"test:fetch-proxy": "vitest run --config vitest.fetch-proxy.config.mjs",
