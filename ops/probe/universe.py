@@ -50,13 +50,17 @@ def main():
     seed = {}
     with sqlite3.connect(SEED_DB) as db:
         for c, u in db.execute("select ccn, mrf_url from mrf_seed where mrf_url like 'http%'"): seed.setdefault(c, u)
+    found = sum(not x.get("missing") for x in r2.values())
+    if found < 0.5 * len(idx):
+        raise SystemExit(f"R2 returned only {found}/{len(idx)} parsed records; keeping the old universe")
+    published = set(idx)
     uni = {}
     for c in sorted(set(idx) | set(seed)):
         got = None if c in QUARANTINE else pick(r2.get(c), mini.get(c), seed.get(c))
         if got:
             name, rec = got
             uni[c] = {"url": rec["url"], "source_updated": rec.get("source_updated"),
-                      "fetched_at": rec.get("fetched_at"), "from": name, "published": c in r2}
+                      "fetched_at": rec.get("fetched_at"), "from": name, "published": c in published}
     if sum(v["published"] for v in uni.values()) < 0.9 * len(idx):
         raise SystemExit("universe covers under 90% of the published index; keeping the old one")
     path = os.path.join(STATE, "universe.json")
