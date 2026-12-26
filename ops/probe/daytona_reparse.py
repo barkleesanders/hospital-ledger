@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""daytona_reparse RUN_DIR [--sandboxes N] — Daytona fan-out of reparse.py (x86_64 native parser).
+
+Shards RUN_DIR/jobs.json by declared size, one sandbox per shard, pulls canonicals,
+receipts and reparse lines back into RUN_DIR. Sandboxes are always deleted.
+"""
+import argparse, json, os, subprocess, tarfile, time
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DT = os.path.expanduser("~/tools/daytona-lane/dt")
+LIB = os.path.expanduser("~/.local/lib/hl-cloud")
+SETUP = ("apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends curl ca-certificates procps >/dev/null && "
+         "mkdir -p /app /data/run /dev/shm/vol && tar xzf /tmp/app.tgz -C /app && "
+         "ln -s /data /dev/shm/vol/Share && ln -s /dev/shm/vol /Volumes")
+# the parser's 8 GiB internal floor is a Mac SSD rule; a 5 GiB sandbox sets it through the parser's own `run` command
+WRAP = ('#!/bin/sh\n[ "$1" = build ] || exec /app/hl-ingest.x86_64 "$@"\nshift\n'
+        'exec /app/hl-ingest.x86_64 run --min-free-gib 1 -- /app/hl-ingest.x86_64 build-worker "$@"\n')
+
+
+def shard(jobs, n):
+    bins = [[0, []] for _ in range(n)]
+    for j in sorted(jobs, key=lambda j: -(j.get("total") or 0)):
+        b = min(bins, key=lambda b: (b[0], len(b[1])))
+        b[0] += j.get("total") or 0; b[1].append(j)
+    return [b[1] for b in bins if b[1]]
+
+
+def one(i, jobs, run, app, validate, srcdir):
+    d = os.path.join(run, f"sb{i}"); os.makedirs(d, exist_ok=True)
+    env = dict(os.environ, DT_STATE_DIR=os.path.join(d, "dt"))
+    log = open(os.path.join(d, "dt.log"), "w")
+
+    def dt(*a):
+        r = subprocess.run([DT, *a], env=env, capture_output=True, text=True, timeout=3700)
+        log.write(f"$ {a[:2]}\n{r.stdout[-20000:]}{r.stderr[-4000:]}\n"); log.flush()
+        if r.returncode: raise RuntimeError(f"dt {a[0]} rc={r.returncode}: {(r.stderr or r.stdout)[-300:]}")
+
+    t = {"sandbox": i, "jobs": len(jobs)}
+    try:
+        t0 = time.time()
+        dt("create", "--lane", f"hl-reparse-{i}", "--image", "python:3.12-slim-bookworm")
+        dt("put", app, "/tmp/app.tgz"); dt("exec", SETUP)
+        with open(os.path.join(d, "jobs.json"), "w") as f: json.dump(jobs, f)
+        dt("put", os.path.join(d, "jobs.json"), "/data/run/jobs.json")
+        if srcdir:                                       # sources fetched by this host, shipped in one tar
+            tar = os.path.join(d, "src.tar.gz")           # MRF text shrinks several-fold; the raw upload dominated
+            with tarfile.open(tar, "w:gz", compresslevel=1) as tf:
+                for j in jobs:
+                    p = os.path.join(srcdir, j["ccn"])
+                    if os.path.exists(p): tf.add(p, "src/" + j["ccn"])
+            dt("put", tar, "/tmp/src.tar.gz"); dt("exec", "tar xzf /tmp/src.tar.gz -C /data/run && rm /tmp/src.tar.gz")
+            os.remove(tar)
+        t["setup_s"] = round(time.time() - t0, 1); t1 = time.time()
+        dt("exec", "cd /app && HL_INGEST=/app/wrap.sh python3 reparse.py /Volumes/Share/run --jobs 2"
+           + ("" if validate else " --no-validate"), "--timeout", "3600")
+        t["run_s"] = round(time.time() - t1, 1)
+        dt("exec", "cd /data/run && tar cf /tmp/out.tar reparse.jsonl timing.json out")
+        dt("get", "/tmp/out.tar", os.path.join(d, "out.tar"))
+        with tarfile.open(os.path.join(d, "out.tar")) as tf: tf.extractall(d, filter="data")
+        os.remove(os.path.join(d, "out.tar"))
+    except Exception as e:
+        t["error"] = str(e)[:300]
+    finally:
+        try: dt("delete")
+        except Exception as e: t["delete_error"] = str(e)[:200]
+    return t
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("run"); ap.add_argument("--sandboxes", type=int, default=4)
+    ap.add_argument("--no-validate", action="store_true")
+    ap.add_argument("--aliases", required=True, help="header_aliases.json from the publisher state bundle")
+    ap.add_argument("--src-dir", help="directory of already fetched sources named by CCN")
+    a = ap.parse_args()
+    run = os.path.abspath(a.run)
+    with open(os.path.join(run, "jobs.json")) as f: jobs = json.load(f)
+    app = os.path.join(run, "app.tgz")
+    wrap = os.path.join(run, "wrap.sh")
+    with open(wrap, "w") as f: f.write(WRAP)
+    os.chmod(wrap, 0o755)
+    with tarfile.open(app, "w:gz") as tf:
+        for n in ("reparse.py", "mini_consume.py", "normhash.py"):
+            tf.add(os.path.join(HERE, n), n)
+        tf.add(a.aliases, "header_aliases.json")
+        tf.add(os.path.join(LIB, "hl-ingest.x86_64"), "hl-ingest.x86_64")
+        tf.add(wrap, "wrap.sh")
+    t0 = time.time()
+    shards = shard(jobs, a.sandboxes)
+    with ThreadPoolExecutor(len(shards)) as ex:
+        ts = list(ex.map(lambda x: one(x[0], x[1], run, app, not a.no_validate, a.src_dir), enumerate(shards)))
+    out = {"wall_s": round(time.time() - t0, 1), "sandboxes": ts}
+    with open(os.path.join(run, "daytona.json"), "w") as f: json.dump(out, f, indent=1)
+    print(json.dumps(out))
+    if any("error" in t for t in ts): sys.exit(1)        # the caller then builds the whole batch locally
+
+
+if __name__ == "__main__":
+    main()

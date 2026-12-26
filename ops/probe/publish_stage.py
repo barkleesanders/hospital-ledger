@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""publish_stage RUN [--live | --resume] — inside the cloud container: the Mini consumer, unmodified, fed prebuilt canonicals.
+
+mini_consume.main() does the validate, publisher dry run, diff check, publish and live
+read-back exactly as on the Mini (it runs publish_mini.py from $HOME/hl-fleet, whose R2
+tool is r2_cloud.py). This wrapper adds the R2 publish lock and the manifest etag for
+compare-and-swap. RUN holds jobs.json, reparse.jsonl and prebuilt/.
+"""
+import json, os, shutil, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mini_consume as mc
+import r2_cloud
+
+run = os.path.abspath(sys.argv[1])
+with open(os.path.join(run, "reparse.jsonl")) as f:
+    built = {r["ccn"]: r for r in map(json.loads, f)}
+
+
+def fetch(job, run):
+    r = built.get(job["ccn"], {"defer": "no reparse result"})
+    if "skip" in r: return {"skip": r["skip"]}
+    open(os.path.join(run, "src", job["ccn"]), "w").close()      # main() removes it after "build"
+    return {"bytes": r.get("bytes", 0), "fetch_s": r.get("fetch_s")}
+
+
+def build(job, run):
+    ccn = job["ccn"]; r = built.get(ccn, {})
+    for k in ("skip", "defer"):
+        if k in r: return {k: r[k]}
+    if "norm_sha" not in r: return {"defer": "no reparse result"}
+    for name in (ccn + ".json.gz", ccn + ".rust-receipt.json"):
+        shutil.copy2(os.path.join(run, "prebuilt", name), os.path.join(run, "out", name))
+    return {"build_s": r.get("build_s")}
+
+
+upload = mc.upload
+
+
+def upload_recorded(run, *args):
+    # the container is disposable: an interrupted publish is resumed from this copy
+    if not r2_cloud.put(os.path.join(run, "pending.json"), f"_pipeline/staging/{os.environ['HL_RUN_ID']}/pending.json"):
+        raise SystemExit("cannot record the pending publish; nothing uploaded")
+    if not r2_cloud.lock("acquire", owner, 7200):      # the dry runs may have outlived the first lease
+        raise SystemExit("lost the publish lock; nothing uploaded")
+    return upload(run, *args)
+
+
+mc.fetch, mc.build, mc.upload = fetch, build, upload_recorded
+owner = "hl-cloud-" + os.environ["HL_RUN_ID"]           # stable, so a resume re-takes its own lock
+if not r2_cloud.lock("acquire", owner, 7200):
+    sys.exit("publish lock held elsewhere; nothing done")
+try:
+    os.environ["HL_LOCK_OWNER"] = owner
+    os.environ["HL_CAS_FILE"] = cas = os.path.join(run, "cas.json")
+    with open(cas, "w") as f: json.dump({"meta/manifest.json": r2_cloud.etag("meta/manifest.json")}, f)
+    sys.argv = ["mini_consume.py", run] + [a for a in sys.argv[2:] if a in ("--live", "--resume")]
+    rc = mc.main()
+finally:
+    r2_cloud.lock("release", owner)
+sys.exit(rc)

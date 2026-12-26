@@ -44,6 +44,8 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 "$VERIFY_PYTHON" ops/probe/test_detect.py
 "$VERIFY_PYTHON" ops/probe/test_monitor.py
 "$VERIFY_PYTHON" ops/probe/test_consume.py
+"$VERIFY_PYTHON" ops/probe/test_cloud.py
+node ops/probe/test_publish_worker.mjs
 # Was predeploy-only: red on pristine HEAD for weeks before anyone deployed (d930135).
 "$VERIFY_PYTHON" scripts/csp_audit.py
 npm run lint:observability

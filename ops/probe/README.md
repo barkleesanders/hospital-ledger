@@ -15,26 +15,33 @@ Measured 2026-12-26: 5,408 URLs in ~100 s. The wave's full-download probe did
 - Token: `~/.config/hl-probe/token` (mode 600) = Worker secret `PROBE_TOKEN`.
   Deploy: `wrangler deploy -c ops/probe/wrangler.jsonc`.
 
-## Consumer: detector lists to the live site
+## Consumer: detector lists to the live site (off the Mini)
 
-`run.sh consume` (timer `hl-consume`, 05, 11, 17 and 23:00 PT) takes up to 40 flagged CCNs from
-`changed.json` then `stale.json` and publishes what passes:
+`run.sh consume` (timer `hl-consume`, 05, 11, 17 and 23:00 PT) runs `cloud_consume.py` on Oracle:
 
-1. Mini fetch (3 methods), native `hl-ingest build` + `verify` into a staging run dir on Share.
-2. Per file: priced rows, declared date newer than live, priced share not down over 20 points.
-3. `publish_mini.py --dry-run` (holds + identity gate) from the staging store, then a diff
-   against live: nothing outside the batch may change, `hospitals.json` must be identical,
-   and no hospital may lose over 30% of its rows.
-4. Publish, read back live, only then install into the canonical store and `detect.py --ack`.
+1. State bundle (holds, identity gate, verdicts, header aliases, registry DB, tree scripts,
+   `publish_mini.py`): pulled from the Mini when it answers and saved to R2; otherwise the R2 copy
+   if at most 7 days old. Older or missing = nothing runs.
+2. Fetch on Oracle (Daytona's network resets hospital hosts).
+3. Native `hl-ingest` build: in a container on Oracle, or 8 Daytona sandboxes above 1.5 GB.
+   The build id must equal the Mini's, else nothing runs (`build_ingest.sh` rebuilds).
+4. Canonicals staged in R2 `_pipeline/staging/<run>/`.
+5. `publish_stage.py` in a container runs `mini_consume.py` and `publish_mini.py` unmodified:
+   the same validation, identity gate, dry run, diff against live, byte-verify and read-back.
+6. After the live read-back: canonicals to R2 `_pipeline/store/<ccn>/<sha>.json.gz`, then ack.
 
-`HL_KEEP_BASE_REGISTRY=1` keeps the live registry: the publish tree's ledger DB is older
-than live, and rebuilding from it would roll hospitals.json back. The Mini tree's
-`scripts/build_site_data.py` needs the same guard (keep it when the tree is resynced).
+R2 access is only through the `hl-publish` Worker (`publish_worker/`, bearer token
+`~/.config/hl-cloud/token` = Worker secret `PUBLISH_TOKEN`). It has no delete route, requires the
+publish lock for live keys and compare-and-swap for `prices/index.json` and `meta/manifest.json`.
+Deploy: `wrangler deploy -c ops/probe/publish_worker/wrangler.jsonc`.
+
+Setup on a new host: `build_ingest.sh`, the token file, `sudo` docker, `~/tools/daytona-lane`.
+
+Fallback, by hand only: `run.sh consume-mini` (the Mini builds and publishes; `consume.py`).
+The Mini publisher does not take the R2 lock, so do not run it while a cloud run is publishing.
 
 Held or skipped CCNs go to `skips.json` with the reason and are retried after 7 days or
-when the file's bytes change. `unreadable.py` records never-read URLs as skips.
-Turn it off with `systemctl --user disable --now hl-consume.timer`.
+when the file's bytes change. Turn it off with `systemctl --user disable --now hl-consume.timer`.
 
-An interrupted live run leaves `pending.json` in its run dir (Mini) and `inflight.json` in
-the state dir (Oracle). The next live run finishes it (`mini_consume.py RUN --resume`) before
-taking new work, and takes none until it has.
+An interrupted live run leaves `cloud_inflight.json` in the state dir and
+`_pipeline/staging/<run>/pending.json` in R2. The next live run finishes it first.
