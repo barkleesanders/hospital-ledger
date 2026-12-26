@@ -201,3 +201,9 @@ Neither this command nor the tuner is a read-only check. No scheduler is activat
 > Previously this section also said "Not a chargemaster aggregator (yet — Stage
 > 4)." That is now false: Stage 4 is live, and 5,612 hospitals' MRFs have been
 > parsed into a unified schema and indexed by CPT / HCPCS.
+
+## Analytics routes ship with the build
+
+`/__traks/t.js`, `/__traks/attribution.js` and `/__traks/event` are part of this app
+(`src/lib/traks.ts`), so a deploy cannot drop them. Do not move them back into an
+edge wrapper; `src/lib/traks.test.ts` runs in the build and fails if they stop answering.
