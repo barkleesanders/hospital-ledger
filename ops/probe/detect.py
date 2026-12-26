@@ -47,7 +47,7 @@ def main():
     a = ap.parse_args()
     P = lambda n: os.path.join(a.dir, n)
     lock = open(P("detect.lock"), "w")
-    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    fcntl.flock(lock, fcntl.LOCK_EX if a.ack else fcntl.LOCK_EX | fcntl.LOCK_NB)  # an ack waits its turn
     state = load(P("state.json"), {"urls": {}, "best_share": 0})
     if a.ack:
         for e in load(a.ack, []):

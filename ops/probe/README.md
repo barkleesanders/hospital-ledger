@@ -34,3 +34,7 @@ than live, and rebuilding from it would roll hospitals.json back. The Mini tree'
 Held or skipped CCNs go to `skips.json` with the reason and are retried after 7 days or
 when the file's bytes change. `unreadable.py` records never-read URLs as skips.
 Turn it off with `systemctl --user disable --now hl-consume.timer`.
+
+An interrupted live run leaves `pending.json` in its run dir (Mini) and `inflight.json` in
+the state dir (Oracle). The next live run finishes it (`mini_consume.py RUN --resume`) before
+taking new work, and takes none until it has.

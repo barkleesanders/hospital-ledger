@@ -55,6 +55,83 @@ def select(limit, only, holds, names, now):
     return batch
 
 
+def settle(run, batch, live, rc):
+    """Apply a finished run's report: skip ledger, ack, stale list, history."""
+    rep = mini(f"cat {run}/report.json")
+    if rep.returncode: raise SystemExit(f"no report (rc={rc}); see {run}/run.log")
+    rep = json.loads(rep.stdout)
+    rep.update(rc=rc, run_dir=run, at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))
+    published = set(rep.get("published") or [])
+    if live:
+        skips = load("skips.json", {})
+        for j in batch:
+            v = rep["ccns"].get(j["ccn"], {})
+            why = v.get("skip") or v.get("hold")
+            if why: skips[j["ccn"]] = {"url": j["url"], "head_sha": j["head_sha"], "why": why[:300], "at": time.time()}
+            elif j["ccn"] in published: skips.pop(j["ccn"], None)
+        save("skips.json", skips)
+    if published:
+        rep["acked_urls"] = ack(batch, published)
+        # stale.json is only recomputed by the daily detect; a later run today must not redo these
+        save("stale.json", [e for e in load("stale.json", []) if e["ccn"] not in published])
+    with open(os.path.join(S, "consume.jsonl"), "a") as f: f.write(json.dumps(rep) + "\n")
+    print(json.dumps(rep, indent=1))
+    return rc
+
+
+def ack(batch, published):
+    """Ack a URL once every CCN on it has been published at these bytes, in this run or earlier ones."""
+    done, uni = load("published.json", {}), load("universe.json", {})
+    for j in batch:
+        if j["ccn"] in published: done[j["ccn"]] = j["head_sha"]
+    save("published.json", done)
+    entries = [{"url": j["url"], "total": j["total"], "head_sha": j["head_sha"]} for j in batch
+               if j["ccn"] in published
+               and all(done.get(c) == j["head_sha"] for c, v in uni.items() if v["url"] == j["url"] and c != "150042")]
+    save("ack.json", entries)
+    subprocess.run([sys.executable, os.path.join(HERE, "detect.py"), "--dir", S, "--ack", os.path.join(S, "ack.json")], check=True)
+    return len(entries)
+
+
+def start(run, flags):
+    py = "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+    with open(os.path.join(HERE, "mini_consume.py")) as f:
+        mini(f"cat > {ROOT}/mini_consume.py", input=f.read(), check=True)
+    # detached on the Mini: a dropped SSH session must not kill a publish
+    mini(f"cd {ROOT} && rm -f {run}/rc && nohup sh -c {shlex.quote(f'{py} mini_consume.py {run} {flags} > {run}/run.log 2>&1; echo $? > {run}/rc')} >/dev/null 2>&1 &", check=True)
+
+
+def wait(run):
+    deadline = time.time() + 4 * 3600
+    while time.time() < deadline:
+        time.sleep(20)
+        r = mini(f"cat {run}/rc 2>/dev/null")
+        if r.returncode == 0 and r.stdout.strip(): return int(r.stdout.strip())
+        # rc 1 from pgrep = nothing running; 255 = SSH down, keep waiting
+        if mini(f"pgrep -f 'mini_consume.py {run}' >/dev/null").returncode == 1 and not mini(f"cat {run}/rc").stdout.strip():
+            return -1
+    raise SystemExit(f"run did not finish in 4h; see {run}")
+
+
+def recover():
+    """Finish the last dispatched live run if this side never settled it."""
+    last = load("inflight.json", None)
+    if not last: return
+    run = last["run"]
+    rc = wait(run)
+    r = mini(f"test -f {run}/pending.json")
+    if r.returncode == 0:
+        print(f"resuming interrupted publish: {run}", flush=True)
+        start(run, "--resume")
+        rc = wait(run)
+        r = mini(f"test -f {run}/pending.json")
+        if r.returncode != 1: raise SystemExit(f"publish still unfinished, no new batch until it is: {run}")
+    elif r.returncode != 1:
+        raise SystemExit("cannot reach the Mini")
+    if mini(f"test -f {run}/report.json").returncode == 0: settle(run, last["batch"], True, rc)
+    os.remove(os.path.join(S, "inflight.json"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=20)
@@ -63,6 +140,7 @@ def main():
     a = ap.parse_args()
     lock = open(os.path.join(S, "consume.lock"), "w")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    if a.live: recover()
     r = mini("cat ~/hl-fleet/adjudicated_holds.txt")
     if r.returncode or not r.stdout.strip(): raise SystemExit("cannot read the holds file on the Mini; failing closed")
     holds = {l.split()[0] for l in r.stdout.splitlines() if l.strip() and not l.startswith("#")}
@@ -75,45 +153,13 @@ def main():
     run = f"{ROOT}/runs/{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}"
     mini(f"mkdir -p {run}", check=True)
     mini(f"cat > {run}/jobs.json", input=json.dumps(batch), check=True)
-    with open(os.path.join(HERE, "mini_consume.py")) as f:
-        mini(f"cat > {ROOT}/mini_consume.py", input=f.read(), check=True)
-    py = "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
-    flag = " --live" if a.live else ""
-    # detached on the Mini: a dropped SSH session must not kill a publish
-    mini(f"cd {ROOT} && nohup sh -c {shlex.quote(f'{py} mini_consume.py {run}{flag} > {run}/run.log 2>&1; echo $? > {run}/rc')} >/dev/null 2>&1 &", check=True)
+    if a.live: save("inflight.json", {"run": run, "batch": batch})
+    start(run, "--live" if a.live else "")
     print(f"batch of {len(batch)} dispatched: {run}", flush=True)
-    deadline = time.time() + 4 * 3600
-    while time.time() < deadline:
-        time.sleep(20)
-        r = mini(f"cat {run}/rc 2>/dev/null")
-        if r.returncode == 0 and r.stdout.strip(): break
-    else:
-        raise SystemExit(f"run did not finish in 4h; see {run}")
-    rc = int(r.stdout.strip())
-    rep = mini(f"cat {run}/report.json")
-    if rep.returncode: raise SystemExit(f"no report (rc={rc}); see {run}/run.log")
-    rep = json.loads(rep.stdout)
-    rep.update(rc=rc, run_dir=run, at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))
-    published = set(rep.get("published") or [])
-    if a.live:
-        skips = load("skips.json", {})
-        for j in batch:
-            v = rep["ccns"].get(j["ccn"], {})
-            why = v.get("skip") or v.get("hold")
-            if why: skips[j["ccn"]] = {"url": j["url"], "head_sha": j["head_sha"], "why": why[:300], "at": time.time()}
-            elif j["ccn"] in published: skips.pop(j["ccn"], None)
-        save("skips.json", skips)
-    if published:
-        uni = load("universe.json", {})
-        ack = [{"url": j["url"], "total": j["total"], "head_sha": j["head_sha"]} for j in batch
-               if all(c in published for c, v in uni.items() if v["url"] == j["url"])]
-        save("ack.json", ack)
-        subprocess.run([sys.executable, os.path.join(HERE, "detect.py"), "--dir", S, "--ack", os.path.join(S, "ack.json")], check=True)
-        rep["acked_urls"] = len(ack)
-        # stale.json is only recomputed by the daily detect; a later run today must not redo these
-        save("stale.json", [e for e in load("stale.json", []) if e["ccn"] not in published])
-    with open(os.path.join(S, "consume.jsonl"), "a") as f: f.write(json.dumps(rep) + "\n")
-    print(json.dumps(rep, indent=1))
+    rc = wait(run)
+    unfinished = a.live and mini(f"test -f {run}/pending.json").returncode != 1
+    rc = settle(run, batch, a.live, rc)
+    if a.live and not unfinished: os.remove(os.path.join(S, "inflight.json"))
     return rc
 
 

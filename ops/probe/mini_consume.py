@@ -3,13 +3,14 @@
 
   mini_consume.py RUN_DIR            fetch, build, validate, publisher dry run
   mini_consume.py RUN_DIR --live     ... then publish, verify live, install into the store
+  mini_consume.py RUN_DIR --resume   finish a publish that was interrupted (RUN_DIR/pending.json)
 
 RUN_DIR (on /Volumes/Share) holds jobs.json [{ccn,name,url}] and gets report.json.
 New canonicals are built into RUN_DIR/out and published with HL_PUBLISH_STORE=out,
 so the canonical store changes only after the live read-back passes. Anything held,
 failed or unpublished has its publish-tree state restored. Never deletes R2 objects.
 """
-import gzip, hashlib, json, os, shutil, subprocess, sys, threading, time, urllib.parse, urllib.request
+import fcntl, gzip, hashlib, json, os, shutil, subprocess, sys, threading, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HOME = os.path.expanduser("~")
@@ -25,7 +26,6 @@ MAX_SOURCE_BYTES = 700 * 1024 * 1024
 MAX_RAW_CANONICAL = 1_000_000_000   # above this publish_mini routes to Daytona slim
 MIN_ROW_RATIO = 0.7                 # new row count vs the live one; below = hold for review
 MIN_PRICED_DROP = 0.2               # allowed drop in the share of rows carrying any price
-AGGREGATES = ["data/_payer_raw.jsonl", "data/_compliance_per_hospital.jsonl"]
 SUMMARY_DERIVED = {"generated_at", "count_definitions", "standardized_price_index_hospitals",
     "standardized_price_hospitals", "standardized_price_rows", "cpt_indexed_hospitals",
     "cpt_indexed_rows", "zero_price_index_entries", "required_live_price_hospitals",
@@ -109,6 +109,13 @@ def build(job, run):
     return {"build_s": round(time.time() - t0, 1)}
 
 
+def guarded(step, job, run):
+    try:
+        return step(job, run)
+    except Exception as e:                        # timeouts included: record it, move on
+        return {"skip": f"{step.__name__} error {type(e).__name__}: {e}"[:300]}
+
+
 def canonical_stats(path):
     with gzip.open(path, "rt") as f: d = json.load(f)
     items = d.get("items") or []
@@ -145,15 +152,15 @@ def tree_files(ccn):
 
 
 def backup_tree(ccns, run):
-    for rel in [r for c in ccns for r in tree_files(c)] + AGGREGATES:
+    for rel in [r for c in ccns for r in tree_files(c)]:
         src, dst = os.path.join(TREE, rel), os.path.join(run, "tree-backup", rel)
         if os.path.exists(src) and not os.path.exists(dst):
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)
 
 
-def restore_tree(ccns, run, aggregates=False):
-    for rel in [r for c in ccns for r in tree_files(c)] + (AGGREGATES if aggregates else []):
+def restore_tree(ccns, run):
+    for rel in [r for c in ccns for r in tree_files(c)]:
         dst, src = os.path.join(TREE, rel), os.path.join(run, "tree-backup", rel)
         if os.path.exists(dst): os.remove(dst)     # may be a hard link into out/
         if os.path.exists(src): shutil.copy2(src, dst)
@@ -203,12 +210,23 @@ def diff_check(outdir, base, ccns):
 
 
 def main():
-    run, live = os.path.abspath(sys.argv[1]), "--live" in sys.argv
+    run, again = os.path.abspath(sys.argv[1]), "--resume" in sys.argv
+    live = again or "--live" in sys.argv
     assert run.startswith("/Volumes/Share/") and os.path.ismount("/Volumes/Share"), "RUN_DIR must be on the mounted Share"
+    lock = open(os.path.join(os.path.dirname(os.path.dirname(run)), "mini_consume.lock"), "w")
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     for d in ("src", "out"): os.makedirs(os.path.join(run, d), exist_ok=True)
     with open(os.path.join(run, "jobs.json")) as f: jobs = json.load(f)
     with open(os.path.join(FLEET, "adjudicated_holds.txt")) as f:
         holds = {l.split()[0] for l in f if l.strip() and not l.startswith("#")}
+    if again:
+        def report_to(res):
+            def write(extra):
+                out = {"run": os.path.basename(run), "live": True, "resumed": True, "ccns": res, **extra}
+                with open(os.path.join(run, "report.json"), "w") as f: json.dump(out, f, indent=1)
+                print("REPORT " + json.dumps(out), flush=True)
+            return write
+        return resume(run, holds, report_to)
     res = {j["ccn"]: {} for j in jobs}
     todo = []
     for j in jobs:
@@ -222,18 +240,18 @@ def main():
         print("REPORT " + json.dumps(out), flush=True)
 
     with ThreadPoolExecutor(8) as ex:
-        for j, r in zip(todo, ex.map(lambda j: fetch(j, run), todo)): res[j["ccn"]].update(r)
+        for j, r in zip(todo, ex.map(lambda j: guarded(fetch, j, run), todo)): res[j["ccn"]].update(r)
     timing["fetch_s"] = round(time.time() - t0, 1)
     log(f"fetched {sum('bytes' in v for v in res.values())}/{len(jobs)} in {timing['fetch_s']}s")
     t = time.time()
     for j in todo:                                  # one native import at a time, by design
         c = j["ccn"]
         if "skip" in res[c]: continue
-        res[c].update(build(j, run))
+        res[c].update(guarded(build, j, run))
         if "skip" not in res[c] and "defer" not in res[c]:
             try: res[c].update(validate(j, run))
             except Exception as e: res[c]["hold"] = f"validation error {type(e).__name__}: {e}"
-        os.remove(os.path.join(run, "src", c))
+        if os.path.exists(os.path.join(run, "src", c)): os.remove(os.path.join(run, "src", c))
         log(f"{c}: {res[c]}")
     timing["build_validate_s"] = round(time.time() - t, 1)
     good = [c for c, v in res.items() if not {"skip", "hold", "defer"} & set(v)]
@@ -262,7 +280,7 @@ def main():
             for c, why in bad.items(): res[c]["hold"] = why
             keep = [c for c in accepted if c not in bad]
             if keep == good: break
-            restore_tree(good, run, aggregates=True)
+            restore_tree(good, run)
             good = keep
             if not good:
                 report({"published": [], "status": "every candidate held"}); return 0
@@ -274,43 +292,64 @@ def main():
             report({"published": [], "status": "dry run ok", "would_publish": good, "counts": counts}); return 0
         if live_state()["manifest"]["generated_at"] != base["manifest"]["generated_at"]:
             report({"published": [], "status": "live changed under us; rerun"}); return 1
-        t = time.time()
-        rc, outdir, text = publisher(good, run, dry=False)
-        timing["publish_s"] = round(time.time() - t, 1)
-        if rc not in (0, 10) or "byte-verify OK" not in text:
-            report({"published": [], "status": f"LIVE PUBLISH FAILED rc={rc}", "outdir": outdir, "log_tail": text[-1500:]}); return 1
-
-        t = time.time()
-        bad_live = None
-        for _ in range(30):
-            now = live_state()
-            bad_live = []
-            if now["manifest"]["artifacts"]["prices/index.json"]["sha256"] != sha(os.path.join(outdir, "prices/index.json")):
-                bad_live.append("manifest")
-            for c in good:
-                if str(json.loads(get(f"/api/prices/{c}")).get("source_updated"))[:10] != str(res[c]["source_updated"])[:10]:
-                    bad_live.append(c)
-            if not bad_live: break
-            time.sleep(20)
-        timing["live_verify_s"] = round(time.time() - t, 1)
-        if bad_live:
-            published = good                        # uploaded and byte-verified; keep the tree
-            report({"published": [], "status": f"uploaded but live read-back mismatched: {bad_live}", "outdir": outdir}); return 1
-        published = good
-        for c in good:
-            for name in (c + ".json.gz", c + ".rust-receipt.json"):
-                old = os.path.join(STORE, name)
-                if os.path.exists(old):
-                    os.makedirs(os.path.join(run, "store-backup"), exist_ok=True)
-                    shutil.copy2(old, os.path.join(run, "store-backup", name))
-                shutil.copy2(os.path.join(run, "out", name), old + ".tmp")
-                os.replace(old + ".tmp", old)
-        timing["total_s"] = round(time.time() - t0, 1)
-        report({"published": published, "status": "published and verified live", "counts": counts,
-                "live_generated_at": now["manifest"]["generated_at"], "outdir": outdir})
-        return 0
+        with open(os.path.join(run, "pending.json"), "w") as f:
+            json.dump({"good": good, "res": res, "counts": counts}, f)
+        published = upload(run, good, res, counts, timing, report)
+        return 0 if published else 1
     finally:
-        restore_tree([c for c in backed if c not in published], run, aggregates=not published)
+        restore_tree([c for c in backed if c not in published], run)
+
+
+def upload(run, good, res, counts, timing, report):
+    """Publish, read back, install. pending.json stays until all three are done, so any
+    failure or crash is finished by --resume. Returns the CCNs published and installed."""
+    t = time.time()
+    rc, outdir, text = publisher(good, run, dry=False)
+    timing["publish_s"] = round(time.time() - t, 1)
+    if rc not in (0, 10) or "byte-verify OK" not in text:
+        report({"published": [], "status": f"LIVE PUBLISH FAILED rc={rc}", "outdir": outdir, "log_tail": text[-1500:]}); return []
+    good = [c for c in good if os.path.exists(os.path.join(outdir, "prices", c + ".json"))]
+    t = time.time()
+    for _ in range(30):
+        now = live_state()
+        bad = []
+        if now["manifest"]["artifacts"]["prices/index.json"]["sha256"] != sha(os.path.join(outdir, "prices/index.json")):
+            bad.append("manifest")
+        bad += [c for c in good if str(json.loads(get(f"/api/prices/{c}")).get("source_updated"))[:10] != str(res[c]["source_updated"])[:10]]
+        if not bad: break
+        time.sleep(20)
+    timing["live_verify_s"] = round(time.time() - t, 1)
+    if bad:
+        report({"published": [], "status": f"uploaded but live read-back mismatched: {bad}", "outdir": outdir}); return []
+    for c in good:
+        for name in (c + ".json.gz", c + ".rust-receipt.json"):
+            old = os.path.join(STORE, name)
+            if os.path.exists(old):
+                os.makedirs(os.path.join(run, "store-backup"), exist_ok=True)
+                if not os.path.exists(os.path.join(run, "store-backup", name)):
+                    shutil.copy2(old, os.path.join(run, "store-backup", name))
+            shutil.copy2(os.path.join(run, "out", name), old + ".tmp")
+            os.replace(old + ".tmp", old)
+    os.remove(os.path.join(run, "pending.json"))
+    report({"published": good, "status": "published and verified live", "counts": counts,
+            "live_generated_at": now["manifest"]["generated_at"], "outdir": outdir})
+    return good
+
+
+def resume(run, holds, report_to):
+    with open(os.path.join(run, "pending.json")) as f: p = json.load(f)
+    res, good = p["res"], []
+    for c in p["good"]:
+        live = str(json.loads(get(f"/api/prices/{c}")).get("source_updated") or "")[:10]
+        if c in holds or c in QUARANTINE: res[c]["hold"] = "held since the interrupted run"
+        elif live > str(res[c]["source_updated"])[:10]: res[c]["hold"] = "live is already newer"
+        else: good.append(c)
+    report = report_to(res)
+    if not good:
+        os.remove(os.path.join(run, "pending.json"))
+        report({"published": [], "status": "nothing left to resume"}); return 0
+    backup_tree(good, run)
+    return 0 if upload(run, good, res, p["counts"], {}, report) else 1
 
 
 if __name__ == "__main__":

@@ -73,5 +73,27 @@ class Build(unittest.TestCase):
         self.assertEqual(list(got), ["defer"])
 
 
+class Recovery(unittest.TestCase):
+    def test_shared_url_acks_only_after_every_ccn(self):
+        import unittest.mock as mock
+        consume.S = tempfile.mkdtemp()
+        dump(os.path.join(consume.S, "universe.json"), {"000001": {"url": "u"}, "000002": {"url": "u"}})
+        jobs = lambda c: [{"ccn": c, "url": "u", "total": 1, "head_sha": "h"}]
+        with mock.patch.object(consume.subprocess, "run"):
+            self.assertEqual(consume.ack(jobs("000001"), {"000001"}), 0)
+            self.assertEqual(consume.ack(jobs("000002"), {"000002"}), 1)
+
+    def test_timeout_skips_one_file(self):
+        def build(job, run): raise TimeoutError("slow")
+        self.assertIn("skip", mini_consume.guarded(build, {}, ""))
+
+    def test_failed_upload_keeps_pending_for_resume(self):
+        import unittest.mock as mock
+        run = tempfile.mkdtemp(); dump(os.path.join(run, "pending.json"), {})
+        with mock.patch.object(mini_consume, "publisher", return_value=(1, None, "boom")):
+            self.assertEqual(mini_consume.upload(run, ["000001"], {}, {}, {}, lambda e: None), [])
+        self.assertTrue(os.path.exists(os.path.join(run, "pending.json")))
+
+
 if __name__ == "__main__":
     unittest.main()
