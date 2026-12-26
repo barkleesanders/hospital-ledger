@@ -12,7 +12,9 @@ deploy target. Track work in `bd` (`bd prime` for the workflow).
   After a deploy, `npm run audit:copy:live` and `npm run audit:sitemap:live` (every sitemap URL
   returns 200, no redirects) must pass before you report done.
 - New number in `README.md` or `src/routes/`: add a `Claim` to `CLAIMS` in
-  `scripts/predeploy_audit.py` (shape and anchoring are checked for you).
+  `scripts/predeploy_audit.py` (shape and anchoring are checked for you). A figure that
+  changes with each data publish is never hardcoded: link the live `/data/summary.json`
+  field (`LIVE_ONLY` in the same script fails the audit on a number).
 - Enforced, so not repeated here: `scripts/check_doc_invariants.py`
   (R2_NO_DELETE, PREDEPLOY_COPY, CLAIM_SHAPE, CLAIM_ANCHORED, DOC_ROUTER),
   `scripts/check_gate_coverage.py`, `scripts/check_identity_invariants.py`,

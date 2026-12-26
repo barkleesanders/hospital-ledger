@@ -236,24 +236,6 @@ class Claim:
 # ─────────────────────────────────────────────────────────────────────────────
 CLAIMS: list[Claim] = [
     Claim(
-        "README: nonempty price-preview hospitals",
-        "README.md",
-        r"\| Hospitals with a standardized on-site price preview \| \*\*([\d,]+)\*\*",
-        lambda: f"{_summary()['standardized_price_hospitals']:,}",
-    ),
-    Claim(
-        "README: standardized price rows",
-        "README.md",
-        r"\| Standardized price rows across those hospitals \| \*\*([\d,]+)\*\*",
-        lambda: f"{_summary()['standardized_price_rows']:,}",
-    ),
-    Claim(
-        "README: CPT/HCPCS-coded rows",
-        "README.md",
-        r"\| CPT- / HCPCS-coded rows \(patient-comparable\) \| \*\*([\d.]+ M)\*\*",
-        lambda: _millions(_summary()["cpt_indexed_rows"]),
-    ),
-    Claim(
         "README: payer rate cells",
         "README.md",
         r"\| Payer-negotiated rate cells \| \*\*([\d.]+ M)\*\*",
@@ -282,18 +264,6 @@ CLAIMS: list[Claim] = [
         "README.md",
         r"\| Hospitals in the CMS universe \| \*\*([\d,]+)\*\*",
         lambda: f"{_db_count('hospitals'):,}",
-    ),
-    Claim(
-        "README: Stage 4 coverage line",
-        "README.md",
-        r"live \((\d[\d,]*) nonempty on-site price previews;",
-        lambda: f"{_summary()['standardized_price_hospitals']:,}",
-    ),
-    Claim(
-        "README: closing-paragraph parsed count",
-        "README.md",
-        r"Stage 4 is live, and ([\d,]+) hospitals' MRFs have been",
-        lambda: f"{_summary()['standardized_price_index_hospitals']:,}",
     ),
     Claim(
         "home.tsx: payer-raw row count",
@@ -386,6 +356,35 @@ FORBIDDEN: list[tuple[str, str]] = [
     ("README.md", "Cloudflare Pages"),
 ]
 
+# Figures that move with every data publish. Publishes run several times a day
+# outside any commit to this repo, so a number written into the README is stale
+# within hours and each one used to cost a "refresh README counts" commit (and a
+# red predeploy audit in between). They are stated as a link to the live
+# summary field instead; a hardcoded value in one of these places FAILS the
+# audit. `--fix` cannot repair these: replace the number with the live link.
+# A dated snapshot sentence elsewhere in the README is fine.
+# (label, file, regex that matches the hardcoded form, live summary field)
+LIVE_ONLY: list[tuple[str, str, str, str]] = [
+    ("price-preview hospitals", "README.md",
+     r"\| Hospitals with a standardized on-site price preview \| \*\*\d[\d,]*",
+     "standardized_price_hospitals"),
+    ("standardized price rows", "README.md",
+     r"\| Standardized price rows across those hospitals \| \*\*\d[\d,]*",
+     "standardized_price_rows"),
+    ("CPT/HCPCS-coded rows", "README.md",
+     r"\| CPT- / HCPCS-coded rows \(patient-comparable\) \| \*\*\d[\d.,]*",
+     "cpt_indexed_rows"),
+    ("CMS-required hospitals with a live MRF", "README.md",
+     r"\| CMS-required hospitals with a verified live MRF \| \*\*\d[\d,]*",
+     "compliant"),
+    ("Stage 4 coverage line", "README.md",
+     r"live \(\d[\d,]* nonempty on-site price previews",
+     "standardized_price_hospitals"),
+    ("closing-paragraph parsed count", "README.md",
+     r"Stage 4 is live, and \d[\d,]* hospitals' MRFs",
+     "standardized_price_index_hospitals"),
+]
+
 
 def audit_source() -> list[tuple[Claim, str, str, int]]:
     """Return list of (claim, claimed, expected, line_no) for STALE entries.
@@ -427,6 +426,21 @@ def audit_source() -> list[tuple[Claim, str, str, int]]:
                         line_no,
                     )
                 )
+    for label, where, pattern, field in LIVE_ONLY:
+        fpath = ROOT / where
+        if not fpath.exists():
+            continue
+        ftext = fpath.read_text()
+        m = re.search(pattern, ftext)
+        if m:
+            stale.append(
+                (
+                    Claim(f"LIVE-ONLY figure hardcoded: {label}", where, "", lambda: ""),
+                    m.group(0),
+                    f"no number; link live /data/summary.json#{field}",
+                    ftext[: m.start()].count("\n") + 1,
+                )
+            )
     return stale
 
 
