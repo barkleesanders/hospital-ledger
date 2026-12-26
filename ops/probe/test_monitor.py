@@ -10,7 +10,7 @@ class Monitor(unittest.TestCase):
     def test_healthy_is_silent(self):
         self.assertEqual(monitor.problems(M, R, NOW), {})
     def test_problems(self):
-        self.assertIn("stale_publish", monitor.problems({"generated_at": "2026-12-20T00:00:00Z"}, R, NOW))
+        self.assertIn("stale_publish", monitor.problems({"generated_at": "2026-12-10T00:00:00Z"}, R, NOW))
         self.assertEqual(set(monitor.problems(None, None, NOW)), {"manifest", "detect_dead"})
         self.assertIn("detect_exception", monitor.problems(M, {**R, "exception": "x"}, NOW))
     def test_alert_once_and_retry_when_undelivered(self):

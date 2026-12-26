@@ -7,7 +7,7 @@ receipt and the last detection pass. An agent is woken only by the alert.
 import datetime, json, os, shlex, subprocess, sys, urllib.request
 
 MANIFEST = "https://hospitalledger.com/api/manifest"
-MAX_PUBLISH_AGE_H = 30      # the pricing wave publishes daily
+MAX_PUBLISH_AGE_H = 192     # quiet days publish nothing; the weekly harvest is the floor
 MAX_DETECT_AGE_H = 30       # detection runs daily
 ALERT_HOST = os.environ.get("HL_ALERT_HOST", "barkleesanders@100.93.165.20")
 
