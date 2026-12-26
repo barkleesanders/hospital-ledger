@@ -6,6 +6,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cloud_consume, r2_cloud
 
 calls = []
+import types
+problems = []
+sys.modules["hl_r2_guard"] = types.SimpleNamespace(protected=lambda k: True, check=lambda pairs, fetch, env: (list(problems), {}))
 r2_cloud.put = lambda local, key: calls.append(key) or key != "prices/fail.json"
 r2_cloud.etag = lambda key: {"prices/index.json": "a", "meta/manifest.json": "b"}[key]
 d = tempfile.mkdtemp(); cas = os.path.join(d, "cas.json")
@@ -25,6 +28,14 @@ for seen in ({"prices/index.json": "OLD", "meta/manifest.json": "b"}, {"prices/i
     with open(cas, "w") as f: json.dump(seen, f)
     calls.clear()
     assert r2_cloud.main(argv) == 1 and not calls, "moved or unrecorded base must upload nothing"
+
+
+with open(cas, "w") as f: json.dump({"prices/index.json": "a", "meta/manifest.json": "b"}, f)
+problems.append("000001: rows would drop 9 -> 1")        # a guard refusal uploads nothing
+calls.clear()
+assert r2_cloud.main(argv) == 1 and not calls
+problems.clear()
+assert r2_cloud.main(["--guard-check", *argv]) == 0 and not calls
 
 
 def report(rep):

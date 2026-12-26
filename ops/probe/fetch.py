@@ -1,14 +1,40 @@
 #!/usr/bin/env python3
 """fetch RUN_DIR — stage every source in RUN_DIR/jobs.json into RUN_DIR/src (same 3-method fetch as the Mini)."""
-import json, os, sys, time
+import json, os, shlex, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mini_consume as mc
 
+MINI = os.environ.get("HL_MINI_SSH", "barkleesanders@100.93.165.20")
+
 run = os.path.abspath(sys.argv[1]); os.makedirs(os.path.join(run, "src"), exist_ok=True)
 with open(os.path.join(run, "jobs.json")) as f: jobs = json.load(f)
+
+
+def fetch(job):
+    """This host first; a URL it cannot read is tried once through the Mini's connection."""
+    r = mc.fetch(job, run)
+    if not str(r.get("skip", "")).startswith("unreadable"): return r
+    return via_mini(job) or r
+
+
+def via_mini(job):
+    dest, t0 = os.path.join(run, "src", job["ccn"]), time.time()
+    cmd = shlex.join(["curl", "-sS", "-L", "--fail", "-m", "600", "--max-filesize", str(mc.MAX_SOURCE_BYTES),
+                      "-A", mc.UAS[1], job["url"]])
+    try:
+        with open(dest, "wb") as out:
+            rc = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", MINI, cmd],
+                                stdout=out, stderr=subprocess.DEVNULL, timeout=660).returncode
+    except subprocess.TimeoutExpired:
+        return None
+    if rc == 0 and 0 < os.path.getsize(dest) <= mc.MAX_SOURCE_BYTES and not mc.is_html(dest):
+        return {"bytes": os.path.getsize(dest), "fetch_s": round(time.time() - t0, 1), "via": "mini"}
+    return None
+
+
 t = time.time()
 with ThreadPoolExecutor(8) as ex:
-    res = dict(zip([j["ccn"] for j in jobs], ex.map(lambda j: mc.fetch(j, run), jobs)))
+    res = dict(zip([j["ccn"] for j in jobs], ex.map(fetch, jobs)))
 print(json.dumps({"fetch_s": round(time.time() - t, 1), "ok": sum("bytes" in v for v in res.values()), "of": len(jobs),
                   "bytes": sum(v.get("bytes", 0) for v in res.values()), "failed": {c: v["skip"][:120] for c, v in res.items() if "skip" in v}}))

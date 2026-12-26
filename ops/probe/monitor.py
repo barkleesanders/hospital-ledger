@@ -3,12 +3,15 @@
 
 Replaces "wake an agent every 10 minutes to look". Checks the live publish
 receipt and the last detection pass. An agent is woken only by the alert.
+A queued alert is not a delivered one: until the reader acks it, it is sent again
+every RESEND_H hours. An ack shows the item was consumed, not that it was read.
 """
 import datetime, json, os, shlex, subprocess, sys, urllib.request
 
 MANIFEST = "https://hospitalledger.com/api/manifest"
 MAX_PUBLISH_AGE_H = 192     # quiet days publish nothing; the weekly harvest is the floor
 MAX_DETECT_AGE_H = 30       # detection runs daily
+RESEND_H = 2
 ALERT_HOST = os.environ.get("HL_ALERT_HOST", "barkleesanders@100.93.165.20")
 
 def age_h(iso, now):
@@ -26,28 +29,57 @@ def problems(manifest, report, now):
         out["detect_exception"] = report["exception"]
     return out
 
-def relay(text):
-    cmd = ("/usr/local/bin/python3 -I ~/tools/lane-death-watch/fleet_alert.py "
-           f"--source hl-detect --kind hl_health --detail {shlex.quote(text)}")
+def remote(cmd):
     try:
-        return subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", ALERT_HOST, cmd],
-                              capture_output=True, timeout=90).returncode == 0
+        r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", ALERT_HOST, cmd],
+                           capture_output=True, text=True, timeout=90)
     except (OSError, subprocess.TimeoutExpired):
-        return False
+        return None
+    return r.stdout.strip() if r.returncode == 0 else None
 
-def step(found, state_path, send=relay):
-    """'healthy' | 'duplicate' | 'sent' | 'send-failed'. Delivered keys are not re-sent."""
+def relay(text):
+    """Queue on the lane-death-watch feed; the event id, or None if it did not queue."""
+    return remote("/usr/local/bin/python3 -I ~/tools/lane-death-watch/fleet_alert.py "
+                  f"--source hl-detect --kind hl_health --detail {shlex.quote(text)}") or None
+
+def acked(eid):
+    """True / False from the feed's ack memory; None when it could not be read."""
+    code = ("import json,os,sys;s=json.load(open(os.path.expanduser("
+            "'~/.local/state/lane-death-watch/state.json')));print(int(sys.argv[1] in s['acked']))")
+    out = remote(f"/usr/local/bin/python3 -I -c {shlex.quote(code)} {shlex.quote(eid)}")
+    return {"1": True, "0": False}.get(out)
+
+def step(found, state_path, send=relay, is_acked=acked, now=None):
+    """'healthy' | 'sent' | 'resent' | 'unacked' | 'acked' | 'send-failed'."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
     try:
-        with open(state_path) as f: seen = set(json.load(f))
+        with open(state_path) as f: st = json.load(f)
     except (FileNotFoundError, ValueError):
-        seen = set()
-    keep, result = seen & set(found), "duplicate" if found else "healthy"
-    if set(found) - seen:
-        if send("Hospital Ledger: " + "; ".join(found[k] for k in sorted(found))):
-            keep, result = set(found), "sent"
+        st = {}
+    if not isinstance(st, dict):
+        st = {}             # old format: a list of keys that were queued, never confirmed
+    keys = set(st.get("keys", [])) & set(found)
+    new = set(found) - keys
+    if not found:
+        st, result = {}, "healthy"
+    else:
+        st["keys"] = sorted(keys)
+        if not new and (st.get("acked") or is_acked(st["id"]) is True):
+            st["acked"], result = True, "acked"
+        elif not new and age_h(st["sent_at"], now) < RESEND_H:
+            result = "unacked"
         else:
-            result = "send-failed"
-    with open(state_path, "w") as f: json.dump(sorted(keep), f)
+            tries = 1 if new else st["tries"] + 1
+            text = "[Hospital Ledger] " + "; ".join(found[k] for k in sorted(found))
+            if tries > 1:   # the feed folds identical unacked text into the old item
+                text += f" (re-send {tries - 1}: not acknowledged)"
+            eid = send(text)
+            if eid:
+                st = {"keys": sorted(found), "id": eid, "sent_at": now.isoformat(), "tries": tries, "acked": False}
+                result = "sent" if tries == 1 else "resent"
+            else:
+                result = "send-failed"
+    with open(state_path, "w") as f: json.dump(st, f)
     return result
 
 def main():

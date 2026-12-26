@@ -7,9 +7,15 @@ Measured 2026-12-26: 5,408 URLs in ~100 s. The wave's full-download probe did
 
 - `run.sh detect` (daily) writes `changed.json`, `stale.json`, `report.json`
   under `~/.local/state/hl-probe/`. It never publishes.
-- `run.sh monitor` (hourly) is silent when healthy and sends one alert per new problem.
+- `run.sh monitor` (hourly) is silent when healthy and sends one alert per new problem,
+  prefixed `[Hospital Ledger]`, re-sent every 2 h until the feed shows it acked. An ack is not proof a person saw it.
 - Fingerprint = total size + hash of the first 4 KiB. A change that keeps both
   is not seen; the file's own `last_updated_on` sits in those bytes.
+- Mini leg: URLs that the Worker and Oracle cannot read but the Mini can (`unreadable.json`
+  `readable-from-mini`, then sticky `mini_leg` in `state.json`) are fetched from the Mini
+  inside the same daily pass and fingerprinted the same way. `detect.py --dir S --mini-only`
+  runs just that leg. A URL that newly becomes Mini-only is picked up after the next
+  `unreadable.py` run (not on a timer).
 - `changed.json` entries stay listed until `detect.py --ack FILE` (the
   entries that reparsed OK, copied from `changed.json`). Feed CCNs to the publisher; publishing stays serial and gated.
 - Token: `~/.config/hl-probe/token` (mode 600) = Worker secret `PROBE_TOKEN`.

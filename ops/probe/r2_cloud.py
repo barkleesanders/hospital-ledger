@@ -110,7 +110,34 @@ def lock(action, owner, ttl=900):
     return status == 200 and json.loads(out).get("ok") is True
 
 
+def guard_fetch(key):
+    """(bytes, etag) of a live object, (None, None) when absent; anything else raises."""
+    r = call("GET", "/o/" + q(key), stream=True)
+    if isinstance(r, tuple):
+        if r[0] == 404: return None, None
+        raise RuntimeError(f"GET {key} -> {r[0]}")
+    with r:
+        body = r.read()
+        if len(body) != int(r.headers["x-size"]): raise RuntimeError(f"GET {key}: truncated")
+        return body, r.headers["x-etag"]
+
+
+def guard(pairs):
+    """Same live-data guard as the Mini's r2_put; missing or unsure means refuse."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import hl_r2_guard
+        if not any(hl_r2_guard.protected(k) for _, k in pairs): return True
+        problems, _ = hl_r2_guard.check(pairs, guard_fetch, os.environ)
+    except Exception as e:
+        problems = [f"guard unavailable ({type(e).__name__}: {e})"]
+    for p in problems: print(f"REFUSED by hl_r2_guard: {p}", file=sys.stderr)
+    return not problems
+
+
 def main(argv):
+    check_only = argv[:1] == ["--guard-check"]
+    if check_only: argv = argv[1:]
     if argv[:1] == ["--get-file"]: return 0 if get_file(argv[1], argv[2]) else 1
     if argv[:1] == ["--get-sha256"]:
         d = get_sha256(argv[1])
@@ -133,6 +160,8 @@ def main(argv):
         if moved or len(seen) != 2:
             print(f"live changed since the base was read ({moved or sorted(seen)}); nothing uploaded", file=sys.stderr)
             return 1
+    if not guard(pairs): return 1
+    if check_only: return 0
     for local, key in sorted(pairs, key=order):
         if not put(local, key):
             print("upload stopped; later keys were not uploaded", file=sys.stderr)

@@ -17,9 +17,11 @@ KEY = "_pipeline/cloud/state.tar.gz"
 MAX_AGE_DAYS = 7
 REMOTE = ("cd \"$HOME\" && test -s hl-fleet/adjudicated_holds.txt && COPYFILE_DISABLE=1 tar czhf - --exclude '*.bak*' --exclude __pycache__ "
           "hl-fleet/publish_mini.py hl-fleet/adjudicated_holds.txt hl-fleet/gate hl-fleet/verdicts "
-          "hl-publish-tree/scripts hl-publish-tree/db/hospital_ledger.db hl-fleet/data/header_aliases.json")
+          "hl-publish-tree/scripts hl-publish-tree/db/hospital_ledger.db hl-fleet/data/header_aliases.json "
+          "tools/hl-r2/hl_r2_guard.py")
 NEEDED = {"hl-fleet/publish_mini.py", "hl-fleet/data/header_aliases.json", "hl-fleet/adjudicated_holds.txt", "hl-fleet/gate/hl_publish_gate.py",
-          "hl-publish-tree/db/hospital_ledger.db", "hl-publish-tree/scripts/build_site_data.py"}
+          "hl-publish-tree/db/hospital_ledger.db", "hl-publish-tree/scripts/build_site_data.py",
+          "tools/hl-r2/hl_r2_guard.py"}
 
 
 def check(path):

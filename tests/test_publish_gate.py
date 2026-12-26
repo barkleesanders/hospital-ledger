@@ -365,6 +365,26 @@ class LocationNameIsOneOfTheFilesOwnNames(unittest.TestCase):
         self.assertEqual(ha.admit("010108", reg, src).outcome, ha.REFUSE)
 
 
+class UnderscoredHeaderAddress(unittest.TestCase):
+    """CCN 250124: the file writes every space in its header as an underscore."""
+
+    REG = {"name": "MAGEE GENERAL HOSPITAL", "city": "MAGEE", "state": "MS", "zip": "39111"}
+
+    def run_gate(self, address, name="magee_general_hospital"):
+        head = {"source_url": "https://example.invalid/f.csv",
+                "source_identity": {"hospital_name": name, "hospital_address": address}}
+        return pg.identity_gate("250124", head, self.REG, set())[0]
+
+    def test_the_true_owner_publishes(self):
+        self.assertIsNone(self.run_gate("300_third_avenue_se_magee_ms_39111"))
+
+    def test_wrong_zip_state_or_name_still_refuses(self):
+        self.assertIsNotNone(self.run_gate("300_third_avenue_se_magee_ms_39112"))
+        self.assertIsNotNone(self.run_gate("300_third_avenue_se_magee_al_39111"))
+        self.assertIsNotNone(self.run_gate("300_third_avenue_se_magee_ms_39111", "other_county_clinic"))
+        self.assertIsNotNone(self.run_gate("300_third_avenue_se_magee_ms"))
+
+
 class HoldsAndFailClosed(unittest.TestCase):
     def setUp(self):
         self.c = FX["true_owner_controls"][0]

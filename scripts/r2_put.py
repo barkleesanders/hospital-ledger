@@ -478,7 +478,7 @@ def _content_type_for(key: str) -> str:
 
 
 def put_streaming(local: str, key: str, content_type: str | None = None,
-                  if_none_match: bool = False) -> bool:
+                  if_none_match: bool = False, if_match: str | None = None) -> bool:
     """Single-PUT with a streamed body: the file is hashed in 1 MiB chunks
     first (for the SigV4 payload hash), then sent as a file object so
     http.client streams it in 8 KiB blocks. Peak RAM ~1 MiB."""
@@ -486,6 +486,8 @@ def put_streaming(local: str, key: str, content_type: str | None = None,
     ctype = content_type or _content_type_for(key)
     payload_hash = file_sha256(local)
     extra = {"If-None-Match": "*"} if if_none_match else None
+    if if_match:  # R2 evaluates this atomically: live moved since the guard -> 412
+        extra = {"If-Match": if_match}
     try:
         with open(local, "rb") as fh, \
                 _open_signed("PUT", key, body=fh, content_length=size,
@@ -504,13 +506,14 @@ def put_streaming(local: str, key: str, content_type: str | None = None,
     return ok
 
 
-def put(local: str, key: str, if_none_match: bool = False) -> bool:
+def put(local: str, key: str, if_none_match: bool = False,
+        if_match: str | None = None) -> bool:
     """Upload local -> key. Objects > MULTIPART_THRESHOLD go via multipart
     (per-part retry + final sha256 verify); everything else streams."""
     size = os.path.getsize(local)
     if size > MULTIPART_THRESHOLD:
         return put_multipart(local, key)
-    return put_streaming(local, key, if_none_match=if_none_match)
+    return put_streaming(local, key, if_none_match=if_none_match, if_match=if_match)
 
 
 # ---------------------------------------------------------------- publish lock (_pipeline/publish.lock)
@@ -591,6 +594,43 @@ def lock_release(owner: str, lock_key: str = LOCK_KEY) -> bool:
     return ok
 
 
+# ---------------------------------------------------------------- live-data guard (hl_r2_guard)
+
+def _fetch_live(key: str) -> tuple[bytes | None, str | None]:
+    """(body, etag); (None, None) only for a real 404. Everything else raises."""
+    try:
+        with _open_signed("GET", key, timeout=600) as r:
+            body = r.read()
+            want = r.headers.get("Content-Length")
+            if want is not None and int(want) != len(body):
+                raise OSError(f"GET {key}: truncated ({len(body)}/{want})")
+            return body, r.headers.get("ETag")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None, None
+        raise
+
+
+def guard(pairs: list[tuple[str, str]]) -> dict | None:
+    """ETags to upload against, or None when the batch is refused. Fail closed."""
+    if os.environ.get("R2_BUCKET", "hl-mrf-parsed") != "hl-mrf-parsed" \
+            or not any(k.startswith(("meta/", "prices/")) for _, k in pairs):
+        return {}
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+        import hl_r2_guard
+        problems, etags = hl_r2_guard.check(pairs, _fetch_live, os.environ)
+    except Exception as exc:
+        problems, etags = [f"guard unavailable ({type(exc).__name__}: {exc})"], {}
+    if problems:
+        for p in problems:
+            print(f"REFUSED by hl_r2_guard: {p}")
+        print("REFUSED: nothing was uploaded. Rebuild from the current live data; for a "
+              "deliberate takedown or row drop see hl_r2_guard.py (HL_R2_ALLOW_*).")
+        return None
+    return etags
+
+
 # ---------------------------------------------------------------- CLI
 
 def main(argv: list[str]) -> int:
@@ -642,15 +682,25 @@ def main(argv: list[str]) -> int:
         print(f"{cmd[7:]}: {msg} (owner={owner})")
         return 0 if ok else 1
     args = list(argv)
+    check_only = args[:1] == ["--guard-check"]
+    if check_only:
+        args = args[1:]
     if_none_match = False
     if args[:1] == ["--if-none-match"]:
         if_none_match, args = True, args[1:]
     if len(args) < 2 or len(args) % 2:
         print(__doc__, file=sys.stderr)
         return 2
+    pairs = list(zip(args[0::2], args[1::2]))
+    etags = guard(pairs)
+    if etags is None:
+        return 1
+    if check_only:
+        print(f"guard OK: {len(pairs)} key(s) may be uploaded (nothing uploaded)")
+        return 0
     ok = True
-    for local, key in zip(args[0::2], args[1::2]):
-        ok = put(local, key, if_none_match=if_none_match)
+    for local, key in pairs:
+        ok = put(local, key, if_none_match=if_none_match, if_match=etags.get(key))
         if not ok:
             # Callers list meta/manifest.json last: carrying on past a failed
             # key would publish meta that describes a price file never stored.

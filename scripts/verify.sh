@@ -38,6 +38,7 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 "$VERIFY_PYTHON" scripts/test_mrf_parse_guard.py
 "$VERIFY_PYTHON" scripts/test_mrf_parse_decompile.py
 "$VERIFY_PYTHON" scripts/test_r2_put_get.py
+"$VERIFY_PYTHON" scripts/test_hl_r2_guard.py
 "$VERIFY_PYTHON" scripts/test_hl_edge.py
 "$VERIFY_PYTHON" scripts/test_source_updated.py
 "$VERIFY_PYTHON" scripts/test_hl_self_heal.py

@@ -13,12 +13,47 @@ class Monitor(unittest.TestCase):
         self.assertIn("stale_publish", monitor.problems({"generated_at": "2026-12-10T00:00:00Z"}, R, NOW))
         self.assertEqual(set(monitor.problems(None, None, NOW)), {"manifest", "detect_dead"})
         self.assertIn("detect_exception", monitor.problems(M, {**R, "exception": "x"}, NOW))
-    def test_alert_once_and_retry_when_undelivered(self):
-        p = os.path.join(tempfile.mkdtemp(), "a.json"); sent = []
-        self.assertEqual(monitor.step({"k": "v"}, p, lambda t: False), "send-failed")
-        self.assertEqual(monitor.step({"k": "v"}, p, lambda t: sent.append(t) or True), "sent")
-        self.assertEqual(monitor.step({"k": "v"}, p, lambda t: sent.append(t) or True), "duplicate")
-        self.assertEqual((monitor.step({}, p), len(sent)), ("healthy", 1))
+    def setUp(self):
+        self.p = os.path.join(tempfile.mkdtemp(), "a.json"); self.sent = []
+
+    def step(self, found, ack=False, hours=0, ok=True):
+        send = lambda t: (self.sent.append(t) or f"fleet-{len(self.sent)}") if ok else None
+        return monitor.step(found, self.p, send, lambda eid: ack, NOW + datetime.timedelta(hours=hours))
+
+    def test_undelivered_is_retried(self):
+        self.assertEqual(self.step({"k": "v"}, ok=False), "send-failed")
+        self.assertEqual(self.step({"k": "v"}), "sent")
+        self.assertEqual(self.sent, ["[Hospital Ledger] v"])
+
+    def test_unacked_is_resent_as_a_distinct_item_until_acked(self):
+        self.step({"k": "v"})
+        self.assertEqual(self.step({"k": "v"}, hours=1), "unacked")
+        self.assertEqual(self.step({"k": "v"}, hours=2), "resent")
+        self.assertEqual(self.step({"k": "v"}, hours=3), "unacked")
+        self.assertEqual(self.step({"k": "v"}, hours=4), "resent")
+        self.assertEqual(len(set(self.sent)), 3)
+        self.assertEqual(self.step({"k": "v"}, ack=True, hours=5), "acked")
+        self.assertEqual(self.step({"k": "v"}, hours=50), "acked")
+        self.assertEqual(len(self.sent), 3)
+
+    def test_unreadable_ack_is_not_an_ack(self):
+        self.step({"k": "v"})
+        self.assertEqual(self.step({"k": "v"}, ack=None, hours=2), "resent")
+
+    def test_failed_resend_stays_due(self):
+        self.step({"k": "v"})
+        self.assertEqual(self.step({"k": "v"}, hours=2, ok=False), "send-failed")
+        self.assertEqual(self.step({"k": "v"}, hours=2), "resent")
+
+    def test_new_problem_and_recovery(self):
+        self.step({"k": "v"}); self.step({"k": "v"}, ack=True)
+        self.assertEqual(self.step({"k": "v", "j": "w"}), "sent")
+        self.assertEqual(self.step({}), "healthy")
+        self.assertEqual(self.step({"k": "v"}), "sent")
+
+    def test_old_list_state_is_unconfirmed(self):
+        with open(self.p, "w") as f: f.write('["k"]')
+        self.assertEqual(self.step({"k": "v"}), "sent")
 
 class Universe(unittest.TestCase):
     def test_newest_fetch_wins_then_seed(self):

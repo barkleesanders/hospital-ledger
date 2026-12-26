@@ -22,7 +22,7 @@ SITE = "https://hospitalledger.com"
 UAS = ["Mozilla/5.0 (HL research)",
        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"]
 QUARANTINE = {"150042"}
-MAX_SOURCE_BYTES = 700 * 1024 * 1024
+MAX_SOURCE_BYTES = 1024 * 1024 * 1024   # measured: native build of a 1,006,844,181-byte source, 16 MiB peak, 312 MB raw canonical
 MAX_RAW_CANONICAL = 1_000_000_000   # above this publish_mini routes to Daytona slim
 MIN_ROW_RATIO = 0.7                 # new row count vs the live one; below = hold for review
 MIN_PRICED_DROP = 0.2               # allowed drop in the share of rows carrying any price

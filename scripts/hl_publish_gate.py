@@ -227,7 +227,12 @@ _TRAILING_STATE_ZIP = re.compile(
 
 
 def _parse_campus(part: str) -> Optional[dict]:
-    part = _COUNTRY.sub("", part.strip())
+    part = part.strip()
+    # A header written wholly with underscores for spaces ("300_third_avenue_se_magee_ms_39111",
+    # CCN 250124). Only when there is no whitespace at all; the parse rules below are unchanged.
+    if not re.search(r"\s", part):
+        part = part.replace("_", " ")
+    part = _COUNTRY.sub("", part)
     m = _CAMPUS.search(part)
     if m:
         return {"city": m.group(1).strip(), "state": _state_code(m.group(2)), "zip": m.group(3) or ""}
