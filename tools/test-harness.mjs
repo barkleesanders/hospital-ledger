@@ -77,8 +77,10 @@ const ungraded = hospital("050025", [
 	},
 ]);
 const empty = hospital("070003", []);
+// Has a price file but is not in the index (taken down): must not be served.
+const unlisted = hospital("390002", declared.items);
 const index = {
-	hospitals: [historical, ungraded, empty].map((h) => ({
+	hospitals: [historical, ungraded, empty, declared].map((h) => ({
 		ccn: h.ccn,
 		name: h.hospital_name,
 		n: h.n_slim,
@@ -87,21 +89,21 @@ const index = {
 };
 const fixtureSummary = {
 	...summary,
-	total_facilities: 4,
-	cms_required_total: 4,
-	compliant: 4,
-	standardized_price_hospitals: 2,
-	standardized_price_index_hospitals: 3,
-	standardized_price_rows: 2,
+	total_facilities: 5,
+	cms_required_total: 5,
+	compliant: 5,
+	standardized_price_hospitals: 3,
+	standardized_price_index_hospitals: 4,
+	standardized_price_rows: 3,
 	zero_price_index_entries: 1,
-	required_live_price_hospitals: 2,
+	required_live_price_hospitals: 3,
 	required_live_zero_price_hospitals: 1,
 	required_live_unindexed_hospitals: 1,
 	price_hospitals_outside_required_live: 0,
 };
 const fixtures = {
 	"meta/summary.json": fixtureSummary,
-	"meta/hospitals.json": ["400006", "050025", "070003", "390001"].map(
+	"meta/hospitals.json": ["400006", "050025", "070003", "390001", "390002"].map(
 		(ccn) => ({
 			ccn,
 			name: `Fixture Hospital ${ccn}`,
@@ -117,6 +119,7 @@ const fixtures = {
 	"prices/index.json": index,
 	"prices/400006.json": historical,
 	"prices/390001.json": declared,
+	"prices/390002.json": unlisted,
 	"prices/050025.json": ungraded,
 	"prices/070003.json": empty,
 	"aggregates/payer/aetna.json": {
@@ -298,6 +301,8 @@ try {
 	await page.route("https://analytics-collect.hospitalledger.com/**", (route) =>
 		route.abort(),
 	);
+	for (const path of ["/hospital/390002", "/api/prices/390002"])
+		assert.equal((await page.request.get(new URL(path, url).href)).status(), 404, path);
 	for (const path of [
 		"/",
 		"/about-the-numbers",
