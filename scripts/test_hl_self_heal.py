@@ -126,6 +126,8 @@ def main():
     # Cleanest: accept that both A and B repair via rung 1 (cms-hpt.txt names
     # the same new file for the whole host — realistic: one host, one txt).
     # Rung-2 coverage is unit-tested via repair_r2_page_crawl directly below.
+    # A second gate run inside TIME_WAIT must be able to bind the fixed port again.
+    socketserver.TCPServer.allow_reuse_address = True
     srv = socketserver.TCPServer(("127.0.0.1", PORT), Handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
 
