@@ -69,8 +69,10 @@ def head_verify(url, timeout=12):
         r = _client().head(url, timeout=timeout)
         if r.status_code in (403, 405):
             try:
-                r = _client().get(url, timeout=timeout,
-                                  headers={"Range": "bytes=0-0"})
+                # Streamed: a host that ignores Range sends the whole MRF.
+                with _client().stream("GET", url, timeout=timeout,
+                                      headers={"Range": "bytes=0-0"}) as r:
+                    pass
             except Exception:
                 return False, r.status_code, "head-blocked"
         if 200 <= r.status_code < 400:
