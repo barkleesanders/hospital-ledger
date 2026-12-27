@@ -40,6 +40,8 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 "$VERIFY_PYTHON" scripts/test_r2_put_get.py
 "$VERIFY_PYTHON" scripts/test_hl_r2_guard.py
 "$VERIFY_PYTHON" scripts/test_hl_edge.py
+"$VERIFY_PYTHON" scripts/test_harvest_edge_guard.py
+"$VERIFY_PYTHON" scripts/test_harvest_shared_tokens.py
 "$VERIFY_PYTHON" scripts/test_source_updated.py
 "$VERIFY_PYTHON" scripts/test_hl_self_heal.py
 "$VERIFY_PYTHON" ops/probe/test_detect.py

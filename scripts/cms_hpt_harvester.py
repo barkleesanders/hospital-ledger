@@ -29,7 +29,7 @@ Strategy:
   5. HEAD-verify each MRF URL
   6. Write to mrf_rediscovered with source 'cms-hpt'
 """
-import asyncio, sqlite3, re, sys, os, datetime
+import asyncio, sqlite3, re, sys, os, datetime, json
 from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,26 +38,11 @@ DB = os.path.join(ROOT, 'db', 'hospital_ledger.db')
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
       "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 
-# --- Edge routing (2026-11-01) ---
-# On this VM, ANY first-seen hospital domain raises a human approval card —
-# including direct script egress (the 2026-11-01 harvest card bursts came
-# from these scripts probing directly, not from an agent browsing). Route
-# through hospitalledger.com/api/fetch via hl_edge, the pattern
-# probe_mrf_urls.py / mrf_parse.py already use: with HL_FETCH_PROXY set the
-# VM only ever connects to the one already-approved Worker domain. Config
-# comes from the environment or ~/hospital-ledger.env (the file hl_wave.py
-# reads); no config = direct fetch, unchanged behaviour (e.g. the Mini).
-_EDGE_ENV_FILE = os.path.join(os.path.expanduser('~'), 'hospital-ledger.env')
-if os.path.exists(_EDGE_ENV_FILE):
-    for _line in open(_EDGE_ENV_FILE):
-        _k, _, _v = _line.strip().partition('=')
-        if _k.strip() in ('HL_FETCH_PROXY', 'HL_FETCH_TOKEN') and _v.strip():
-            os.environ.setdefault(_k.strip(), _v.strip())
+# --- Edge routing: required, fail closed (2026-12-27) ---
+# Every hospital request goes through hl_edge; main() calls hl_edge.require()
+# first. There is no direct-fetch fallback (see ops/edge-fetch.md).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-try:
-    import hl_edge
-except Exception:
-    hl_edge = None
+import hl_edge
 
 try:
     import httpx
@@ -123,6 +108,62 @@ def parse_cms_hpt(text):
         if entry.get('mrf-url') and entry.get('location-name'):
             entries.append(entry)
     return entries
+
+
+# --- Wave-11d Gate 5: one-token-one-facility ------------------------------
+# A pointer token (PARA dbName, download token, Craneware key, blob path
+# key) names ONE facility's file. When the cms-hpt pointer set shows the
+# same token claimed by >= 2 distinct facilities (distinct location-names),
+# the token may NOT be auto name-matched to any of them: it is recorded
+# as shared and routed to header-confirmation only. (Origin: one
+# Craneware key, 82f7c2f5..., was ACCEPTed under three CCNs in b3 —
+# 193301 / 223303 / 453312 — and served Shriners Northern California's
+# file under all three.)
+def pointer_token(url):
+    """Vendor pointer token of an MRF URL, or None when the URL carries
+    no facility-scoped token."""
+    try:
+        p = urlparse(url or '')
+    except Exception:
+        return None
+    qs = {}
+    for pair in (p.query or '').split('&'):
+        if '=' in pair:
+            k, v = pair.split('=', 1)
+            qs[k.lower()] = v
+    if qs.get('dbname'):
+        return ('para', qs['dbname'])
+    host = (p.hostname or '').lower()
+    segs = [s for s in (p.path or '').split('/') if s]
+    if 'craneware' in host:
+        for i, s in enumerate(segs):
+            if s == 'public' and i + 1 < len(segs):
+                return ('craneware', segs[i + 1])
+    for s in segs:
+        if re.fullmatch(r'[0-9a-f]{32}', s):
+            return ('hexkey', s)
+    if host.endswith('blob.core.windows.net') and len(segs) >= 2:
+        return ('blob', '/'.join([host, *segs[:2]]))
+    if 'hospitalpricedisclosure' in host:
+        if qs.get('pi'):
+            return ('hpd', qs['pi'])
+        if segs:
+            return ('hpd', segs[0])
+    return None
+
+
+def shared_token_facilities(entries):
+    """Map token -> set of distinct facilities (normalized location-
+    names) claiming it across the pointer set. Only tokens claimed by
+    >= 2 distinct facilities are returned."""
+    claims = {}
+    for _domain, e in entries:
+        tok = pointer_token(e.get('mrf-url'))
+        if tok is None:
+            continue
+        fac = re.sub(r'\s+', ' ', (e.get('location-name') or '').lower()).strip()
+        claims.setdefault(tok, set()).add(fac)
+    return {t: fs for t, fs in claims.items() if len(fs) >= 2}
 
 
 async def fetch_cms_hpt(client, sem, domain):
@@ -357,6 +398,7 @@ def match_to_ccn(conn, location_name, state_hint=None):
 
 
 async def main():
+    hl_edge.require()
     conn = sqlite3.connect(DB)
 
     # Build complete domain list: seed chains + hosts from mrf_seed mrf_page
@@ -385,11 +427,9 @@ async def main():
     head_sem = asyncio.Semaphore(60)
     limits = httpx.Limits(max_keepalive_connections=60, max_connections=120)
 
-    if hl_edge is not None and hl_edge.enabled():
-        print(f"  {hl_edge.preflight()}", file=sys.stderr)
     async with httpx.AsyncClient(headers={'User-Agent': UA, 'Accept': '*/*'},
                                  limits=limits, verify=False,
-                                 **(hl_edge.httpx_kwargs(async_=True, limits=limits) if hl_edge else {})) as client:
+                                 **hl_edge.httpx_kwargs(async_=True, limits=limits)) as client:
         # Phase 1: fetch all /cms-hpt.txt
         tasks = [fetch_cms_hpt(client, sem, d) for d in domains]
         all_entries = []  # (domain, entries...)
@@ -407,8 +447,23 @@ async def main():
         # Phase 2: match each entry to a CCN (uses pre-built state-keyed index)
         print(f"\nmatching {len(all_entries)} entries to CCNs...", file=sys.stderr)
         build_hospital_index(conn)
+        # Gate 5 (wave-11d): shared pointer tokens are diverted to
+        # header-confirmation only — never auto name-matched.
+        shared_tokens = shared_token_facilities(all_entries)
+        diverted = []
         matched = []
         for domain, e in all_entries:
+            tok = pointer_token(e.get('mrf-url'))
+            if tok is not None and tok in shared_tokens:
+                diverted.append({
+                    'token': f"{tok[0]}:{tok[1]}",
+                    'mrf_url': e['mrf-url'],
+                    'location_name': e['location-name'],
+                    'source_domain': domain,
+                    'claimed_by': sorted(shared_tokens[tok]),
+                    'route': 'header-confirmation only (Gate 5 shared token)',
+                })
+                continue
             m = match_to_ccn(conn, e['location-name'],
                              state_hint=domain_state_hint(conn, domain))
             if m:
@@ -423,6 +478,16 @@ async def main():
                 })
         print(f"  matched: {len(matched)} entries", file=sys.stderr)
         print(f"  distinct CCNs covered: {len({m['ccn'] for m in matched})}", file=sys.stderr)
+        if diverted:
+            shared_path = os.path.join(ROOT, 'db', 'cms_hpt_shared_tokens.json')
+            try:
+                with open(shared_path, 'w') as f:
+                    json.dump(diverted, f, indent=1)
+            except Exception:
+                pass
+            print(f"  Gate 5: diverted {len(diverted)} entries on shared "
+                  f"pointer tokens (header-confirmation only) -> {shared_path}",
+                  file=sys.stderr)
 
         # Phase 3: HEAD-verify each MRF URL once (parallel, indexed for ordered results)
         print(f"\nHEAD-verifying {len(matched)} MRF URLs...", file=sys.stderr)

@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import atexit
 import os
+import sys
 import tempfile
 import urllib.parse
 
@@ -307,6 +308,39 @@ def preflight() -> str:
     if r.status_code == 400 and kind == "bad_url":
         return f"edge proxy ok: {base}"
     raise EdgeConfigError(f"edge proxy preflight failed: HTTP {r.status_code} {kind or ''} at {base}")
+
+
+# Exit status of a run refused for lack of a working edge proxy (2 and 3 are
+# the harvest/promote transport-dead codes).
+EDGE_REQUIRED_EXIT = 4
+
+
+def require(env_file: str = "~/hospital-ledger.env") -> str:
+    """Fail closed: a bulk discovery run goes through the proxy or does not run.
+
+    Loads HL_FETCH_PROXY/HL_FETCH_TOKEN from `env_file` (the environment wins),
+    prints the preflight line and returns it. Missing config or a refused
+    preflight exits EDGE_REQUIRED_EXIT before any hospital request. Added after
+    the 2026-12-27 weekly harvest fetched hospital domains directly.
+    """
+    path = os.path.expanduser(env_file)
+    if os.path.exists(path):
+        with open(path) as f:
+            for line in f:
+                k, _, v = line.strip().removeprefix("export ").partition("=")
+                v = v.strip().strip("\"'")
+                if k.strip() in (ENV_URL, ENV_TOKEN) and v:
+                    os.environ.setdefault(k.strip(), v)
+    try:
+        if not enabled():
+            raise EdgeConfigError(f"{ENV_URL} is not set (environment or {env_file})")
+        line = preflight()
+    except Exception as e:
+        print(f"REFUSED: edge proxy required, no hospital fetch made: {e}",
+              file=sys.stderr)
+        raise SystemExit(EDGE_REQUIRED_EXIT)
+    print(f"  {line}", file=sys.stderr, flush=True)
+    return line
 
 
 if __name__ == "__main__":

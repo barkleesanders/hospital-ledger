@@ -16,7 +16,11 @@ wave already uses for `/api/manifest`.
 | Callers | `scripts/probe_mrf_urls.py`, `scripts/mrf_parse.py`, `ops/wave/hl_wave.py`, `ops/wave/vm_wave.py` |
 | Tests | `npm run test:fetch-proxy`, `python3 -m unittest scripts/test_hl_edge.py` |
 
-Unset `HL_FETCH_PROXY` and nothing changes: every caller fetches directly, as before.
+Unset `HL_FETCH_PROXY` and the probe, parse and wave callers fetch directly, as before.
+The discovery loop (`cms_hpt_harvester.py`, `cms_hpt_expand.py`, `cms_hpt_email_expand.py`,
+`promote_discoveries.py`, `rediscover_mrf_urls.py`) does not: it calls `hl_edge.require()` and exits 4 before any
+hospital request unless the preflight prints `edge proxy ok`
+(`scripts/test_harvest_edge_guard.py`).
 
 ## Probe memo
 

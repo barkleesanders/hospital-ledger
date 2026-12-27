@@ -25,26 +25,10 @@ except ImportError:
     subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--quiet', 'httpx'])
     import httpx
 
-# --- Edge routing (2026-11-01) ---
-# On this VM, ANY first-seen hospital domain raises a human approval card —
-# including direct script egress: this harvester probed directly and carded
-# Barklee in bursts (~25 at 14:07, 17 at 16:37, 10 more at 16:53, the last
-# AFTER its cron job was deleted, proving the script itself was the source).
-# Route through hospitalledger.com/api/fetch via hl_edge, the pattern
-# probe_mrf_urls.py / mrf_parse.py already use: with HL_FETCH_PROXY set the
-# VM only ever connects to the one already-approved Worker domain. Config
-# comes from the environment or ~/hospital-ledger.env (the file hl_wave.py
-# reads); no config = direct fetch, unchanged behaviour (e.g. the Mini).
-_EDGE_ENV_FILE = os.path.join(os.path.expanduser('~'), 'hospital-ledger.env')
-if os.path.exists(_EDGE_ENV_FILE):
-    for _line in open(_EDGE_ENV_FILE):
-        _k, _, _v = _line.strip().partition('=')
-        if _k.strip() in ('HL_FETCH_PROXY', 'HL_FETCH_TOKEN') and _v.strip():
-            os.environ.setdefault(_k.strip(), _v.strip())
-try:
-    import hl_edge
-except Exception:
-    hl_edge = None
+# --- Edge routing: required, fail closed (2026-12-27) ---
+# Every hospital request goes through hl_edge; main() calls hl_edge.require()
+# first. There is no direct-fetch fallback (see ops/edge-fetch.md).
+import hl_edge
 
 STOP = {'hospital','hospitals','medical','center','health','system','systems',
         'care','inc','llc','corp','corporation','the','of','and','for','st',
@@ -83,6 +67,7 @@ def name_to_domains(name):
 
 
 async def main():
+    hl_edge.require()
     conn = sqlite3.connect(DB)
     c = conn.cursor()
 
@@ -126,11 +111,9 @@ async def main():
     head_sem = asyncio.Semaphore(80)
     limits = httpx.Limits(max_keepalive_connections=80, max_connections=160)
 
-    if hl_edge is not None and hl_edge.enabled():
-        print(f"  {hl_edge.preflight()}", file=sys.stderr)
     async with httpx.AsyncClient(headers={'User-Agent': UA, 'Accept':'*/*'},
                                  limits=limits, verify=False,
-                                 **(hl_edge.httpx_kwargs(async_=True, limits=limits) if hl_edge else {})) as client:
+                                 **hl_edge.httpx_kwargs(async_=True, limits=limits)) as client:
         # Phase 1: fetch /cms-hpt.txt on each
         tasks = [fetch_cms_hpt(client, sem, d) for d in domains]
         all_entries = []

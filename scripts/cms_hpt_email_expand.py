@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 from cms_hpt_harvester import (parse_cms_hpt, fetch_cms_hpt, head_verify,
                                 build_hospital_index, match_to_ccn, UA)
 from cms_hpt_expand import name_to_domains, COMMON_TLDS
+import hl_edge
 
 try:
     import httpx
@@ -79,6 +80,7 @@ async def wayback_search(client, sem, domain):
 
 
 async def main():
+    hl_edge.require()
     conn = sqlite3.connect(DB)
     c = conn.cursor()
 
@@ -104,7 +106,8 @@ async def main():
     limits = httpx.Limits(max_keepalive_connections=80, max_connections=160)
 
     async with httpx.AsyncClient(headers={'User-Agent': UA, 'Accept': '*/*'},
-                                 limits=limits, verify=False) as client:
+                                 limits=limits, verify=False,
+                                 **hl_edge.httpx_kwargs(async_=True, limits=limits)) as client:
         # Fetch each known cms-hpt to extract email domains
         tasks = [fetch_email_domains(client, sem, u) for u in cms_hpt_urls]
         email_doms = set()
