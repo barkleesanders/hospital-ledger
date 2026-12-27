@@ -39,10 +39,11 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
       "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 
 # --- Edge routing: required, fail closed (2026-12-27) ---
-# Every hospital request goes through hl_edge; main() calls hl_edge.require()
+# Every hospital request goes through hl_edge; main() calls hl_edge_guard.require()
 # first. There is no direct-fetch fallback (see ops/edge-fetch.md).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hl_edge
+import hl_edge_guard
 
 try:
     import httpx
@@ -398,7 +399,7 @@ def match_to_ccn(conn, location_name, state_hint=None):
 
 
 async def main():
-    hl_edge.require()
+    hl_edge_guard.require()
     conn = sqlite3.connect(DB)
 
     # Build complete domain list: seed chains + hosts from mrf_seed mrf_page

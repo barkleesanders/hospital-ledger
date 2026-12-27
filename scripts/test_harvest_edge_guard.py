@@ -64,7 +64,7 @@ class Static(unittest.TestCase):
             tree = ast.parse((SCRIPTS / script).read_text())
             calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
             names = [ast.unparse(c.func) for c in calls]
-            self.assertIn("hl_edge.require", names, script)
+            self.assertIn("hl_edge_guard.require", names, script)
             self.assertNotIn("urllib.request.urlopen", names, script)
             for c in calls:
                 if ast.unparse(c.func) in ("httpx.Client", "httpx.AsyncClient"):

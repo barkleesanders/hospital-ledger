@@ -25,6 +25,7 @@ from cms_hpt_harvester import (parse_cms_hpt, fetch_cms_hpt, head_verify,
                                 build_hospital_index, match_to_ccn, UA)
 from cms_hpt_expand import name_to_domains, COMMON_TLDS
 import hl_edge
+import hl_edge_guard
 
 try:
     import httpx
@@ -80,7 +81,7 @@ async def wayback_search(client, sem, domain):
 
 
 async def main():
-    hl_edge.require()
+    hl_edge_guard.require()
     conn = sqlite3.connect(DB)
     c = conn.cursor()
 

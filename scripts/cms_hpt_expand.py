@@ -26,9 +26,10 @@ except ImportError:
     import httpx
 
 # --- Edge routing: required, fail closed (2026-12-27) ---
-# Every hospital request goes through hl_edge; main() calls hl_edge.require()
+# Every hospital request goes through hl_edge; main() calls hl_edge_guard.require()
 # first. There is no direct-fetch fallback (see ops/edge-fetch.md).
 import hl_edge
+import hl_edge_guard
 
 STOP = {'hospital','hospitals','medical','center','health','system','systems',
         'care','inc','llc','corp','corporation','the','of','and','for','st',
@@ -67,7 +68,7 @@ def name_to_domains(name):
 
 
 async def main():
-    hl_edge.require()
+    hl_edge_guard.require()
     conn = sqlite3.connect(DB)
     c = conn.cursor()
 

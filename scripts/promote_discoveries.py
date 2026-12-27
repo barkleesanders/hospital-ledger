@@ -30,10 +30,11 @@ GRANT_REQUESTS = os.path.join(GOAL_HIDDEN, "grant_requests_pending.json")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; HospitalLedgerBot/1.0)"}
 
 # --- Edge routing: required, fail closed (2026-12-27) ---
-# Every hospital request goes through hl_edge; main() calls hl_edge.require()
+# Every hospital request goes through hl_edge; main() calls hl_edge_guard.require()
 # first. There is no direct-fetch fallback (see ops/edge-fetch.md).
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import hl_edge
+import hl_edge_guard
 import httpx
 
 # --- Transport-failure accounting (harvest fix 2026-11-09, Finding 1) ---
@@ -96,7 +97,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=200)
     args = ap.parse_args()
-    hl_edge.require()
+    hl_edge_guard.require()
 
     db = sqlite3.connect(DB, timeout=12)
     # Incremental commits: a killed run rolls back only its partial batch

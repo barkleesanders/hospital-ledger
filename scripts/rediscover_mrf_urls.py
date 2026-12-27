@@ -33,10 +33,11 @@ except ImportError:
     import httpx
 
 # --- Edge routing: required, fail closed (2026-12-27) ---
-# Every hospital request goes through hl_edge; main() calls hl_edge.require()
+# Every hospital request goes through hl_edge; main() calls hl_edge_guard.require()
 # first. There is no direct-fetch fallback (see ops/edge-fetch.md).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hl_edge
+import hl_edge_guard
 
 # Regexes
 ANCHOR_RE = re.compile(
@@ -303,7 +304,7 @@ def main():
     p.add_argument('--all', action='store_true')
     p.add_argument('--skip-done', action='store_true', help='skip CCNs already in mrf_rediscovered')
     args = p.parse_args()
-    hl_edge.require()
+    hl_edge_guard.require()
 
     conn = sqlite3.connect(DB)
     ensure_schema(conn)
