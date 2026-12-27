@@ -143,7 +143,7 @@ def pointer_token(url):
         if re.fullmatch(r'[0-9a-f]{32}', s):
             return ('hexkey', s)
     if host.endswith('blob.core.windows.net') and len(segs) >= 2:
-        return ('blob', '/'.join(segs[:2]))
+        return ('blob', '/'.join([host, *segs[:2]]))
     if 'hospitalpricedisclosure' in host:
         if qs.get('pi'):
             return ('hpd', qs['pi'])

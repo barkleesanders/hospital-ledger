@@ -24,6 +24,12 @@ class SharedTokens(unittest.TestCase):
     def test_one_facility_is_not(self):
         self.assertEqual(shared_token_facilities([entry("A"), entry("a ")]), {})
 
+    def test_two_storage_accounts_are_not_one_token(self):
+        entries = [("d", {"location-name": n, "mrf-url":
+                          f"https://{n}.blob.core.windows.net/prices/charges.csv"})
+                   for n in ("a", "b")]
+        self.assertEqual(shared_token_facilities(entries), {})
+
 
 if __name__ == "__main__":
     unittest.main()
