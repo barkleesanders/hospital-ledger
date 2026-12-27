@@ -186,8 +186,10 @@ async def head_verify(client, sem, url):
         try:
             r = await client.head(url, follow_redirects=True, timeout=15.0)
             if r.status_code == 405 or r.status_code >= 400:
-                r = await client.get(url, follow_redirects=True, timeout=15.0,
-                                     headers={'Range': 'bytes=0-1023'})
+                # Streamed: a host that ignores Range sends the whole MRF.
+                async with client.stream('GET', url, follow_redirects=True, timeout=15.0,
+                                         headers={'Range': 'bytes=0-1023'}) as r:
+                    pass
             cl = r.headers.get('content-length')
             return {
                 'status': r.status_code,
