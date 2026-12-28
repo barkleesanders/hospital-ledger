@@ -1098,6 +1098,1284 @@
    "file_address": "181 Main St, Norway, ME 04268",
    "reason": "name-mismatch-address-contradicts",
    "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
+  },
+  {
+   "ccn": "010083",
+   "source_url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/health-plan-documents/coverage-information/machine-readable/941105628-baldwin-park-medical-center-standard-charges-scal-en.csv",
+   "registry_name": "BALDWIN HEALTH (FOLEY, AL)",
+   "file_name": "KAISER FOUNDATION HOSPITAL - BALDWIN PARK / BALDWIN PARK MEDICAL CENTER",
+   "file_address": "1011 BALDWIN PARK BLVD, BALDWIN PARK, CA 91706",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:49Z serving this exact URL. The file's header names KAISER FOUNDATION HOSPITAL - BALDWIN PARK / BALDWIN PARK MEDICAL CENTER at 1011 BALDWIN PARK BLVD, BALDWIN PARK, CA 91706, not BALDWIN HEALTH in FOLEY, AL: name coincidence 'Baldwin': a Kaiser hospital in Baldwin Park, California. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/010083.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "010139",
+   "source_url": "https://baptisthealthcare.pt.panaceainc.com/MRFDownload/baptisthealthcare/baptist",
+   "registry_name": "BROOKWOOD BAPTIST MEDICAL CENTER (VESTAVIA, AL)",
+   "file_name": "BAPTIST HEALTH CARE INC / Baptist Hospital",
+   "file_address": "123 Baptist Way, Pensacola, FL 32503",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:49Z serving this exact URL. The file's header names BAPTIST HEALTH CARE INC / Baptist Hospital at 123 Baptist Way, Pensacola, FL 32503, not BROOKWOOD BAPTIST MEDICAL CENTER in VESTAVIA, AL: name coincidence 'Baptist': Baptist Hospital, Pensacola, Florida. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/010139.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "020001",
+   "source_url": "https://pricetransparency.providence.org/alaska/live/911784793_providence-kodiak-island-medical-center_standardcharges.json",
+   "registry_name": "PROVIDENCE ALASKA MEDICAL CENTER (ANCHORAGE, AK)",
+   "file_name": "Providence Health And Services - Washington / Providence Kodiak Island Medical Center",
+   "file_address": "1915 E Rezanof Dr, Kodiak, AK 99615",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:49Z serving this exact URL. The file's header names Providence Health And Services - Washington / Providence Kodiak Island Medical Center at 1915 E Rezanof Dr, Kodiak, AK 99615, not PROVIDENCE ALASKA MEDICAL CENTER in ANCHORAGE, AK: sibling Providence hospital in Kodiak; the publisher index lists a separate Providence Alaska Medical Center file. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/020001.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "024001",
+   "source_url": "https://drive.google.com/uc?export=download&id=17csVzmQW5_Jldxyp6y_I8Nk7-uT_PomJ",
+   "registry_name": "NORTH STAR HOSPITAL (ANCHORAGE, AK)",
+   "file_name": "Star Medical Center / Legent Hospital for Special Surgery",
+   "file_address": "4100 Mapleshade Lane, Plano, TX, 75093",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Star Medical Center / Legent Hospital for Special Surgery at 4100 Mapleshade Lane, Plano, TX, 75093, not NORTH STAR HOSPITAL in ANCHORAGE, AK: name coincidence 'Star': this is the Legent Plano (Star Medical Center) file, Texas. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/024001.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "050038",
+   "source_url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/health-plan-documents/coverage-information/machine-readable/941105628-santa-clara-medical-center-standard-charges-ncal-en.csv",
+   "registry_name": "SANTA CLARA VALLEY MEDICAL CENTER (SAN JOSE, CA)",
+   "file_name": "KAISER FOUNDATION HOSPITAL - SANTA CLARA / SANTA CLARA MED CENTER",
+   "file_address": "700 LAWRENCE EXPY, SANTA CLARA, CA 95051",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names KAISER FOUNDATION HOSPITAL - SANTA CLARA / SANTA CLARA MED CENTER at 700 LAWRENCE EXPY, SANTA CLARA, CA 95051, not SANTA CLARA VALLEY MEDICAL CENTER in SAN JOSE, CA: name coincidence 'Santa Clara': Kaiser Santa Clara, a different hospital from the county's Valley Medical Center in San Jose. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/050038.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "050040",
+   "source_url": "https://file.lacounty.gov/SDSInter/dhs/1157353_956000927_Harbor-UCLAMedicalCenter_standardcharges.csv",
+   "registry_name": "LAC/OLIVE VIEW-UCLA MEDICAL CENTER (SYLMAR, CA)",
+   "file_name": "HARBOR-UCLA MEDICAL CENTER",
+   "file_address": "1000 W CARSON ST, TORRANCE, CALIFORNIA, 90502",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:49Z serving this exact URL. The file's header names HARBOR-UCLA MEDICAL CENTER at 1000 W CARSON ST, TORRANCE, CALIFORNIA, 90502, not LAC/OLIVE VIEW-UCLA MEDICAL CENTER in SYLMAR, CA: sibling LA County hospital (Harbor-UCLA, Torrance); all 19 file NPIs resolve to 1000 W Carson St, Torrance. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/050040.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "050235",
+   "source_url": "https://pricetransparency.providence.org/alaska/live/911784793_providence-kodiak-island-medical-center_standardcharges.json",
+   "registry_name": "PROVIDENCE SAINT JOSEPH MEDICAL CTR (BURBANK, CA)",
+   "file_name": "Providence Health And Services - Washington / Providence Kodiak Island Medical Center",
+   "file_address": "1915 E Rezanof Dr, Kodiak, AK 99615",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Providence Health And Services - Washington / Providence Kodiak Island Medical Center at 1915 E Rezanof Dr, Kodiak, AK 99615, not PROVIDENCE SAINT JOSEPH MEDICAL CTR in BURBANK, CA: sibling Providence hospital in Kodiak, Alaska. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/050235.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "050283",
+   "source_url": "https://stanfordhealthcare.org/content/dam/SHC/patientsandvisitors/pricingtransparency/946174066_stanford-health-care_standardcharges.json",
+   "registry_name": "STANFORD HEALTH CARE TRI-VALLEY (PLEASANTON, CA)",
+   "file_name": "Stanford Health Care",
+   "file_address": "300 Pasteur Drive, Stanford, CA 94305",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Stanford Health Care at 300 Pasteur Drive, Stanford, CA 94305, not STANFORD HEALTH CARE TRI-VALLEY in PLEASANTON, CA: the file is Stanford Hospital's (300 Pasteur Dr, license 070000662, all 4 NPIs at 300 Pasteur Dr); the publisher index lists a separate 'Stanford Health Care Tri-Valley' file. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/050283.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "050300",
+   "source_url": "https://pricetransparency.providence.org/wamt/live/300502262_providence-st-mary-medical-center_standardcharges.json",
+   "registry_name": "PROVIDENCE ST MARY MEDICAL CENTER (APPLE VALLEY, CA)",
+   "file_name": "Providence Health And Services - Washington / Providence St Mary Medical Center",
+   "file_address": "401 W Poplar St, Walla Walla, WA 99362",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Providence Health And Services - Washington / Providence St Mary Medical Center at 401 W Poplar St, Walla Walla, WA 99362, not PROVIDENCE ST MARY MEDICAL CENTER in APPLE VALLEY, CA: same name, other state: this is the Walla Walla, Washington hospital's file (it is the correct file for CCN 500002). Disproof pass: 524288 bytes searched, registry name phrase hits 1, registry street hits 0, file NPIs located at the registry street 0. disproof failed after reading the hit: the name phrase is the file's own name: a same-named Providence hospital whose only address and license are in Walla Walla, Washington. Evidence: evidence/headers/050300.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "050327",
+   "source_url": "https://images.pricetransparency.healthcare/llu/953522679_loma-linda-university-behavioral-medicine-center_standardcharges.csv",
+   "registry_name": "LOMA LINDA UNIVERSITY MEDICAL CENTER (LOMA LINDA, CA)",
+   "file_name": "Loma Linda University Behavioral Medicine Center",
+   "file_address": "1710 Barton Road, Redlands, CA 92373",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Loma Linda University Behavioral Medicine Center at 1710 Barton Road, Redlands, CA 92373, not LOMA LINDA UNIVERSITY MEDICAL CENTER in LOMA LINDA, CA: the file is the separately licensed Behavioral Medicine Center in Redlands (license 240000169), not the medical center at 11234 Anderson St. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/050327.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "050393",
+   "source_url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/health-plan-documents/coverage-information/machine-readable/941105628-downey-medical-center-standard-charges-scal-en.csv",
+   "registry_name": "PIH HEALTH DOWNEY HOSPITAL (DOWNEY, CA)",
+   "file_name": "KAISER FOUNDATION HOSPITAL - DOWNEY / DOWNEY MEDICAL CENTER",
+   "file_address": "9333 Imperial Hwy, Downey, CA 90242",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:49Z serving this exact URL. The file's header names KAISER FOUNDATION HOSPITAL - DOWNEY / DOWNEY MEDICAL CENTER at 9333 Imperial Hwy, Downey, CA 90242, not PIH HEALTH DOWNEY HOSPITAL in DOWNEY, CA: name coincidence 'Downey': Kaiser Downey at 9333 Imperial Hwy is a different hospital from PIH Health Downey at 11500 Brookshire Ave. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/050393.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "050464",
+   "source_url": "https://secure.claraprice.net/price-transparency/KXCB-1699383416708/machine-readable/660665951_doctors-center-hospital---manat%C3%AD_standardcharges.json",
+   "registry_name": "DOCTORS MEDICAL CENTER (MODESTO, CA)",
+   "file_name": "Doctors' Center Hospital - Manati",
+   "file_address": "Carr #2 Km 47.7, Manatí, PR 00674",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Doctors' Center Hospital - Manati at Carr #2 Km 47.7, Manatí, PR 00674, not DOCTORS MEDICAL CENTER in MODESTO, CA: name coincidence 'Doctors': a hospital in Manati, Puerto Rico. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/050464.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "050696",
+   "source_url": "https://file.lacounty.gov/SDSInter/dhs/1157354_956000927_LosAngelesGeneralMedicalCenter_standardcharges.csv",
+   "registry_name": "KECK HOSPITAL OF USC (LOS ANGELES, CA)",
+   "file_name": "LOS ANGELES GENERAL MEDICAL CENTER",
+   "file_address": "2051 MARENGO ST, LOS ANGELES, CALIFORNIA 90033",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names LOS ANGELES GENERAL MEDICAL CENTER at 2051 MARENGO ST, LOS ANGELES, CALIFORNIA 90033, not KECK HOSPITAL OF USC in LOS ANGELES, CA: different hospital in the same zip: the county's LA General Medical Center (2051 Marengo St), not Keck Hospital of USC (1500 San Pablo St). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/050696.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "050708",
+   "source_url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/health-plan-documents/coverage-information/machine-readable/941105628-fresno-medical-center-standard-charges-ncal-en.csv",
+   "registry_name": "FRESNO SURGICAL HOSPITAL (FRESNO, CA)",
+   "file_name": "KAISER FOUNDATION HOSPITAL - FRESNO / FRESNO MEDICAL CENTER",
+   "file_address": "7300 NORTH FRESNO STREET, FRESNO, CA 93720",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names KAISER FOUNDATION HOSPITAL - FRESNO / FRESNO MEDICAL CENTER at 7300 NORTH FRESNO STREET, FRESNO, CA 93720, not FRESNO SURGICAL HOSPITAL in FRESNO, CA: name coincidence 'Fresno': Kaiser Fresno at 7300 N Fresno St is a different hospital from Fresno Surgical Hospital at 6125 N Fresno St. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/050708.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "050745",
+   "source_url": "https://kpchealth.com/csv/550883862_orange-county-global-medical-center_standardcharges.csv",
+   "registry_name": "CHAPMAN GLOBAL MEDICAL CENTER (ORANGE, CA)",
+   "file_name": "Orange County Global Medical Center / Santa Ana",
+   "file_address": "1001 N. Tustin Avenue",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Orange County Global Medical Center / Santa Ana at 1001 N. Tustin Avenue, not CHAPMAN GLOBAL MEDICAL CENTER in ORANGE, CA: sibling KPC hospital in Santa Ana; the publisher index lists a separate Chapman Global Medical Center file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/050745.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "060022",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/8085/473393862_uchealth-broomfield-hospital_standardcharges.csv",
+   "registry_name": "UCH-MEMORIAL HEALTH SYSTEM (COLORADO SPRINGS, CO)",
+   "file_name": "UCHealth Broomfield Hospital",
+   "file_address": "11820 Destination Drive, Broomfield, CO 80021",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names UCHealth Broomfield Hospital at 11820 Destination Drive, Broomfield, CO 80021, not UCH-MEMORIAL HEALTH SYSTEM in COLORADO SPRINGS, CO: sibling UCHealth hospital in Broomfield. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/060022.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "061321",
+   "source_url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/health-plan-documents/coverage-information/machine-readable/941105628-san-rafael-medical-center-standard-charges-ncal-en.csv",
+   "registry_name": "MT SAN RAFAEL HOSPITAL (TRINIDAD, CO)",
+   "file_name": "KAISER FOUNDATION HOSPITAL - SAN RAFAEL / SAN RAFAEL MEDICAL CENTER",
+   "file_address": "99 MONTECILLO RD, SAN RAFAEL, CA 94903",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names KAISER FOUNDATION HOSPITAL - SAN RAFAEL / SAN RAFAEL MEDICAL CENTER at 99 MONTECILLO RD, SAN RAFAEL, CA 94903, not MT SAN RAFAEL HOSPITAL in TRINIDAD, CO: name coincidence 'San Rafael': Kaiser San Rafael, California. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/061321.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "063303",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/8432/840166760-1336245828_childrens-hospital-colorado_standardcharges.csv",
+   "registry_name": "CHILDREN'S HOSPITAL COLORADO - COLORADO SPRINGS (COLORADO SPRINGS, CO)",
+   "file_name": "Childrens Hospital Colorado / Children's Hospital Colorado Anschutz Medical Campus / Children's Colorado - Health Pavilion (Aurora) (+8 more locations)",
+   "file_address": "13123 E. 16th Ave., Aurora, CO 80045 | 860 N Potomac Cir, Aurora, CO 80011 | 469 State Highway 7, Broomfield, CO 80023 (+7 more)",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Childrens Hospital Colorado / Children's Hospital Colorado Anschutz Medical Campus / Children's Colorado - Health Pavilion (Aurora) (+8 more locations) at 13123 E. 16th Ave., Aurora, CO 80045 | 860 N Potomac Cir, Aurora, CO 80011 | 469 State Highway 7, Broomfield, CO 80023 (+7 more), not CHILDREN'S HOSPITAL COLORADO - COLORADO SPRINGS in COLORADO SPRINGS, CO: the file enumerates 10 Denver-area locations and 10 NPIs, none in Colorado Springs; the publisher index lists a separate Colorado Springs file (NPI 1336637438). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/063303.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "070021",
+   "source_url": "https://hartfordhealthcare.org/file%20library/price%20data/060250773_the_william_w_backus_hospital_standardcharges.csv",
+   "registry_name": "WINDHAM COMMUNITY MEMORIAL HOSPITAL (WILLIMANTIC, CT)",
+   "file_name": "THE WILLIAM W BACKUS HOSPITAL / BACKUS HOSPITAL / PLAINFIELD EMERGENCY CARE CENTER",
+   "file_address": "326 WASHINGTON ST, NORWICH, CT 06360 | 582 NORWICH RD, PLAINFIELD, CT 06374",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names THE WILLIAM W BACKUS HOSPITAL / BACKUS HOSPITAL / PLAINFIELD EMERGENCY CARE CENTER at 326 WASHINGTON ST, NORWICH, CT 06360 | 582 NORWICH RD, PLAINFIELD, CT 06374, not WINDHAM COMMUNITY MEMORIAL HOSPITAL in WILLIMANTIC, CT: sibling Hartford HealthCare hospital (Backus, Norwich). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/070021.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "084002",
+   "source_url": "https://res.cloudinary.com/dpmykpsih/raw/upload/fl_attachment/mercyhealth-site-398/media/746a49b969c0419999927c17b09544a3/362167847-javonbeahospital-standardcharges.json",
+   "registry_name": "ROCKFORD CENTER (NEWARK, DE)",
+   "file_name": "Rockford Memorial Hospital / Javon Bea Hospital - Riverside Avenue / Javon Bea Hospital - Riverside Avenue Childrens (+3 more locations)",
+   "file_address": "2400 North Rockton Avenue, Rockford, IL 61103 | 8201 E. Riverside Blvd., Rockford, IL 61114 | 2400 N. Rockton Ave., Rockford, IL 61103",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Rockford Memorial Hospital / Javon Bea Hospital - Riverside Avenue / Javon Bea Hospital - Riverside Avenue Childrens (+3 more locations) at 2400 North Rockton Avenue, Rockford, IL 61103 | 8201 E. Riverside Blvd., Rockford, IL 61114 | 2400 N. Rockton Ave., Rockford, IL 61103, not ROCKFORD CENTER in NEWARK, DE: name coincidence 'Rockford': Rockford Memorial / Javon Bea Hospital, Rockford, Illinois. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/084002.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "100008",
+   "source_url": "https://baptisthealthcare.pt.panaceainc.com/MRFDownload/baptisthealthcare/baptist",
+   "registry_name": "BAPTIST HOSPITAL OF MIAMI (MIAMI, FL)",
+   "file_name": "BAPTIST HEALTH CARE INC / Baptist Hospital",
+   "file_address": "123 Baptist Way, Pensacola, FL 32503",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names BAPTIST HEALTH CARE INC / Baptist Hospital at 123 Baptist Way, Pensacola, FL 32503, not BAPTIST HOSPITAL OF MIAMI in MIAMI, FL: name coincidence 'Baptist': Baptist Hospital, Pensacola (Baptist Health Care Inc), not Baptist Health South Florida. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/100008.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "100017",
+   "source_url": "https://mrf.panaceainc.com/Download.aspx?org=halifax&loc=deltona&ref=",
+   "registry_name": "HALIFAX HEALTH MEDICAL CENTER (DAYTONA BEACH, FL)",
+   "file_name": "medical center of deltona inc / Medical Center of Deltona",
+   "file_address": "3300 Halifax Crossing Blv, Deltona FL 32725",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names medical center of deltona inc / Medical Center of Deltona at 3300 Halifax Crossing Blv, Deltona FL 32725, not HALIFAX HEALTH MEDICAL CENTER in DAYTONA BEACH, FL: separately licensed sibling (Medical Center of Deltona, license 4530); the publisher index lists separate Daytona Beach and Deltona files. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed after reading the hit: the NPI's MAILING address is Halifax's office at 303 N Clyde Morris Blvd (same owner); its practice location and the header are the separately licensed Deltona hospital. Evidence: evidence/headers/100017.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "100092",
+   "source_url": "https://hospitalpricedisclosure.com/download.aspx?pi=AEq1Okiq8l6y84nlCfk8rw*-*&f=p22CpYLrWLxCnt4HoK7iZA*-*",
+   "registry_name": "ORLANDO HEALTH ROCKLEDGE HOSPITAL (ROCKLEDGE, FL)",
+   "file_name": "Orlando Health Sebastian River Hospital",
+   "file_address": "13695 Us Hwy 1, Sebastian, FL 32958",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Orlando Health Sebastian River Hospital at 13695 Us Hwy 1, Sebastian, FL 32958, not ORLANDO HEALTH ROCKLEDGE HOSPITAL in ROCKLEDGE, FL: sibling Orlando Health hospital in Sebastian. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/100092.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "100099",
+   "source_url": "https://cleverleypteusstatic.blob.core.windows.net/readable/590724459_adventhealth-orlando_standardcharges.json",
+   "registry_name": "ADVENTHEALTH LAKE WALES (LAKE WALES, FL)",
+   "file_name": "AdventHealth Orlando / AdventHealth Altamonte Springs / AdventHealth Apopka (+20 more locations)",
+   "file_address": "601 E Rollins St, Orlando, FL 32803 | 601 E. Altamonte Dr, Altamonte Springs, FL 32701 | 2100 Ocoee Apopka Rd, Apopka, FL 32703 (+20 more)",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names AdventHealth Orlando / AdventHealth Altamonte Springs / AdventHealth Apopka (+20 more locations) at 601 E Rollins St, Orlando, FL 32803 | 601 E. Altamonte Dr, Altamonte Springs, FL 32701 | 2100 Ocoee Apopka Rd, Apopka, FL 32703 (+20 more), not ADVENTHEALTH LAKE WALES in LAKE WALES, FL: the file enumerates 23 Orlando-area AdventHealth locations, none in Lake Wales. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/100099.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "100258",
+   "source_url": "https://hcdpbc.pt.panaceainc.com/MRFDownload/hcdpbc/hcdpbc",
+   "registry_name": "DELRAY MEDICAL CENTER (DELRAY BEACH, FL)",
+   "file_name": "DISTRICT HOSPITAL HOLDINGS INC / Lakeside Medical Center",
+   "file_address": "39200 Hooker Hwy., Belle Glade, FL 33430",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names DISTRICT HOSPITAL HOLDINGS INC / Lakeside Medical Center at 39200 Hooker Hwy., Belle Glade, FL 33430, not DELRAY MEDICAL CENTER in DELRAY BEACH, FL: different organisation: Lakeside Medical Center, Belle Glade (Health Care District of Palm Beach County). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/100258.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "100291",
+   "source_url": "https://hospitalpricedisclosure.com/download.aspx?pi=AEq1Okiq8l6y84nlCfk8rw*-*&f=p22CpYLrWLxCnt4HoK7iZA*-*",
+   "registry_name": "ORLANDO HEALTH MELBOURNE HOSPITAL (MELBOURNE, FL)",
+   "file_name": "Orlando Health Sebastian River Hospital",
+   "file_address": "13695 Us Hwy 1, Sebastian, FL 32958",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Orlando Health Sebastian River Hospital at 13695 Us Hwy 1, Sebastian, FL 32958, not ORLANDO HEALTH MELBOURNE HOSPITAL in MELBOURNE, FL: sibling Orlando Health hospital in Sebastian. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/100291.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "100296",
+   "source_url": "https://coralgableshospital.org/pricetransparency/995038459_CoralGablesHospital_standardcharges.csv",
+   "registry_name": "DOCTORS HOSPITAL (CORAL GABLES, FL)",
+   "file_name": "HSA CGH LLC / Coral Gables Hospital",
+   "file_address": "3100 S Douglas Rd, Coral Gables FL 33134",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names HSA CGH LLC / Coral Gables Hospital at 3100 S Douglas Rd, Coral Gables FL 33134, not DOCTORS HOSPITAL in CORAL GABLES, FL: different hospital in the same city: Coral Gables Hospital at 3100 S Douglas Rd, not Doctors Hospital at 5000 University Dr. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/100296.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "100363",
+   "source_url": "https://cleverleypteusstatic.blob.core.windows.net/readable/590724459_adventhealth-orlando_standardcharges.json",
+   "registry_name": "ADVENTHEALTH PALM COAST PARKWAY (PALM COAST, FL)",
+   "file_name": "AdventHealth Orlando / AdventHealth Altamonte Springs / AdventHealth Apopka (+20 more locations)",
+   "file_address": "601 E Rollins St, Orlando, FL 32803 | 601 E. Altamonte Dr, Altamonte Springs, FL 32701 | 2100 Ocoee Apopka Rd, Apopka, FL 32703 (+20 more)",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names AdventHealth Orlando / AdventHealth Altamonte Springs / AdventHealth Apopka (+20 more locations) at 601 E Rollins St, Orlando, FL 32803 | 601 E. Altamonte Dr, Altamonte Springs, FL 32701 | 2100 Ocoee Apopka Rd, Apopka, FL 32703 (+20 more), not ADVENTHEALTH PALM COAST PARKWAY in PALM COAST, FL: the file enumerates 23 Orlando-area AdventHealth locations, none in Palm Coast. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/100363.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "101307",
+   "source_url": "https://doctorsmemorialhospital.pg.quadax.revenuemasters.com/cdm-files/593122517_doctors-memorial-hospital_standardcharges.csv",
+   "registry_name": "DOCTORS MEMORIAL HOSPITAL (BONIFAY, FL)",
+   "file_name": "Doctors' Memorial Hospital",
+   "file_address": "333 N Byron Butler Pkwy,Perry, FL 32347",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Doctors' Memorial Hospital at 333 N Byron Butler Pkwy,Perry, FL 32347, not DOCTORS MEMORIAL HOSPITAL in BONIFAY, FL: same name, other city: Doctors' Memorial Hospital in Perry FL (NPI 1427092006 at 333 N Byron Butler Pkwy, Perry), not the Bonifay hospital. Disproof pass: 262144 bytes searched, registry name phrase hits 2, registry street hits 0, file NPIs located at the registry street 0. disproof failed after reading the hit: the name phrase is the file's own name: a same-named hospital in Perry FL (address and NPI location both Perry). Evidence: evidence/headers/101307.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "104071",
+   "source_url": "https://www.hf.org/sites/default/files/2026-03/264019868_Viera-Hospital_standardcharges.csv",
+   "registry_name": "THE VINES HOSPITAL (OCALA, FL)",
+   "file_name": "Viera Hospital",
+   "file_address": "8745 N Wickham Rd, Melbourne, FL 32940",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Viera Hospital at 8745 N Wickham Rd, Melbourne, FL 32940, not THE VINES HOSPITAL in OCALA, FL: name coincidence: Viera Hospital, Melbourne. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/104071.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "110034",
+   "source_url": "https://www.wellstar.org/-/media/project/wellstar/org/documents/hospital-pricing-transparency-2026/58-0968382_wellstar-cobb-hospital_standardcharges-(1).csv?rev=37d31ca5733a4e1a89fd10c63fd8ba07&hash=47CA153811E7844B0CE7BFC3188781A6",
+   "registry_name": "WELLSTAR MCG HEALTH, AFFILIATED WITH MED COL (AUGUSTA, GA)",
+   "file_name": "Wellstar Cobb Hospital",
+   "file_address": "3950 Austell Rd, Austell, GA 30106",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Wellstar Cobb Hospital at 3950 Austell Rd, Austell, GA 30106, not WELLSTAR MCG HEALTH, AFFILIATED WITH MED COL in AUGUSTA, GA: sibling Wellstar hospital (Cobb, Austell); the publisher index lists a separate Wellstar MCG Health file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/110034.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "110107",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11182/453765471_the-medical-center-of-peach-county-inc_standardcharges.csv",
+   "registry_name": "ATRIUM HEALTH NAVICENT THE MEDICAL CENTER (MACON, GA)",
+   "file_name": "The Medical Center of Peach County Inc / Atrium Health Navicent Peach",
+   "file_address": "1960 Highway 247 Connector, Byron, GA 31008",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names The Medical Center of Peach County Inc / Atrium Health Navicent Peach at 1960 Highway 247 Connector, Byron, GA 31008, not ATRIUM HEALTH NAVICENT THE MEDICAL CENTER in MACON, GA: sibling Atrium Health Navicent hospital (Peach, Byron); this is the correct file for CCN 111310. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/110107.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "110237",
+   "source_url": "https://www.nghs.com/wp-content/themes/nghs-v2/assets/files/price-transparency/581694098_1053777920_northeast-georgia-medical-center,-inc._standardcharges.json",
+   "registry_name": "NORTHEAST GEORGIA MEDICAL CENTER LUMPKIN (DAHLONEGA, GA)",
+   "file_name": "Northeast Georgia Medical Center, Inc. / Northeast Georgia Medical Center Braselton",
+   "file_address": "1400 River Place, Braselton, GA 30517",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Northeast Georgia Medical Center, Inc. / Northeast Georgia Medical Center Braselton at 1400 River Place, Braselton, GA 30517, not NORTHEAST GEORGIA MEDICAL CENTER LUMPKIN in DAHLONEGA, GA: the file's location is the Braselton campus and all 4 NPIs are in Gainesville; the publisher index lists a separate 'NGMC Lumpkin, LLC' file. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/110237.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "111310",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11180/823914925_navicent-health-baldwin-inc_standardcharges.csv",
+   "registry_name": "ATRIUM HEALTH NAVICENT PEACH (BYRON, GA)",
+   "file_name": "Navicent Health Baldwin Inc / Atrium Health Navicent Baldwin",
+   "file_address": "821 N Cobb Street, Milledgeville, GA 31061",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:50Z serving this exact URL. The file's header names Navicent Health Baldwin Inc / Atrium Health Navicent Baldwin at 821 N Cobb Street, Milledgeville, GA 31061, not ATRIUM HEALTH NAVICENT PEACH in BYRON, GA: sibling Atrium Health Navicent hospital (Baldwin, Milledgeville); the publisher index lists a separate Peach file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/111310.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "131304",
+   "source_url": "https://secure.claraprice.net/price-transparency/IWPW-1774366795883/machine-readable/751246166_mccamey-county-hospital-district_standardcharges.json",
+   "registry_name": "POWER COUNTY HOSPITAL DISTRICT (AMERICAN FALLS, ID)",
+   "file_name": "McCamey County Hospital District",
+   "file_address": "2500 Highway 305 South, McCamey , TX 79752",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names McCamey County Hospital District at 2500 Highway 305 South, McCamey , TX 79752, not POWER COUNTY HOSPITAL DISTRICT in AMERICAN FALLS, ID: name coincidence 'County Hospital District': McCamey, Texas. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/131304.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "140015",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7853/371396010_blessing-care-corporation_standardcharges.csv",
+   "registry_name": "BLESSING HOSPITAL (QUINCY, IL)",
+   "file_name": "Blessing Care Corporation / Illini Community Hospital / Illini Community Hospital Rural Health Clinic",
+   "file_address": "640 West Washington, Pittsfield, IL 62363 | 640 W Washington, Pittsfield, IL 62363-1436",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Blessing Care Corporation / Illini Community Hospital / Illini Community Hospital Rural Health Clinic at 640 West Washington, Pittsfield, IL 62363 | 640 W Washington, Pittsfield, IL 62363-1436, not BLESSING HOSPITAL in QUINCY, IL: sibling Blessing Health hospital (Illini Community Hospital, Pittsfield); the publisher index lists a separate Blessing Hospital file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed after reading the hit: two NPIs' MAILING address is Blessing's office at 1005 Broadway (same owner); every practice location and the header are Illini Community Hospital, Pittsfield. Evidence: evidence/headers/140015.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "140052",
+   "source_url": "https://osf-p-001.sitecorecontenthub.cloud/api/public/content/362167864_osf-saint-anthony-medical-center_standardcharges.json",
+   "registry_name": "OSF SAINT ANTHONY'S HEALTH CENTER (ALTON, IL)",
+   "file_name": "OSF Saint Anthony Medical Center",
+   "file_address": "5666 East State Street, Rockford, IL 61108",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names OSF Saint Anthony Medical Center at 5666 East State Street, Rockford, IL 61108, not OSF SAINT ANTHONY'S HEALTH CENTER in ALTON, IL: name coincidence within OSF: Saint Anthony Medical Center in Rockford, not Saint Anthony's Health Center in Alton. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/140052.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "140065",
+   "source_url": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/files/pricing-transparency/2026/362170866_ingalls-memorial-hospital_standardcharges.json",
+   "registry_name": "UCHICAGO MEDICINE ADVENTHEALTH LA GRANGE (LA GRANGE, IL)",
+   "file_name": "Ingalls Memorial Hospital",
+   "file_address": "One Ingalls Drive, Harvey, IL 60426",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Ingalls Memorial Hospital at One Ingalls Drive, Harvey, IL 60426, not UCHICAGO MEDICINE ADVENTHEALTH LA GRANGE in LA GRANGE, IL: different organisation: Ingalls Memorial Hospital, Harvey (UChicago Medicine). Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/140065.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "140093",
+   "source_url": "https://osf-p-001.sitecorecontenthub.cloud/api/public/content/370662569_osf-saint-francis-medical-center_standardcharges.json",
+   "registry_name": "OSF SACRED HEART MEDICAL CENTER (DANVILLE, IL)",
+   "file_name": "OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois",
+   "file_address": "530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois at 530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614, not OSF SACRED HEART MEDICAL CENTER in DANVILLE, IL: sibling OSF hospital (Saint Francis, Peoria); the publisher index lists a separate Sacred Heart file. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/140093.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "140110",
+   "source_url": "https://osf-p-001.sitecorecontenthub.cloud/api/public/content/370662569_osf-saint-francis-medical-center_standardcharges.json",
+   "registry_name": "OSF SAINT ELIZABETH MDL CTR (OTTAWA, IL)",
+   "file_name": "OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois",
+   "file_address": "530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois at 530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614, not OSF SAINT ELIZABETH MDL CTR in OTTAWA, IL: sibling OSF hospital (Saint Francis, Peoria). Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/140110.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "140113",
+   "source_url": "https://osf-p-001.sitecorecontenthub.cloud/api/public/content/370662581_osf-st-mary-medical-center_standardcharges.json",
+   "registry_name": "OSF HEART OF MARY MEDICAL CENTER (URBANA, IL)",
+   "file_name": "OSF St Mary Medical Center",
+   "file_address": "3333 North Seminary, Galesburg, IL 61401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names OSF St Mary Medical Center at 3333 North Seminary, Galesburg, IL 61401, not OSF HEART OF MARY MEDICAL CENTER in URBANA, IL: sibling OSF hospital (St Mary, Galesburg). Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/140113.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "140114",
+   "source_url": "https://pricetransparency.providence.org/swedish/live/910433740_swedish-medical-center_standardcharges.json",
+   "registry_name": "SWEDISH HOSPITAL (CHICAGO, IL)",
+   "file_name": "Swedish Health Services / Swedish Medical Center - First Hill Campus / Swedish Medical Center - Ballard Campus (+2 more locations)",
+   "file_address": "747 Broadway, Seattle, WA 98122 | 5300 Tallman Ave NW, Seattle, WA 98107 | 13020 Meridian Ave S, Everett, WA 98208 (+1 more)",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Swedish Health Services / Swedish Medical Center - First Hill Campus / Swedish Medical Center - Ballard Campus (+2 more locations) at 747 Broadway, Seattle, WA 98122 | 5300 Tallman Ave NW, Seattle, WA 98107 | 13020 Meridian Ave S, Everett, WA 98208 (+1 more), not SWEDISH HOSPITAL in CHICAGO, IL: name coincidence 'Swedish': Swedish Medical Center, Seattle, Washington. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/140114.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "140179",
+   "source_url": "https://osf-p-001.sitecorecontenthub.cloud/api/public/content/370662569_osf-saint-francis-medical-center_standardcharges.json",
+   "registry_name": "OSF LITTLE COMPANY OF MARY MEDICAL CENTER (EVERGREEN PARK, IL)",
+   "file_name": "OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois",
+   "file_address": "530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois at 530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614, not OSF LITTLE COMPANY OF MARY MEDICAL CENTER in EVERGREEN PARK, IL: sibling OSF hospital (Saint Francis, Peoria); the publisher index lists a separate Little Company of Mary file. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/140179.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "140252",
+   "source_url": "https://www.endeavorhealth.org/362167060_endeavor-health-evanston-hospital_standardcharges.json",
+   "registry_name": "NORTHWEST COMMUNITY HOSPITAL 1 (ARLINGTON HEIGHTS, IL)",
+   "file_name": "Endeavor Health Evanston Hospital",
+   "file_address": "2650 Ridge Ave, Evanston, IL 60201",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Endeavor Health Evanston Hospital at 2650 Ridge Ave, Evanston, IL 60201, not NORTHWEST COMMUNITY HOSPITAL 1 in ARLINGTON HEIGHTS, IL: sibling Endeavor Health hospital (Evanston); the publisher index lists a separate Northwest Community Hospital file. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/140252.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "140294",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/10475/810693478_deaconess-regional-healthcare-services-illinois-inc_standardcharges.csv",
+   "registry_name": "DEACONESS ILLINOIS CROSSROADS (MOUNT VERNON, IL)",
+   "file_name": "Deaconess Regional Healthcare Services Illinois Inc / Deaconess Illinois Medical Center",
+   "file_address": "3333 W. Deyoung St., Marion, IL 62959",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Deaconess Regional Healthcare Services Illinois Inc / Deaconess Illinois Medical Center at 3333 W. Deyoung St., Marion, IL 62959, not DEACONESS ILLINOIS CROSSROADS in MOUNT VERNON, IL: sibling Deaconess Illinois hospital (Marion); the publisher index lists a separate 'Deaconess Illinois Crossroads, Inc' file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/140294.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "140304",
+   "source_url": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/files/pricing-transparency/2026/362170866_ingalls-memorial-hospital_standardcharges.json",
+   "registry_name": "UCHICAGO MEDICINE ADVENTHEALTH BOLINGBROOK (BOLINGBROOK, IL)",
+   "file_name": "Ingalls Memorial Hospital",
+   "file_address": "One Ingalls Drive, Harvey, IL 60426",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Ingalls Memorial Hospital at One Ingalls Drive, Harvey, IL 60426, not UCHICAGO MEDICINE ADVENTHEALTH BOLINGBROOK in BOLINGBROOK, IL: different organisation: Ingalls Memorial Hospital, Harvey (UChicago Medicine). Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/140304.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "141318",
+   "source_url": "https://osf-p-001.sitecorecontenthub.cloud/api/public/content/370662569_osf-saint-francis-medical-center_standardcharges.json",
+   "registry_name": "OSF HOLY FAMILY MEDICAL CENTER (MONMOUTH, IL)",
+   "file_name": "OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois",
+   "file_address": "530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois at 530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614, not OSF HOLY FAMILY MEDICAL CENTER in MONMOUTH, IL: sibling OSF hospital (Saint Francis, Peoria); the publisher index lists a separate Holy Family file. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/141318.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "141325",
+   "source_url": "https://osf-p-001.sitecorecontenthub.cloud/api/public/content/370662569_osf-saint-francis-medical-center_standardcharges.json",
+   "registry_name": "OSF SAINT LUKE MEDICAL CENTER (KEWANEE, IL)",
+   "file_name": "OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois",
+   "file_address": "530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois at 530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614, not OSF SAINT LUKE MEDICAL CENTER in KEWANEE, IL: sibling OSF hospital (Saint Francis, Peoria); the publisher index lists a separate Saint Luke file. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/141325.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "141337",
+   "source_url": "https://osf-p-001.sitecorecontenthub.cloud/api/public/content/370662569_osf-saint-francis-medical-center_standardcharges.json",
+   "registry_name": "OSF SAINT CLARE MEDICAL CENTER (PRINCETON, IL)",
+   "file_name": "OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois",
+   "file_address": "530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names OSF Saint Francis Medical Center / Almost Home Kids at OSF Healthcare Children's Hospital of Illinois / Childrens Hospital of Illinois at 530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614, not OSF SAINT CLARE MEDICAL CENTER in PRINCETON, IL: sibling OSF hospital (Saint Francis, Peoria); the publisher index lists a separate Saint Clare file. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/141337.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "150007",
+   "source_url": "https://media.ecommunity.com/PricingTransparency/Community_Hospital_Fairbanks.csv",
+   "registry_name": "COMMUNITY HOWARD REGIONAL HEALTH INC. (KOKOMO, IN)",
+   "file_name": "Fairbanks Hospital, Inc.",
+   "file_address": "8102 Clearvista Parkway, Indianapolis, IN 46256",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Fairbanks Hospital, Inc. at 8102 Clearvista Parkway, Indianapolis, IN 46256, not COMMUNITY HOWARD REGIONAL HEALTH INC. in KOKOMO, IN: sibling Community Health Network facility (Fairbanks Hospital, Indianapolis). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/150007.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "150012",
+   "source_url": "https://hospitalpricedisclosure.com/Download.aspx?pi=HEe7rvjeIIxdn6QxdPT9Hg*-*",
+   "registry_name": "SAINT JOSEPH REGIONAL MEDICAL CENTER (MISHAWAKA, IN)",
+   "file_name": "St Joseph Regional Medical Center",
+   "file_address": "415 Sixth Street, Lewiston, ID 83501",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names St Joseph Regional Medical Center at 415 Sixth Street, Lewiston, ID 83501, not SAINT JOSEPH REGIONAL MEDICAL CENTER in MISHAWAKA, IN: same name, other state: St Joseph Regional Medical Center, Lewiston, Idaho. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/150012.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "150021",
+   "source_url": "https://hospitalpricedisclosure.com/Download.aspx?pi=Sr85DkJmpPQdPNFr96h9tw*-*",
+   "registry_name": "PARKVIEW REGIONAL MEDICAL CENTER (FORT WAYNE, IN)",
+   "file_name": "Parkview Regional Hospital",
+   "file_address": "600 South Bonham Street, Mexia, TX 76667",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Parkview Regional Hospital at 600 South Bonham Street, Mexia, TX 76667, not PARKVIEW REGIONAL MEDICAL CENTER in FORT WAYNE, IN: name coincidence 'Parkview Regional': Mexia, Texas. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/150021.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "150061",
+   "source_url": "https://dch.pt.panaceainc.com/MRFDownload/dch/fayette",
+   "registry_name": "DAVIESS COMMUNITY HOSPITAL (WASHINGTON, IN)",
+   "file_name": "Fayette Medical Center",
+   "file_address": "1653 Temple Avenue, Fayette, AL 35555",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Fayette Medical Center at 1653 Temple Avenue, Fayette, AL 35555, not DAVIESS COMMUNITY HOSPITAL in WASHINGTON, IN: host slug coincidence 'dch': Fayette Medical Center, Fayette, Alabama (DCH Health System). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/150061.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "150113",
+   "source_url": "https://media.ecommunity.com/PricingTransparency/Community_Hospital_Fairbanks.csv",
+   "registry_name": "COMMUNITY HOSPITAL OF ANDERSON AND MADISON COUNTY (ANDERSON, IN)",
+   "file_name": "Fairbanks Hospital, Inc.",
+   "file_address": "8102 Clearvista Parkway, Indianapolis, IN 46256",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Fairbanks Hospital, Inc. at 8102 Clearvista Parkway, Indianapolis, IN 46256, not COMMUNITY HOSPITAL OF ANDERSON AND MADISON COUNTY in ANDERSON, IN: sibling Community Health Network facility (Fairbanks Hospital, Indianapolis). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/150113.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "150128",
+   "source_url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/health-plan-documents/coverage-information/machine-readable/941105628-south-sacramento-medical-center-standard-charges-ncal-en.csv",
+   "registry_name": "COMMUNITY HOSPITAL SOUTH, INC. (INDIANAPOLIS, IN)",
+   "file_name": "KAISER FOUNDATION HOSPITAL - SOUTH SACRAMENTO / SOUTH SACRAMENTO MED CENTER",
+   "file_address": "6600 BRUCEVILLE RD, SACRAMENTO, CA 95823",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names KAISER FOUNDATION HOSPITAL - SOUTH SACRAMENTO / SOUTH SACRAMENTO MED CENTER at 6600 BRUCEVILLE RD, SACRAMENTO, CA 95823, not COMMUNITY HOSPITAL SOUTH, INC. in INDIANAPOLIS, IN: name coincidence 'South': Kaiser South Sacramento, California. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/150128.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "161323",
+   "source_url": "https://secure.claraprice.net/price-transparency/UET0995574450/machine-readable/751246488_mitchell-county-hospital_standardcharges.json",
+   "registry_name": "MITCHELL COUNTY REGIONAL HEALTH (OSAGE, IA)",
+   "file_name": "Mitchell County Hospital",
+   "file_address": "997 West Interstate 20, Colorado City, TX 79512",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Mitchell County Hospital at 997 West Interstate 20, Colorado City, TX 79512, not MITCHELL COUNTY REGIONAL HEALTH in OSAGE, IA: name coincidence 'Mitchell County': Colorado City, Texas. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/161323.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "161372",
+   "source_url": "https://secure.claraprice.net/price-transparency/AWJB-1737999041661/machine-readable/476000611_boone-county-health-center_standardcharges.json",
+   "registry_name": "BOONE COUNTY HOSPITAL (BOONE, IA)",
+   "file_name": "Boone County Health Center",
+   "file_address": "723 West Fairview Street, Albion, NE 68620",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Boone County Health Center at 723 West Fairview Street, Albion, NE 68620, not BOONE COUNTY HOSPITAL in BOONE, IA: name coincidence 'Boone County': Albion, Nebraska. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/161372.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "171353",
+   "source_url": "https://pchospital.us/wp-content/uploads/2025/01/816016152_phillips-county-hospital-assn_standardcharges.csv",
+   "registry_name": "PHILLIPS COUNTY HOSPITAL (PHILLIPSBURG, KS)",
+   "file_name": "PHILLIPS COUNTY HOSPITAL ASSN / PHILLIPS COUNTY HOSPITAL",
+   "file_address": "311 S 8TH AVE E, PO BOX 640, MALTA, MT, 59538-0640",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names PHILLIPS COUNTY HOSPITAL ASSN / PHILLIPS COUNTY HOSPITAL at 311 S 8TH AVE E, PO BOX 640, MALTA, MT, 59538-0640, not PHILLIPS COUNTY HOSPITAL in PHILLIPSBURG, KS: same name, other state: Phillips County Hospital, 311 S 8th Ave E, Malta, Montana (the header carries a street address as well as a PO box). Disproof pass: 262144 bytes searched, registry name phrase hits 2, registry street hits 0, file NPIs located at the registry street 0. disproof failed after reading the hit: the name phrase is the file's own name: a same-named hospital whose street address and PO box are in Malta, Montana. Evidence: evidence/headers/171353.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "173300",
+   "source_url": "https://www.childrensmercy.org/siteassets/media-documents-for-depts-section/documents-for-your-visit/billing-and-insurance/440605373_childrens-mercy-adele-hall-campus_standardcharges.csv",
+   "registry_name": "CHILDREN'S MERCY SOUTH (OVERLAND PARK, KS)",
+   "file_name": "Children's Mercy Hospital / Children's Mercy Hospital - Adele Hall / Children's Mercy Northland (+3 more locations)",
+   "file_address": "2401 Gilham Rd, Kansas City, MO 64108 | 501 NW Barry Rd, Kansas City, MO 64155 | 3101 Broadway Blvd, Kansas City, MO 64111 (+2 more)",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:51Z serving this exact URL. The file's header names Children's Mercy Hospital / Children's Mercy Hospital - Adele Hall / Children's Mercy Northland (+3 more locations) at 2401 Gilham Rd, Kansas City, MO 64108 | 501 NW Barry Rd, Kansas City, MO 64155 | 3101 Broadway Blvd, Kansas City, MO 64111 (+2 more), not CHILDREN'S MERCY SOUTH in OVERLAND PARK, KS: every header location (5) is in Missouri; the publisher index lists a separate 'Children's Mercy Hospital Kansas' file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/173300.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "181315",
+   "source_url": "https://emhealth.slicedhealth.io/pricer/61-0492356-1821135963_EphraimMcDowellHealth_standardcharges.CSV",
+   "registry_name": "EPHRAIM MCDOWELL FORT LOGAN HOSPITAL (STANFORD, KY)",
+   "file_name": "Ephraim McDowell Health / Ephraim McDowell Regional Medical Center",
+   "file_address": "464 Linden Ave., Harrodsburg, KY 40422, Harrodsburg, KY 40422 | 217 S 3rd St, Danville, KY 40422, Danville, KENTUCKY 40422",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Ephraim McDowell Health / Ephraim McDowell Regional Medical Center at 464 Linden Ave., Harrodsburg, KY 40422, Harrodsburg, KY 40422 | 217 S 3rd St, Danville, KY 40422, Danville, KENTUCKY 40422, not EPHRAIM MCDOWELL FORT LOGAN HOSPITAL in STANFORD, KY: the file is the Danville hospital's (NPI 1821135963); the publisher index lists a separate Fort Logan Hospital file (NPI 1932254265). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/181315.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "190046",
+   "source_url": "https://lcmchealthfiles.blob.core.windows.net/mrf/East%20Jefferson%20General%20Hospital-PricingTransparency-2026-03-25%2013_57_05.csv",
+   "registry_name": "TOURO INFIRMARY (NEW ORLEANS, LA)",
+   "file_name": "East Jefferson General Hospital",
+   "file_address": "4200 Houma Blvd, Metairie, LA 70006",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names East Jefferson General Hospital at 4200 Houma Blvd, Metairie, LA 70006, not TOURO INFIRMARY in NEW ORLEANS, LA: sibling LCMC hospital (East Jefferson General, Metairie); the publisher index lists a separate Touro file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/190046.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "200009",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7978/010238552-1922791417_mainehealth_standardcharges.csv",
+   "registry_name": "MAINEHEALTH MAINE MEDICAL CENTER (PORTLAND, ME)",
+   "file_name": "MaineHealth / MaineHealth Franklin Hospital",
+   "file_address": "111 Franklin Health Commons, Farmington, ME 04938",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names MaineHealth / MaineHealth Franklin Hospital at 111 Franklin Health Commons, Farmington, ME 04938, not MAINEHEALTH MAINE MEDICAL CENTER in PORTLAND, ME: sibling MaineHealth hospital (Franklin, Farmington; NPI 1922791417); the publisher index lists a separate Maine Medical Center file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/200009.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "200063",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7978/010238552-1922791417_mainehealth_standardcharges.csv",
+   "registry_name": "MAINEHEALTH PEN BAY HOSPITAL (ROCKPORT, ME)",
+   "file_name": "MaineHealth / MaineHealth Franklin Hospital",
+   "file_address": "111 Franklin Health Commons, Farmington, ME 04938",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names MaineHealth / MaineHealth Franklin Hospital at 111 Franklin Health Commons, Farmington, ME 04938, not MAINEHEALTH PEN BAY HOSPITAL in ROCKPORT, ME: sibling MaineHealth hospital (Franklin, Farmington); the publisher index lists a separate Penobscot Bay file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/200063.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "201312",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7978/010238552-1922791417_mainehealth_standardcharges.csv",
+   "registry_name": "MAINEHEALTH WALDO HOSPITAL (BELFAST, ME)",
+   "file_name": "MaineHealth / MaineHealth Franklin Hospital",
+   "file_address": "111 Franklin Health Commons, Farmington, ME 04938",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names MaineHealth / MaineHealth Franklin Hospital at 111 Franklin Health Commons, Farmington, ME 04938, not MAINEHEALTH WALDO HOSPITAL in BELFAST, ME: sibling MaineHealth hospital (Franklin, Farmington); the publisher index lists a separate Waldo file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/201312.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "201315",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7978/010238552-1922791417_mainehealth_standardcharges.csv",
+   "registry_name": "MAINEHEALTH STEPHENS HOSPITAL (NORWAY, ME)",
+   "file_name": "MaineHealth / MaineHealth Franklin Hospital",
+   "file_address": "111 Franklin Health Commons, Farmington, ME 04938",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names MaineHealth / MaineHealth Franklin Hospital at 111 Franklin Health Commons, Farmington, ME 04938, not MAINEHEALTH STEPHENS HOSPITAL in NORWAY, ME: sibling MaineHealth hospital (Franklin, Farmington); the publisher index lists a separate Stephens file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/201315.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "204005",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7978/010238552-1922791417_mainehealth_standardcharges.csv",
+   "registry_name": "MAINEHEALTH BEHAVIORAL HEALTH AT SPRING HARBOR (WESTBROOK, ME)",
+   "file_name": "MaineHealth / MaineHealth Franklin Hospital",
+   "file_address": "111 Franklin Health Commons, Farmington, ME 04938",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names MaineHealth / MaineHealth Franklin Hospital at 111 Franklin Health Commons, Farmington, ME 04938, not MAINEHEALTH BEHAVIORAL HEALTH AT SPRING HARBOR in WESTBROOK, ME: sibling MaineHealth hospital (Franklin, Farmington); the publisher index lists a separate Behavioral Health file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/204005.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "210033",
+   "source_url": "https://drupalprod1.lifebridgehealth.org/sites/default/files/2026-04/52-1372665_Northwest-Hospital-Center_standardcharges.csv",
+   "registry_name": "CARROLL HOSPITAL CENTER (WESTMINSTER, MD)",
+   "file_name": "Northwest Hospital Center",
+   "file_address": "5401 Old Court Road, Baltimore MD 21133",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Northwest Hospital Center at 5401 Old Court Road, Baltimore MD 21133, not CARROLL HOSPITAL CENTER in WESTMINSTER, MD: sibling LifeBridge hospital (Northwest Hospital, Randallstown). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/210033.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "220065",
+   "source_url": "https://baystatehealth.canto.com/direct/document/6otecsripd1v720pdbme7esj75/OfPI7Sh7zXkkvDbyyEC2FlZE16Y/original?content-type=text%2Fcsv&name=1487655064_baystate-medical-center_standardcharges.csv",
+   "registry_name": "BAYSTATE NOBLE HOSPITAL (WESTFIELD, MA)",
+   "file_name": "Baystate Medical Center",
+   "file_address": "759 Chestnut St Springfield, MA 01199",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Baystate Medical Center at 759 Chestnut St Springfield, MA 01199, not BAYSTATE NOBLE HOSPITAL in WESTFIELD, MA: sibling Baystate hospital (Baystate Medical Center, Springfield); the publisher index lists a separate Baystate Noble file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/220065.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "230070",
+   "source_url": "https://pricetransparency.providence.org/txnm/live/822913146_covenant-medical-center_standardcharges.json",
+   "registry_name": "COVENANT MEDICAL CENTER (SAGINAW, MI)",
+   "file_name": "Covenant Medical Center / Covenant Health Emergency Center - Milwaukee Ave / Covenant Health Emergency Center - Quaker Ave",
+   "file_address": "3615 19th St, Lubbock, TX 79410 | 7905 Milwaukee Ave, Lubbock, TX 79424 | 10205 Quaker Ave, Lubbock, TX 79424",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Covenant Medical Center / Covenant Health Emergency Center - Milwaukee Ave / Covenant Health Emergency Center - Quaker Ave at 3615 19th St, Lubbock, TX 79410 | 7905 Milwaukee Ave, Lubbock, TX 79424 | 10205 Quaker Ave, Lubbock, TX 79424, not COVENANT MEDICAL CENTER in SAGINAW, MI: same name, other state: Covenant Medical Center, Lubbock, Texas. Disproof pass: 524288 bytes searched, registry name phrase hits 2, registry street hits 0, file NPIs located at the registry street 0. disproof failed after reading the hit: the name phrase is the file's own name: a same-named hospital whose three addresses and license are in Lubbock, Texas. Evidence: evidence/headers/230070.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "230130",
+   "source_url": "https://assets.contentstack.io/v3/assets/blt3055f692fe7bf193/blt5644d1c708026093/183459362_1811044878_william-beaumont-hospital_standardcharges.csv",
+   "registry_name": "BEAUMONT HOSPITAL ROYAL OAK (ROYAL OAK, MI)",
+   "file_name": "William Beaumont Hospital / Corewell Health Grosse Pointe Hospital",
+   "file_address": "468 Cadieux Rd, Grosse Pointe, MI 48230",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names William Beaumont Hospital / Corewell Health Grosse Pointe Hospital at 468 Cadieux Rd, Grosse Pointe, MI 48230, not BEAUMONT HOSPITAL ROYAL OAK in ROYAL OAK, MI: sibling Corewell hospital (Grosse Pointe, NPI 1932396017) under the shared legal name William Beaumont Hospital; the publisher index lists a separate Royal Oak file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/230130.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "231322",
+   "source_url": "https://www.fhmc-mi.com/sites/default/files/staff/383527511_forest-health-medical-center_standardcharges.csv",
+   "registry_name": "CHARLEVOIX AREA HOSPITAL (CHARLEVOIX, MI)",
+   "file_name": "FOREST HEALTH MEDICAL CENTER LLC",
+   "file_address": "135 South Prospect Street, Ypsilanti, MI 48198",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names FOREST HEALTH MEDICAL CENTER LLC at 135 South Prospect Street, Ypsilanti, MI 48198, not CHARLEVOIX AREA HOSPITAL in CHARLEVOIX, MI: different organisation: Forest Health Medical Center, Ypsilanti. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/231322.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "231324",
+   "source_url": "https://www.uofmhealthsparrow.org/sites/default/files/2026-03/um-health-sparrow-carson-machine-readable-file-03-31-2026.csv",
+   "registry_name": "EATON RAPIDS MEDICAL CENTER (EATON RAPIDS, MI)",
+   "file_name": "University of Michigan Health-Sparrow Carson",
+   "file_address": "406 E Elm St, Carson City, MI 48811",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names University of Michigan Health-Sparrow Carson at 406 E Elm St, Carson City, MI 48811, not EATON RAPIDS MEDICAL CENTER in EATON RAPIDS, MI: sibling Sparrow hospital (Carson, Carson City); the publisher index lists a separate Sparrow Eaton file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/231324.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "231339",
+   "source_url": "https://assets.contentstack.io/v3/assets/blt3055f692fe7bf193/bltd52e7b32e4d867fc/381368744_corewell-health-big-rapids-hospital_standardcharges-1.csv",
+   "registry_name": "COREWELL HEALTH PENNOCK HOSPITAL (HASTINGS, MI)",
+   "file_name": "Corewell Health Big Rapids Hospital",
+   "file_address": "605 Oak Street, Big Rapids, MI 49307",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Corewell Health Big Rapids Hospital at 605 Oak Street, Big Rapids, MI 49307, not COREWELL HEALTH PENNOCK HOSPITAL in HASTINGS, MI: sibling Corewell hospital (Big Rapids); the publisher index lists a separate Pennock file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/231339.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "234042",
+   "source_url": "https://www.neuropsychiatrichospitals.net/price-transparency/834705526_medical-behavioral-hospital-of-michigan,-llc_standardcharges.csv",
+   "registry_name": "THE BEHAVIORAL CENTER OF MICHIGAN (WARREN, MI)",
+   "file_name": "Medical Behavioral Hospital of Michigan, LLC",
+   "file_address": "5802 S 9th Street Kalamazoo, MI 49009",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Medical Behavioral Hospital of Michigan, LLC at 5802 S 9th Street Kalamazoo, MI 49009, not THE BEHAVIORAL CENTER OF MICHIGAN in WARREN, MI: different organisation: Medical Behavioral Hospital of Michigan, Kalamazoo. Disproof pass: 2981 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/234042.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "240019",
+   "source_url": "https://www.essentiahealth.org/standard-charges/2026/200479568_Essentia-Ada_standardcharges.csv",
+   "registry_name": "ESSENTIA HEALTH DULUTH (DULUTH, MN)",
+   "file_name": "Essentia Health Ada / Ada Hospital",
+   "file_address": "Essentia Health Ada, 201 9th St W Ada, MN 56510",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Essentia Health Ada / Ada Hospital at Essentia Health Ada, 201 9th St W Ada, MN 56510, not ESSENTIA HEALTH DULUTH in DULUTH, MN: sibling Essentia hospital (Ada); the publisher index lists a separate Duluth file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/240019.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "240078",
+   "source_url": "https://requiredlearning.fairview.org/price_transparency/363517697_fairview-bethesda-hospital_standardcharges.csv",
+   "registry_name": "M HEALTH FAIRVIEW SOUTHDALE HOSPITAL (EDINA, MN)",
+   "file_name": "Fairview Bethesda Hospital / M Health Fairview Bethesda Hospital",
+   "file_address": "45 10th St. W, St. Paul, MN 55102-1062",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Fairview Bethesda Hospital / M Health Fairview Bethesda Hospital at 45 10th St. W, St. Paul, MN 55102-1062, not M HEALTH FAIRVIEW SOUTHDALE HOSPITAL in EDINA, MN: sibling Fairview hospital (Bethesda, St. Paul). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/240078.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "240080",
+   "source_url": "https://requiredlearning.fairview.org/price_transparency/363517697_fairview-bethesda-hospital_standardcharges.csv",
+   "registry_name": "M HEALTH FAIRVIEW UNIVERSITY OF MN MEDICAL CENTER (MINNEAPOLIS, MN)",
+   "file_name": "Fairview Bethesda Hospital / M Health Fairview Bethesda Hospital",
+   "file_address": "45 10th St. W, St. Paul, MN 55102-1062",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Fairview Bethesda Hospital / M Health Fairview Bethesda Hospital at 45 10th St. W, St. Paul, MN 55102-1062, not M HEALTH FAIRVIEW UNIVERSITY OF MN MEDICAL CENTER in MINNEAPOLIS, MN: sibling Fairview hospital (Bethesda, St. Paul). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/240080.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "240210",
+   "source_url": "https://requiredlearning.fairview.org/price_transparency/363517697_fairview-bethesda-hospital_standardcharges.csv",
+   "registry_name": "M HEALTH FAIRVIEW ST JOHN'S HOSPITAL (MAPLEWOOD, MN)",
+   "file_name": "Fairview Bethesda Hospital / M Health Fairview Bethesda Hospital",
+   "file_address": "45 10th St. W, St. Paul, MN 55102-1062",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Fairview Bethesda Hospital / M Health Fairview Bethesda Hospital at 45 10th St. W, St. Paul, MN 55102-1062, not M HEALTH FAIRVIEW ST JOHN'S HOSPITAL in MAPLEWOOD, MN: sibling Fairview hospital (Bethesda, St. Paul). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/240210.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "240213",
+   "source_url": "https://requiredlearning.fairview.org/price_transparency/363517697_fairview-bethesda-hospital_standardcharges.csv",
+   "registry_name": "M HEALTH FAIRVIEW WOODWINDS HOSPITAL (WOODBURY, MN)",
+   "file_name": "Fairview Bethesda Hospital / M Health Fairview Bethesda Hospital",
+   "file_address": "45 10th St. W, St. Paul, MN 55102-1062",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Fairview Bethesda Hospital / M Health Fairview Bethesda Hospital at 45 10th St. W, St. Paul, MN 55102-1062, not M HEALTH FAIRVIEW WOODWINDS HOSPITAL in WOODBURY, MN: sibling Fairview hospital (Bethesda, St. Paul). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/240213.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "241313",
+   "source_url": "https://www.essentiahealth.org/standard-charges/2026/410844574_Essentia-Deer-River_standardcharges.csv",
+   "registry_name": "ESSENTIA HEALTH ADA (ADA, MN)",
+   "file_name": "Essentia Health Deer River / Deer River Hospital",
+   "file_address": "Essentia Health Deer River, 115 10th Ave NE Deer River, MN 56636",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Essentia Health Deer River / Deer River Hospital at Essentia Health Deer River, 115 10th Ave NE Deer River, MN 56636, not ESSENTIA HEALTH ADA in ADA, MN: sibling Essentia hospital (Deer River); the publisher index lists a separate Ada file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/241313.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "241337",
+   "source_url": "https://www.premierhealth.com/docs/default-source/default-document-library/310537504_miami-valley-hospital_standardcharges.json?sfvrsn=97c2bb5c_10",
+   "registry_name": "NORTH VALLEY HEALTH CENTER (WARREN, MN)",
+   "file_name": "Miami Valley Hospital / Miami Valley Hospital North / Miami Valley Hospital Psychiatry (+4 more locations)",
+   "file_address": "One Wyoming Street, Dayton, OH 45409 | 9000 N. Main St, Englewood, OH 45415 | 2400 Miami Valley Dr, Centerville, OH 45459 (+3 more)",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:52Z serving this exact URL. The file's header names Miami Valley Hospital / Miami Valley Hospital North / Miami Valley Hospital Psychiatry (+4 more locations) at One Wyoming Street, Dayton, OH 45409 | 9000 N. Main St, Englewood, OH 45415 | 2400 Miami Valley Dr, Centerville, OH 45459 (+3 more), not NORTH VALLEY HEALTH CENTER in WARREN, MN: name coincidence 'Valley': Miami Valley Hospital, Dayton, Ohio. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/241337.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "250004",
+   "source_url": "https://amgihm.com/wp-content/uploads/2026/04/873202097_north-mississippi-amg-specialty-hospital_standardcharges.csv",
+   "registry_name": "NORTH MISSISSIPPI MEDICAL CENTER (TUPELO, MS)",
+   "file_name": "Mississippi LTAC Holdings, LLC / AMG Specialty Hospital - North Mississippi",
+   "file_address": "303 Medical Center Drive, Suite B, Batesvlle, MS 38606",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Mississippi LTAC Holdings, LLC / AMG Specialty Hospital - North Mississippi at 303 Medical Center Drive, Suite B, Batesvlle, MS 38606, not NORTH MISSISSIPPI MEDICAL CENTER in TUPELO, MS: name coincidence 'North Mississippi': AMG Specialty Hospital, Batesville. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/250004.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "250097",
+   "source_url": "https://cdn.accureg.net/trans/smrmc/640468873_Lawrence-County-Hospital_standardcharges.csv",
+   "registry_name": "SOUTHWEST MS REGIONAL MEDICAL CENTER (MCCOMB, MS)",
+   "file_name": "Lawrence County Hospital",
+   "file_address": "1065 E Broad Street, , Monticello, MS 39654",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Lawrence County Hospital at 1065 E Broad Street, , Monticello, MS 39654, not SOUTHWEST MS REGIONAL MEDICAL CENTER in MCCOMB, MS: separate hospital of the same owner (Lawrence County Hospital, Monticello); the publisher index lists a separate Southwest Mississippi Regional Medical Center file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/250097.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "260094",
+   "source_url": "https://cdn.coxhealth.com/documents/440577118_lester-e-cox-medical-centers_standardcharges.csv",
+   "registry_name": "COX MEDICAL CENTER BRANSON (BRANSON, MO)",
+   "file_name": "LESTER E COX MEDICAL CENTERS / Cox Medical Center South / Cox Medical Center North (+1 more locations)",
+   "file_address": "3801 S National Ave,Springfield,MO,65807 | 1423 N JeffersonAve,Springfield,MO,65802 | 3535 S National Ave,Springfield,MO,65807",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names LESTER E COX MEDICAL CENTERS / Cox Medical Center South / Cox Medical Center North (+1 more locations) at 3801 S National Ave,Springfield,MO,65807 | 1423 N JeffersonAve,Springfield,MO,65802 | 3535 S National Ave,Springfield,MO,65807, not COX MEDICAL CENTER BRANSON in BRANSON, MO: the file lists the three Springfield campuses of Lester E Cox Medical Centers; the publisher index lists a separate Cox Medical Center Branson file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/260094.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "271343",
+   "source_url": "https://pricetransparency.providence.org/alaska/live/911784793_providence-kodiak-island-medical-center_standardcharges.json",
+   "registry_name": "PROVIDENCE ST JOSEPH MEDICAL CENTER (POLSON, MT)",
+   "file_name": "Providence Health And Services - Washington / Providence Kodiak Island Medical Center",
+   "file_address": "1915 E Rezanof Dr, Kodiak, AK 99615",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Providence Health And Services - Washington / Providence Kodiak Island Medical Center at 1915 E Rezanof Dr, Kodiak, AK 99615, not PROVIDENCE ST JOSEPH MEDICAL CENTER in POLSON, MT: sibling Providence hospital in Kodiak, Alaska. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/271343.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "310001",
+   "source_url": "https://www.hackensackmeridianhealth.org/-/media/project/hmh/hmh/public/files/cdm/20260101/221487576-1831197508_hackensack-meridian-health_standardcharges.csv",
+   "registry_name": "HACKENSACK UNIVERSITY MEDICAL CENTER (HACKENSACK, NJ)",
+   "file_name": "Hackensack Meridian Health / Bayshore Community Hospital",
+   "file_address": "727 North Beers St., Holmdel, NJ 07733",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Hackensack Meridian Health / Bayshore Community Hospital at 727 North Beers St., Holmdel, NJ 07733, not HACKENSACK UNIVERSITY MEDICAL CENTER in HACKENSACK, NJ: sibling HMH hospital (Bayshore, Holmdel; NPI 1831197508); the publisher index lists a separate Hackensack University Medical Center file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/310001.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "310044",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/10274/223548695-1275583726_capital-health-system-inc_standardcharges.csv",
+   "registry_name": "CAPITAL HEALTH MEDICAL CENTER - HOPEWELL (PENNINGTON, NJ)",
+   "file_name": "Capital Health System Inc / Capital Health Regional Medical Center / Family Health Center (+1 more locations)",
+   "file_address": "750 Brunswick Ave, Trenton, NJ 08638-4514 | 433 Bellevue Ave, Trenton, NJ 08618-4514 | 601 Hamilton Ave, Trenton, NJ 08629",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Capital Health System Inc / Capital Health Regional Medical Center / Family Health Center (+1 more locations) at 750 Brunswick Ave, Trenton, NJ 08638-4514 | 433 Bellevue Ave, Trenton, NJ 08618-4514 | 601 Hamilton Ave, Trenton, NJ 08629, not CAPITAL HEALTH MEDICAL CENTER - HOPEWELL in PENNINGTON, NJ: the file lists three Trenton sites of Capital Health System (Regional Medical Center, NPI 1275583726); the publisher index lists a separate Hopewell file (NPI 1073516183). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/310044.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "310054",
+   "source_url": "https://www.hackensackmeridianhealth.org/-/media/project/hmh/hmh/public/files/cdm/20260101/221487576-1831197508_hackensack-meridian-health_standardcharges.csv",
+   "registry_name": "HACKENSACK MERIDIAN MOUNTAINSIDE MEDICAL (MONTCLAIR, NJ)",
+   "file_name": "Hackensack Meridian Health / Bayshore Community Hospital",
+   "file_address": "727 North Beers St., Holmdel, NJ 07733",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Hackensack Meridian Health / Bayshore Community Hospital at 727 North Beers St., Holmdel, NJ 07733, not HACKENSACK MERIDIAN MOUNTAINSIDE MEDICAL in MONTCLAIR, NJ: HMH Bayshore hospital file (Holmdel); Mountainside is a different hospital in Montclair. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/310054.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "310115",
+   "source_url": "https://www.atlantichealth.org/content/dam/ahs/insurance/price-transparency/221750190_centrastate-medical-center_standardcharges.csv",
+   "registry_name": "AHS HOSPITAL CORP (HACKETTSTOWN, NJ)",
+   "file_name": "CentraState Medical Center",
+   "file_address": "901 W Main St, Freehold Township, NJ 07728",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names CentraState Medical Center at 901 W Main St, Freehold Township, NJ 07728, not AHS HOSPITAL CORP in HACKETTSTOWN, NJ: sibling Atlantic Health hospital (CentraState, Freehold). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/310115.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "320004",
+   "source_url": "https://ernesthealth.com/pricing/2026/201563733_rehabilitation-hospital-of-southern-new-mexico_standard-charges.json",
+   "registry_name": "CHRISTUS SOUTHERN NEW MEXICO (ALAMOGORDO, NM)",
+   "file_name": "Rehabilitation Hospital of Southern New Mexico, Inc. / Rehabilitation Hospital of Southern New Mexico",
+   "file_address": "4441 E Lohman Ave, Las Cruces, NM 88011",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Rehabilitation Hospital of Southern New Mexico, Inc. / Rehabilitation Hospital of Southern New Mexico at 4441 E Lohman Ave, Las Cruces, NM 88011, not CHRISTUS SOUTHERN NEW MEXICO in ALAMOGORDO, NM: name coincidence 'Southern New Mexico': a rehabilitation hospital in Las Cruces. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/320004.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "320005",
+   "source_url": "https://secure.claraprice.net/price-transparency/EPCT-1699383596813/machine-readable/660686840_doctors-center-hospital---san-juan_standardcharges.json",
+   "registry_name": "SAN JUAN REGIONAL MEDICAL CENTER INC (FARMINGTON, NM)",
+   "file_name": "Doctors' Center Hospital - San Juan",
+   "file_address": "Calle San Rafael #1395, Santurce, PR 00909",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Doctors' Center Hospital - San Juan at Calle San Rafael #1395, Santurce, PR 00909, not SAN JUAN REGIONAL MEDICAL CENTER INC in FARMINGTON, NM: name coincidence 'San Juan': a hospital in San Juan, Puerto Rico. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/320005.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "330126",
+   "source_url": "https://www.garnethealth.org/sites/default/files/cms-hpt/146049030_garnet-health-medical-center-catskills_standardcharges.csv",
+   "registry_name": "GARNET HEALTH MEDICAL CENTER (MIDDLETOWN, NY)",
+   "file_name": "Garnet Health Medical Center Catskills",
+   "file_address": "68 Harris Bushville Road, Harris, NY 12742",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Garnet Health Medical Center Catskills at 68 Harris Bushville Road, Harris, NY 12742, not GARNET HEALTH MEDICAL CENTER in MIDDLETOWN, NY: sibling Garnet hospital (Catskills, Harris/Callicoon); the publisher index lists a separate Garnet Health Medical Center file. This is the correct file for CCN 331303. Disproof pass: 262144 bytes searched, registry name phrase hits 2, registry street hits 0, file NPIs located at the registry street 0. disproof failed after reading the hit: the phrase only occurs inside the longer name 'Garnet Health Medical Center Catskills' (Harris NY). Evidence: evidence/headers/330126.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "330205",
+   "source_url": "https://www.wmchealth.org/wp-content/uploads/2026/05/141347717_bon-secours-community-hospital_standardcharges.csv",
+   "registry_name": "ST ANTHONY COMMUNITY HOSPITAL (WARWICK, NY)",
+   "file_name": "Bon Secours Community Hospital",
+   "file_address": "160 East Main St. Port Jervis NY 12771",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Bon Secours Community Hospital at 160 East Main St. Port Jervis NY 12771, not ST ANTHONY COMMUNITY HOSPITAL in WARWICK, NY: sibling hospital (Bon Secours Community Hospital, Port Jervis); the WMC index lists a separate St. Anthony's Community Hospital file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/330205.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "330279",
+   "source_url": "https://www.chsbuffalo.org/wp-content/uploads/2025/02/16-0762843_Kenmore-Mercy-Hospital_StandardCharges.csv",
+   "registry_name": "MERCY HOSPITAL OF BUFFALO (BUFFALO, NY)",
+   "file_name": "Kenmore Mercy Hospital",
+   "file_address": "2950 Elmwood Avenue, Kenmore, NY 14217",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:53Z serving this exact URL. The file's header names Kenmore Mercy Hospital at 2950 Elmwood Avenue, Kenmore, NY 14217, not MERCY HOSPITAL OF BUFFALO in BUFFALO, NY: sibling Catholic Health hospital (Kenmore Mercy); the publisher index lists a separate Mercy Hospital of Buffalo file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/330279.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "340004",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11239/560552787_north-carolina-baptist-hospital_standardcharges.csv",
+   "registry_name": "HIGH POINT REGIONAL HEALTH SYSTEM (HIGH POINT, NC)",
+   "file_name": "North Carolina Baptist Hospital / Brenner Children's Hospital",
+   "file_address": "Medical Center Blvd, Winston Salem, NC 27157",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names North Carolina Baptist Hospital / Brenner Children's Hospital at Medical Center Blvd, Winston Salem, NC 27157, not HIGH POINT REGIONAL HEALTH SYSTEM in HIGH POINT, NC: sibling Atrium Wake Forest hospital (NC Baptist, Winston-Salem); the publisher index lists a separate High Point file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/340004.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "340064",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11241/560543238_lexington-medical-center_standardcharges.csv",
+   "registry_name": "WILKES REGIONAL MEDICAL CENTER (NORTH WILKESBORO, NC)",
+   "file_name": "Lexington Medical Center",
+   "file_address": "250 Hospital Dr, Lexington, NC 27292",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names Lexington Medical Center at 250 Hospital Dr, Lexington, NC 27292, not WILKES REGIONAL MEDICAL CENTER in NORTH WILKESBORO, NC: sibling Atrium Wake Forest hospital (Lexington); the publisher index lists a separate Wilkes file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/340064.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "340114",
+   "source_url": "https://www.ncdhhs.gov/documents/broughton-hospital-machine-readable-charge-sheet/open",
+   "registry_name": "REX HOSPITAL (RALEIGH, NC)",
+   "file_name": "Broughton Hospital",
+   "file_address": "1000 S Sterling St, Morganton, NC 28655",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names Broughton Hospital at 1000 S Sterling St, Morganton, NC 28655, not REX HOSPITAL in RALEIGH, NC: different organisation: Broughton Hospital, Morganton (state psychiatric hospital). Disproof pass: 3393 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/340114.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "360075",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/12952/341567805-1518042175_university-hospitals-health-system_standardcharges.csv",
+   "registry_name": "UH REGIONAL HOSPITALS (CHARDON, OH)",
+   "file_name": "University Hospitals Health System / UH Rainbow Babies & Children's Hospital",
+   "file_address": "11100 Euclid Avenue, Cleveland OH 44106 | 3999 Richmond Road , Beachwood OH 44122 | 2101 Adelbert Road, Cleveland OH 44106",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names University Hospitals Health System / UH Rainbow Babies & Children's Hospital at 11100 Euclid Avenue, Cleveland OH 44106 | 3999 Richmond Road , Beachwood OH 44122 | 2101 Adelbert Road, Cleveland OH 44106, not UH REGIONAL HOSPITALS in CHARDON, OH: the file is UH Rainbow Babies & Children's (NPI 1518042175 in the file name); the publisher index lists a separate Geauga (UH Regional Hospitals) file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/360075.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "360098",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11434/371848577-1841789427_university-hospitals-health-system_standardcharges.csv",
+   "registry_name": "LAKE HEALTH (CONCORD, OH)",
+   "file_name": "University Hospitals Health System / University Hospitals Beachwood Medical Center",
+   "file_address": "25501 Chagrin Boulevard, Beachwood, OH 44122",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names University Hospitals Health System / University Hospitals Beachwood Medical Center at 25501 Chagrin Boulevard, Beachwood, OH 44122, not LAKE HEALTH in CONCORD, OH: the file is UH Beachwood Medical Center's (25501 Chagrin Blvd: the correct file for CCN 360367); the publisher index lists a separate TriPoint file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/360098.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "360123",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/12952/341567805-1518042175_university-hospitals-health-system_standardcharges.csv",
+   "registry_name": "UH ST JOHN MEDICAL CENTER (WESTLAKE, OH)",
+   "file_name": "University Hospitals Health System / UH Rainbow Babies & Children's Hospital",
+   "file_address": "11100 Euclid Avenue, Cleveland OH 44106 | 3999 Richmond Road , Beachwood OH 44122 | 2101 Adelbert Road, Cleveland OH 44106",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names University Hospitals Health System / UH Rainbow Babies & Children's Hospital at 11100 Euclid Avenue, Cleveland OH 44106 | 3999 Richmond Road , Beachwood OH 44122 | 2101 Adelbert Road, Cleveland OH 44106, not UH ST JOHN MEDICAL CENTER in WESTLAKE, OH: the file is UH Rainbow Babies & Children's; the publisher index lists a separate St. John Medical Center file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/360123.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "360145",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/12952/341567805-1518042175_university-hospitals-health-system_standardcharges.csv",
+   "registry_name": "UNIVERSITY HOSPITALS - ELYRIA MEDICAL CENTER (ELYRIA, OH)",
+   "file_name": "University Hospitals Health System / UH Rainbow Babies & Children's Hospital",
+   "file_address": "11100 Euclid Avenue, Cleveland OH 44106 | 3999 Richmond Road , Beachwood OH 44122 | 2101 Adelbert Road, Cleveland OH 44106",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names University Hospitals Health System / UH Rainbow Babies & Children's Hospital at 11100 Euclid Avenue, Cleveland OH 44106 | 3999 Richmond Road , Beachwood OH 44122 | 2101 Adelbert Road, Cleveland OH 44106, not UNIVERSITY HOSPITALS - ELYRIA MEDICAL CENTER in ELYRIA, OH: the file is UH Rainbow Babies & Children's; the publisher index lists a separate Elyria Medical Center file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/360145.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "360159",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/10270/310993422_greenfield-area-medical-center_standardcharges.csv",
+   "registry_name": "ADENA REGIONAL MEDICAL CENTER (CHILLICOTHE, OH)",
+   "file_name": "Greenfield Area Medical Center / Adena Greenfield Medical Center",
+   "file_address": "550 Mirabeau Street, Greenfield, OH 45123",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names Greenfield Area Medical Center / Adena Greenfield Medical Center at 550 Mirabeau Street, Greenfield, OH 45123, not ADENA REGIONAL MEDICAL CENTER in CHILLICOTHE, OH: sibling Adena hospital (Greenfield); the publisher index lists a separate Adena Regional Medical Center file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed after reading the hit: the NPI's MAILING address is Adena's office at 272 Hospital Rd (same owner); its practice location and the header are the Greenfield hospital. Evidence: evidence/headers/360159.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "360175",
+   "source_url": "https://ummh-price-transparency.s3.us-east-2.amazonaws.com/042103555_umass-memorial-healthalliance-clinton-hospital-inc._standardcharges.csv",
+   "registry_name": "CLINTON MEMORIAL HOSPITAL (WILMINGTON, OH)",
+   "file_name": "HealthAlliance - Clinton Hospital / HealthAlliance - Clinton, Leominster Campus / HealthAlliance Clinton, Clinton Campus (+1 more locations)",
+   "file_address": "60 Hospital Rd. Leominster, MA 01453 | 201 Highland St Clinton, MA 01510 | 275 Nichols Road Fitchburg, MA 01420",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names HealthAlliance - Clinton Hospital / HealthAlliance - Clinton, Leominster Campus / HealthAlliance Clinton, Clinton Campus (+1 more locations) at 60 Hospital Rd. Leominster, MA 01453 | 201 Highland St Clinton, MA 01510 | 275 Nichols Road Fitchburg, MA 01420, not CLINTON MEMORIAL HOSPITAL in WILMINGTON, OH: name coincidence 'Clinton': HealthAlliance-Clinton Hospital, Massachusetts. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/360175.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "360367",
+   "source_url": "https://my.clevelandclinic.org/-/scassets/files/org/patients-visitors/hospital-standard-charge-files/471069448_cleveland-clinic-rehabilitation-hospital-avon_standardcharges.csv?la=en",
+   "registry_name": "LAKE HEALTH BEACHWOOD MEDICAL CENTER (BEACHWOOD, OH)",
+   "file_name": "Cleveland Clinic Rehabilitation Hospitals, LLC d/b/a Cleveland Clinic Rehabilitation Hospital, Avon",
+   "file_address": "33355 Health Campus Boulevard, Avon, OH 44011",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names Cleveland Clinic Rehabilitation Hospitals, LLC d/b/a Cleveland Clinic Rehabilitation Hospital, Avon at 33355 Health Campus Boulevard, Avon, OH 44011, not LAKE HEALTH BEACHWOOD MEDICAL CENTER in BEACHWOOD, OH: different organisation: Cleveland Clinic Rehabilitation Hospital, Avon. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/360367.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "370006",
+   "source_url": "https://mrfs.hyvehealthcare.com/Emerus/352635546_IACC-EHI-NW_LLC_standardcharges.csv",
+   "registry_name": "INTEGRIS HEALTH PONCA CITY (PONCA CITY, OK)",
+   "file_name": "INTEGRIS Community Hospital / Integris Community Hospital - Council Crossing / Integris Community Hospital - Moore (+2 more locations)",
+   "file_address": "9417 N. Council Road, Oklahoma City, OK 73162 | 1401 SW 34th Street, Moore, OK 73160 | 4801 S. E. 15th Street, Del City, OK 73115 (+1 more)",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names INTEGRIS Community Hospital / Integris Community Hospital - Council Crossing / Integris Community Hospital - Moore (+2 more locations) at 9417 N. Council Road, Oklahoma City, OK 73162 | 1401 SW 34th Street, Moore, OK 73160 | 4801 S. E. 15th Street, Del City, OK 73115 (+1 more), not INTEGRIS HEALTH PONCA CITY in PONCA CITY, OK: the file lists four Oklahoma City-area INTEGRIS Community Hospital micro-hospitals, none in Ponca City. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/370006.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "370013",
+   "source_url": "https://www.mercy.net/content/dam/mercy/en/web-assets/charge-files/274736089_mercy-rehabilitation-hospital-oklahoma-city-llc_standardcharges.csv",
+   "registry_name": "MERCY HOSPITAL OKLAHOMA CITY, INC (OKLAHOMA CITY, OK)",
+   "file_name": "Mercy Rehabilitation Hospital Oklahoma City, LLC",
+   "file_address": "5401 W. Memorial Road Oklahoma City OK 73142",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names Mercy Rehabilitation Hospital Oklahoma City, LLC at 5401 W. Memorial Road Oklahoma City OK 73142, not MERCY HOSPITAL OKLAHOMA CITY, INC in OKLAHOMA CITY, OK: separately licensed sibling (Mercy Rehabilitation Hospital, 5401 W Memorial Rd); the publisher index lists a separate Mercy Hospital Oklahoma City file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/370013.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "370015",
+   "source_url": "https://cdn.ardenthealthservices.com/price-transparency/45-2711804_Hillcrest-Hospital-South_standardcharges.csv",
+   "registry_name": "HILLCREST HOSPITAL PRYOR (PRYOR, OK)",
+   "file_name": "AHS Southcrest Hospital, LLC / Hillcrest Hospital South",
+   "file_address": "8801 S. 101st E. Ave., Tulsa, OK 74133",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names AHS Southcrest Hospital, LLC / Hillcrest Hospital South at 8801 S. 101st E. Ave., Tulsa, OK 74133, not HILLCREST HOSPITAL PRYOR in PRYOR, OK: sibling Hillcrest hospital (Hillcrest Hospital South, Tulsa); the publisher index lists a separate Hillcrest Hospital Pryor file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/370015.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "370215",
+   "source_url": "https://www.okheart.com/wp-content/uploads/price-transparency/261131647-1841442274_Oklahoma-Heart-Hospital-South-LLC_standardcharges.json",
+   "registry_name": "OKLAHOMA HEART HOSPITAL, LLC (OKLAHOMA CITY, OK)",
+   "file_name": "Oklahoma Heart Hospital South, LLC / Oklahoma Heart Hospital South Outpatient Center / Oklahoma Heart Hospital South Outpatient Cardiac Rehab (+2 more locations)",
+   "file_address": "5200 East I-240 Service Road Oklahoma City, OK 73135 | 5224 E. I-240 Service Road Ste 100 Oklahoma City, OK 73135 | 5224 E. I-240 Service Road Suite 302 Oklahoma City, OK 73135 (+3 more)",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names Oklahoma Heart Hospital South, LLC / Oklahoma Heart Hospital South Outpatient Center / Oklahoma Heart Hospital South Outpatient Cardiac Rehab (+2 more locations) at 5200 East I-240 Service Road Oklahoma City, OK 73135 | 5224 E. I-240 Service Road Ste 100 Oklahoma City, OK 73135 | 5224 E. I-240 Service Road Suite 302 Oklahoma City, OK 73135 (+3 more), not OKLAHOMA HEART HOSPITAL, LLC in OKLAHOMA CITY, OK: separately licensed sibling (Oklahoma Heart Hospital South, license OK 2379); the publisher index lists a separate Oklahoma Heart Hospital file. Disproof pass: 524288 bytes searched, registry name phrase hits 7, registry street hits 0, file NPIs located at the registry street 0. disproof failed after reading the hit: the phrase only occurs inside the longer name 'Oklahoma Heart Hospital South' (5200 East I-240 Service Road and Shawnee sites). Evidence: evidence/headers/370215.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "380014",
+   "source_url": "https://samaritanhealth.pt.panaceainc.com/MRFDownload/samaritanhealth/albany",
+   "registry_name": "GOOD SAMARITAN REGIONAL MEDICAL CENTER (CORVALLIS, OR)",
+   "file_name": "ALBANY GENERAL HOSPITAL / Samaritan Albany General Hospital",
+   "file_address": "1046 Southwest Sixth Avenue, Albany, OR 97321",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names ALBANY GENERAL HOSPITAL / Samaritan Albany General Hospital at 1046 Southwest Sixth Avenue, Albany, OR 97321, not GOOD SAMARITAN REGIONAL MEDICAL CENTER in CORVALLIS, OR: sibling Samaritan hospital (Albany General). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/380014.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "390062",
+   "source_url": "https://www.conemaugh.org/docs/ahconemaughhealthsystemlibraries/hcl/mrf2q26/364787404_conemaugh-meyersdale-medical-center_standardcharges.csv",
+   "registry_name": "CONEMAUGH NASON MEDICAL CENTER (ROARING SPRING, PA)",
+   "file_name": "Conemaugh Meyersdale Medical Center",
+   "file_address": "200 Hospital Drive Meyersdale PA 15552",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names Conemaugh Meyersdale Medical Center at 200 Hospital Drive Meyersdale PA 15552, not CONEMAUGH NASON MEDICAL CENTER in ROARING SPRING, PA: sibling Conemaugh hospital (Meyersdale); the publisher index lists a separate Nason file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/390062.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "390139",
+   "source_url": "https://www.mainlinehealth.org/-/media/files/pdf/basic-content/patient-services/patient-billing/price-transparency/2026/23-1352160_bryn-mawr-rehabilitation-hospital_standardcharges.csv",
+   "registry_name": "BRYN MAWR HOSPITAL (BRYN MAWR, PA)",
+   "file_name": "Bryn Mawr Rehabilitation Hospital",
+   "file_address": "414 Paoli Pike, Malvern, PA 19355",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names Bryn Mawr Rehabilitation Hospital at 414 Paoli Pike, Malvern, PA 19355, not BRYN MAWR HOSPITAL in BRYN MAWR, PA: sibling Main Line Health hospital (Bryn Mawr Rehabilitation Hospital, Malvern); the publisher index lists a separate Bryn Mawr Hospital file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/390139.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "390430",
+   "source_url": "https://lvhn.pt.panaceainc.com/MRFDownload/lvhn/lehigh",
+   "registry_name": "LEHIGH VALLEY HOSPITAL - MACUNGIE (MACUNGIE, PA)",
+   "file_name": "LEHIGH VALLEY HOSPITAL / Lehigh Valley Hospital - Cedar Crest / Lehigh Valley Hospital - Muhlenberg (+6 more locations)",
+   "file_address": "1200 S Cedar Crest Blvd, Allentown, PA 18103-6202 | 2545 Schoenersville Rd, Bethlehem, PA 18017-7300 | 3780 Hecktown Road, Easton, PA 18045-2355 (+5 more)",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names LEHIGH VALLEY HOSPITAL / Lehigh Valley Hospital - Cedar Crest / Lehigh Valley Hospital - Muhlenberg (+6 more locations) at 1200 S Cedar Crest Blvd, Allentown, PA 18103-6202 | 2545 Schoenersville Rd, Bethlehem, PA 18017-7300 | 3780 Hecktown Road, Easton, PA 18045-2355 (+5 more), not LEHIGH VALLEY HOSPITAL - MACUNGIE in MACUNGIE, PA: the file enumerates 8 Lehigh Valley Hospital campuses, none in Macungie; the publisher index lists a separate Macungie file (CHP-LVHN JV, LLC). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/390430.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "420004",
+   "source_url": "https://d3crna64wemw02.cloudfront.net/asset/339713052848/document_oc1lmkhfpd32n2vsn0omamdq72/571098556_musc-health-black-river-medical-center_standardcharges",
+   "registry_name": "MUSC MEDICAL CENTER (CHARLESTON, SC)",
+   "file_name": "MUSC Health Black River Medical Center",
+   "file_address": "3555 Williamsburg County Highway, Cades, SC 29518",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names MUSC Health Black River Medical Center at 3555 Williamsburg County Highway, Cades, SC 29518, not MUSC MEDICAL CENTER in CHARLESTON, SC: sibling MUSC hospital (Black River, Cades); the publisher index lists a separate Charleston main-campus file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/420004.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "420019",
+   "source_url": "https://d3crna64wemw02.cloudfront.net/asset/339713052848/document_oc1lmkhfpd32n2vsn0omamdq72/571098556_musc-health-black-river-medical-center_standardcharges",
+   "registry_name": "MUSC HEALTH CHESTER MEDICAL CENTER (CHESTER, SC)",
+   "file_name": "MUSC Health Black River Medical Center",
+   "file_address": "3555 Williamsburg County Highway, Cades, SC 29518",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names MUSC Health Black River Medical Center at 3555 Williamsburg County Highway, Cades, SC 29518, not MUSC HEALTH CHESTER MEDICAL CENTER in CHESTER, SC: sibling MUSC hospital (Black River, Cades); the publisher index lists a separate Chester file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/420019.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "420036",
+   "source_url": "https://d3crna64wemw02.cloudfront.net/asset/339713052848/document_oc1lmkhfpd32n2vsn0omamdq72/571098556_musc-health-black-river-medical-center_standardcharges",
+   "registry_name": "MUSC HEALTH LANCASTER MEDICAL CENTER (LANCASTER, SC)",
+   "file_name": "MUSC Health Black River Medical Center",
+   "file_address": "3555 Williamsburg County Highway, Cades, SC 29518",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names MUSC Health Black River Medical Center at 3555 Williamsburg County Highway, Cades, SC 29518, not MUSC HEALTH LANCASTER MEDICAL CENTER in LANCASTER, SC: sibling MUSC hospital (Black River, Cades); the publisher index lists a separate Lancaster file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/420036.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "420048",
+   "source_url": "https://d3crna64wemw02.cloudfront.net/asset/339713052848/document_oc1lmkhfpd32n2vsn0omamdq72/571098556_musc-health-black-river-medical-center_standardcharges",
+   "registry_name": "KERSHAWHEALTH (CAMDEN, SC)",
+   "file_name": "MUSC Health Black River Medical Center",
+   "file_address": "3555 Williamsburg County Highway, Cades, SC 29518",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names MUSC Health Black River Medical Center at 3555 Williamsburg County Highway, Cades, SC 29518, not KERSHAWHEALTH in CAMDEN, SC: sibling MUSC hospital (Black River, Cades); the publisher index lists a separate Kershaw file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/420048.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "420055",
+   "source_url": "https://d3crna64wemw02.cloudfront.net/asset/339713052848/document_oc1lmkhfpd32n2vsn0omamdq72/571098556_musc-health-black-river-medical-center_standardcharges",
+   "registry_name": "MUSC HEALTH MARION MEDICAL CENTER (MULLINS, SC)",
+   "file_name": "MUSC Health Black River Medical Center",
+   "file_address": "3555 Williamsburg County Highway, Cades, SC 29518",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:54Z serving this exact URL. The file's header names MUSC Health Black River Medical Center at 3555 Williamsburg County Highway, Cades, SC 29518, not MUSC HEALTH MARION MEDICAL CENTER in MULLINS, SC: sibling MUSC hospital (Black River, Cades); the publisher index lists a separate Marion file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/420055.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "420091",
+   "source_url": "https://d3crna64wemw02.cloudfront.net/asset/339713052848/document_oc1lmkhfpd32n2vsn0omamdq72/571098556_musc-health-black-river-medical-center_standardcharges",
+   "registry_name": "MUSC HEALTH FLORENCE MEDICAL CENTER (FLORENCE, SC)",
+   "file_name": "MUSC Health Black River Medical Center",
+   "file_address": "3555 Williamsburg County Highway, Cades, SC 29518",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names MUSC Health Black River Medical Center at 3555 Williamsburg County Highway, Cades, SC 29518, not MUSC HEALTH FLORENCE MEDICAL CENTER in FLORENCE, SC: sibling MUSC hospital (Black River, Cades); the publisher index lists a separate Florence file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/420091.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "440132",
+   "source_url": "https://www.wth.org/wp-content/uploads/standard-charges/62-1624171_BH_Standard_Charges.csv",
+   "registry_name": "WEST TENNESSEE HEALTHCARE HENRY COUNTY HOSPITAL (PARIS, TN)",
+   "file_name": "West Tennessee Healthcare Bolivar Hospital",
+   "file_address": "650 Nuckolls Road, Bolivar, TN 38008-1532",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names West Tennessee Healthcare Bolivar Hospital at 650 Nuckolls Road, Bolivar, TN 38008-1532, not WEST TENNESSEE HEALTHCARE HENRY COUNTY HOSPITAL in PARIS, TN: sibling West Tennessee Healthcare hospital (Bolivar). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/440132.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "450101",
+   "source_url": "https://wadcdn.azureedge.net/bswhealth/com/siteassets/pricing-transparency/203749695_baylor-scott--white-emergency-medical-center--cedar-park_standardcharges.csv",
+   "registry_name": "BAYLOR SCOTT & WHITE MEDICAL CENTER HILLCREST (WACO, TX)",
+   "file_name": "Baylor Scott & White Emergency Medical Center - Cedar Park",
+   "file_address": "900 East Whitestone Boulevard, Cedar Park, TX 78613",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Baylor Scott & White Emergency Medical Center - Cedar Park at 900 East Whitestone Boulevard, Cedar Park, TX 78613, not BAYLOR SCOTT & WHITE MEDICAL CENTER HILLCREST in WACO, TX: sibling BSW facility (Emergency Medical Center, Cedar Park); the publisher index lists a separate Hillcrest file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/450101.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "450358",
+   "source_url": "https://www.houstonmethodist.org/-/media/files/patient-resources/452118_houston-methodist-continuing-care-hospital_standard-charges.ashx",
+   "registry_name": "HOUSTON METHODIST HOSPITAL (HOUSTON, TX)",
+   "file_name": "Houston Methodist Continuing Care Hospital",
+   "file_address": "701 S Fry Road, Katy, TX 77450",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Houston Methodist Continuing Care Hospital at 701 S Fry Road, Katy, TX 77450, not HOUSTON METHODIST HOSPITAL in HOUSTON, TX: sibling Houston Methodist facility (Continuing Care Hospital, Katy); the publisher index lists a separate Houston Methodist Hospital file. Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/450358.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "450422",
+   "source_url": "https://wadcdn.azureedge.net/bswhealth/com/siteassets/pricing-transparency/203749695_baylor-scott--white-emergency-medical-center--cedar-park_standardcharges.csv",
+   "registry_name": "BAYLOR SCOTT AND WHITE MEDICAL CENTER UPTOWN (DALLAS, TX)",
+   "file_name": "Baylor Scott & White Emergency Medical Center - Cedar Park",
+   "file_address": "900 East Whitestone Boulevard, Cedar Park, TX 78613",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Baylor Scott & White Emergency Medical Center - Cedar Park at 900 East Whitestone Boulevard, Cedar Park, TX 78613, not BAYLOR SCOTT AND WHITE MEDICAL CENTER UPTOWN in DALLAS, TX: sibling BSW facility (Emergency Medical Center, Cedar Park). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/450422.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "450684",
+   "source_url": "https://memorialhermann.org/-/media/memorial-hermann/org/files/patients-and-visitors/cms-standard-hospital-charges/741152597_childrens-memorial-hermann-hospital_standardcharges.csv",
+   "registry_name": "MEMORIAL HERMANN NORTHEAST HOSPITAL (HUMBLE, TX)",
+   "file_name": "Children's Memorial Hermann Hospital",
+   "file_address": "6411 Fannin, Houston, TX 77030",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Children's Memorial Hermann Hospital at 6411 Fannin, Houston, TX 77030, not MEMORIAL HERMANN NORTHEAST HOSPITAL in HUMBLE, TX: sibling Memorial Hermann facility (Children's Memorial Hermann, 6411 Fannin); the publisher index lists a separate Northeast file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/450684.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "450847",
+   "source_url": "https://memorialhermann.org/-/media/memorial-hermann/org/files/patients-and-visitors/cms-standard-hospital-charges/741152597_childrens-memorial-hermann-hospital_standardcharges.csv",
+   "registry_name": "MEMORIAL HERMANN KATY HOSPITAL (KATY, TX)",
+   "file_name": "Children's Memorial Hermann Hospital",
+   "file_address": "6411 Fannin, Houston, TX 77030",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Children's Memorial Hermann Hospital at 6411 Fannin, Houston, TX 77030, not MEMORIAL HERMANN KATY HOSPITAL in KATY, TX: sibling Memorial Hermann facility (Children's Memorial Hermann, 6411 Fannin); the publisher index lists a separate Katy file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/450847.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "450848",
+   "source_url": "https://memorialhermann.org/-/media/memorial-hermann/org/files/patients-and-visitors/cms-standard-hospital-charges/741152597_childrens-memorial-hermann-hospital_standardcharges.csv",
+   "registry_name": "MEMORIAL HERMANN SUGAR LAND HOSPITAL (SUGAR LAND, TX)",
+   "file_name": "Children's Memorial Hermann Hospital",
+   "file_address": "6411 Fannin, Houston, TX 77030",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Children's Memorial Hermann Hospital at 6411 Fannin, Houston, TX 77030, not MEMORIAL HERMANN SUGAR LAND HOSPITAL in SUGAR LAND, TX: sibling Memorial Hermann facility (Children's Memorial Hermann, 6411 Fannin); the publisher index lists a separate Sugar Land file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/450848.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "450864",
+   "source_url": "https://wadcdn.azureedge.net/bswhealth/com/siteassets/pricing-transparency/202850920_baylor-scott--white-continuing-care-hospital_standardcharges.csv",
+   "registry_name": "BAYLOR SCOTT & WHITE TEXAS SPINE & JOINT HOSPITAL (TYLER, TX)",
+   "file_name": "Baylor Scott & White Continuing Care Hospital",
+   "file_address": "546 N. Kegley Rd., Temple, TX 76502",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Baylor Scott & White Continuing Care Hospital at 546 N. Kegley Rd., Temple, TX 76502, not BAYLOR SCOTT & WHITE TEXAS SPINE & JOINT HOSPITAL in TYLER, TX: sibling BSW facility (Continuing Care Hospital, Temple). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/450864.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "451354",
+   "source_url": "https://hamiltonhospital.slicedhealth.io/pricer/742570068_HamiltonGeneralHospital_standardcharges.CSV",
+   "registry_name": "HAMILTON HOSPITAL (OLNEY, TX)",
+   "file_name": "Hamilton General Hospital / HamiltonGeneralHospital / Hamilton County Hospital District",
+   "file_address": "North Brown Street, Hamilton, TX 76531 | N/A",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Hamilton General Hospital / HamiltonGeneralHospital / Hamilton County Hospital District at North Brown Street, Hamilton, TX 76531 | N/A, not HAMILTON HOSPITAL in OLNEY, TX: name coincidence 'Hamilton': Hamilton General Hospital in Hamilton TX, not Hamilton Hospital in Olney TX. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/451354.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "451396",
+   "source_url": "https://wadcdn.azureedge.net/bswhealth/com/siteassets/pricing-transparency/203749695_baylor-scott--white-emergency-medical-center--cedar-park_standardcharges.csv",
+   "registry_name": "MID COAST MEDICAL CENTER - CENTRAL (LLANO, TX)",
+   "file_name": "Baylor Scott & White Emergency Medical Center - Cedar Park",
+   "file_address": "900 East Whitestone Boulevard, Cedar Park, TX 78613",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Baylor Scott & White Emergency Medical Center - Cedar Park at 900 East Whitestone Boulevard, Cedar Park, TX 78613, not MID COAST MEDICAL CENTER - CENTRAL in LLANO, TX: different organisation: BSW Emergency Medical Center, Cedar Park. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/451396.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "490019",
+   "source_url": "https://brand.uvahealth.com/api/asset/eyJjbGllbnRJZCI6bnVsbCwiaWQiOjEwMzY1MywidGltZXN0YW1wIjoxNzc0ODg0MjgyLCJ2ZXJzaW9uIjoxNzc0NTU3ODAxfQ:uva-health:HZO3laOkYrq590lgmFn0RvRs16GKxxflQ01jS9Zgweg/download",
+   "registry_name": "UVA HEALTH CULPEPER MEDICAL CENTER (CULPEPER, VA)",
+   "file_name": "University of Virginia Medical Center",
+   "file_address": "1215 Lee Street Charlottesville, VA 22903",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names University of Virginia Medical Center at 1215 Lee Street Charlottesville, VA 22903, not UVA HEALTH CULPEPER MEDICAL CENTER in CULPEPER, VA: the file is the Charlottesville medical center's (1215 Lee Street); the publisher index lists a separate UVA Health Culpeper Medical Center file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/490019.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "490101",
+   "source_url": "https://www.inova.org/sites/default/files/patient_visitor/price_transparency/2026/540620889_inova-fairfax-hospital_standardcharges.csv",
+   "registry_name": "INOVA FAIR OAKS HOSPITAL (FAIRFAX, VA)",
+   "file_name": "Inova Fairfax Hospital",
+   "file_address": "3300 Gallows Road, Falls Church, VA 22042-3307",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Inova Fairfax Hospital at 3300 Gallows Road, Falls Church, VA 22042-3307, not INOVA FAIR OAKS HOSPITAL in FAIRFAX, VA: sibling Inova hospital (Fairfax, Falls Church); the publisher index lists a separate Fair Oaks file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/490101.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "500002",
+   "source_url": "https://pricetransparency.providence.org/alaska/live/911784793_providence-kodiak-island-medical-center_standardcharges.json",
+   "registry_name": "PROVIDENCE ST MARY MEDICAL CENTER (WALLA WALLA, WA)",
+   "file_name": "Providence Health And Services - Washington / Providence Kodiak Island Medical Center",
+   "file_address": "1915 E Rezanof Dr, Kodiak, AK 99615",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Providence Health And Services - Washington / Providence Kodiak Island Medical Center at 1915 E Rezanof Dr, Kodiak, AK 99615, not PROVIDENCE ST MARY MEDICAL CENTER in WALLA WALLA, WA: sibling Providence hospital in Kodiak, Alaska (this hospital's own file is the one now served on CCN 050300). Disproof pass: 524288 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/500002.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "501301",
+   "source_url": "https://cascademedical.org/sites/default/files/910856279_chelan-county-public-hospital-district-no-1_standardcharges.csv",
+   "registry_name": "GARFIELD COUNTY PUBLIC HOSPITAL DISTRICT #1 (POMEROY, WA)",
+   "file_name": "Chelan County Public Hospital District No 1 / Cascade Medical",
+   "file_address": "817 Commercial Street, Leavenworth, WA, 98826-1316",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:56Z serving this exact URL. The file's header names Chelan County Public Hospital District No 1 / Cascade Medical at 817 Commercial Street, Leavenworth, WA, 98826-1316, not GARFIELD COUNTY PUBLIC HOSPITAL DISTRICT #1 in POMEROY, WA: name coincidence 'County Public Hospital District No 1': Cascade Medical, Leavenworth (Chelan County). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/501301.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "501317",
+   "source_url": "https://cbh.goredde.com/Estimator/Files/91-1539121_Columbia_Basin_Family_Medicine_standardcharges.csv",
+   "registry_name": "COLUMBIA BASIN HOSPITAL (EPHRATA, WA)",
+   "file_name": "Dayton General Hospital",
+   "file_address": "1012 S 3rd St, Dayton, WA 99328",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:55Z serving this exact URL. The file's header names Dayton General Hospital at 1012 S 3rd St, Dayton, WA 99328, not COLUMBIA BASIN HOSPITAL in EPHRATA, WA: header names another district's hospital (Dayton General, NPI 1134128911); the publisher index labels this file 'Columbia Basin Family Medicine' (a clinic) and lists a separate Columbia Basin Hospital file, so neither reading makes it this hospital's file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/501317.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "501337",
+   "source_url": "https://www.yourlourdes.com/docs/ahlourdeshealthlibraries/hcl/mrf3q25/364850536_lourdes-counseling-center_standardcharges.csv",
+   "registry_name": "LOURDES MEDICAL CENTER (PASCO, WA)",
+   "file_name": "LOURDES COUNSELING CENTER",
+   "file_address": "1175 Carondelet Drive Richland WA 99354",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:56Z serving this exact URL. The file's header names LOURDES COUNSELING CENTER at 1175 Carondelet Drive Richland WA 99354, not LOURDES MEDICAL CENTER in PASCO, WA: the file is the separately certified Lourdes Counseling Center in Richland (license HPSY.FS.60865270), not the medical center in Pasco. Disproof pass: 17137 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/501337.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "520021",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11566/396105970_froedtert-bluemound-rehabilitation-hospital_standardcharges.csv",
+   "registry_name": "FROEDTERT SOUTH INC. (KENOSHA, WI)",
+   "file_name": "Froedtert Bluemound Rehabilitation Hospital",
+   "file_address": "10000 W Bluemound Rd, Wauwatosa, WI 53226",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:56Z serving this exact URL. The file's header names Froedtert Bluemound Rehabilitation Hospital at 10000 W Bluemound Rd, Wauwatosa, WI 53226, not FROEDTERT SOUTH INC. in KENOSHA, WI: different organisation: Froedtert Bluemound Rehabilitation Hospital, Wauwatosa. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/520021.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "520138",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11243/391947472_aurora-baycare-medical-center_standardcharges.csv",
+   "registry_name": "AURORA ST LUKES MEDICAL CENTER (MILWAUKEE, WI)",
+   "file_name": "Aurora BayCare Medical Center",
+   "file_address": "2845 Greenbrier Rd, Green Bay, WI 54311",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:56Z serving this exact URL. The file's header names Aurora BayCare Medical Center at 2845 Greenbrier Rd, Green Bay, WI 54311, not AURORA ST LUKES MEDICAL CENTER in MILWAUKEE, WI: sibling Aurora hospital (BayCare, Green Bay). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/520138.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "524000",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11243/391947472_aurora-baycare-medical-center_standardcharges.csv",
+   "registry_name": "AURORA PSYCHIATRIC HOSPITAL (WAUWATOSA, WI)",
+   "file_name": "Aurora BayCare Medical Center",
+   "file_address": "2845 Greenbrier Rd, Green Bay, WI 54311",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:56Z serving this exact URL. The file's header names Aurora BayCare Medical Center at 2845 Greenbrier Rd, Green Bay, WI 54311, not AURORA PSYCHIATRIC HOSPITAL in WAUWATOSA, WI: sibling Aurora hospital (BayCare, Green Bay); the publisher index lists a separate Aurora Psychiatric Hospital file. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/524000.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "670107",
+   "source_url": "https://wadcdn.azureedge.net/bswhealth/com/siteassets/pricing-transparency/203749695_baylor-scott--white-emergency-medical-center--cedar-park_standardcharges.csv",
+   "registry_name": "BAYLOR SCOTT AND WHITE EMERGENCY HOSPITAL (BURLESON, TX)",
+   "file_name": "Baylor Scott & White Emergency Medical Center - Cedar Park",
+   "file_address": "900 East Whitestone Boulevard, Cedar Park, TX 78613",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:56Z serving this exact URL. The file's header names Baylor Scott & White Emergency Medical Center - Cedar Park at 900 East Whitestone Boulevard, Cedar Park, TX 78613, not BAYLOR SCOTT AND WHITE EMERGENCY HOSPITAL in BURLESON, TX: sibling BSW facility in another city (Emergency Medical Center, Cedar Park; NPI resolves to Round Rock), not the Burleson emergency hospital. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/670107.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "670112",
+   "source_url": "https://drive.google.com/uc?export=download&id=17csVzmQW5_Jldxyp6y_I8Nk7-uT_PomJ",
+   "registry_name": "LEGENT ORTHOPEDIC + SPINE (SAN ANTONIO, TX)",
+   "file_name": "Star Medical Center / Legent Hospital for Special Surgery",
+   "file_address": "4100 Mapleshade Lane, Plano, TX, 75093",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:56Z serving this exact URL. The file's header names Star Medical Center / Legent Hospital for Special Surgery at 4100 Mapleshade Lane, Plano, TX, 75093, not LEGENT ORTHOPEDIC + SPINE in SAN ANTONIO, TX: sibling Legent hospital: this is the Plano file (Star Medical Center, 4100 Mapleshade Lane; the correct file for CCN 670322). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/670112.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "670265",
+   "source_url": "https://drive.google.com/uc?export=download&id=17csVzmQW5_Jldxyp6y_I8Nk7-uT_PomJ",
+   "registry_name": "LEGENT ORTHOPEDIC HOSPITAL (GRAPEVINE, TX)",
+   "file_name": "Star Medical Center / Legent Hospital for Special Surgery",
+   "file_address": "4100 Mapleshade Lane, Plano, TX, 75093",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:56Z serving this exact URL. The file's header names Star Medical Center / Legent Hospital for Special Surgery at 4100 Mapleshade Lane, Plano, TX, 75093, not LEGENT ORTHOPEDIC HOSPITAL in GRAPEVINE, TX: sibling Legent hospital: this is the Plano file (Star Medical Center, 4100 Mapleshade Lane; the correct file for CCN 670322). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/670265.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "670320",
+   "source_url": "https://machine-readable-files.com/easthoustonhospital/475587037_AD-Hospital-East-LLC_standardcharges.csv",
+   "registry_name": "EAST HOUSTON MEDICAL CENTER (HOUSTON, TX)",
+   "file_name": "AD Hospital East LLC / East Houston Hospital and Clinics",
+   "file_address": "12950 East FWY STE 100, Houston, TX 77015-2801",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:56Z serving this exact URL. The file's header names AD Hospital East LLC / East Houston Hospital and Clinics at 12950 East FWY STE 100, Houston, TX 77015-2801, not EAST HOUSTON MEDICAL CENTER in HOUSTON, TX: different organisation: AD Hospital East LLC at 12950 East Fwy; NPPES shows 'East Houston Medical Center' at 15149 Wallisville Rd is Excellence Emergency Hospital LLC (NPI 1972258580). Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/670320.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "670322",
+   "source_url": "https://drive.google.com/uc?export=download&id=18o59dT0e2sjGs6HEHpLtBSosyQwxxDlr",
+   "registry_name": "LEGENT SURGICAL HOSPITAL PLANO (PLANO, TX)",
+   "file_name": "Legent North Houston Surgical Hospital / Legent Hospital of Northwest Houston",
+   "file_address": "24429 Tomball Parkway, Tomball, TX, 77375",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:56Z serving this exact URL. The file's header names Legent North Houston Surgical Hospital / Legent Hospital of Northwest Houston at 24429 Tomball Parkway, Tomball, TX, 77375, not LEGENT SURGICAL HOSPITAL PLANO in PLANO, TX: sibling Legent hospital in Tomball (Legent North Houston), while this hospital's own file is the one served on 024001/670112/670265. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/670322.head (lane workdir), verdicts.jsonl"
   }
  ]
 }
