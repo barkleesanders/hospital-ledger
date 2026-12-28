@@ -62,7 +62,7 @@ def _client():
     return _CLIENT
 
 
-def head_verify(url, timeout=12):
+def head_verify(url, timeout=60):
     # Through hl_edge (no urllib path: it would fetch the hospital directly).
     # HEAD, then a ranged-GET retry on 403/405.
     try:

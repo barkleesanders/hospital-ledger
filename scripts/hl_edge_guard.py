@@ -5,12 +5,17 @@ installed hl_edge.py.
 """
 import os
 import sys
+import time
 
 import hl_edge
 
 # Exit status of a run refused for lack of a working edge proxy (2 and 3 are
 # the harvest/promote transport-dead codes).
 EDGE_REQUIRED_EXIT = 4
+# A congested egress gateway can stall one CONNECT past any single timeout
+# (2026-12-28: the expand preflight timed out right after a harvest burst).
+PREFLIGHT_TIMEOUT_S = 60
+PREFLIGHT_WAITS_S = (30, 90)
 
 
 def _parsable(entry: str) -> bool:
@@ -42,6 +47,26 @@ def sanitize_no_proxy() -> None:
                   file=sys.stderr, flush=True)
 
 
+def _preflight() -> str:
+    """hl_edge.preflight, retried on transport errors only: a refusal is final."""
+    import httpx
+
+    waits = list(PREFLIGHT_WAITS_S)
+    override = os.environ.get("HL_PREFLIGHT_WAIT_S")
+    if override is not None:
+        waits = [float(override)] * len(waits)
+    while True:
+        try:
+            return hl_edge.preflight(timeout=PREFLIGHT_TIMEOUT_S)
+        except httpx.TransportError as e:
+            if not waits:
+                raise
+            wait = waits.pop(0)
+            print(f"  edge preflight: {type(e).__name__}: {e}; retrying in {wait:g}s",
+                  file=sys.stderr, flush=True)
+            time.sleep(wait)
+
+
 def require(env_file: str = "~/hospital-ledger.env") -> str:
     """Fail closed: a bulk discovery run goes through the proxy or does not run.
 
@@ -62,7 +87,7 @@ def require(env_file: str = "~/hospital-ledger.env") -> str:
     try:
         if not hl_edge.enabled():
             raise hl_edge.EdgeConfigError(f"{hl_edge.ENV_URL} is not set (environment or {env_file})")
-        line = hl_edge.preflight()
+        line = _preflight()
     except Exception as e:
         print(f"REFUSED: edge proxy required, no hospital fetch made: {e}",
               file=sys.stderr)

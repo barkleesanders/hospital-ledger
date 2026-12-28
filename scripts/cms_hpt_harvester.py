@@ -167,27 +167,107 @@ def shared_token_facilities(entries):
     return {t: fs for t, fs in claims.items() if len(fs) >= 2}
 
 
-async def fetch_cms_hpt(client, sem, domain):
+# --- Edge leg budget (2026-12-28) ---
+# Every request goes to ONE host (the proxy) through the harvest host's egress
+# gateway. At 40-80 in flight and 15 s each, not one /cms-hpt.txt request reached
+# the proxy, and the run printed "found 0" and exited 0. 12 in flight is what the
+# weekly probe already runs through the same gateway.
+EDGE_CONCURRENCY = max(1, int(os.environ.get('HL_HARVEST_CONCURRENCY') or 12))
+REQUEST_TIMEOUT_S = 60.0
+# Stop early once this many requests show mostly silence from the proxy.
+LEG_ABORT_SAMPLE = 48
+
+
+def request_timeout():
+    # pool=None: waiting for a free connection is our own queue, not a failure.
+    return httpx.Timeout(REQUEST_TIMEOUT_S, pool=None)
+
+
+def edge_limits():
+    return httpx.Limits(max_keepalive_connections=EDGE_CONCURRENCY,
+                        max_connections=EDGE_CONCURRENCY)
+
+
+class LegStats:
+    """Did the proxy answer at all? A hospital's refusal is an answer; silence is not."""
+
+    def __init__(self):
+        self.answered = self.failed = 0
+        self.kinds = {}
+
+    def fail(self, exc):
+        self.failed += 1
+        kind = type(exc).__name__
+        self.kinds[kind] = self.kinds.get(kind, 0) + 1
+
+    def dead(self):
+        total = self.answered + self.failed
+        if total and not self.answered:
+            return True
+        return total >= TRANSPORT_MIN_SAMPLE and self.failed > TRANSPORT_FAIL_SHARE * total
+
+    def abort(self):
+        total = self.answered + self.failed
+        return total >= LEG_ABORT_SAMPLE and self.failed > total / 2
+
+    def line(self):
+        total = self.answered + self.failed
+        return f"edge leg: {self.failed}/{total} cms-hpt requests got no answer {self.kinds or ''}".rstrip()
+
+
+async def probe_domains(client, sem, domains, every):
+    """Fetch /cms-hpt.txt on every domain. Returns (hits, entries, leg)."""
+    leg = LegStats()
+    tasks = [asyncio.ensure_future(fetch_cms_hpt(client, sem, d, leg)) for d in domains]
+    hits, all_entries = 0, []
+    for i, fut in enumerate(asyncio.as_completed(tasks), 1):
+        d, entries = await fut
+        if entries:
+            hits += 1
+            all_entries.extend((d, e) for e in entries)
+        if i % every == 0 or i == len(tasks):
+            print(f"  probed {i}/{len(tasks)} | domains with cms-hpt={hits} | entries={len(all_entries)}"
+                  f" | no-answer={leg.failed}", file=sys.stderr, flush=True)
+        if leg.abort():
+            for t in tasks:
+                t.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            break
+    print(f"  {leg.line()}", file=sys.stderr)
+    if leg.dead():
+        print(f"  TRANSPORT FAILURE: the edge leg is dead or degraded; a low or zero "
+              f"count here says nothing about hospitals. Exiting {TRANSPORT_DEAD_EXIT}",
+              file=sys.stderr, flush=True)
+    return hits, all_entries, leg
+
+
+async def fetch_cms_hpt(client, sem, domain, leg=None):
     """Try /cms-hpt.txt on a domain. Returns (domain, entries)."""
     async with sem:
         url = domain.rstrip('/') + '/cms-hpt.txt'
         try:
-            r = await client.get(url, follow_redirects=True, timeout=15.0)
+            r = await client.get(url, follow_redirects=True, timeout=request_timeout())
+            if leg is not None:
+                leg.answered += 1
             if r.status_code == 200 and r.text:
                 entries = parse_cms_hpt(r.text)
                 return domain, entries
-        except Exception:
-            pass
+        except Exception as e:
+            if leg is not None:
+                if getattr(e, 'edge_answered', False):
+                    leg.answered += 1
+                else:
+                    leg.fail(e)
         return domain, []
 
 
 async def head_verify(client, sem, url):
     async with sem:
         try:
-            r = await client.head(url, follow_redirects=True, timeout=15.0)
+            r = await client.head(url, follow_redirects=True, timeout=request_timeout())
             if r.status_code == 405 or r.status_code >= 400:
                 # Streamed: a host that ignores Range sends the whole MRF.
-                async with client.stream('GET', url, follow_redirects=True, timeout=15.0,
+                async with client.stream('GET', url, follow_redirects=True, timeout=request_timeout(),
                                          headers={'Range': 'bytes=0-1023'}) as r:
                     pass
             cl = r.headers.get('content-length')
@@ -426,26 +506,16 @@ async def main():
 
     print(f"probing /cms-hpt.txt on {len(domains)} domains...", file=sys.stderr)
 
-    sem = asyncio.Semaphore(40)
-    head_sem = asyncio.Semaphore(60)
-    limits = httpx.Limits(max_keepalive_connections=60, max_connections=120)
+    sem = head_sem = asyncio.Semaphore(EDGE_CONCURRENCY)
+    limits = edge_limits()
 
     async with httpx.AsyncClient(headers={'User-Agent': UA, 'Accept': '*/*'},
                                  limits=limits, verify=False,
                                  **hl_edge.httpx_kwargs(async_=True, limits=limits)) as client:
         # Phase 1: fetch all /cms-hpt.txt
-        tasks = [fetch_cms_hpt(client, sem, d) for d in domains]
-        all_entries = []  # (domain, entries...)
-        domain_hits = 0
-        for i, fut in enumerate(asyncio.as_completed(tasks), 1):
-            d, entries = await fut
-            if entries:
-                domain_hits += 1
-                for e in entries:
-                    all_entries.append((d, e))
-            if i % 25 == 0 or i == len(tasks):
-                print(f"  probed {i}/{len(tasks)} | domains with cms-hpt={domain_hits} | total entries={len(all_entries)}",
-                      file=sys.stderr)
+        domain_hits, all_entries, leg = await probe_domains(client, sem, domains, 25)
+        if leg.abort():
+            return TRANSPORT_DEAD_EXIT
 
         # Phase 2: match each entry to a CCN (uses pre-built state-keyed index)
         print(f"\nmatching {len(all_entries)} entries to CCNs...", file=sys.stderr)
@@ -522,7 +592,7 @@ async def main():
         print(f"  distinct hospitals now found via cms-hpt: "
               f"{len({m['ccn'] for m, v in zip(matched, verifies_ordered) if v and v.get('alive')})}",
               file=sys.stderr)
-        return TRANSPORT_DEAD_EXIT if dead else 0
+        return TRANSPORT_DEAD_EXIT if dead or leg.dead() else 0
         # short-circuit — old commit block below is now dead code
 
     # Insert into mrf_rediscovered

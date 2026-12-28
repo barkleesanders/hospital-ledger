@@ -126,12 +126,17 @@ def _settle(request, response, target):
     kind = response.headers.get("x-hl-proxy-error")
     if kind:
         request.url = httpx.URL(target)
+        error = None
         if kind == "timeout":
-            raise httpx.ReadTimeout(f"edge fetch timed out: {target}", request=request)
-        if kind == "connect":
-            raise httpx.ConnectError(f"edge fetch could not connect: {target}", request=request)
-        if kind in ("upstream_challenge", "upstream_tls"):
-            raise EdgeBlocked(f"edge blocked ({kind}): {target}", request=request)
+            error = httpx.ReadTimeout(f"edge fetch timed out: {target}", request=request)
+        elif kind == "connect":
+            error = httpx.ConnectError(f"edge fetch could not connect: {target}", request=request)
+        elif kind in ("upstream_challenge", "upstream_tls"):
+            error = EdgeBlocked(f"edge blocked ({kind}): {target}", request=request)
+        if error is not None:
+            # The proxy answered about the hospital: the leg to the proxy works.
+            error.edge_answered = True
+            raise error
         raise EdgeConfigError(f"edge proxy refused ({response.status_code} {kind}) for {target}")
     if response.headers.get("x-hl-proxy") != "1":
         # Anything else answering on the proxy URL (Cloudflare error page, a
@@ -190,6 +195,8 @@ def _transport_classes():
             target = _rewrite(request)
             response = _pick(self._edge, request.url).handle_request(request)
             try:
+                if response.headers.get("x-hl-proxy-error"):
+                    response.read()
                 return _settle(request, response, target)
             except (EdgeBlocked, httpx.ConnectError, httpx.ReadTimeout):
                 response.close()
@@ -220,6 +227,8 @@ def _transport_classes():
             target = _rewrite(request)
             response = await _pick(self._edge, request.url).handle_async_request(request)
             try:
+                if response.headers.get("x-hl-proxy-error"):
+                    await response.aread()
                 return _settle(request, response, target)
             except (EdgeBlocked, httpx.ConnectError, httpx.ReadTimeout):
                 await response.aclose()
@@ -287,7 +296,7 @@ def curl_argv(argv: list[str], url: str) -> list[str]:
     return [out[0], "-H", f"@{_auth_header_file()}", *out[1:]]
 
 
-def preflight() -> str:
+def preflight(timeout: float = 20) -> str:
     """Prove the proxy is reachable and accepts the token, without a real fetch.
 
     Asks the proxy to fetch an address it always refuses: 400 bad_url means
@@ -301,7 +310,7 @@ def preflight() -> str:
     r = httpx.get(
         f"{base}?url=",
         headers={"authorization": f"Bearer {token}"},
-        timeout=20,
+        timeout=timeout,
     )
     kind = r.headers.get("x-hl-proxy-error")
     if r.status_code == 400 and kind == "bad_url":

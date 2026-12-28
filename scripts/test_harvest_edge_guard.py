@@ -32,7 +32,7 @@ class Sabotage(unittest.TestCase):
         with tempfile.TemporaryDirectory() as home:
             env = {k: v for k, v in os.environ.items()
                    if not k.startswith("HL_") and not k.lower().endswith("_proxy")}
-            env.update(HOME=home, **extra)
+            env.update(HOME=home, HL_PREFLIGHT_WAIT_S="0", **extra)
             return subprocess.run(
                 [sys.executable, "-c", PROBE, str(SCRIPTS / script)],
                 env=env, capture_output=True, text=True, timeout=120)

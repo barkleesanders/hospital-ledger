@@ -14,9 +14,10 @@ DB = os.path.join(ROOT, 'db', 'hospital_ledger.db')
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 # reuse parser/verifier helpers
 from cms_hpt_harvester import (
-    parse_cms_hpt, fetch_cms_hpt, head_verify,
+    head_verify,
     build_hospital_index, match_to_ccn, domain_state_hint,
     commit_verifications, TRANSPORT_DEAD_EXIT, UA,
+    probe_domains, edge_limits, EDGE_CONCURRENCY,
 )
 try:
     import httpx
@@ -108,29 +109,16 @@ async def main():
             domains.add(d)
     print(f"after name heuristics: {len(domains)} (+{len(domains)-pre_count})", file=sys.stderr)
 
-    sem = asyncio.Semaphore(80)
-    head_sem = asyncio.Semaphore(80)
-    limits = httpx.Limits(max_keepalive_connections=80, max_connections=160)
+    sem = head_sem = asyncio.Semaphore(EDGE_CONCURRENCY)
+    limits = edge_limits()
 
     async with httpx.AsyncClient(headers={'User-Agent': UA, 'Accept':'*/*'},
                                  limits=limits, verify=False,
                                  **hl_edge.httpx_kwargs(async_=True, limits=limits)) as client:
         # Phase 1: fetch /cms-hpt.txt on each
-        tasks = [fetch_cms_hpt(client, sem, d) for d in domains]
-        all_entries = []
-        domain_hits = 0
-        new_seen_domains = set()
-        # Existing domains where we already harvested in Stage 2.10 (skip-the-dup is harmless — INSERT OR REPLACE)
-        for i, fut in enumerate(asyncio.as_completed(tasks), 1):
-            d, entries = await fut
-            if entries:
-                domain_hits += 1
-                new_seen_domains.add(d)
-                for e in entries:
-                    all_entries.append((d, e))
-            if i % 100 == 0 or i == len(tasks):
-                print(f"  probed {i}/{len(tasks)} | domains-with-hpt={domain_hits} | entries={len(all_entries)}",
-                      file=sys.stderr)
+        _, all_entries, leg = await probe_domains(client, sem, domains, 100)
+        if leg.abort():
+            return TRANSPORT_DEAD_EXIT
 
         # Phase 2: match
         print(f"\nmatching {len(all_entries)} entries...", file=sys.stderr)
@@ -174,7 +162,7 @@ async def main():
         print(f"  distinct hospitals: "
               f"{len({m['ccn'] for m, v in zip(matched, verifies) if v and v.get('alive')})}",
               file=sys.stderr)
-        return TRANSPORT_DEAD_EXIT if dead else 0
+        return TRANSPORT_DEAD_EXIT if dead or leg.dead() else 0
 
 
 if __name__ == '__main__':

@@ -93,3 +93,19 @@ For these the client falls back to a direct fetch, but only for hosts listed in
 `HL_EDGE_DIRECT_HOSTS_FILE` (the waves set it to the latest
 `exact_hosts_granted_*.txt`). A host that is not already approved stays an
 error for that wave, so the fallback never raises a new approval.
+
+## The leg to the proxy has its own budget (2026-12-28)
+
+The harvest host reaches the proxy through an egress gateway. With 40 to 80
+requests in flight and 15 s each, the weekly run's `/cms-hpt.txt` requests never
+reached the Worker, and it printed "found 0" and exited 0.
+
+- `cms_hpt_harvester.py` and `cms_hpt_expand.py` keep 12 requests in flight
+  (`HL_HARVEST_CONCURRENCY`) with 60 s each.
+- A proxy error answer is read to its end, so the connection is reused.
+- A request the proxy never answered is counted (`edge leg: N/M`). Mostly silence
+  stops the run early; more than 25% silence exits 2. Neither is a zero result.
+- The preflight retries transport errors twice (30 s, 90 s). A 401 is final.
+
+Run it on the harvest host from a pinned commit: `bash ops/hl-edge/vm-run.sh`.
+Receipts and step logs go to the Mini, `~/tools/muse-connectivity/hl-edge-20261228/`.
