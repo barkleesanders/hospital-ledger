@@ -62,7 +62,8 @@ class IdentityDenylist(unittest.TestCase):
             with open(deny_path, "w") as f:
                 json.dump({"version": 1, "entries": [self.ENTRY] if entries is None else entries}, f)
         fetch = lambda k: (json.dumps(live[k]).encode(), "e") if k in live else (None, None)
-        return G.check(pairs, fetch, {"HL_IDENTITY_DENYLIST": deny_path, **(env or {})})[0]
+        with mock.patch.object(G, "DENYLIST", deny_path):     # the list beside the guard, never an env path
+            return G.check(pairs, fetch, dict(env or {}))[0]
 
     def price(self, url, n=3, day="2026-12-01"):
         return {"ccn": "070028", "source_url": url, "source_updated": day, "items": [{}] * n}
@@ -96,6 +97,19 @@ class IdentityDenylist(unittest.TestCase):
     def test_no_env_opt_out(self):
         env = {"HL_R2_ALLOW_TAKEDOWN": "070028", "HL_R2_ALLOW_ROW_DROP": "070028", "HL_R2_ALLOW_OLDER_SOURCE": "070028"}
         self.assertTrue(self.run_check({"prices/070028.json": self.price(self.WRONG)}, {}, env=env))
+
+    def test_no_env_redirect_to_another_list(self):
+        """2026-12-28: HL_IDENTITY_DENYLIST aimed at an empty list was an opt-out. The guard ignores it."""
+        with tempfile.TemporaryDirectory() as d:
+            empty = os.path.join(d, "empty.json")
+            with open(empty, "w") as f:
+                json.dump({"version": 1, "entries": []}, f)
+            got = self.run_check({"prices/070028.json": self.price(self.WRONG)}, {}, env={"HL_IDENTITY_DENYLIST": empty})
+        self.assertTrue(any("identity" in p for p in got), got)
+
+    def test_empty_list_fails_closed(self):
+        ok = {"prices/000001.json": {"source_url": self.RIGHT, "items": [{}]}}
+        self.assertTrue(self.run_check(ok, {}, entries=[]))
 
     def test_missing_or_invalid_list_fails_closed(self):
         ok = {"prices/000001.json": {"source_url": self.RIGHT, "items": [{}]}}

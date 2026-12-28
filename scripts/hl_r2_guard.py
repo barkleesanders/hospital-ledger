@@ -17,7 +17,9 @@ No batch may leave such a pair live: a price file for that CCN built from that f
 refused, and so is an index that lists that CCN with rows while its price file is that
 file. The list binds the CCN, the registry name and the source URL, so the hospital's own
 file publishes normally. A missing or invalid list refuses every live write (fail closed).
-There is no opt-out variable: a pair leaves the list by a reviewed edit of the file.
+There is no opt-out variable, and no variable that points the guard at another list
+(HL_IDENTITY_DENYLIST was one until 2026-12-28: aimed at an empty list it let a denied pair
+through). An empty list is invalid too. A pair leaves the list by a reviewed edit of the file.
 
 HL_R2_BASE="key=sha256,..." (set by publish_mini) additionally requires live to still be
 the exact base the caller built on.
@@ -68,6 +70,8 @@ def load_denylist(path=None):
     if not isinstance(doc, dict) or set(doc) != {"version", "entries"} or doc["version"] != 1 \
             or not isinstance(doc["entries"], list):
         raise DenylistError("identity deny list must be {\"version\": 1, \"entries\": [...]}")
+    if not doc["entries"]:
+        raise DenylistError("identity deny list has no entries: an empty list is a disabled check")
     out, seen = {}, set()
     for i, e in enumerate(doc["entries"]):
         if not isinstance(e, dict) or set(e) != _DENY_KEYS or not all(isinstance(v, str) for v in e.values()):
@@ -168,7 +172,7 @@ def check(pairs, fetch, env):
         def after(key):                       # what R2 will hold once this batch lands
             return batch[key] if key in batch else live(key)[0]
 
-        deny = load_denylist(env.get("HL_IDENTITY_DENYLIST") or None)
+        deny = load_denylist()          # always the list beside this file: no variable names another one
         for key, body in batch.items():
             m = PRICE_RE.fullmatch(key)
             if m and _denied(deny, m.group(1), body):

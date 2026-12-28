@@ -112,7 +112,7 @@ def main(argv=None):
     plan_path = os.path.join(a.dir, "plan.json")
     names = {INDEX: "index.json", SUMMARY: "summary.json", MANIFEST: "manifest.json"}
     if a.cmd == "plan":
-        deny = G.load_denylist(os.environ.get("HL_IDENTITY_DENYLIST") or None)
+        deny = G.load_denylist()     # the list beside the guard; no variable names another one
         base, etags = {}, {}
         for key in (INDEX, SUMMARY, HOSP, MANIFEST):
             base[key], etags[key] = r2_cloud.guard_fetch(key)
