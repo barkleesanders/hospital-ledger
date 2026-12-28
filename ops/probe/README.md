@@ -70,6 +70,20 @@ the diff check admits the new index row if it carries priced rows. Everything el
 fetch, native build, validation, the publisher's identity gate, dry run, diff, lock, compare-and-swap, guard,
 byte-verify, live read-back. Publish one CCN first and read it back by hand, then batches.
 
+A takedown leaves the wrong hospital's price object at `prices/<ccn>.json` (R2 is never deleted), and the
+guard compares the replacement with it: fewer rows or an older date refused the whole batch (22 CCNs on
+2026-12-28). `restore_preflight.py` runs in the publish container, round the diff check, and asks the guard
+about each restore CCN's price file before anything is uploaded. A CCN the guard would refuse is held with
+the guard's words and dropped; the rest publish. The one exemption: when the stored object is a denied
+(CCN, file) pair for that same CCN, the CCN is not listed with rows, the new file passed the gates and has
+at least 500 rows, the run names exactly that CCN in `HL_R2_ALLOW_ROW_DROP` / `HL_R2_ALLOW_OLDER_SOURCE`.
+A smaller file is held for a person. The values are computed on each pass and replace anything in the
+environment; nobody types them. The guard and the deny list are unchanged and still judge the upload.
+
+The publish container reads its variables (the Worker token among them) from a 0600 file passed as
+`docker run --env-file`, removed once the container has started. Never `sudo --preserve-env=NAME`: sudo
+logs the preserved values to the journal and `/var/log/auth.log` (found 2026-12-28; `test_cloud.py`).
+
 An interrupted live run leaves `cloud_inflight.json` in the state dir and
 `_pipeline/staging/<run>/pending.json` in R2. The next live run finishes it first.
 

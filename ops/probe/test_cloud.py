@@ -49,4 +49,52 @@ assert not report({"published": [], "status": "uploaded but live read-back misma
 assert not report({"published": [], "status": "resume blocked by diff check: x"})
 assert report({"published": [], "status": "every candidate held"})
 assert report({"published": ["000001"], "status": "published and verified live"})
+
+
+# The publish container gets its secrets from a 0600 env file. Nothing secret may be in argv, and sudo
+# must never be asked to preserve a variable: sudo logs preserved VALUES (journal, /var/log/auth.log).
+import stat, subprocess
+SECRET = "sentinel-token-value-not-real"
+seen = []
+
+
+def fake_sh(cmd, **kw):
+    rec = {"argv": list(cmd), "file": None}
+    if "--env-file" in cmd:
+        path = cmd[cmd.index("--env-file") + 1]
+        with open(path) as f: rec.update(file=f.read(), mode=stat.S_IMODE(os.stat(path).st_mode), path=path)
+    seen.append(rec)
+
+
+real_sh, cloud_consume.sh = cloud_consume.sh, fake_sh
+os.environ.update(HL_PUBLISH_TOKEN=SECRET, HL_RUN_ID="r1", HL_R2_ALLOW_ROW_DROP="000001")
+try:
+    cloud_consume.Box("t", env=("HL_PUBLISH_URL", "HL_PUBLISH_TOKEN", "HL_RUN_ID", "HL_R2_ALLOW_ROW_DROP"))
+    start = seen[-1]
+    assert not any("preserve-env" in a for a in start["argv"]), "sudo --preserve-env logs the values: " + " ".join(start["argv"][:4])
+    assert "-E" not in start["argv"] and "-e" not in start["argv"] and "--env" not in start["argv"], start["argv"]
+    assert not any(SECRET in a for a in start["argv"]), "the token value is in argv"
+    assert start["file"] is not None, "values must reach docker through --env-file"
+    assert f"HL_PUBLISH_TOKEN={SECRET}\n" in start["file"] and "HL_R2_ALLOW_ROW_DROP=000001\n" in start["file"]
+    assert start["mode"] == 0o600, oct(start["mode"])
+    assert not os.path.exists(start["path"]), "the env file must be removed once the container has started"
+    cloud_consume.Box("t2")                               # the build box gets no environment at all
+    assert "--env-file" not in seen[-1]["argv"] and not any("preserve-env" in a for a in seen[-1]["argv"])
+    os.environ["HL_RUN_ID"] = "two\nlines"                # a value docker would split into two variables
+    try: cloud_consume.Box("t3", env=("HL_RUN_ID",)); raise AssertionError("multi-line value accepted")
+    except SystemExit: pass
+    del os.environ["HL_RUN_ID"]
+    try: cloud_consume.Box("t4", env=("HL_RUN_ID",)); raise AssertionError("unset variable accepted")
+    except SystemExit: pass
+
+    def boom(cmd, **kw):
+        fake_sh(cmd, **kw); raise subprocess.CalledProcessError(1, cmd[:2])
+    cloud_consume.sh = boom
+    os.environ["HL_RUN_ID"] = "r1"
+    try: cloud_consume.Box("t5", env=("HL_PUBLISH_TOKEN", "HL_RUN_ID"))
+    except subprocess.CalledProcessError: pass
+    assert not os.path.exists(seen[-1]["path"]), "the env file must be removed when docker fails too"
+finally:
+    cloud_consume.sh = real_sh
+    for k in ("HL_PUBLISH_TOKEN", "HL_RUN_ID", "HL_R2_ALLOW_ROW_DROP"): os.environ.pop(k, None)
 print("cloud consumer: ok")

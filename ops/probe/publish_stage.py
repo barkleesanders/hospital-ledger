@@ -4,13 +4,14 @@
 mini_consume.main() does the validate, publisher dry run, diff check, publish and live
 read-back exactly as on the Mini (it runs publish_mini.py from $HOME/hl-fleet, whose R2
 tool is r2_cloud.py). This wrapper adds the R2 publish lock and the manifest etag for
-compare-and-swap. RUN holds jobs.json, reparse.jsonl and prebuilt/.
+compare-and-swap, and the restore preflight (restore_preflight.py). RUN holds jobs.json, reparse.jsonl and prebuilt/.
 """
 import json, os, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mini_consume as mc
 import r2_cloud
+import restore_preflight
 
 run = os.path.abspath(sys.argv[1])
 with open(os.path.join(run, "reparse.jsonl")) as f:
@@ -47,6 +48,9 @@ def upload_recorded(run, *args):
 
 
 mc.fetch, mc.build, mc.upload = fetch, build, upload_recorded
+# Restores only: the guard is asked per CCN before the upload. A CCN it would refuse is held and dropped
+# (one refusal no longer fails the batch); a stored denied pair is exempted by name (restore_preflight.py).
+mc.diff_check = restore_preflight.wrap(mc.diff_check, os.path.join(os.path.expanduser("~"), "tools", "hl-r2"), r2_cloud.guard_fetch, os.environ, mc.log)
 owner = "hl-cloud-" + os.environ["HL_RUN_ID"]           # stable, so a resume re-takes its own lock
 if not r2_cloud.lock("acquire", owner, 7200):
     sys.exit("publish lock held elsewhere; nothing done")

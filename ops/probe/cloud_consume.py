@@ -11,7 +11,7 @@ this host or fanned out to Daytona, staged in R2, then validated and published b
 publish_stage.py (the Mini consumer and publisher code, R2 through the hl-publish Worker).
 Selection, skips and ack are consume.py's. An interrupted live publish is finished first.
 """
-import argparse, datetime, fcntl, json, os, subprocess, sys, tarfile, time, urllib.request
+import argparse, datetime, fcntl, json, os, subprocess, sys, tarfile, tempfile, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -30,15 +30,35 @@ def sh(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
 
 
+def env_file(names, environ=None):
+    """A 0600 file of NAME=value lines for `docker run --env-file`. Every name must be set and
+    single-line (docker reads the file line by line); the caller removes the file."""
+    environ = os.environ if environ is None else environ
+    lines = []
+    for k in names:
+        v = environ.get(k)
+        if v is None or "\n" in v or "\r" in v or not k.replace("_", "").isalnum():
+            raise SystemExit(f"cannot pass {k} to the container: unset or not a single line")
+        lines.append(f"{k}={v}\n")
+    fd, path = tempfile.mkstemp(prefix="hl-env-")           # mkstemp creates it 0600
+    with os.fdopen(fd, "w") as f: f.writelines(lines)
+    return path
+
+
 class Box:
     """A throwaway container whose /Volumes/Share is its own tmpfs (the parser requires a separate mount)."""
 
     def __init__(self, name, env=()):
         self.name = name
         cmd = DOCKER + ["run", "-d", "--rm", "--init", "--name", name, "--tmpfs", "/Volumes/Share:rw,exec,size=7g,mode=1777"]
-        for k in env: cmd += ["-e", k]                    # by name only: values stay out of argv
-        prefix = ["sudo", "-n", "--preserve-env=" + ",".join(env)] if env else ["sudo", "-n"]
-        sh(prefix + cmd[2:] + [IMAGE, "sleep", "21600"], stdout=subprocess.DEVNULL)
+        path = env_file(env) if env else None
+        try:
+            # Values travel in a 0600 file read by docker. Never `sudo --preserve-env=NAME`: sudo writes
+            # the preserved VALUES to the journal and /var/log/auth.log (the publish token, 2026-12-28).
+            if path: cmd += ["--env-file", path]
+            sh(cmd + [IMAGE, "sleep", "21600"], stdout=subprocess.DEVNULL)
+        finally:
+            if path: os.remove(path)
 
     def put(self, src_dir, dest, names=None):
         self.exec(["mkdir", "-p", dest])
@@ -97,7 +117,7 @@ def publish(run, bundle, mode):
     os.environ["HL_RUN_ID"] = os.path.basename(run)
     box = Box("hl-publish-" + os.path.basename(run), env=("HL_PUBLISH_URL", "HL_PUBLISH_TOKEN", "HL_RUN_ID"))
     try:
-        box.put(HERE, "/Volumes/Share/app", ["publish_stage.py", "mini_consume.py", "r2_cloud.py"])
+        box.put(HERE, "/Volumes/Share/app", ["publish_stage.py", "mini_consume.py", "r2_cloud.py", "restore_preflight.py"])
         home = "/Volumes/Share/home"
         with open(bundle, "rb") as f:
             box.exec(["mkdir", "-p", home])
