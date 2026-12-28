@@ -187,6 +187,37 @@ def display_code_and_type(item):
         code_type = 'CDM'
     return code, code_type
 
+
+def row_key(code, item):
+    """One price row per (code, billing class, setting, local code).
+
+    `local_code` is set by the parser only when it took a CPT/HCPCS code from a
+    later CSV code column. The hospital's own code then keeps apart services that
+    share a CPT/HCPCS code. Rows without it group exactly as before.
+    """
+    return (code, item.get('billing_class', ''), item.get('setting', ''), item.get('local_code') or '')
+
+
+def cpt_index_rows(rows):
+    """CPT-index rows for one hospital. Local-code rows add at most one entry per
+    (code, billing class, setting), so one hospital's supply lines cannot fill a
+    code's list; the row with the most payers stands for them."""
+    rows = [row for row in rows if row.get('type') in CPT_INDEX_TYPES]
+    key = lambda row: (row.get('code'), row.get('bc'), row.get('s'))
+    native = {key(row) for row in rows if 'lc' not in row}
+    out, chosen = [], {}
+    for row in rows:
+        if 'lc' not in row:
+            out.append(row)
+        elif key(row) in native:
+            continue
+        elif key(row) not in chosen:
+            chosen[key(row)] = len(out)
+            out.append(row)
+        elif row.get('pc', 0) > out[chosen[key(row)]].get('pc', 0):
+            out[chosen[key(row)]] = row
+    return out
+
 requested_ccns = selected_ccns()
 keep_stale = env_bool('SLIM_KEEP_STALE', bool(requested_ccns))
 merge_index = env_bool('SLIM_MERGE_INDEX', bool(requested_ccns))
@@ -348,7 +379,7 @@ for _file_index, path in enumerate(parsed_paths):
         if code_type not in DISPLAY_TYPES:
             skipped_type += 1
             continue
-        key = (code, it.get('billing_class', ''), it.get('setting', ''))
+        key = row_key(code, it)
         if it.get('gross_charge_source'):
             historical_keys.add(key)
         if key in seen:
@@ -367,7 +398,7 @@ for _file_index, path in enumerate(parsed_paths):
     counts_by_type = defaultdict(int)
     for it in seen.values():
         code, code_type = display_code_and_type(it)
-        if (code, it.get('billing_class', ''), it.get('setting', '')) in historical_conflicts:
+        if row_key(code, it) in historical_conflicts:
             continue
         payer_rates = it.get('payer_rates') or []
         # Compact payer rates: keep top 5 by rate_dollar
@@ -394,6 +425,8 @@ for _file_index, path in enumerate(parsed_paths):
             rec['bc'] = it['billing_class'][:16]
         if it.get('setting'):
             rec['s'] = it['setting'][:3].lower()  # i/o
+        if it.get('local_code'):
+            rec['lc'] = it['local_code'][:40]
         slim.append(rec)
         counts_by_type[code_type] += 1
 
@@ -493,9 +526,7 @@ for _file_index, path in enumerate(parsed_paths):
     # appending to an in-RAM dict (the 2026-06-07 OOM). The entry dict built here
     # is byte-for-byte the same one the old code accumulated; only WHERE it lives
     # changed. The index_from_prices path still uses the in-RAM cpt_index below.
-    for it in slim:
-        if it['type'] not in CPT_INDEX_TYPES:
-            continue
+    for it in cpt_index_rows(slim):
         payers_full = it.get('payers') or []
         payer_max = max((p.get('r') for p in payers_full if p.get('r') is not None), default=None)
         entry = {
@@ -562,9 +593,7 @@ if index_from_prices:
             'compliance': compliance,
         }) + '\n')
         summary_by_ccn[ccn] = summary
-        for item in items:
-            if item.get('type') not in CPT_INDEX_TYPES:
-                continue
+        for item in cpt_index_rows(items):
             payer_max = None
             if item.get('payers'):
                 payer_max = max((payer.get('r') for payer in item['payers'] if payer.get('r') is not None), default=None)
