@@ -56,6 +56,7 @@ def select(limit, only, holds, names, now):
 
 
 RESTORE_MAX = 10                    # a restore batch is read back by a person; keep it small
+RESTORE_UNKNOWN_BYTES = 1024 ** 3    # a source of unknown size is budgeted at the fetcher's per-file cap
 
 
 def _norm(url):
@@ -74,16 +75,21 @@ def restore_batch(path, only, holds, live_names, registry, denied, limit):
     replacement lane's sourced.json: each URL's own header was judged ACCEPT against the registry).
     A CCN is taken only when it is NOT in the live index (a listed CCN goes through select()), is in
     the registry, is not held or quarantined, and (ccn, url) is not a denied pair. `denied` is the set
-    of (ccn, source_url) pairs of hl_identity_denylist.json; None (list unreadable) takes nothing.
+    of (ccn, source_url) pairs of hl_identity_denylist.json; None or empty (unreadable list) takes nothing.
+    The batch obeys select()'s byte bound (MAX_BATCH_BYTES) using each entry's "size".
     Returns (jobs, {ccn: why it was left out}). The jobs carry why="restore"; every later gate
     (build, validation, identity gate, dry run, diff, guard, byte-verify, read-back) still runs."""
     with open(path) as f: want = json.load(f)["ccns"]
-    if denied is None: return [], {c: "deny list unreadable; failing closed" for c in want}
+    if not denied: return [], {c: "deny list unreadable or empty; failing closed" for c in want}
     denied = {(c, _norm(u)) for c, u in denied}
-    jobs, left = [], {}
+    jobs, left, size = [], {}, 0
     for c in sorted(want):
         if only and c not in only: continue
-        url = str((want[c] or {}).get("url") or "")
+        entry = want[c] if isinstance(want[c], dict) else {}
+        url = str(entry.get("url") or "")
+        try: total = max(int(entry.get("size") or 0), 0)
+        except (TypeError, ValueError): total = 0
+        total = total or RESTORE_UNKNOWN_BYTES       # the same batch byte bound as select(); unknown counts as a full file
         if c == "150042" or c in holds: left[c] = "quarantined or adjudicated hold"
         elif not re.fullmatch(r"\d{6}", c): left[c] = "not a plain CCN"
         elif c in live_names: left[c] = "already in the live index; use the normal path"
@@ -91,7 +97,11 @@ def restore_batch(path, only, holds, live_names, registry, denied, limit):
         elif not url.startswith(("http://", "https://")): left[c] = "no http source url"
         elif (c, _norm(url)) in denied: left[c] = "denied (CCN, file) pair"
         elif len(jobs) >= min(limit, RESTORE_MAX): left[c] = "over this batch's bound; rerun"
-        else: jobs.append({"ccn": c, "name": registry[c]["name"], "url": url, "why": "restore", "total": 0, "head_sha": "restore"})
+        elif total > MAX_BATCH_BYTES: left[c] = f"source of {total} bytes is over the batch byte bound"
+        elif size + total > MAX_BATCH_BYTES: left[c] = "over this batch's byte bound; rerun"
+        else:
+            size += total
+            jobs.append({"ccn": c, "name": registry[c]["name"], "url": url, "why": "restore", "total": 0, "head_sha": "restore"})
     return jobs, left
 
 

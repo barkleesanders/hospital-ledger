@@ -62,7 +62,9 @@ and wrong for a return.
 `cloud_consume.py --restore SOURCED.json [--ccns A,B] [--live]` takes `{"ccns": {ccn: {"url": ...}}}`: URLs
 whose own header was judged ACCEPT against the registry (the replacements lane writes this file). A CCN is
 taken only if it is not in the live index, is in the registry, is not held or quarantined, and (CCN, URL) is
-not a denied pair; an unreadable deny list takes nothing. At most 10 a run. The jobs are marked
+not a denied pair; the deny list is read with the guard's own loader, and a missing, invalid or empty list
+takes nothing. At most 10 a run, inside the same 3 GB batch byte bound as a normal run (each entry's `size`;
+unknown counts as 1 GiB). The jobs are marked
 `why="restore"`; for those only, validation accepts a missing live record (and refuses one that exists) and
 the diff check admits the new index row if it carries priced rows. Everything else runs as for any batch:
 fetch, native build, validation, the publisher's identity gate, dry run, diff, lock, compare-and-swap, guard,

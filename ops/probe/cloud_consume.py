@@ -203,13 +203,15 @@ def recover(bundle):
 
 
 def denied_pairs():
-    """(ccn, source_url) pairs of the identity deny list beside the guard; None when it cannot be read."""
+    """(ccn, source_url) pairs of the identity deny list, read with the guard's own strict loader from the
+    list beside the guard (one rule, no second parser). None when it is missing, invalid or empty."""
     for d in (HERE, os.path.join(HERE, "..", "..", "scripts")):
-        path = os.path.join(d, "hl_identity_denylist.json")
-        if os.path.exists(path):
+        if os.path.exists(os.path.join(d, "hl_r2_guard.py")):
+            if d not in sys.path: sys.path.insert(0, d)
             try:
-                with open(path) as f: return {(e["ccn"], e["source_url"]) for e in json.load(f)["entries"]}
-            except (OSError, ValueError, KeyError, TypeError):
+                import hl_r2_guard
+                return {(c, e["source_url"]) for c, es in hl_r2_guard.load_denylist().items() for e in es}
+            except Exception:
                 return None
     return None
 

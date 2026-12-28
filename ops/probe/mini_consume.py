@@ -360,9 +360,11 @@ def upload(run, good, res, counts, timing, report):
 
 def resume(run, holds, report_to):
     with open(os.path.join(run, "pending.json")) as f: p = json.load(f)
-    res, good = p["res"], []
+    res, good, restore = p["res"], [], set(p.get("restore") or [])
     for c in p["good"]:
-        live = str(live_record(c).get("source_updated") or "")[:10]
+        # only a declared restore may lack a live record; for any other CCN a 404 still stops the resume
+        rec = live_record(c) if c in restore else json.loads(get(f"/api/prices/{c}"))
+        live = str(rec.get("source_updated") or "")[:10]
         if c in holds or c in QUARANTINE: res[c]["hold"] = "held since the interrupted run"
         elif live > str(res[c]["source_updated"])[:10]: res[c]["hold"] = "live is already newer"
         else: good.append(c)
@@ -382,7 +384,7 @@ def resume(run, holds, report_to):
     if rc not in (0, 10) or not outdir:
         report({"published": [], "status": f"resume dry run failed rc={rc}", "log_tail": text[-1500:]}); return 1
     accepted = [c for c in good if os.path.exists(os.path.join(outdir, "prices", c + ".json"))]
-    problems, bad = diff_check(outdir, base, accepted, set(p.get("restore") or []))
+    problems, bad = diff_check(outdir, base, accepted, restore)
     if problems or bad:     # pending stays: part of this may already be uploaded, so a person looks
         report({"published": [], "status": f"resume blocked by diff check: {problems} {bad}", "outdir": outdir}); return 1
     for c in set(good) - set(accepted): res[c]["hold"] = "refused by publisher gate: " + gate_reason(text, c)

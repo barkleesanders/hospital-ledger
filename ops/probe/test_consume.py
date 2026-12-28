@@ -36,6 +36,10 @@ class Select(unittest.TestCase):
         self.assertEqual(len(self.pick(limit=2)), 2)
 
 
+class StopHere(Exception):
+    """Raised by a test double to end the code under test at a known point."""
+
+
 class Restore(unittest.TestCase):
     """--restore: unpublished CCNs with a verified replacement URL (2026-12-28, the 121 removed hospitals)."""
     def setUp(self):
@@ -45,7 +49,9 @@ class Restore(unittest.TestCase):
                                   ["000001", "000002", "000003", "000004", "150042", "00000X"]}})
         self.reg = {c: {"name": "N" + c} for c in ["000001", "000002", "000003", "150042"]}
 
-    def take(self, live=(), holds=(), denied=frozenset(), only=None, limit=9):
+    OTHER = frozenset({("999999", "https://h.example/other.csv")})      # a readable deny list is never empty
+
+    def take(self, live=(), holds=(), denied=OTHER, only=None, limit=9):
         jobs, left = consume.restore_batch(self.path, only, set(holds), {c: "n" for c in live}, self.reg, denied, limit)
         return [j["ccn"] for j in jobs], left
 
@@ -59,11 +65,39 @@ class Restore(unittest.TestCase):
         got, left = self.take(denied={("000001", "HTTPS://H.example/000001.csv")})
         self.assertNotIn("000001", got); self.assertIn("denied", left["000001"])
         self.assertEqual(self.take(denied=None)[0], [])
+        got, left = self.take(denied=frozenset())            # an empty list is a disabled check: nothing is taken
+        self.assertEqual(got, []); self.assertIn("failing closed", left["000001"])
+
+    def test_deny_list_comes_from_the_guards_strict_loader(self):
+        import cloud_consume, unittest.mock as mock
+        self.assertGreater(len(cloud_consume.denied_pairs()), 100)      # the shipped list beside the guard
+        import hl_r2_guard                                   # on sys.path once denied_pairs() has found the guard
+        entry = {"ccn": "000001", "source_url": "https://h.example/000001.csv", "registry_name": "N", "file_name": "F",
+                 "file_address": "", "reason": "r", "decided": "d"}
+        for doc, want in (({"version": 1, "entries": [entry]}, {("000001", "https://h.example/000001.csv")}),
+                          ({"version": 1, "entries": []}, None), ({"entries": [entry]}, None), (None, None)):
+            path = os.path.join(self.d, "deny.json")
+            if doc is None: path += ".missing"
+            else: dump(path, doc)
+            with mock.patch.object(hl_r2_guard, "DENYLIST", path):
+                self.assertEqual(cloud_consume.denied_pairs(), want)
+
+    def test_batch_obeys_the_byte_bound_of_select(self):
+        dump(self.path, {"ccns": {"000001": {"url": "https://h.example/1.csv", "size": str(2 * 10**9)},
+                                  "000002": {"url": "https://h.example/2.csv", "size": str(2 * 10**9)},
+                                  "000003": {"url": "https://h.example/3.csv", "size": str(4 * 10**9)},
+                                  "150042": {"url": "https://h.example/q.csv", "size": "bogus"}}})
+        got, left = self.take()
+        self.assertEqual(got, ["000001"])
+        self.assertIn("byte bound; rerun", left["000002"]); self.assertIn("over the batch byte bound", left["000003"])
+        dump(self.path, {"ccns": {c: {"url": "https://h.example/" + c} for c in ["000001", "000002", "000003"]}})
+        self.assertEqual(self.take()[0], ["000001", "000002"])           # unknown size is budgeted at 1 GiB each
 
     def test_batch_is_bounded_and_jobs_are_marked(self):
         self.assertEqual(len(self.take(limit=2)[0]), 2)
         self.assertLessEqual(consume.RESTORE_MAX, 10)
-        jobs, _ = consume.restore_batch(self.path, {"000001"}, set(), {}, self.reg, set(), 9)
+        self.assertEqual(self.take(limit=0)[0], [])
+        jobs, _ = consume.restore_batch(self.path, {"000001"}, set(), {}, self.reg, self.OTHER, 9)
         self.assertEqual([(j["ccn"], j["name"], j["why"]) for j in jobs], [("000001", "N000001", "restore")])
 
     def test_validate_needs_no_live_record_for_a_restore_and_refuses_one_that_has_it(self):
@@ -82,6 +116,30 @@ class Restore(unittest.TestCase):
         with mock.patch.object(mini_consume, "get", side_effect=mini_consume.urllib.error.HTTPError("u", 500, "x", None, None)):
             with self.assertRaises(mini_consume.urllib.error.HTTPError):     # an unreadable site is not an absent record
                 mini_consume.validate({"ccn": "000001", "why": "restore"}, run)
+
+    def test_resume_tolerates_a_missing_live_record_only_for_a_declared_restore(self):
+        import unittest.mock as mock
+        gone = mini_consume.urllib.error.HTTPError("u", 404, "nf", None, None)
+        for declared, raises in ((["000001"], False), ([], True)):
+            run = tempfile.mkdtemp()
+            dump(os.path.join(run, "pending.json"), {"good": ["000001"], "res": {"000001": {"source_updated": "2026-04-01"}},
+                                                     "counts": {}, "restore": declared})
+            seen = []
+            with mock.patch.object(mini_consume, "get", side_effect=gone), \
+                 mock.patch.object(mini_consume, "backup_tree", side_effect=lambda good, run: seen.append(list(good)) or (_ for _ in ()).throw(StopHere)):
+                with self.assertRaises(mini_consume.urllib.error.HTTPError if raises else StopHere):
+                    mini_consume.resume(run, set(), lambda res: (lambda extra: None))
+            self.assertEqual(seen, [] if raises else [["000001"]])
+
+    def test_normal_jobs_are_never_marked_restore(self):
+        d = consume.S; consume.S = tempfile.mkdtemp()
+        try:
+            dump(os.path.join(consume.S, "universe.json"), {"000001": {"url": "u"}})
+            dump(os.path.join(consume.S, "state.json"), {"urls": {"u": {"seen": {"total": 1, "head_sha": "h"}}}})
+            dump(os.path.join(consume.S, "changed.json"), [{"url": "u", "ccns": ["000001"]}])
+            jobs = consume.select(9, None, set(), {"000001": "n"}, 1.0)
+            self.assertEqual([j["why"] for j in jobs], ["changed"])
+        finally: consume.S = d
 
     def test_diff_check_admits_only_declared_restores_with_rows(self):
         import hashlib
