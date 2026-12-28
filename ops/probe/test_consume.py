@@ -235,5 +235,40 @@ class Resume(unittest.TestCase):
         self.assertEqual(self.run_resume((0, "/x", ""), (["drift"], {})), (1, False, True))
 
 
+class Settle(unittest.TestCase):
+    """A finished run's report: a held CCN is remembered and never acked; a published one is cleared and acked."""
+    def setUp(self):
+        self.d = consume.S = tempfile.mkdtemp()
+        dump(os.path.join(self.d, "universe.json"), {c: {"url": "u" + c} for c in ["000001", "000002"]})
+        dump(os.path.join(self.d, "skips.json"), {"000001": {"head_sha": "old"}})
+        dump(os.path.join(self.d, "stale.json"), [{"ccn": "000001"}, {"ccn": "000002"}])
+        self.batch = [{"ccn": c, "url": "u" + c, "total": 1, "head_sha": "h"} for c in ["000001", "000002"]]
+        self.report = {"published": ["000001"], "ccns": {"000001": {}, "000002": {"hold": "row collapse"}}}
+
+    def check(self, rep):
+        self.assertEqual(list(consume.load("skips.json", {})), ["000002"])
+        self.assertEqual(consume.load("stale.json", []), [{"ccn": "000002"}])
+        self.assertEqual(consume.load("published.json", {}), {"000001": "h"})
+        self.assertEqual([e["url"] for e in consume.load("ack.json", [])], ["u000001"])
+
+    def test_oracle_settle_holds_and_acks(self):
+        import unittest.mock as mock
+        done = subprocess.CompletedProcess([], 0, json.dumps(self.report), "")
+        with mock.patch.object(consume, "mini", return_value=done), mock.patch.object(consume.subprocess, "run"), \
+             mock.patch("builtins.print"):
+            self.assertEqual(consume.settle("/run", self.batch, True, 3), 3)
+        self.check(None)
+
+    def test_cloud_settle_holds_and_acks(self):
+        import cloud_consume
+        import unittest.mock as mock
+        run = tempfile.mkdtemp()
+        dump(os.path.join(run, "report.json"), self.report)
+        with mock.patch.object(cloud_consume, "store", return_value=[]), mock.patch.object(consume.subprocess, "run"):
+            rep = cloud_consume.settle(run, self.batch, True)
+        self.assertEqual((rep["store_failed"], rep["acked_urls"]), ([], 1))
+        self.check(rep)
+
+
 if __name__ == "__main__":
     unittest.main()
