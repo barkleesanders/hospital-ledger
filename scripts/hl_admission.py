@@ -57,6 +57,7 @@ R_STATE_CONTRADICTION = "state-contradiction"
 R_CITY_CONTRADICTION = "city-contradiction"
 R_NO_ADDRESS = "no-address-evidence"
 R_ANCHORED = "address-anchored"
+R_NPI_ANCHORED = "npi-anchored"
 
 # Words that spell the same place two ways; normalising them is what keeps a true
 # match from REFUSING ("Saint Louis" vs "St. Louis"). Fail closed on anything else.
@@ -195,11 +196,28 @@ def _judge_address(reg_state, reg_city, reg_zip, addr, reg_city_raw="") -> tuple
     return (UNPROVEN, R_NO_ADDRESS, "state/city/zip in the file do not anchor the registry address")
 
 
+def _registered_anchor(anchors, reg_state, reg_city, reg_zip, reg_city_raw) -> str:
+    """Evidence string when an address a public registry holds for an identifier the FILE states
+    (its own NPI, looked up in NPPES by the caller) is the registry hospital's address; '' if none
+    is. It can only turn a name-matched, address-less header into an ACCEPT. A registered address
+    somewhere else is never a contradiction: a system bills many campuses under one NPI."""
+    for a in anchors or ():
+        if not isinstance(a, Mapping):
+            continue
+        addr = {"city": a.get("city", ""), "state": a.get("state", ""), "zip": a.get("zip", "")}
+        outcome, _, why = _judge_address(reg_state, reg_city, reg_zip, addr, reg_city_raw)
+        if outcome == ACCEPT:
+            return (f"the file's own {a.get('kind') or 'identifier'} {a.get('id') or ''} is registered at "
+                    f"an address with {why}").replace("  ", " ")
+    return ""
+
+
 def admit(ccn: str,
           registry: Optional[Mapping],
           source: Mapping,
           holds: Optional[Mapping] = None,
-          quarantined: Optional[Mapping] = None) -> Verdict:
+          quarantined: Optional[Mapping] = None,
+          anchors: Optional[Iterable[Mapping]] = None) -> Verdict:
     """Decide whether the file whose own header is `source` may be listed under `ccn`.
 
     registry:    {'name','city','state','zip','aliases': [alt names]} or None
@@ -207,7 +225,12 @@ def admit(ccn: str,
                  file's OWN header, not the filename or the URL
     holds:       {ccn: reason} adjudicated holds (a held CCN never admits)
     quarantined: {ccn: reason} quarantined CCNs
+    anchors:     [{'kind': 'NPI', 'id', 'city', 'state', 'zip'}] addresses a public registry holds
+                 for an identifier the file's header states. Used ONLY where the name already
+                 matches and the header's own addresses prove nothing (2026-12-28: 146 live
+                 headers name the right hospital and give no parseable address). Never refuses.
     """
+    anchors = list(anchors or ())
     holds = holds or {}
     quarantined = quarantined or {}
     if ccn in holds:
@@ -239,6 +262,14 @@ def admit(ccn: str,
                                   f"match the registry name '{registry.get('name')}' for CCN {ccn}")
         matched_name = hits[0]["name"]
         if all(loc["addresses"] is None for loc in hits):
+            via = _registered_anchor(anchors, _norm_state(registry.get("state")), _norm_city(registry.get("city")),
+                                     _zip5(registry.get("zip")), registry.get("city") or "")
+            if via:
+                return Verdict(ACCEPT, R_NPI_ANCHORED,
+                               evidence=(f"location_name '{matched_name}' consistent with registry "
+                                         f"'{registry.get('name')}'", via),
+                               detail=f"file lists location '{matched_name}'; registry CCN {ccn} is "
+                                      f"{registry.get('name')} ({registry.get('city')}, {registry.get('state')}); {via}")
             return Verdict(UNPROVEN, R_NO_ADDRESS,
                            detail=f"file lists location '{matched_name}' (matches CCN {ccn}) but its "
                                   "locations and addresses cannot be paired, so no address in the "
@@ -252,7 +283,13 @@ def admit(ccn: str,
     reg_state = _norm_state(registry.get("state"))
     reg_city = _norm_city(registry.get("city"))
     reg_zip = _zip5(registry.get("zip"))
+    via = _registered_anchor(anchors, reg_state, reg_city, reg_zip, registry.get("city") or "")
+    anchored = Verdict(ACCEPT, R_NPI_ANCHORED, evidence=(name_evidence, via),
+                       detail=f"file header names '{file_name}'; registry CCN {ccn} is {registry.get('name')} "
+                              f"({registry.get('city')}, {registry.get('state')}); {via}") if via else None
     if not addrs:
+        if anchored:
+            return anchored
         return Verdict(UNPROVEN, R_NO_ADDRESS,
                        detail=f"file names '{file_name}' (matches CCN {ccn}) but carries no "
                               "state, city or zip to anchor it; a name or a license number "
@@ -271,5 +308,7 @@ def admit(ccn: str,
     if all(outcome == REFUSE for outcome, _, _ in judged):
         _, reason, why = judged[0]
         return Verdict(REFUSE, reason, detail=f"{why}, though the name matches CCN {ccn}")
+    if anchored:
+        return anchored
     unproven = next(j for j in judged if j[0] == UNPROVEN)
     return Verdict(UNPROVEN, R_NO_ADDRESS, detail=unproven[2])

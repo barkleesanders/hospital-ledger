@@ -34,7 +34,8 @@ CLASSES (one per live CCN; `classify` is pure and tested)
               or a badly written city cannot be told apart from the header alone), any
               contradiction carrying a doubt, or a differing name with no address that settles it
   unproven    the header has a name but nothing to anchor it, or the CCN has no registry row
-  no-header   nothing readable in the first bytes (zip, xlsx, a custom layout, a web page)
+  no-header   no identity in the head, in a ZIP/XLSX member read by range, or in a JSON tail
+              (`identity_path` says which was tried: a legacy layout, a web page, a nested archive)
   unreachable the source did not answer this host
 
 DOUBTS (each one turns `wrong` into `suspect`; the row keeps the list in `doubts`)
@@ -69,21 +70,21 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts"))
 sys.path.insert(0, HERE)  # deployed flat on Oracle: the three modules sit beside this file
 import hl_admission as A  # noqa: E402
 import hl_publish_gate as G  # noqa: E402
-from hl_source_identity import extract_source_identity  # noqa: E402
+from hl_source_identity import extract_source_identity, extract_source_identity_ranged  # noqa: E402
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-HEAD_BYTES = 65536
+HEAD_BYTES = 1 << 18   # hl_source_identity reads this much of a head; 64 KiB cut wide CSV headers short
 CLASSES = ("ok", "alias", "wrong", "suspect", "unproven", "no-header", "unreachable")
 JUDGED = ("ok", "alias", "wrong", "suspect", "unproven")
 
 
-def classify(ccn, registry, identity):
+def classify(ccn, registry, identity, anchors=None):
     """-> (class, reason, detail). `registry` is {'name','city','state','zip','aliases'} or None;
     `identity` is the file's own header as extract_source_identity returns it ({} = none)."""
     if not identity:
         return "no-header", "no-header", "the first bytes of the source carry no readable identity"
     source = G.source_from_identity(identity)
-    v = A.admit(ccn, registry, source)
+    v = A.admit(ccn, registry, source, anchors=anchors)
     if v.outcome == A.ACCEPT:
         return "ok", v.reason, v.detail
     if v.outcome == A.UNPROVEN:
@@ -144,41 +145,140 @@ def doubts(row, registry, identity, shared):
     return out
 
 
+def read_range(url, start, end, timeout=25):
+    """-> (bytes, final URL, honoured, total size or None) for one inclusive range (the last
+    `-start` bytes when start < 0). Never more than the bytes asked for are read, whatever the
+    server sends. A server that ignores `Range` answers 200 with the file's FIRST bytes:
+    `honoured` is then False."""
+    rng = f"bytes={start}" if start < 0 else f"bytes={start}-{end}"
+    want = -start if start < 0 else end - start + 1
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": rng, "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        cr = r.headers.get("Content-Range") or ""
+        total = cr.rsplit("/", 1)[-1] if "/" in cr else ""
+        return r.read(want), r.geturl(), r.status == 206, int(total) if total.isdigit() else None
+
+
 def read_head(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": f"bytes=0-{HEAD_BYTES - 1}", "Accept": "*/*"})
+    """-> (head bytes or None, final URL or the error, total size or None)."""
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.read(HEAD_BYTES), r.geturl()
+        raw, final, _, total = read_range(url, 0, HEAD_BYTES - 1, timeout)
+        return raw, final, total
     except Exception as e:  # a host that will not answer is a recorded class, never a guess
-        return None, f"{type(e).__name__}: {e}"[:160]
+        return None, f"{type(e).__name__}: {e}"[:160], None
 
 
-def registry_rows(path):
+def ranged_reader(url, head, total=None, timeout=25):
+    """The `read(start, end)` callable of hl_source_identity.extract_source_identity_ranged for one
+    URL. The head already in hand answers what it covers. A suffix range is asked as an absolute
+    one when the size is known (many servers ignore `bytes=-N`). A range the server does not
+    honour is b'' and is counted in `read.not_honoured`: the body is NEVER downloaded to get at
+    it (a source file can be gigabytes; 2026-12-28, two runs were killed for memory that way)."""
+    def read(start, end):
+        if len(head) < HEAD_BYTES:                       # the head IS the file
+            return head[start:] if start < 0 else head[start:end + 1]
+        if start == 0 and end is not None and end < len(head):
+            return head[:end + 1]
+        if start < 0 and total:
+            start, end = max(0, total + start), total - 1
+        try:
+            raw, _, honoured, _ = read_range(url, start, end, timeout)
+        except Exception:
+            return b""
+        if honoured:
+            return raw
+        read.not_honoured += 1
+        return b""
+    read.not_honoured = 0
+    return read
+
+
+def live_source_url(ccn, site="https://hospitalledger.com", timeout=30):
+    """The `source_url` in the head of the live price record of one CCN, or '' when unreadable."""
+    try:
+        req = urllib.request.Request(f"{site}/api/prices/{ccn}", headers={"User-Agent": UA, "Range": "bytes=0-2999"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            m = re.search(r'"source_url"\s*:\s*("(?:[^"\\]|\\.)*")', r.read(3000).decode("utf-8", "replace"))
+        return json.loads(m.group(1)) if m else ""
+    except Exception:
+        return ""
+
+
+def registry_rows(path, extra=None):
+    """CCN -> registry row. `extra` is a supplementary registry ({ccn: {name, city, state, zip}}: the
+    CMS Provider of Services rows for CCNs the Hospital General Information list does not carry,
+    i.e. rehabilitation, long-term care and units: 566 live CCNs on 2026-12-28). It only fills a
+    CCN that has NO row; it never replaces one."""
     with open(path) as f:
-        return {h["ccn"]: {"name": h.get("name"), "city": h.get("city"), "state": h.get("state"), "zip": h.get("zip")}
+        rows = {h["ccn"]: {"name": h.get("name"), "city": h.get("city"), "state": h.get("state"), "zip": h.get("zip")}
                 for h in json.load(f)}
+    if extra and os.path.exists(extra):
+        with open(extra) as f:
+            for ccn, h in json.load(f).items():
+                if ccn not in rows and (h.get("name") or "").strip():
+                    rows[ccn] = {"name": h.get("name"), "city": h.get("city"), "state": h.get("state"),
+                                 "zip": h.get("zip"), "registry_source": h.get("source") or "supplementary"}
+    return rows
 
 
 def sweep_one(ccn, url, registry, shared=1):
-    raw, info = read_head(url)
+    raw, info, total = read_head(url)
     if raw is None:
         return {"ccn": ccn, "url": url, "class": "unreachable", "reason": "unreachable", "detail": info}
     try:
-        ident = extract_source_identity(raw)
+        # the head first; a ZIP/XLSX directory and member, or a JSON tail, only when the head has none
+        reader = ranged_reader(url, raw, total)
+        ident, path = extract_source_identity_ranged(reader, head=raw)
+        if not ident and reader.not_honoured:
+            path = "none:range-not-honoured"     # a blind spot with a name: the server sends only whole files
     except Exception as e:
-        ident = {}
+        ident, path = {}, "none:error"
         info = f"{type(e).__name__}: {e}"[:160]
-    return judge(ccn, url, registry, ident, shared, final_url=info)
+    row = judge(ccn, url, registry, ident, shared, final_url=info)
+    if row["class"] == "unproven" and row["reason"] == A.R_NO_ADDRESS and npis_of(ident):
+        # the header names the hospital and gives no usable address: ask NPPES where its own NPI is
+        anchors = [a for n in npis_of(ident)[:8] for a in nppes_anchors(n)]
+        if anchors:
+            row = judge(ccn, url, registry, ident, shared, final_url=info, anchors=anchors)
+    row["identity_path"] = path
+    if not ident:
+        row["detail"] = f"no readable identity in the source ({path})"
+    return row
 
 
-def judge(ccn, url, registry, ident, shared=1, final_url=None):
+def npis_of(ident):
+    """The 10-digit NPIs the header states (a header may list several)."""
+    return sorted(set(re.findall(r"(?<!\d)\d{10}(?!\d)", str((ident or {}).get("type_2_npi") or ""))))
+
+
+def nppes_anchors(npi, timeout=20):
+    """NPPES practice-location addresses of one NPI as admission anchors. [] on any failure: an
+    anchor can only add evidence, so a failed lookup leaves the row as it was (unproven)."""
+    try:
+        req = urllib.request.Request(f"https://npiregistry.cms.hhs.gov/api/?version=2.1&number={npi}",
+                                     headers={"User-Agent": UA, "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            res = (json.load(r).get("results") or [{}])[0]
+    except Exception:
+        return []
+    out = []
+    for a in list(res.get("addresses") or ()) + list(res.get("practiceLocations") or ()):
+        if a.get("address_purpose", "LOCATION") != "LOCATION":
+            continue                         # a mailing address is a billing office, not a building
+        out.append({"kind": "NPI", "id": npi, "city": a.get("city") or "", "state": a.get("state") or "",
+                    "zip": (a.get("postal_code") or "")[:5]})
+    return out
+
+
+def judge(ccn, url, registry, ident, shared=1, final_url=None, anchors=None):
     """One sweep row from a header identity that has already been read. Pure."""
-    cls, reason, detail = classify(ccn, registry, ident)
+    cls, reason, detail = classify(ccn, registry, ident, anchors)
     reg = registry or {}
     row = {"ccn": ccn, "url": url, "final_url": final_url, "class": cls, "reason": reason, "detail": detail,
            "shared": shared, "registry_name": reg.get("name"), "registry_city": reg.get("city"),
            "registry_state": reg.get("state"), "file_name": ident.get("hospital_name"),
-           "file_location": ident.get("location_name"), "file_address": ident.get("hospital_address"), "doubts": []}
+           "file_location": ident.get("location_name"), "file_address": ident.get("hospital_address"), "doubts": [],
+           "registry_source": reg.get("registry_source") or ("hospitals.json" if registry else None)}
     if cls == "wrong":
         states = {a.get("state") for a in G.source_from_identity(ident)["addresses"] if a.get("state")}
         if states and A._norm_state(reg.get("state")) and A._norm_state(reg.get("state")) not in states:
@@ -211,6 +311,7 @@ def main(argv=None):
     ap.add_argument("--dir", required=True)
     ap.add_argument("--registry", help="meta/hospitals.json (default: STATE/hospitals.json)")
     ap.add_argument("--index", help="prices/index.json (default: STATE/index.json)")
+    ap.add_argument("--registry-extra", help="supplementary registry for CCNs with no row (default: STATE/registry_pos.json)")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--ccns", default="")
     ap.add_argument("--threads", type=int, default=32)
@@ -227,10 +328,20 @@ def main(argv=None):
         uni = json.load(f)
     with open(a.index or os.path.join(a.dir, "index.json")) as f:
         live = {h["ccn"] for h in json.load(f)["hospitals"] if h.get("n", 0) > 0}
-    reg = registry_rows(a.registry or os.path.join(a.dir, "hospitals.json"))
+    reg = registry_rows(a.registry or os.path.join(a.dir, "hospitals.json"),
+                        a.registry_extra or os.path.join(a.dir, "registry_pos.json"))
     want = set(filter(None, a.ccns.split(",")))
     jobs = [(c, uni[c]["url"]) for c in sorted(live) if c in uni and str(uni[c].get("url") or "").startswith("http")
             and (not want or c in want)]
+    # A live CCN the universe does not list still has a source: its own live record says where it
+    # came from (24 such pages on 2026-12-28, never swept). Read it from the page itself.
+    have = {c for c, _ in jobs}
+    for c in sorted(live - have):
+        if want and c not in want:
+            continue
+        u = live_source_url(c)
+        if u.startswith("http"):
+            jobs.append((c, u))
     not_swept = len([c for c in live if not want or c in want]) - len(jobs)
     if a.limit:
         jobs = jobs[:a.limit]

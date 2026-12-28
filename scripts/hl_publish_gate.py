@@ -227,7 +227,10 @@ _TRAILING_STATE_ZIP = re.compile(
 
 
 def _parse_campus(part: str) -> Optional[dict]:
-    part = part.strip()
+    # A value that kept its CSV quotes ('"1425 SOUTH MAIN STREET, WALNUT CREEK, CA 94596"': 7 live
+    # headers on 2026-12-28), a trailing backslash, or a no-break space / undecodable byte where a
+    # space belongs ("Monroe, GA\ufffd 30655": 5) is the same address. Nothing else is rewritten.
+    part = part.replace("\ufffd", " ").replace("\xa0", " ").strip().strip('"\\').strip()
     # A header written wholly with underscores for spaces ("300_third_avenue_se_magee_ms_39111",
     # CCN 250124). Only when there is no whitespace at all; the parse rules below are unchanged.
     if not re.search(r"\s", part):

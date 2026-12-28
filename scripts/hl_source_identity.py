@@ -44,7 +44,10 @@ import gzip
 import io
 import json
 import re
+import struct
 import zipfile
+import zlib
+from html import unescape as _unescape
 
 _ID_KEYS = ("hospital_name", "location_name", "hospital_address",
             "hospital_address_city", "hospital_address_state",
@@ -131,9 +134,17 @@ def extract_source_identity(raw: bytes) -> dict:
                     raw_ss = zf.read("xl/sharedStrings.xml")[:_HEAD]
                     strs = re.findall(r"<t[^>]*>([^<]{1,200})</t>", raw_ss.decode("utf-8", "replace"))
                     low = [s.strip().lower() for s in strs]
-                    for i, s in enumerate(low):
-                        if s in _READ_KEYS and i + 1 < len(strs) and strs[i + 1].strip():
-                            into.setdefault(s, strs[i + 1].strip()[:200])
+                    # In the CMS header-ROW layout the string after a key is the next key, not
+                    # its value ('hospital_name' = 'last_updated_on', CCN 250782): read the cells.
+                    if any(s == "hospital_name" and i + 1 < len(low) and
+                           low[i + 1].split("|")[0] in _HEADER_TOKENS for i, s in enumerate(low)):
+                        def read(a, b):
+                            return raw[a:] if a < 0 else raw[a:b + 1]
+                        _si_from_xlsx(read, _zip_entries(read), into)
+                    else:
+                        for i, s in enumerate(low):
+                            if s in _READ_KEYS and i + 1 < len(strs) and strs[i + 1].strip():
+                                into.setdefault(s, strs[i + 1].strip()[:200])
             else:
                 csvs = [n for n in names if n.lower().endswith((".csv", ".txt"))]
                 jsons = [n for n in names if n.lower().endswith(".json")]
@@ -160,3 +171,205 @@ def extract_source_identity(raw: bytes) -> dict:
     if into.get("hospital_location"):
         out.setdefault("location_name", into["hospital_location"])
     return out
+
+
+# ---------------------------------------------------------------------------------------------
+# Ranged reading (2026-12-28, lane unjudged). WHY: the weekly live sweep reads only the first
+# bytes of each source. A ZIP or XLSX cut at any length is unreadable (its directory is at the
+# END), and a JSON file may state its identity after the charge list, in its last bytes. Measured
+# on the 2026-12-28T03:32Z sweep: 1,331 of 5,488 live hospitals were "no-header" for that reason
+# and were never judged. This reader asks for the few byte ranges that hold the identity instead
+# of the whole file: the head, then (ZIP/XLSX) the central directory and the head of ONE member,
+# or (JSON) the tail. The identity rules are the ones above; nothing is inferred from a file
+# name, a member name or a URL. It is pure apart from the `read` callable it is given.
+# ---------------------------------------------------------------------------------------------
+
+_TAIL = 1 << 16           # where a ZIP keeps its end-of-central-directory record
+_CD_MAX = 1 << 22         # a central directory larger than this is not read
+_MEMBER_COMP = 1 << 18    # compressed bytes of one member that are read
+PATHS = ("head", "zip-member", "xlsx-sheet", "json-tail", "gzip-stream")
+
+
+def _zip_entries(read, tail=None):
+    """Central-directory entries [{'name','method','csize','usize','offset'}] of a ZIP read by
+    ranges, or [] when the directory cannot be found. ZIP64 sizes/offsets are honoured."""
+    tail = tail if tail is not None else (read(-_TAIL, None) or b"")
+    i = tail.rfind(b"PK\x05\x06")
+    if i < 0 or len(tail) - i < 22:
+        return []
+    _, _, _, _, n, cd_size, cd_off, _ = struct.unpack("<4sHHHHIIH", tail[i:i + 22])
+    j = tail.rfind(b"PK\x06\x06", 0, i)
+    if j >= 0 and len(tail) - j >= 56 and (cd_off == 0xFFFFFFFF or cd_size == 0xFFFFFFFF or n == 0xFFFF):
+        cd_size, cd_off = struct.unpack("<QQ", tail[j + 40:j + 56])
+    if cd_size <= 0 or cd_size > _CD_MAX:
+        return []
+    # the directory normally sits wholly inside the tail that was just read
+    cd = tail[i - cd_size:i] if cd_size <= i and j < 0 else (read(cd_off, cd_off + cd_size - 1) or b"")
+    if cd[:4] != b"PK\x01\x02":
+        cd = read(cd_off, cd_off + cd_size - 1) or b""
+    out, p = [], 0
+    while p + 46 <= len(cd) and cd[p:p + 4] == b"PK\x01\x02":
+        method, = struct.unpack("<H", cd[p + 10:p + 12])
+        csize, usize, nlen, xlen, clen = struct.unpack("<IIHHH", cd[p + 20:p + 34])
+        offset, = struct.unpack("<I", cd[p + 42:p + 46])
+        name = cd[p + 46:p + 46 + nlen].decode("utf-8", "replace")
+        extra = cd[p + 46 + nlen:p + 46 + nlen + xlen]
+        q = 0
+        while q + 4 <= len(extra):          # ZIP64 extended information
+            hid, hlen = struct.unpack("<HH", extra[q:q + 4])
+            if hid == 1:
+                vals = extra[q + 4:q + 4 + hlen]
+                for field in ("usize", "csize", "offset"):
+                    cur = {"usize": usize, "csize": csize, "offset": offset}[field]
+                    if cur == 0xFFFFFFFF and len(vals) >= 8:
+                        v, = struct.unpack("<Q", vals[:8])
+                        vals = vals[8:]
+                        if field == "usize":
+                            usize = v
+                        elif field == "csize":
+                            csize = v
+                        else:
+                            offset = v
+            q += 4 + hlen
+        out.append({"name": name, "method": method, "csize": csize, "usize": usize, "offset": offset})
+        p += 46 + nlen + xlen + clen
+    return out
+
+
+def _member_head(read, entry, limit=_HEAD):
+    """The first `limit` uncompressed bytes of one ZIP member, read by range. b'' when the member
+    uses a compression this reader does not know (only stored and deflate are read)."""
+    want = 30 + 1024 + min(entry["csize"], _MEMBER_COMP)
+    blob = read(entry["offset"], entry["offset"] + want - 1) or b""
+    if blob[:4] != b"PK\x03\x04" or len(blob) < 30:
+        return b""
+    nlen, xlen = struct.unpack("<HH", blob[26:30])
+    data = blob[30 + nlen + xlen:30 + nlen + xlen + entry["csize"]]
+    if entry["method"] == 0:
+        return data[:limit]
+    if entry["method"] != 8:
+        return b""
+    try:
+        return zlib.decompressobj(-15).decompress(data, limit)
+    except zlib.error:
+        return b""
+
+
+def _col(ref: str) -> int:
+    n = 0
+    for ch in ref:
+        if ch.isalpha():
+            n = n * 26 + (ord(ch.upper()) - 64)
+    return n - 1
+
+
+def _xlsx_rows(sheet_xml: str, shared: list, max_rows=16, max_cols=64) -> list:
+    """The first rows of a worksheet as lists of cell text. Cells are placed by their own
+    reference (`r="C2"`), so an empty cell cannot shift a value under another key."""
+    rows = []
+    for rm in re.finditer(r"<row\b[^>]*>(.*?)</row>", sheet_xml, re.S):
+        cells = {}
+        for cm in re.finditer(r"<c\b([^>]*?)(?:/>|>(.*?)</c>)", rm.group(1), re.S):
+            attrs, body = cm.group(1), cm.group(2) or ""
+            ref = re.search(r'\br="([A-Z]+)\d+"', attrs)
+            typ = re.search(r'\bt="(\w+)"', attrs)
+            idx = _col(ref.group(1)) if ref else len(cells)
+            if idx >= max_cols:
+                continue
+            if typ and typ.group(1) == "inlineStr":
+                val = "".join(re.findall(r"<t[^>]*>([^<]*)</t>", body))
+            else:
+                v = re.search(r"<v>([^<]*)</v>", body)
+                val = v.group(1) if v else ""
+                if typ and typ.group(1) == "s":
+                    val = shared[int(val)] if val.isdigit() and int(val) < len(shared) else ""
+            cells[idx] = _unescape(val)
+        if cells:
+            rows.append([cells.get(i, "") for i in range(max(cells) + 1)])
+        if len(rows) >= max_rows:
+            break
+    return rows
+
+
+def _si_from_xlsx(read, entries, into):
+    by = {e["name"]: e for e in entries}
+    sheets = sorted((n for n in by if re.match(r"xl/worksheets/[^/]+\.xml$", n)),
+                    key=lambda n: (len(n), n))
+    if not sheets:
+        return
+    shared = []
+    if "xl/sharedStrings.xml" in by:
+        ss = _member_head(read, by["xl/sharedStrings.xml"], 1 << 20).decode("utf-8", "replace")
+        for sm in re.finditer(r"<si>(.*?)</si>|<si/>", ss, re.S):
+            shared.append("".join(re.findall(r"<t[^>]*>([^<]*)</t>", sm.group(1) or "")))
+    for name in sheets[:4]:                 # the CMS sheet is the first; a cover sheet may precede it
+        xml = _member_head(read, by[name], 1 << 20).decode("utf-8", "replace")
+        rows = _xlsx_rows(xml, shared)
+        if not rows:
+            continue
+        buf = io.StringIO()
+        csv.writer(buf, lineterminator="\n").writerows(rows)
+        got: dict = {}
+        _si_from_csv_head(buf.getvalue(), got)
+        if got:
+            into.update(got)
+            return
+
+
+def _canonical_keys(into: dict) -> dict:
+    out: dict = {}
+    for k, v in into.items():
+        if k != "hospital_location":
+            out.setdefault(_KEY_ALIASES.get(k, k), v)
+    if into.get("hospital_location"):
+        out.setdefault("location_name", into["hospital_location"])
+    return out
+
+
+def extract_source_identity_ranged(read, head: bytes = None) -> tuple:
+    """-> (identity, path). `read(start, end)` returns the bytes of the inclusive range, or the
+    last `-start` bytes when `start` is negative (`end` is then None); None/b'' when it cannot.
+    `path` names where the identity was found (one of PATHS) or why nothing was
+    ('none:<what the file is>'). Never raises; an unreadable range yields ({}, 'none:...')."""
+    try:
+        head = head if head is not None else (read(0, _HEAD - 1) or b"")
+        ident = extract_source_identity(head)
+        if ident:
+            return ident, "head"
+        into: dict = {}
+        if head[:2] == b"PK":
+            entries = _zip_entries(read)
+            if not entries:
+                return {}, "none:zip-directory-unreadable"
+            if any(e["name"].startswith("xl/") for e in entries):
+                _si_from_xlsx(read, entries, into)
+                return (_canonical_keys(into), "xlsx-sheet") if into else ({}, "none:xlsx-no-cms-header")
+            csvs = [e for e in entries if e["name"].lower().endswith((".csv", ".txt"))]
+            jsons = [e for e in entries if e["name"].lower().endswith(".json")]
+            if csvs:
+                target = max(csvs, key=lambda e: e["usize"])
+                _si_from_csv_head(_text(_member_head(read, target)), into)
+            elif jsons:
+                _si_from_text(_text(_member_head(read, jsons[0])), into)
+            else:
+                inner = [e for e in entries if e["name"].lower().endswith((".xlsx", ".zip"))]
+                return {}, "none:zip-holds-" + ("nested-archive" if inner else "no-csv-or-json")
+            return (_canonical_keys(into), "zip-member") if into else ({}, "none:zip-member-no-cms-header")
+        if head[:2] == b"\x1f\x8b":
+            try:
+                text = zlib.decompressobj(31).decompress(head, _HEAD).decode("utf-8", "replace").lstrip(_BOM)
+            except zlib.error:
+                return {}, "none:gzip-unreadable"
+            _si_from_head(text, into)
+            return (_canonical_keys(into), "gzip-stream") if into else ({}, "none:gzip-no-cms-header")
+        text = _text(head)
+        if text.lstrip()[:1] in ("{", "["):
+            _si_from_text(_text(read(-_HEAD, None) or b""), into)
+            return (_canonical_keys(into), "json-tail") if into else ({}, "none:json-no-identity-head-or-tail")
+        if re.match(r"\s*<(!doctype|html|\?xml)", text, re.I):
+            return {}, "none:markup"
+        if not head:
+            return {}, "none:empty"
+        return {}, "none:no-cms-header"
+    except Exception as e:  # fail soft, like the head reader
+        return {}, f"none:error-{type(e).__name__}"
