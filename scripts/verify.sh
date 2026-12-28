@@ -52,6 +52,8 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 # Identity (070028, 2026-12-27): a planted wrong-hospital file is classed wrong and refused by the
 # live-write guard; the hospital's own file passes. The guard half is scripts/test_hl_r2_guard.py.
 "$VERIFY_PYTHON" ops/probe/test_identity.py
+# A denied pair listed again by a publisher without the guard: alerted, taken down; unreadable = alert only.
+"$VERIFY_PYTHON" ops/probe/test_denied_live.py
 node ops/probe/test_publish_worker.mjs
 # Was predeploy-only: red on pristine HEAD for weeks before anyone deployed (d930135).
 "$VERIFY_PYTHON" scripts/csp_audit.py

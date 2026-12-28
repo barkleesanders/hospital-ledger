@@ -1,0 +1,7 @@
+[Unit]
+Description=Hospital Ledger: is a denied (CCN, source file) pair live? alert and take down (vm-guard 20261228)
+[Service]
+Type=oneshot
+ExecStart=%h/tools/hl-probe/run.sh denied-live
+TimeoutStartSec=3300
+MemoryMax=1G

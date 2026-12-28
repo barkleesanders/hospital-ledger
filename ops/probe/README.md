@@ -76,3 +76,15 @@ refusal of a fresh copy of that same file was filed as a routine skip.
 - `live_takedown.py plan|apply --dir WORK` unpublishes exactly the denied pairs that are live: index,
   summary, manifest, under the publish lock and compare-and-swap. No object is deleted and
   `meta/hospitals.json` is not touched, so compliance counts do not move.
+- `run.sh denied-live` (timer `hl-denied-live`, every 10 minutes; units in `systemd/`) runs
+  `denied_live_check.py`. The guard only protects a host that runs it; a publisher with an older tree
+  (the Muse VM after a stale bundle re-extract, 2026-12-27) can list a removed CCN again. This check
+  trusts no publisher: it reads the live index and, for each denied CCN the index lists, the
+  `source_url` in the head of its live price file. A denied pair that is live is alerted through the
+  `hl_health` relay and removed with `live_takedown.py plan` then `apply`; the plan must name exactly
+  the CCNs the check saw. An unreadable index, a missing or invalid deny list, or an unreadable price
+  head is an alert and exit 1, never a takedown. A failed takedown leaves `denied-live-takedown-failed`
+  in the state dir, alerts, and is tried again every run. Passes with something to say are appended to
+  `denied-live.jsonl`. Silent when nothing denied is live. The site caches for 300 s, so detection lags
+  an upload by up to about 15 minutes. Install: copy the two units to `~/.config/systemd/user/`,
+  `systemctl --user daemon-reload`, `systemctl --user enable --now hl-denied-live.timer`.
