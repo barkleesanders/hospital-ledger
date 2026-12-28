@@ -2547,6 +2547,942 @@
    "file_address": "200 HEALTH CARE DR, GREENVILLE, IL 62246|200 HEALTH CARE DR, GREENVILLE, IL 62246|101 Healthcare Dr., Greenville, IL 62246",
    "reason": "name-mismatch-address-contradicts",
    "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:27:00Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['140137']"
+  },
+  {
+   "ccn": "011306",
+   "source_url": "https://www.eastalabamahealth.org/sites/default/files/financial-service/636000526_EastAlabama_standardcharges.csv.zip",
+   "registry_name": "TANNER MEDICAL CENTER-EAST ALABAMA (WEDOWEE, AL)",
+   "file_name": "East Alabama Medical Center",
+   "file_address": "2000 PEPPERELL PKWY OPELIKA, AL 36801",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "030010",
+   "source_url": "https://hpt.trinity-health.org/231913910_st-mary-medical-center_standardcharges.zip",
+   "registry_name": "ST. MARY'S HOSPITAL (TUCSON, AZ)",
+   "file_name": "St Mary Medical Center",
+   "file_address": "1201 Langhorne-Newtown Rd, Langhorne, PA 19047",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "030011",
+   "source_url": "https://baycare.org/-/media/project/baycare/consumer-portal/billing-and-insurance/pricing-files-compressed/590774199_StJosephsHospital_standardcharges.zip",
+   "registry_name": "ST JOSEPH'S HOSPITAL (TUCSON, AZ)",
+   "file_name": "St. Joseph's Hospital Main|St. Joseph's Women's Hospital|St. Joseph's Hospital - North|St. Joseph's Hospital - South|St. Joseph's Children's Hospital|St. Joseph's Hospital Behavioral",
+   "file_address": "3001 W. Dr. Martin Luther King Jr. Blvd. Tampa FL 33607|3030 W. Dr. Martin Luther King Jr. Blvd. Tampa FL 33607|4211 Van Dyke Rd. Lutz FL 33558|6901 Simmons Loop Riverview FL 33578|3001 W. Dr. Martin ",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "031313",
+   "source_url": "https://hpt.trinity-health.org/520738041-1245655638_holy-cross-germantown-hospital_standardcharges.zip",
+   "registry_name": "HOLY CROSS HOSPITAL (NOGALES, AZ)",
+   "file_name": "Holy Cross Germantown Hospital",
+   "file_address": "19801 Observation Dr, Germantown, MD 20876",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "040002",
+   "source_url": "https://hpt.trinity-health.org/475676956_johnson-memorial-hospital_standardcharges.zip",
+   "registry_name": "JOHNSON REGIONAL MEDICAL CENTER (CLARKSVILLE, AR)",
+   "file_name": "Johnson Memorial Hospital",
+   "file_address": "201 Chestnut Hill Rd, Stafford Springs, CT 06105",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "050104",
+   "source_url": "https://hpt.trinity-health.org/060646813_saint-francis-hospital-and-medical-center_standardcharges.zip",
+   "registry_name": "SAINT FRANCIS MEDICAL CENTER (LYNWOOD, CA)",
+   "file_name": "Saint Francis Hospital and Medical Center",
+   "file_address": "114 Woodland St, Hartford, CT 06105",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "050270",
+   "source_url": "https://apps.scripps.org/pricetransparency/951684089_Scripps-Green-Hospital_standardcharges.csv",
+   "registry_name": "SCRIPPS MERCY HOSPITAL CHULA VISTA (CHULA VISTA, CA)",
+   "file_name": "Scripps Green Hospital",
+   "file_address": "10666 N TORREY PINES RD; LA JOLLA, CA, 92037",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "050302",
+   "source_url": "https://edge.sitecorecloud.io/sutterhealt962c-sutterhealt8fce-production57cc-4860/media/Project/SutterHealth/SutterHealth/Files/billing-insurance/costs-and-charges/940562680-1295181477_alta-bates-summit-medical-center-summit-campus_standardcharges.csv",
+   "registry_name": "MILLS HEALTH CENTER (SAN MATEO, CA)",
+   "file_name": "Alta Bates Summit Medical Center|MPI Chemical Dependency Recovery Hospital",
+   "file_address": "350 Hawthorne Avenue, Oakland, CA 94609|3012 Summit St, STE 2600, Oakland, CA 94609",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "05101E",
+   "source_url": "https://edge.sitecorecloud.io/sutterhealt962c-sutterhealt8fce-production57cc-4860/media/Project/SutterHealth/SutterHealth/Files/billing-insurance/costs-and-charges/940562680-1295181477_alta-bates-summit-medical-center-summit-campus_standardcharges.csv",
+   "registry_name": "LOS BANOS EMERGENCY HOSP (LOS BANOS, CA)",
+   "file_name": "Alta Bates Summit Medical Center|MPI Chemical Dependency Recovery Hospital",
+   "file_address": "350 Hawthorne Avenue, Oakland, CA 94609|3012 Summit St, STE 2600, Oakland, CA 94609",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "059806",
+   "source_url": "https://edge.sitecorecloud.io/sutterhealt962c-sutterhealt8fce-production57cc-4860/media/Project/SutterHealth/SutterHealth/Files/billing-insurance/costs-and-charges/940562680-1295181477_alta-bates-summit-medical-center-summit-campus_standardcharges.csv",
+   "registry_name": "CALIFORNIA PACIFIC MEDICAL CENTER (SAN FRANCISCO, CA)",
+   "file_name": "Alta Bates Summit Medical Center|MPI Chemical Dependency Recovery Hospital",
+   "file_address": "350 Hawthorne Avenue, Oakland, CA 94609|3012 Summit St, STE 2600, Oakland, CA 94609",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "059809",
+   "source_url": "https://edge.sitecorecloud.io/sutterhealt962c-sutterhealt8fce-production57cc-4860/media/Project/SutterHealth/SutterHealth/Files/billing-insurance/costs-and-charges/940562680-1295181477_alta-bates-summit-medical-center-summit-campus_standardcharges.csv",
+   "registry_name": "SUTTER MEDICAL CENTER, SACRAMENTO (SACRAMENTO, CA)",
+   "file_name": "Alta Bates Summit Medical Center|MPI Chemical Dependency Recovery Hospital",
+   "file_address": "350 Hawthorne Avenue, Oakland, CA 94609|3012 Summit St, STE 2600, Oakland, CA 94609",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "059818",
+   "source_url": "https://file.lacounty.gov/SDSInter/dhs/1157354_956000927_LosAngelesGeneralMedicalCenter_standardcharges.csv",
+   "registry_name": "LAC HARBOR-UCLA MEDICAL CENTER (TORRANCE, CA)",
+   "file_name": "LOS ANGELES GENERAL MEDICAL CENTER",
+   "file_address": "\"2051 MARENGO ST, LOS ANGELES, CALIFORNIA 90033\"",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "069866",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/8085/473393862_uchealth-broomfield-hospital_standardcharges.csv",
+   "registry_name": "UNIVERSITY OF COLORADO HOSPITAL ANSCHUTZ INPATIENT (AURORA, CO)",
+   "file_name": "UCHealth Broomfield Hospital",
+   "file_address": "11820 Destination Drive, Broomfield, CO 80021",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "070029",
+   "source_url": "https://www.balladhealth.org/sites/default/files/2026-03/621636465_bristol-regional-medical-center_standardcharges.zip",
+   "registry_name": "BRISTOL HOSPITAL (BRISTOL, CT)",
+   "file_name": "BRISTOL REGIONAL MEDICAL CENTER (ACU)|RIDGEVIEW PAVILION - BRISTOL (PSY)",
+   "file_address": "1 MEDICAL PARK BLVD, BRISTOL, TN 37620|103 North Street, STE A, BRISTOL, VA 24201",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "073025",
+   "source_url": "https://hpt.trinity-health.org/060646844_saint-marys-hospital_standardcharges.zip",
+   "registry_name": "MOUNT SINAI REHABILITATION HOSPITAL INC (HARTFORD, CT)",
+   "file_name": "Saint Marys Hospital",
+   "file_address": "56 Franklin St, Waterbury, CT 06706",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "100026",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/fl-csv/721529708_sacred-heart-health-system-inc_standardcharges.csv",
+   "registry_name": "ASCENSION SACRED HEART BAY (PANAMA CITY, FL)",
+   "file_name": "Ascension Sacred Heart Emerald Coast",
+   "file_address": "7800 US-98 Miramar Beach FL 32550",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "100073",
+   "source_url": "https://hpt.trinity-health.org/520738041-1245655638_holy-cross-germantown-hospital_standardcharges.zip",
+   "registry_name": "HOLY CROSS HOSPITAL (FT LAUDERDALE, FL)",
+   "file_name": "Holy Cross Germantown Hospital",
+   "file_address": "19801 Observation Dr, Germantown, MD 20876",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "100093",
+   "source_url": "https://baptisthealth.net/-/media/Documents/Patient-Resources/Patient-Pricing/Apr-2026/590872594_south-miami-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST HOSPITAL (PENSACOLA, FL)",
+   "file_name": "SOUTH MIAMI HOSPITAL|BAPTIST HEALTH HOSPITAL DORAL|Baptist Health Medical Plaza at Brickell Urgent Care|Baptist Health Medical Plaza at Coral Gables Urgent Care|Baptist Health Medical Plaza at Coral S",
+   "file_address": "6200 SW 73 STREET, SOUTH MIAMI, FL 33143|9500 NW 58TH STREET, DORAL, FL 33178|2660 Brickell Avenue, Miami, FL 33129|10 Giralda Ave. Suite 100, Coral Gables, FL 33134|6264 W. Sample Road, Coral Springs",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "100288",
+   "source_url": "https://www.st-marys.org/static/550357050_St-Marys-Medical-Center_standardcharges.csv",
+   "registry_name": "ST MARY'S MEDICAL CENTER (WEST PALM BEACH, FL)",
+   "file_name": "St. Mary�s Medical Center",
+   "file_address": "2900 First Avenue, Huntington, WV 25702",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "100313",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/fl-csv/721529708_sacred-heart-health-system-inc_standardcharges.csv",
+   "registry_name": "ASCENSION SACRED HEART GULF (PORT SAINT JOE, FL)",
+   "file_name": "Ascension Sacred Heart Emerald Coast",
+   "file_address": "7800 US-98 Miramar Beach FL 32550",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "102021",
+   "source_url": "https://baycare.org/-/media/project/baycare/consumer-portal/billing-and-insurance/pricing-files-compressed/475387418_bartowregionalmedicalcenter_standardcharges.zip",
+   "registry_name": "BAYCARE ALLIANT HOSPITAL (DUNEDIN, FL)",
+   "file_name": "Bartow Regional Medical Center",
+   "file_address": "2200 Osprey Blvd Bartow FL 33830",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "113029",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11180/823914925_navicent-health-baldwin-inc_standardcharges.csv",
+   "registry_name": "ATRIUM HEALTH NAVICENT REHABILITATION HOSPITAL (MACON, GA)",
+   "file_name": "Atrium Health Navicent Baldwin",
+   "file_address": "821 N Cobb Street, Milledgeville, GA 31061",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "140053",
+   "source_url": "https://www.hshs.org/getmedia/8d02779d-f50b-422c-95e1-4f78ffb3c574/370792770_holy-family-hospital_standardcharges.zip",
+   "registry_name": "ST JOHNS HOSPITAL (SPRINGFIELD, IL)",
+   "file_name": "HSHS HOLY FAMILY HOSPITAL INC (ACU)|HSHS HOLY FAMILY HOSPITAL INC (SWG)",
+   "file_address": "200 HEALTH CARE DR, GREENVILLE, IL 62246|200 HEALTH CARE DR, GREENVILLE, IL 62246|101 Healthcare Dr., Greenville, IL 62246",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "140166",
+   "source_url": "https://hpt.trinity-health.org/473752176_st-marys-sacred-heart-hospital_standardcharges.zip",
+   "registry_name": "ST MARYS HOSPITAL (DECATUR, IL)",
+   "file_name": "St Marys Sacred Heart Hospital",
+   "file_address": "367 Clear Creek Pkwy, Lavonia, GA 30553",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "140307",
+   "source_url": "https://www.bjc.org/hpt/1/370661172_AltonMemorialHospital_standardcharges.json",
+   "registry_name": "MEMORIAL HOSPITAL EAST (SHILOH, IL)",
+   "file_name": "Alton Memorial Hospital",
+   "file_address": "One Memorial Drive, Alton, IL 62202",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "141336",
+   "source_url": "https://www.hshs.org/getmedia/8d02779d-f50b-422c-95e1-4f78ffb3c574/370792770_holy-family-hospital_standardcharges.zip",
+   "registry_name": "ST JOSEPH'S HOSPITAL (HIGHLAND, IL)",
+   "file_name": "HSHS HOLY FAMILY HOSPITAL INC (ACU)|HSHS HOLY FAMILY HOSPITAL INC (SWG)",
+   "file_address": "200 HEALTH CARE DR, GREENVILLE, IL 62246|200 HEALTH CARE DR, GREENVILLE, IL 62246|101 Healthcare Dr., Greenville, IL 62246",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "141350",
+   "source_url": "https://www.hshs.org/getmedia/f39ae893-96e3-4a40-b5ac-05a580323a91/370512290_hshs-good-shepherd-hospital_standardcharges.zip",
+   "registry_name": "ST FRANCIS HOSPITAL (LITCHFIELD, IL)",
+   "file_name": "HSHS GOOD SHEPHERD HOSPITAL (CAH)|HSHS GOOD SHEPHERD HOSPITAL (SWG)",
+   "file_address": "200 S Cedar St, Shelbyville, IL 62565|201 S Cedar St, Shelbyville, IL, 62565|1316 W South 1st St., Shelbyville, IL 62565",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "142011",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/il-csv/362235165_presence-chicago-hospitals-network_standardcharges.csv",
+   "registry_name": "HOLY FAMILY MEDICAL CENTER (DES PLAINES, IL)",
+   "file_name": "Ascension Saint Joseph - Chicago",
+   "file_address": "2900 N Lake Shore Dr Chicago IL 60657",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "143302",
+   "source_url": "https://apim.services.craneware.com/api-pricing-transparency/api/public/82f7c2f5b9cfc8c957f18f792ad43572/charges/mrf",
+   "registry_name": "SHRINERS HOSPITAL FOR CHILDREN (CHICAGO, IL)",
+   "file_name": "Shriners Hospitals for Children|Shriners Childrens - Northern California",
+   "file_address": "2425 Stockton Blvd,Sacramento,CA,95817",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "150001",
+   "source_url": "https://hpt.trinity-health.org/475676956_johnson-memorial-hospital_standardcharges.zip",
+   "registry_name": "JOHNSON MEMORIAL HOSPITAL (FRANKLIN, IN)",
+   "file_name": "Johnson Memorial Hospital",
+   "file_address": "201 Chestnut Hill Rd, Stafford Springs, CT 06105",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "150004",
+   "source_url": "https://images.franciscanhealth.org/pdfs/enterprise/price_transparency/350876394_franciscan-health-michigan-city-laporte_standardcharges.zip",
+   "registry_name": "FRANCISCAN HEALTH HAMMOND (HAMMOND, IN)",
+   "file_name": "FRANCISCAN HEALTH MICHIGAN CITY LAPORTE",
+   "file_address": "1010 W STATE ROAD 2 LA PORTE, IN 46350",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "150153",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/fl-csv/590634434_sacred-heart-health-system-inc_standardcharges.csv",
+   "registry_name": "ST VINCENT HEART CENTER (CARMEL, IN)",
+   "file_name": "Ascension Sacred Heart Pensacola|Studer Family Children's Hospital Ascension Sacred Heart",
+   "file_address": "5151 N 9th Ave Pensacola FL 32504|1 Bubba Watson Dr Pensacola FL 32504",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "160064",
+   "source_url": "https://hpt.trinity-health.org/420680308_st-josephs-mercy-hospital-centerville_standardcharges.zip",
+   "registry_name": "MERCYONE NORTH IOWA MEDICAL CENTER (MASON CITY, IA)",
+   "file_name": "MercyOne Centerville Medical Center",
+   "file_address": "1 Saint Joseph Dr, Centerville, IA 52544",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "160083",
+   "source_url": "https://hpt.trinity-health.org/420680308_st-josephs-mercy-hospital-centerville_standardcharges.zip",
+   "registry_name": "MERCYONE DES MOINES MEDICAL CENTER (DES MOINES, IA)",
+   "file_name": "MercyOne Centerville Medical Center",
+   "file_address": "1 Saint Joseph Dr, Centerville, IA 52544",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "160153",
+   "source_url": "https://hpt.trinity-health.org/420680308_st-josephs-mercy-hospital-centerville_standardcharges.zip",
+   "registry_name": "MERCYONE SIOUXLAND MEDICAL CENTER (SIOUX CITY, IA)",
+   "file_name": "MercyOne Centerville Medical Center",
+   "file_address": "1 Saint Joseph Dr, Centerville, IA 52544",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "161307",
+   "source_url": "https://www.balladhealth.org/sites/default/files/2026-03/621636465_hancock-county-hospital_standardcharges.zip",
+   "registry_name": "HANCOCK COUNTY HEALTH SYSTEM (BRITT, IA)",
+   "file_name": "HANCOCK COUNTY HOSPITAL (CA)",
+   "file_address": "1519 MAIN ST., SNEEDVILLE, TN 37869",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "161319",
+   "source_url": "https://hpt.trinity-health.org/420680308_st-josephs-mercy-hospital-centerville_standardcharges.zip",
+   "registry_name": "MERCYONE ELKADER MEDICAL CENTER (ELKADER, IA)",
+   "file_name": "MercyOne Centerville Medical Center",
+   "file_address": "1 Saint Joseph Dr, Centerville, IA 52544",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "161338",
+   "source_url": "https://hpt.trinity-health.org/420680308_st-josephs-mercy-hospital-centerville_standardcharges.zip",
+   "registry_name": "MERCYONE OELWEIN MEDICAL CENTER (OELWEIN, IA)",
+   "file_name": "MercyOne Centerville Medical Center",
+   "file_address": "1 Saint Joseph Dr, Centerville, IA 52544",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "161380",
+   "source_url": "https://hpt.trinity-health.org/420680308_st-josephs-mercy-hospital-centerville_standardcharges.zip",
+   "registry_name": "HANSEN FAMILY HOSPITAL (IOWA FALLS, IA)",
+   "file_name": "MercyOne Centerville Medical Center",
+   "file_address": "1 Saint Joseph Dr, Centerville, IA 52544",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "171344",
+   "source_url": "https://www.wilsonmedical.com/docs/ahwilsonmedicalcenterlibraries/hcl/mrf2q26/464317222_wilson-medical-center_standardcharges.csv.zip",
+   "registry_name": "WILSON MEDICAL CENTER (NEODESHA, KS)",
+   "file_name": "Wilson Medical Center",
+   "file_address": "1705 Tarboro Street Wilson NC 27893",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "181318",
+   "source_url": "https://d2fdxbmd3bwjx.cloudfront.net/610920842_The-Medical-Center-at-Franklin_20260501.0.zip",
+   "registry_name": "THE MEDICAL CENTER AT FRANKLIN (FRANKLIN, KY)",
+   "file_name": "The Medical Center at Caverna",
+   "file_address": "1501 S. Dixie St. Horse Cave, KY 42749",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "181330",
+   "source_url": "https://www.balladhealth.org/sites/default/files/2026-03/620476282_russell-county-hospital_standardcharges.zip",
+   "registry_name": "RUSSELL COUNTY HOSPITAL (RUSSELL SPRINGS, KY)",
+   "file_name": "RUSSELL COUNTY HOSPITAL (ACU)",
+   "file_address": "58 CARROLL ST., LEBANON, VA 24266",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "181333",
+   "source_url": "https://hpt.trinity-health.org/141338544_samaritan-hospital_standardcharges.zip",
+   "registry_name": "THE MEDICAL CENTER AT ALBANY (ALBANY, KY)",
+   "file_name": "Samaritan Hospital | Albany Memorial Campus | St. Mary's Campus",
+   "file_address": "2215 Burdett Ave, Troy, NY 12180 | 600 Northern Blvd, Albany, NY 12204 | 1300 Massachusetts Ave., Troy, NY 12180",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "193096",
+   "source_url": "https://www.iberiamedicalcenter.com/_files/ugd/3d8695_d3d3f8794b6848be8b20bd93b0dea4c3.csv?dn=726014963_iberia-general-hospital-%26-medical-center_standardcharges.csv",
+   "registry_name": "ACADIANA REHABILITATION (LAFAYETTE, LA)",
+   "file_name": "Iberia Medical Center",
+   "file_address": "2315 East Main Street, New Iberia, LA, 70560",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "200019",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7978/010238552-1922791417_mainehealth_standardcharges.csv",
+   "registry_name": "SOUTHERN MAINE HEALTH CARE (BIDDEFORD, ME)",
+   "file_name": "MaineHealth Franklin Hospital",
+   "file_address": "111 Franklin Health Commons, Farmington, ME 04938",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "209801",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7978/010238552-1922791417_mainehealth_standardcharges.csv",
+   "registry_name": "MAINE MEDICAL CENTER -TRANSPLANT CENTER (PORTLAND, ME)",
+   "file_name": "MaineHealth Franklin Hospital",
+   "file_address": "111 Franklin Health Commons, Farmington, ME 04938",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "210006",
+   "source_url": "https://www.umms.org/standard-charges/521362793_University-of-Maryland-Medical-Center_standardcharges.csv",
+   "registry_name": "UNIVERSITY OF MD HARFORD MEMORIAL HOSPITAL (HAVRE DE GRACE, MD)",
+   "file_name": "University of Maryland Medical Center",
+   "file_address": "22 S. Greene St., Baltimore, MD 21201",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "210035",
+   "source_url": "https://www.umms.org/standard-charges/521362793_university-of-maryland-medical-center_standardcharges.csv",
+   "registry_name": "UNIVERSITY OF MD CHARLES REGIONAL  MEDICAL CENTER (LA PLATA, MD)",
+   "file_name": "University of Maryland Medical Center",
+   "file_address": "22 S. Greene St., Baltimore, MD 21201",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "230059",
+   "source_url": "https://hpt.trinity-health.org/381917674_st-joseph-mercy-chelsea_standardcharges.zip",
+   "registry_name": "MERCY HEALTH SAINT MARY'S (GRAND RAPIDS, MI)",
+   "file_name": "St Joseph Mercy Chelsea",
+   "file_address": "775 S Main St, Chelsea, MI 48118",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "230077",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/fl-csv/721529708_sacred-heart-health-system-inc_standardcharges.csv",
+   "registry_name": "ASCENSION ST MARY'S HOSPITAL (SAGINAW, MI)",
+   "file_name": "Ascension Sacred Heart Emerald Coast",
+   "file_address": "7800 US-98 Miramar Beach FL 32550",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "230197",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/fl-csv/721529708_sacred-heart-health-system-inc_standardcharges.csv",
+   "registry_name": "ASCENSION GENESYS HOSPITAL (GRAND BLANC, MI)",
+   "file_name": "Ascension Sacred Heart Emerald Coast",
+   "file_address": "7800 US-98 Miramar Beach FL 32550",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "230241",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/fl-csv/590634434_sacred-heart-health-system-inc_standardcharges.csv",
+   "registry_name": "ASCENSION RIVER DISTRICT HOSPITAL (EAST CHINA, MI)",
+   "file_name": "Ascension Sacred Heart Pensacola|Studer Family Children's Hospital Ascension Sacred Heart",
+   "file_address": "5151 N 9th Ave Pensacola FL 32504|1 Bubba Watson Dr Pensacola FL 32504",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "231320",
+   "source_url": "https://hpt.trinity-health.org/381917674_st-joseph-mercy-chelsea_standardcharges.zip",
+   "registry_name": "MERCY HEALTH LAKESHORE CAMPUS (SHELBY, MI)",
+   "file_name": "St Joseph Mercy Chelsea",
+   "file_address": "775 S Main St, Chelsea, MI 48118",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "250006",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST MEMORIAL HOSPITAL UNION COUNTY (NEW ALBANY, MS)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "250034",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST MEMORIAL HOSPITAL NORTH MS (OXFORD, MS)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "250044",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST MEMORIAL HOSPITAL BOONEVILLE (BOONEVILLE, MS)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "250102",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "MISSISSIPPI BAPTIST MEDICAL CENTER (JACKSON, MS)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "250141",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST MEMORIAL HOSPITAL DESOTO (SOUTHAVEN, MS)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "251313",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST MEDICAL CENTER-YAZOO (YAZOO CITY, MS)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "251315",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST MEDICAL CENTER-LEAKE (CARTHAGE, MS)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "251336",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST MEDICAL CENTER ATTALA (KOSCIUSKO, MS)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "263304",
+   "source_url": "https://apim.services.craneware.com/api-pricing-transparency/api/public/82f7c2f5b9cfc8c957f18f792ad43572/charges/mrf",
+   "registry_name": "SHRINERS HOSPITALS FOR CHILDREN (SAINT LOUIS, MO)",
+   "file_name": "Shriners Hospitals for Children|Shriners Childrens - Northern California",
+   "file_address": "2425 Stockton Blvd,Sacramento,CA,95817",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "270003",
+   "source_url": "https://hpt.trinity-health.org/141348692_st-peters-hospital_standardcharges.zip",
+   "registry_name": "ST PETERS HEALTH (HELENA, MT)",
+   "file_name": "St Peters Hospital",
+   "file_address": "315 S Manning Blvd, Albany, NY 12208",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "281321",
+   "source_url": "https://hpt.trinity-health.org/420758901_sartori-memorial-hospital-inc_standardcharges.zip",
+   "registry_name": "MERCYONE OAKLAND MEDICAL CENTER (OAKLAND, NE)",
+   "file_name": "MercyOne Cedar Falls Medical Center",
+   "file_address": "515 College St, Cedar Falls, IA 50613",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "323026",
+   "source_url": "https://ernesthealth.com/wp-content/uploads/2025/01/pricing/Rehabilitation%20Hospital%20of%20Southern%20New%20Mexico/201563733_Rehabilitation-Hospital-of-Southern-New-Mexico_Standard-Charges.json",
+   "registry_name": "NEW MEXICO REHABILITATION CENTER (ROSWELL, NM)",
+   "file_name": "Rehabilitation Hospital of Southern New Mexico",
+   "file_address": "4441 E Lohman Ave, Las Cruces, NM 88011",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "330141",
+   "source_url": "https://d2cg6hcwj0g0z0.cloudfront.net/131624135-1629504501_ny-society-for-the-relief-of-ruptured-and-crippled-maintaing-the-hospital-for-special-surgery_standardcharges.json",
+   "registry_name": "LONG ISLAND COMMUNITY HOSPITAL (PATCHOGUE, NY)",
+   "file_name": "Hospital for Special Surgery, LONG ISLAND",
+   "file_address": "333 Earle Ovington Blvd, Uniondale, NY 11553",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "330157",
+   "source_url": "https://hpt.trinity-health.org/141338544_samaritan-hospital_standardcharges.zip",
+   "registry_name": "SAMARITAN MEDICAL CENTER (WATERTOWN, NY)",
+   "file_name": "Samaritan Hospital | Albany Memorial Campus | St. Mary's Campus",
+   "file_address": "2215 Burdett Ave, Troy, NY 12180 | 600 Northern Blvd, Albany, NY 12204 | 1300 Massachusetts Ave., Troy, NY 12180",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "330241",
+   "source_url": "https://www.ohsu.edu/sites/default/files/custom/931176109_Oregon-Health-and-Science-University_standardcharges.zip",
+   "registry_name": "UNIVERSITY HOSPITAL S U N Y HEALTH SCIENCE CENTER (SYRACUSE, NY)",
+   "file_name": "OREGON HEALTH  & SCIENCE UNIVERSITY (ACU)",
+   "file_address": "3181 S.W. SAM JACKSON PARK RD., PORTLAND, OR 972393098",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "330332",
+   "source_url": "https://mrfs.hyvehealthcare.com/CHSLI/111635088_mercy-hospital_standardcharges.json",
+   "registry_name": "CHSLI ST JOSEPH HOSPITAL (BETHPAGE, NY)",
+   "file_name": "Mercy Hospital",
+   "file_address": "1000 N Village Ave, Rockville Centre, NY 11570",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "331319",
+   "source_url": "https://mrf.panaceainc.com/Download.aspx?org=clevelandclinic&loc=medina&ref=",
+   "registry_name": "MEDINA MEMORIAL HOSPITAL (MEDINA, NY)",
+   "file_name": "Medina Hospital",
+   "file_address": "1000 East Washington Street, Medina, OH 44256",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "340090",
+   "source_url": "https://www.balladhealth.org/sites/default/files/2026-03/540544705_johnston-memorial-hospital_standardcharges.zip",
+   "registry_name": "JOHNSTON HEALTH (SMITHFIELD, NC)",
+   "file_name": "JOHNSTON MEMORIAL HOSPITAL (ACU)",
+   "file_address": "16000 JOHNSTON MEMORIAL DRIVE, ABINGDON, VA 24211",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "360012",
+   "source_url": "https://hpt.trinity-health.org/311439334-1710067376_mount-carmel-grove-city_standardcharges.zip",
+   "registry_name": "MOUNT CARMEL ST ANN'S (WESTERVILLE, OH)",
+   "file_name": "Mount Carmel Grove City",
+   "file_address": "5300 North Meadows Drive, Grove City, OH 43123",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "363039",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7901/341567805-1043397292_university-hospitals-health-system_standardcharges.csv",
+   "registry_name": "UNIVERSITY HOSPITALS AVON REHABILITATION HOSPITAL (AVON, OH)",
+   "file_name": "University Hospitals Cleveland Medical Center|University Hospitals Cleveland Medical Center|University Hospitals Cleveland Medical Center|University Hospitals Cleveland Medical Center|University Hospi",
+   "file_address": "11100 Euclid Avenue, Cleveland OH  44106|3999 Richmond Road , Beachwood OH  44122|7590 Auburn Road, Painesville OH  44077|29000 Center Ridge Road, Westlake OH  44145|2101 Adelbert Road, Cleveland OH  ",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "363308",
+   "source_url": "https://apim.services.craneware.com/api-pricing-transparency/api/public/82f7c2f5b9cfc8c957f18f792ad43572/charges/mrf",
+   "registry_name": "SHRINERS HOSPITALS FOR CHILDREN (DAYTON, OH)",
+   "file_name": "Shriners Hospitals for Children|Shriners Childrens - Northern California",
+   "file_address": "2425 Stockton Blvd,Sacramento,CA,95817",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "370078",
+   "source_url": "https://apim.services.craneware.com/api-pricing-transparency/api/public/ebdcd27316bbcd47fb02c60d601d05cc/charges/mrf",
+   "registry_name": "OKLAHOMA STATE UNIVERSITY MEDICAL CENTER (TULSA, OK)",
+   "file_name": "OU Health|OU Health - University of Oklahoma Medical Center|Oklahoma Childrens Hospital| OU Health Edmond Medical Center",
+   "file_address": "700 NE 13th St,Oklahoma City,OK,73104 | 1200 Childrens Ave, Oklahoma City, OK 73104 | One South Bryant Ave, Edmond, OK 73034",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "393025",
+   "source_url": "https://www.mainlinehealth.org/-/media/files/pdf/basic-content/patient-services/patient-billing/price-transparency/2026/231352160_the-bryn-mawr-hospital_standardcharges.xlsx",
+   "registry_name": "BRYN MAWR REHABILITATION HOSPITAL (MALVERN, PA)",
+   "file_name": "The Bryn Mawr Hospital|Bryn Mawr Psych Unit",
+   "file_address": "130 South Bryn Mawr Ave, Bryn Mawr, PA 19010|130 South Bryn Mawr Ave, Bryn Mawr, PA 19010",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "393036",
+   "source_url": "https://www.allied-services.org/static/documents/232523395_allied-services-institute-of-rehabilitation_standardcharges.csv",
+   "registry_name": "JOHN HEINZ INSTITUTE OF REHABILITATION MEDICINE (WILKES BARRE TOWNSHI, PA)",
+   "file_name": "Scranton Rehab Hospital|Carbondale Rehab Center|Dunmore Rehab Center|Scranton Pediatric Rehab Center|Luger Scranton Rehab Center|Taylor Rehab Center|Moscow Rehab Center",
+   "file_address": "475 Morgan Highway, Scranton, PA 18508|155 Brooklyn Street, Suite 2, Carbondale, PA 18407|315 South Blakely Street, Dunmore, PA 18512|475 Morgan Highway, Scranton, PA 18508|475 Morgan Highway, Scranto",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "423300",
+   "source_url": "https://apim.services.craneware.com/api-pricing-transparency/api/public/82f7c2f5b9cfc8c957f18f792ad43572/charges/mrf",
+   "registry_name": "SHRINERS HOSPITALS FOR CHILDREN (GREENVILLE, SC)",
+   "file_name": "Shriners Hospitals for Children|Shriners Childrens - Northern California",
+   "file_address": "2425 Stockton Blvd,Sacramento,CA,95817",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "440001",
+   "source_url": "https://www.balladhealth.org/sites/default/files/2026-03/621636465_bristol-regional-medical-center_standardcharges.zip",
+   "registry_name": "UNICOI COUNTY  HOSPITAL (ERWIN, TN)",
+   "file_name": "BRISTOL REGIONAL MEDICAL CENTER (ACU)|RIDGEVIEW PAVILION - BRISTOL (PSY)",
+   "file_address": "1 MEDICAL PARK BLVD, BRISTOL, TN 37620|103 North Street, STE A, BRISTOL, VA 24201",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "440016",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST MEMORIAL HOSPITAL - CARROLL COUNTY (HUNTINGDON, TN)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "440048",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST MEMORIAL HOSPITAL (MEMPHIS, TN)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "440082",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/tn-csv/474063232_saint-thomas-stones-river-hospital-llc_standardcharges.csv",
+   "registry_name": "ASCENSION SAINT THOMAS HOSPITAL (NASHVILLE, TN)",
+   "file_name": "Ascension Saint Thomas Stones River",
+   "file_address": "324 Doolittle Rd Woodbury TN 37190",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "440130",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST MEMORIAL HOSPITAL UNION CITY (UNION CITY, TN)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "440131",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/261214372_nea-baptist-memorial-hospital_standardcharges.zip",
+   "registry_name": "BAPTIST MEMORIAL HOSPITAL TIPTON (COVINGTON, TN)",
+   "file_name": "Baptist Memorial Hospital-NEA",
+   "file_address": "4800 East Johnson Avenue, Jonesboro, AR 72401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "441301",
+   "source_url": "https://www.highpointhealthsystem.com/docs/ahhighpointhealthlibraries/hcl/mrf2q2026/272618766_sumner-regional-medical-center_standardcharges.csv.zip",
+   "registry_name": "HIGHPOINT HEALTH-TROUSDALE WITH ASCENSION SAINT (HARTSVILLE, TN)",
+   "file_name": "Sumner Regional Medical Center",
+   "file_address": "555 Hartsville Pike Gallatin TN 37066",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "449803",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/AR/823844150_baptist-memorial-hospitalcrittendeninc_standardcharges.zip",
+   "registry_name": "BAPTIST MEMORIAL HOSPITAL TRANSPLANT CENTER (MEMPHIS, TN)",
+   "file_name": "Baptist Memorial Hospital-Crittenden",
+   "file_address": "2100 N 7th St, West Memphis, AR 72301",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "450064",
+   "source_url": "https://www.texasrehabarlington.com/docs/irftexasrehabilitationhospitalofarlingtonlibraries/mar2026/371748838_texas-rehabilitation-hospital-of-arlington_standardcharges.csv.zip",
+   "registry_name": "TEXAS HEALTH ARLINGTON MEMORIAL HOSPITAL (ARLINGTON, TX)",
+   "file_name": "Texas Rehabilitation Hospital of Arlington",
+   "file_address": "900 W Arbrook Blvd Arlington  TX 76015",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "450187",
+   "source_url": "https://wadcdn.azureedge.net/bswhealth/com/siteassets/pricing-transparency/202850920_baylor-scott--white-continuing-care-hospital_standardcharges.csv",
+   "registry_name": "BAYLOR SCOTT & WHITE HOSPITAL BRENHAM (BRENHAM, TX)",
+   "file_name": "Baylor Scott & White Continuing Care Hospital",
+   "file_address": "546 N. Kegley Rd., Temple, TX 76502",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "450732",
+   "source_url": "https://memorialhermann.org/-/media/memorial-hermann/org/files/patients-and-visitors/cms-standard-hospital-charges/741152597_childrens-memorial-hermann-hospital_standardcharges.csv",
+   "registry_name": "MEMORIAL HOSPITAL - THE WOODLANDS (THE WOODLANDS, TX)",
+   "file_name": "Children's Memorial Hermann Hospital",
+   "file_address": "6411 Fannin, Houston, TX 77030",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "452118",
+   "source_url": "https://www.houstonmethodist.org/-/media/files/patient-resources/74110155_the-methodist-hospital_standardcharges.ashx",
+   "registry_name": "HOUSTON METHODIST CONTINUING CARE HOSPITAL (KATY, TX)",
+   "file_name": "The Methodist Hospital",
+   "file_address": "6565 Fannin, Houston, TX 77030",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "453310",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/fl-csv/590634434_sacred-heart-health-system-inc_standardcharges.csv",
+   "registry_name": "DELL CHILDREN'S MEDICAL CENTER (AUSTIN, TX)",
+   "file_name": "Ascension Sacred Heart Pensacola|Studer Family Children's Hospital Ascension Sacred Heart",
+   "file_address": "5151 N 9th Ave Pensacola FL 32504|1 Bubba Watson Dr Pensacola FL 32504",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "453311",
+   "source_url": "https://apim.services.craneware.com/api-pricing-transparency/api/public/82f7c2f5b9cfc8c957f18f792ad43572/charges/mrf",
+   "registry_name": "SHRINERS HOSPITALS FOR CHILDREN (GALVESTON, TX)",
+   "file_name": "Shriners Hospitals for Children|Shriners Childrens - Northern California",
+   "file_address": "2425 Stockton Blvd,Sacramento,CA,95817",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "459808",
+   "source_url": "https://wadcdn.azureedge.net/bswhealth/com/siteassets/pricing-transparency/202850920_baylor-scott--white-continuing-care-hospital_standardcharges.csv",
+   "registry_name": "BAYLOR UNIVERSITY MEDICAL CENTER (DALLAS, TX)",
+   "file_name": "Baylor Scott & White Continuing Care Hospital",
+   "file_address": "546 N. Kegley Rd., Temple, TX 76502",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "459818",
+   "source_url": "https://www.houstonmethodist.org/-/media/files/patient-resources/74110155_the-methodist-hospital_standardcharges.ashx",
+   "registry_name": "METHODIST HOSPITAL (SAN ANTONIO, TX)",
+   "file_name": "The Methodist Hospital",
+   "file_address": "6565 Fannin, Houston, TX 77030",
+   "reason": "city-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "459822",
+   "source_url": "https://wadcdn.azureedge.net/bswhealth/com/siteassets/pricing-transparency/202850920_baylor-scott--white-continuing-care-hospital_standardcharges.csv",
+   "registry_name": "BAYLOR ALL SAINTS MEDICAL CENTER OF FORT WORTH (FORT WORTH, TX)",
+   "file_name": "Baylor Scott & White Continuing Care Hospital",
+   "file_address": "546 N. Kegley Rd., Temple, TX 76502",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "490001",
+   "source_url": "https://www.balladhealth.org/sites/default/files/2026-03/621636465_bristol-regional-medical-center_standardcharges.zip",
+   "registry_name": "NORTON COMMUNITY HOSPITAL (NORTON, VA)",
+   "file_name": "BRISTOL REGIONAL MEDICAL CENTER (ACU)|RIDGEVIEW PAVILION - BRISTOL (PSY)",
+   "file_address": "1 MEDICAL PARK BLVD, BRISTOL, TN 37620|103 North Street, STE A, BRISTOL, VA 24201",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "490090",
+   "source_url": "https://www.bonsecours.com/-/media/bon-secours/patients-and-visitors/corporate/pricing/843050337_bon-secours-mercy-health-petersburg-llc_standardcharges.ashx",
+   "registry_name": "SOUTHSIDE COMMUNITY HOSPITAL, INC (FARMVILLE, VA)",
+   "file_name": "Southside Regional Medical Center",
+   "file_address": "200 Medical Park Blvd.,Petersburg,VA 23805",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "499801",
+   "source_url": "https://www.inova.org/sites/default/files/patient_visitor/price_transparency/2026/540620889_inova-alexandria-hospital_standardcharges.csv",
+   "registry_name": "INOVA FAIRFAX HOSPITAL (FALLS CHURCH, VA)",
+   "file_name": "Inova Alexandria Hospital",
+   "file_address": "4320 Seminary Road, Alexandria, VA 22304-1535",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "503302",
+   "source_url": "https://apim.services.craneware.com/api-pricing-transparency/api/public/82f7c2f5b9cfc8c957f18f792ad43572/charges/mrf",
+   "registry_name": "SHRINERS HOSPITAL FOR CHILDREN (SPOKANE, WA)",
+   "file_name": "Shriners Hospitals for Children|Shriners Childrens - Northern California",
+   "file_address": "2425 Stockton Blvd,Sacramento,CA,95817",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "520136",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/wi-csv/390816818-1912527193_ascension-ne-wisconsin-inc-fka-st-elizabeth-hospital-inc_standardcharges.csv",
+   "registry_name": "ASCENSION SE WISCONSIN HOSPITAL (MILWAUKEE, WI)",
+   "file_name": "Ascension NE Wisconsin - Mercy Campus",
+   "file_address": "500 S. Oakwood Rd Oshkosh WI 54904",
+   "reason": "name-mismatch-address-unsettled",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "521304",
+   "source_url": "https://bellin-ghs.pt.panaceainc.com/MRFDownload/bellin-ghs/gundersen-st-elizabeths",
+   "registry_name": "GUNDERSEN ST JOSEPHS HOSPITAL AND CLINICS (HILLSBORO, WI)",
+   "file_name": "Gundersen St. Elizabeth Hospital and Clinics",
+   "file_address": "1200 Grant Blvd W, Wabasha, MN 55981",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "529801",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11243/391947472_aurora-baycare-medical-center_standardcharges.csv",
+   "registry_name": "AURORA ST LUKES MEDICAL CENTER (MILWAUKEE, WI)",
+   "file_name": "Aurora BayCare Medical Center",
+   "file_address": "2845 Greenbrier Rd, Green Bay, WI 54311",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "670056",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/fl-csv/590634434_sacred-heart-health-system-inc_standardcharges.csv",
+   "registry_name": "ASCENSION  SETON HAYS (KYLE, TX)",
+   "file_name": "Ascension Sacred Heart Pensacola|Studer Family Children's Hospital Ascension Sacred Heart",
+   "file_address": "5151 N 9th Ave Pensacola FL 32504|1 Bubba Watson Dr Pensacola FL 32504",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "673038",
+   "source_url": "https://memorialhermann.org/-/media/memorial-hermann/org/files/patients-and-visitors/cms-standard-hospital-charges/741152597_childrens-memorial-hermann-hospital_standardcharges.csv",
+   "registry_name": "MEMORIAL HERMANN REHABILITATION HOSPITAL KATY (KATY, TX)",
+   "file_name": "Children's Memorial Hermann Hospital",
+   "file_address": "6411 Fannin, Houston, TX 77030",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
   }
  ]
 }
