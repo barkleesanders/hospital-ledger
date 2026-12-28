@@ -21,6 +21,8 @@ The discovery loop (`cms_hpt_harvester.py`, `cms_hpt_expand.py`, `cms_hpt_email_
 `promote_discoveries.py`, `rediscover_mrf_urls.py`) does not: it calls `hl_edge_guard.require()` and exits 4 before any
 hospital request unless the preflight prints `edge proxy ok`
 (`scripts/test_harvest_edge_guard.py`).
+The guard first drops `no_proxy` entries httpx cannot parse (bracketed or other IPv6
+literals such as `[::1]`, non-numeric ports); dropping one never opens a direct route.
 
 ## Probe memo
 
