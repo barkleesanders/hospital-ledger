@@ -10,7 +10,7 @@ New canonicals are built into RUN_DIR/out and published with HL_PUBLISH_STORE=ou
 so the canonical store changes only after the live read-back passes. Anything held,
 failed or unpublished has its publish-tree state restored. Never deletes R2 objects.
 """
-import fcntl, gzip, hashlib, json, os, shutil, subprocess, sys, threading, time, urllib.parse, urllib.request
+import fcntl, gzip, hashlib, json, os, shutil, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HOME = os.path.expanduser("~")
@@ -46,6 +46,16 @@ def get(path, tries=3):
         except Exception:
             if i == tries - 1: raise
             time.sleep(5 * (i + 1))
+
+
+def live_record(ccn):
+    """The live price record, or {} when the site serves none (404: never published, or unpublished).
+    Any other failure raises: an unreadable site is not an absent record."""
+    try:
+        return json.loads(get(f"/api/prices/{ccn}"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404: return {}
+        raise
 
 
 def sha(path):
@@ -135,7 +145,12 @@ def validate(job, run):
         f.seek(-4, os.SEEK_END)
         if int.from_bytes(f.read(4), "little") > MAX_RAW_CANONICAL: return {"hold": "canonical over 1 GB raw"}
     new = canonical_stats(path)
-    live = json.loads(get(f"/api/prices/{ccn}"))
+    if job.get("why") == "restore":
+        # an unpublished CCN has no live record to compare with; one that HAS a record is not a restore
+        live = live_record(ccn)
+        if live: return {"hold": "restore asked for a CCN that has a live record; use the normal path"}
+    else:
+        live = json.loads(get(f"/api/prices/{ccn}"))
     old_items = live.get("items") or []
     old_priced = (sum(1 for i in old_items if any(v not in (None, [], "") for k, v in i.items()
                   if k in ("gross", "cash", "min", "payers"))) / len(old_items)) if old_items else 0
@@ -191,8 +206,9 @@ def live_state():
             "summary": json.loads(get("/data/summary.json"))}
 
 
-def diff_check(outdir, base, ccns):
-    """What the publisher would upload, against live. Returns (global problems, per-CCN holds)."""
+def diff_check(outdir, base, ccns, restore=()):
+    """What the publisher would upload, against live. Returns (global problems, per-CCN holds).
+    `restore` = CCNs of this batch that are expected to be absent from the live index (why="restore")."""
     problems, holds = [], {}
     with open(os.path.join(outdir, "prices/index.json")) as f: new = {h["ccn"]: h for h in json.load(f)["hospitals"]}
     other = sorted(c for c in set(new) | set(base["index"]) if c not in ccns and new.get(c) != base["index"].get(c))
@@ -204,7 +220,9 @@ def diff_check(outdir, base, ccns):
     if drift: problems.append(f"summary fields would change: {drift}")
     for c in ccns:
         o, n = base["index"].get(c, {}), new.get(c, {})
-        if not o: holds[c] = "not in the live index"
+        if not o:
+            if c not in restore: holds[c] = "not in the live index"
+            elif not n.get("n", 0): holds[c] = "restore built no priced rows"
         elif n.get("n", 0) < MIN_ROW_RATIO * o.get("n", 0): holds[c] = f"rows {o.get('n')} -> {n.get('n')}"
         elif o.get("cpt_indexed", 0) and n.get("cpt_indexed", 0) < MIN_ROW_RATIO * o["cpt_indexed"]:
             holds[c] = f"coded rows {o['cpt_indexed']} -> {n.get('cpt_indexed')}"
@@ -230,6 +248,7 @@ def main():
             return write
         return resume(run, holds, report_to)
     res = {j["ccn"]: {} for j in jobs}
+    restore = {j["ccn"] for j in jobs if j.get("why") == "restore"}
     todo = []
     for j in jobs:
         if j["ccn"] in QUARANTINE or j["ccn"] in holds: res[j["ccn"]] = {"skip": "quarantined or adjudicated hold"}
@@ -276,7 +295,7 @@ def main():
             accepted = [c for c in good if os.path.exists(os.path.join(outdir, "prices", c + ".json"))]
             for c in set(good) - set(accepted):
                 res[c]["hold"] = "refused by publisher gate: " + gate_reason(text, c)
-            problems, bad = diff_check(outdir, base, accepted)
+            problems, bad = diff_check(outdir, base, accepted, restore)
             if problems:
                 report({"published": [], "status": "diff check failed: " + "; ".join(problems), "outdir": outdir}); return 1
             for c, why in bad.items(): res[c]["hold"] = why
@@ -295,7 +314,7 @@ def main():
         if live_state()["manifest"]["generated_at"] != base["manifest"]["generated_at"]:
             report({"published": [], "status": "live changed under us; rerun"}); return 1
         pending = os.path.join(run, "pending.json")
-        with open(pending + ".tmp", "w") as f: json.dump({"good": good, "res": res, "counts": counts}, f)
+        with open(pending + ".tmp", "w") as f: json.dump({"good": good, "res": res, "counts": counts, "restore": sorted(restore)}, f)
         os.replace(pending + ".tmp", pending)
         published = upload(run, good, res, counts, timing, report)
         return 0 if published else 1
@@ -318,7 +337,7 @@ def upload(run, good, res, counts, timing, report):
         bad = []
         if now["manifest"]["artifacts"]["prices/index.json"]["sha256"] != sha(os.path.join(outdir, "prices/index.json")):
             bad.append("manifest")
-        bad += [c for c in good if str(json.loads(get(f"/api/prices/{c}")).get("source_updated"))[:10] != str(res[c]["source_updated"])[:10]]
+        bad += [c for c in good if str(live_record(c).get("source_updated"))[:10] != str(res[c]["source_updated"])[:10]]
         if not bad: break
         time.sleep(20)
     timing["live_verify_s"] = round(time.time() - t, 1)
@@ -343,7 +362,7 @@ def resume(run, holds, report_to):
     with open(os.path.join(run, "pending.json")) as f: p = json.load(f)
     res, good = p["res"], []
     for c in p["good"]:
-        live = str(json.loads(get(f"/api/prices/{c}")).get("source_updated") or "")[:10]
+        live = str(live_record(c).get("source_updated") or "")[:10]
         if c in holds or c in QUARANTINE: res[c]["hold"] = "held since the interrupted run"
         elif live > str(res[c]["source_updated"])[:10]: res[c]["hold"] = "live is already newer"
         else: good.append(c)
@@ -363,7 +382,7 @@ def resume(run, holds, report_to):
     if rc not in (0, 10) or not outdir:
         report({"published": [], "status": f"resume dry run failed rc={rc}", "log_tail": text[-1500:]}); return 1
     accepted = [c for c in good if os.path.exists(os.path.join(outdir, "prices", c + ".json"))]
-    problems, bad = diff_check(outdir, base, accepted)
+    problems, bad = diff_check(outdir, base, accepted, set(p.get("restore") or []))
     if problems or bad:     # pending stays: part of this may already be uploaded, so a person looks
         report({"published": [], "status": f"resume blocked by diff check: {problems} {bad}", "outdir": outdir}); return 1
     for c in set(good) - set(accepted): res[c]["hold"] = "refused by publisher gate: " + gate_reason(text, c)

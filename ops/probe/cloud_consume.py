@@ -164,7 +164,8 @@ def settle(run, batch, live):
         consume.save("skips.json", skips)
     if published:
         rep["store_failed"] = store(run, sorted(published))
-        rep["acked_urls"] = consume.ack(batch, published)
+        # a restored CCN's URL is not in the detector's state yet: nothing to ack, the next daily detect lists it
+        rep["acked_urls"] = consume.ack([j for j in batch if j.get("why") != "restore"], published)
         consume.save("stale.json", [e for e in consume.load("stale.json", []) if e["ccn"] not in published])
     return rep
 
@@ -201,12 +202,26 @@ def recover(bundle):
     os.remove(os.path.join(S, "cloud_inflight.json"))
 
 
+def denied_pairs():
+    """(ccn, source_url) pairs of the identity deny list beside the guard; None when it cannot be read."""
+    for d in (HERE, os.path.join(HERE, "..", "..", "scripts")):
+        path = os.path.join(d, "hl_identity_denylist.json")
+        if os.path.exists(path):
+            try:
+                with open(path) as f: return {(e["ccn"], e["source_url"]) for e in json.load(f)["entries"]}
+            except (OSError, ValueError, KeyError, TypeError):
+                return None
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--ccns")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--lane", default="auto", choices=["auto", "oracle", "daytona"])
+    ap.add_argument("--restore", metavar="SOURCED_JSON",
+                    help="republish unpublished CCNs from verified replacement URLs (consume.restore_batch); at most 10 a run")
     a = ap.parse_args()
     lock = open(os.path.join(S, "consume.lock"), "w")        # shared with consume.py: one consumer at a time
     try:
@@ -231,7 +246,15 @@ def main():
     req = urllib.request.Request("https://hospitalledger.com/data/prices/index.json", headers={"User-Agent": "hl-consume/1"})
     with urllib.request.urlopen(req, timeout=120) as resp:
         names = {h["ccn"]: h.get("name") or h["ccn"] for h in json.load(resp)["hospitals"]}
-    batch = consume.select(a.limit, set(a.ccns.split(",")) if a.ccns else None, holds, names, time.time())
+    only = set(a.ccns.split(",")) if a.ccns else None
+    if a.restore:
+        req = urllib.request.Request("https://hospitalledger.com/data/hospitals.json", headers={"User-Agent": "hl-consume/1"})
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            registry = {h["ccn"]: h for h in json.load(resp)}
+        batch, left = consume.restore_batch(a.restore, only, holds, names, registry, denied_pairs(), a.limit)
+        for c, why in sorted(left.items()): print(f"restore: {c} left out: {why}", flush=True)
+    else:
+        batch = consume.select(a.limit, only, holds, names, time.time())
     if not batch:
         print("nothing to consume"); return 0
     stamp = f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}"

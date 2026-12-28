@@ -7,7 +7,7 @@ Bounded batch. Without --live it stops after the publisher dry run. Holds, CCN 1
 suffixed keys and recorded skips are excluded. detect.py --ack runs only for URLs whose
 every CCN in the batch was verified live. Ledger: consume.jsonl, skips.json.
 """
-import argparse, datetime, fcntl, json, os, re, shlex, subprocess, sys, time, urllib.request
+import argparse, datetime, fcntl, json, os, re, shlex, subprocess, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = os.environ.get("HL_PROBE_STATE") or os.path.expanduser("~/.local/state/hl-probe")
@@ -53,6 +53,46 @@ def select(limit, only, holds, names, now):
         batch.append({"ccn": c, "name": names[c], "url": url, "why": why, **fp})
         if len(batch) >= limit: break
     return batch
+
+
+RESTORE_MAX = 10                    # a restore batch is read back by a person; keep it small
+
+
+def _norm(url):
+    try:
+        p = urllib.parse.urlsplit((url or "").strip())
+        return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(), urllib.parse.unquote(p.path), p.query, ""))
+    except Exception:
+        return (url or "").strip()
+
+
+def restore_batch(path, only, holds, live_names, registry, denied, limit):
+    """Jobs for CCNs that were taken off the site and now have a verified replacement file.
+
+    select() can never pick these: it needs the CCN in the live index and its URL in the detector's
+    universe, and an unpublished CCN has neither. `path` is {"ccns": {ccn: {"url": ...}}} (the
+    replacement lane's sourced.json: each URL's own header was judged ACCEPT against the registry).
+    A CCN is taken only when it is NOT in the live index (a listed CCN goes through select()), is in
+    the registry, is not held or quarantined, and (ccn, url) is not a denied pair. `denied` is the set
+    of (ccn, source_url) pairs of hl_identity_denylist.json; None (list unreadable) takes nothing.
+    Returns (jobs, {ccn: why it was left out}). The jobs carry why="restore"; every later gate
+    (build, validation, identity gate, dry run, diff, guard, byte-verify, read-back) still runs."""
+    with open(path) as f: want = json.load(f)["ccns"]
+    if denied is None: return [], {c: "deny list unreadable; failing closed" for c in want}
+    denied = {(c, _norm(u)) for c, u in denied}
+    jobs, left = [], {}
+    for c in sorted(want):
+        if only and c not in only: continue
+        url = str((want[c] or {}).get("url") or "")
+        if c == "150042" or c in holds: left[c] = "quarantined or adjudicated hold"
+        elif not re.fullmatch(r"\d{6}", c): left[c] = "not a plain CCN"
+        elif c in live_names: left[c] = "already in the live index; use the normal path"
+        elif not (registry.get(c) or {}).get("name"): left[c] = "no registry row"
+        elif not url.startswith(("http://", "https://")): left[c] = "no http source url"
+        elif (c, _norm(url)) in denied: left[c] = "denied (CCN, file) pair"
+        elif len(jobs) >= min(limit, RESTORE_MAX): left[c] = "over this batch's bound; rerun"
+        else: jobs.append({"ccn": c, "name": registry[c]["name"], "url": url, "why": "restore", "total": 0, "head_sha": "restore"})
+    return jobs, left
 
 
 def settle(run, batch, live, rc):

@@ -52,6 +52,22 @@ The Mini publisher does not take the R2 lock, so do not run it while a cloud run
 Held or skipped CCNs go to `skips.json` with the reason and are retried after 7 days or
 when the file's bytes change. Turn it off with `systemctl --user disable --now hl-consume.timer`.
 
+### Putting an unpublished hospital back (`--restore`, 2026-12-28)
+
+A CCN taken off the site (identity takedown) can never come back through the normal run: selection needs it
+in the live index and its URL in the detector's universe, validation compares against a live record that now
+answers 404, and the diff check holds anything "not in the live index". All three are right for a refresh
+and wrong for a return.
+
+`cloud_consume.py --restore SOURCED.json [--ccns A,B] [--live]` takes `{"ccns": {ccn: {"url": ...}}}`: URLs
+whose own header was judged ACCEPT against the registry (the replacements lane writes this file). A CCN is
+taken only if it is not in the live index, is in the registry, is not held or quarantined, and (CCN, URL) is
+not a denied pair; an unreadable deny list takes nothing. At most 10 a run. The jobs are marked
+`why="restore"`; for those only, validation accepts a missing live record (and refuses one that exists) and
+the diff check admits the new index row if it carries priced rows. Everything else runs as for any batch:
+fetch, native build, validation, the publisher's identity gate, dry run, diff, lock, compare-and-swap, guard,
+byte-verify, live read-back. Publish one CCN first and read it back by hand, then batches.
+
 An interrupted live run leaves `cloud_inflight.json` in the state dir and
 `_pipeline/staging/<run>/pending.json` in R2. The next live run finishes it first.
 

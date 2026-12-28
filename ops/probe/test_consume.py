@@ -36,6 +36,69 @@ class Select(unittest.TestCase):
         self.assertEqual(len(self.pick(limit=2)), 2)
 
 
+class Restore(unittest.TestCase):
+    """--restore: unpublished CCNs with a verified replacement URL (2026-12-28, the 121 removed hospitals)."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.path = os.path.join(self.d, "sourced.json")
+        dump(self.path, {"ccns": {c: {"url": "https://h.example/" + c + ".csv"} for c in
+                                  ["000001", "000002", "000003", "000004", "150042", "00000X"]}})
+        self.reg = {c: {"name": "N" + c} for c in ["000001", "000002", "000003", "150042"]}
+
+    def take(self, live=(), holds=(), denied=frozenset(), only=None, limit=9):
+        jobs, left = consume.restore_batch(self.path, only, set(holds), {c: "n" for c in live}, self.reg, denied, limit)
+        return [j["ccn"] for j in jobs], left
+
+    def test_only_unpublished_registry_ccns_are_taken(self):
+        got, left = self.take(live=["000002"], holds=["000003"])
+        self.assertEqual(got, ["000001"])
+        self.assertIn("live index", left["000002"]); self.assertIn("hold", left["000003"])
+        self.assertIn("registry", left["000004"]); self.assertIn("150042", left); self.assertIn("00000X", left)
+
+    def test_denied_pair_and_unreadable_deny_list_take_nothing(self):
+        got, left = self.take(denied={("000001", "HTTPS://H.example/000001.csv")})
+        self.assertNotIn("000001", got); self.assertIn("denied", left["000001"])
+        self.assertEqual(self.take(denied=None)[0], [])
+
+    def test_batch_is_bounded_and_jobs_are_marked(self):
+        self.assertEqual(len(self.take(limit=2)[0]), 2)
+        self.assertLessEqual(consume.RESTORE_MAX, 10)
+        jobs, _ = consume.restore_batch(self.path, {"000001"}, set(), {}, self.reg, set(), 9)
+        self.assertEqual([(j["ccn"], j["name"], j["why"]) for j in jobs], [("000001", "N000001", "restore")])
+
+    def test_validate_needs_no_live_record_for_a_restore_and_refuses_one_that_has_it(self):
+        import unittest.mock as mock, gzip
+        run = tempfile.mkdtemp(); os.makedirs(os.path.join(run, "out"))
+        with gzip.open(os.path.join(run, "out", "000001.json.gz"), "wt") as f:
+            json.dump({"source_updated": "2026-04-01", "items": [{"gross_charge": 1.0}]}, f)
+        gone = mini_consume.urllib.error.HTTPError("u", 404, "nf", None, None)
+        with mock.patch.object(mini_consume, "get", side_effect=gone):
+            ok = mini_consume.validate({"ccn": "000001", "why": "restore"}, run)
+            self.assertNotIn("hold", ok); self.assertEqual(ok["rows"], 1)
+            with self.assertRaises(mini_consume.urllib.error.HTTPError):     # the normal path still needs its live record
+                mini_consume.validate({"ccn": "000001"}, run)
+        with mock.patch.object(mini_consume, "get", return_value=b'{"items": [{"gross": 1}], "source_updated": "2026-01-01"}'):
+            self.assertIn("live record", mini_consume.validate({"ccn": "000001", "why": "restore"}, run)["hold"])
+        with mock.patch.object(mini_consume, "get", side_effect=mini_consume.urllib.error.HTTPError("u", 500, "x", None, None)):
+            with self.assertRaises(mini_consume.urllib.error.HTTPError):     # an unreadable site is not an absent record
+                mini_consume.validate({"ccn": "000001", "why": "restore"}, run)
+
+    def test_diff_check_admits_only_declared_restores_with_rows(self):
+        import hashlib
+        out = tempfile.mkdtemp()
+        dump(os.path.join(out, "prices/index.json"), {"hospitals": [{"ccn": "000002", "n": 5}, {"ccn": "000009", "n": 7}, {"ccn": "000008", "n": 0}]})
+        dump(os.path.join(out, "meta/summary.json"), {"compliant": 5})
+        with open(os.path.join(out, "meta/hospitals.json"), "wb") as f: f.write(b"[]")
+        base = {"manifest": {"artifacts": {"meta/hospitals.json": {"sha256": hashlib.sha256(b"[]").hexdigest()}}},
+                "index": {"000002": {"ccn": "000002", "n": 5}}, "summary": {"compliant": 5}}
+        batch = ["000009", "000008"]
+        self.assertEqual(mini_consume.diff_check(out, base, batch)[1],
+                         {"000009": "not in the live index", "000008": "not in the live index"})
+        self.assertEqual(mini_consume.diff_check(out, base, batch, {"000009", "000008"}),
+                         ([], {"000008": "restore built no priced rows"}))
+        self.assertTrue(mini_consume.diff_check(out, base, ["000009"], {"000009"})[0])   # 000008 changed outside the batch
+
+
 class DiffCheck(unittest.TestCase):
     def run_check(self, index, hospitals=b"[]", summary=None):
         out = tempfile.mkdtemp()
