@@ -14,12 +14,15 @@ class Monitor(unittest.TestCase):
         self.assertEqual(set(monitor.problems(None, None, NOW)), {"manifest", "detect_dead"})
         self.assertIn("detect_exception", monitor.problems(M, {**R, "exception": "x"}, NOW))
     def test_identity_sweep(self):
-        fresh = {"at": "2026-12-25T00:00:00Z", "rows": [{"ccn": "000001", "class": "ok"}, {"ccn": "000002", "class": "suspect"}]}
+        fresh = {"at": "2026-12-25T00:00:00Z", "live_priced": 3,
+                 "rows": [{"ccn": "000001", "class": "ok"}, {"ccn": "000002", "class": "suspect"}, {"ccn": "000003", "class": "no-header"}]}
         self.assertEqual(monitor.identity_problems(fresh, NOW), {})
         self.assertEqual(set(monitor.identity_problems(None, NOW)), {"identity_sweep_missing"})
         self.assertEqual(set(monitor.identity_problems({**fresh, "at": "2026-12-01T00:00:00Z"}, NOW)), {"identity_sweep_stale"})
-        got = monitor.identity_problems({**fresh, "rows": [{"ccn": "070028", "class": "wrong"}]}, NOW)
+        got = monitor.identity_problems({**fresh, "live_priced": 1, "rows": [{"ccn": "070028", "class": "wrong"}]}, NOW)
         self.assertIn("070028", got["identity_wrong"])
+        dark = {**fresh, "rows": [{"ccn": c, "class": "unreachable"} for c in ("000001", "000002", "000003")]}
+        self.assertEqual(set(monitor.identity_problems(dark, NOW)), {"identity_sweep_thin"})
     def test_aggregate_age(self):
         fresh, old = "Fri, 25 Dec 2026 00:00:00 GMT", "Sat, 01 Aug 2026 00:00:00 GMT"
         self.assertEqual(monitor.problems(M, R, NOW, {"/a": fresh}), {})

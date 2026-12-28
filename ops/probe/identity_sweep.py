@@ -15,7 +15,8 @@ record's own source file, extracts the file's stated identity with the repo's on
 (scripts/hl_source_identity.py), and judges it against the registry with the repo's one admission
 function (scripts/hl_admission.py). No second identity rule lives here.
 
-  identity_sweep.py sweep  --dir STATE [--limit N] [--ccns A,B]   read headers, write the lists
+  identity_sweep.py sweep  --dir STATE                            read headers, write the lists
+  identity_sweep.py sweep  --dir STATE --limit N | --ccns A,B     a slice, to identity_sweep.partial.json only
   identity_sweep.py report --dir STATE                            print the last sweep's counts
 
 Writes STATE/identity_sweep.json (one row per live CCN) and STATE/identity_wrong.json (the
@@ -44,6 +45,10 @@ DOUBTS (each one turns `wrong` into `suspect`; the row keeps the list in `doubts
   redirected         the source URL now answers from a different HOST than the one on record
   same-state         the contradiction is inside one state: a sibling campus under the same
                      CCN, a suburb, or a city the header writes without a comma all look like this
+  shared-brand       the URL serves more than one live CCN and the header shares a distinctive word
+                     with the registry name: a multi-state system's combined file can name only
+                     its flagship
+  registry-state-blank the registry row has no state, so "another state" cannot be established
   slug-names-registry the header names another hospital, but the URL's own file name names the
                      registry hospital
 
@@ -108,6 +113,12 @@ def _slug_name(url):
     return re.sub(r"[-_]+", " ", m.group(1)) if m else ""
 
 
+# Words that name no particular hospital; sharing only these is not a shared brand.
+_GENERIC = frozenset("hospital hospitals medical center centre health healthcare care system systems regional community "
+                     "memorial general county district saint mount fort the of and at inc llc corp association authority "
+                     "clinic clinics services service north south east west university valley city".split())
+
+
 def doubts(row, registry, identity, shared):
     """Why a `wrong` row is not certain enough to act on without a person. [] = none.
     `shared` = how many live CCNs carry this row's source URL."""
@@ -118,8 +129,15 @@ def doubts(row, registry, identity, shared):
         out.append("po-box")
     if row.get("final_url") and urlsplit(row["final_url"]).netloc.lower() != urlsplit(row["url"]).netloc.lower():
         out.append("redirected")
-    if "another-state" not in row.get("flags", ()):
+    if not A._norm_state((registry or {}).get("state")):
+        out.append("registry-state-blank")
+    elif "another-state" not in row.get("flags", ()):
         out.append("same-state")
+    if shared > 1:
+        mine = set(A.tokens((registry or {}).get("name"))) - _GENERIC
+        theirs = set(A.tokens(identity.get("hospital_name"))) | set(A.tokens(identity.get("location_name")))
+        if mine & (theirs - _GENERIC):
+            out.append("shared-brand")
     slug = _slug_name(row["url"])
     if slug and registry and row["reason"] != A.R_STATE_CONTRADICTION and A.name_consistent(slug, [registry.get("name")]):
         out.append("slug-names-registry")
@@ -163,7 +181,7 @@ def judge(ccn, url, registry, ident, shared=1, final_url=None):
            "file_location": ident.get("location_name"), "file_address": ident.get("hospital_address"), "doubts": []}
     if cls == "wrong":
         states = {a.get("state") for a in G.source_from_identity(ident)["addresses"] if a.get("state")}
-        if states and A._norm_state(reg.get("state")) not in states:
+        if states and A._norm_state(reg.get("state")) and A._norm_state(reg.get("state")) not in states:
             row["flags"] = ["another-state"]
         row["doubts"] = doubts(row, registry, ident, shared)
         if row["doubts"]:
@@ -198,6 +216,9 @@ def main(argv=None):
     ap.add_argument("--threads", type=int, default=32)
     a = ap.parse_args(argv)
     out = os.path.join(a.dir, "identity_sweep.json")
+    partial = bool(a.limit or a.ccns)
+    if partial:   # a slice must never replace the full sweep the monitor reads, or reset its clock
+        out = os.path.join(a.dir, "identity_sweep.partial.json")
     if a.cmd == "report":
         with open(out) as f:
             report(json.load(f))
@@ -223,6 +244,10 @@ def main(argv=None):
     with open(tmp, "w") as f:
         json.dump(doc, f, indent=1)
     os.replace(tmp, out)
+    if partial:
+        report(doc)
+        print(f"  PARTIAL run ({len(rows)} CCNs): written to {out}; the full sweep files are untouched")
+        return 0
     wrong = {r["ccn"]: {"source_url": r["url"], "registry_name": r["registry_name"], "file_name": r["file_name"],
                         "file_address": r["file_address"], "reason": r["reason"], "detail": r["detail"], "seen": doc["at"]}
              for r in rows if r["class"] == "wrong"}

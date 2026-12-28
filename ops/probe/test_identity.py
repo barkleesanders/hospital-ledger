@@ -47,6 +47,18 @@ class Classes(unittest.TestCase):
         for r in (row(dict(ERIE, hospital_address="PO Box 740, Erie, PA 16544")), row(ERIE, url=slug)):
             self.assertEqual(r["class"], "suspect")
 
+    def test_shared_brand_and_blank_registry_state_are_doubts(self):
+        reg = {"name": "ESSENTIA HEALTH", "city": "FARGO", "state": "ND", "zip": "58103"}
+        flagship = {"hospital_name": "Essentia Health St Marys Medical Center", "hospital_address": "407 E 3rd St, Duluth, MN 55805"}
+        self.assertEqual(row(flagship, reg=reg, shared=14)["doubts"], ["shared-brand"])
+        self.assertEqual(row(flagship, reg=reg, shared=1)["class"], "wrong")
+        self.assertEqual(row(ERIE, shared=6)["doubts"], ["shared-brand"])   # "Vincent" on both sides
+        carlinville = {"hospital_name": "Carlinville Area Hospital Association", "hospital_address": "20733 N Broad St, Carlinville, IL 62626"}
+        eureka = {"name": "EUREKA COMMUNITY HEALTH SERVICES", "city": "EUREKA", "state": "SD", "zip": "57437"}
+        self.assertEqual(row(carlinville, reg=eureka, shared=6)["class"], "wrong")   # shared, nothing in common
+        blank = row(ERIE, reg=dict(REG, state=""))
+        self.assertEqual((blank["class"], blank["doubts"]), ("suspect", ["registry-state-blank"]))
+
     def test_nothing_readable_is_never_clean(self):
         self.assertEqual(row({})["class"], "no-header")
         self.assertEqual(row({"hospital_name": "St Vincents Medical Center"})["class"], "unproven")
@@ -91,6 +103,17 @@ class Takedown(unittest.TestCase):
         self.prices["070028"] = json.dumps({"source_url": "https://own.example/f.csv", "items": [{}] * 3}).encode()
         out, rep = self.build()
         self.assertEqual((rep["remove"], rep["on_list_but_live_file_differs"]), ([], ["070028"]))
+
+    def test_half_landed_takedown_is_repaired_not_refused(self):
+        self.index["hospitals"] = [h for h in self.index["hospitals"] if h["ccn"] != "070028"]   # index landed
+        b = [json.dumps(x).encode() for x in (self.index, self.summary, self.hosp)]               # summary is the old one
+        man = {"generated_at": "2026-12-01T00:00:00Z", "artifacts": {T.INDEX: {"sha256": "0" * 64},
+               T.SUMMARY: {"sha256": hashlib.sha256(b[1]).hexdigest()}, T.HOSP: {"sha256": hashlib.sha256(b[2]).hexdigest()}}}
+        out, rep = T.build(b[0], b[1], b[2], json.dumps(man).encode(), self.deny, self.prices.get, "2026-12-28T00:00:00Z")
+        self.assertTrue(rep["repair"])
+        self.assertEqual(sorted(out), [T.MANIFEST, T.SUMMARY])
+        self.assertEqual(json.loads(out[T.SUMMARY])["standardized_price_hospitals"], 1)
+        self.assertEqual(json.loads(out[T.MANIFEST])["artifacts"][T.INDEX]["sha256"], hashlib.sha256(b[0]).hexdigest())
 
     def test_stops_when_live_summary_is_not_reproduced(self):
         with self.assertRaises(ValueError):

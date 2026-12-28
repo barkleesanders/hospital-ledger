@@ -8,7 +8,7 @@
    "file_name": "Ohiohealth Shelby Hospital",
    "file_address": "199 West Main Street, Shelby, OH 44875",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "010125",
@@ -17,7 +17,7 @@
    "file_name": "Lakeland Regional Health Medical Center",
    "file_address": "1324 Lakeland Hills Bouldevard, Lakeland, FL",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "010149",
@@ -26,7 +26,7 @@
    "file_name": "Banner Wyoming Medical Center",
    "file_address": "1233 E 2nd Street, Casper, WY 82601|6550 East Second Street, Casper, WY 82609",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "011300",
@@ -35,7 +35,7 @@
    "file_name": "Washington County Hospital",
    "file_address": "705 S Grant St Nashville IL 62263",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "014014",
@@ -44,7 +44,7 @@
    "file_name": "Fresno Community Hospital and Medical Center",
    "file_address": "7171 N. Cedar Ave., Fresno, CA 93720|3003 N Mariposa St., Fresno, CA 93703|2715 Fresno St., Fresno, CA 93721",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "034026",
@@ -53,7 +53,7 @@
    "file_name": "Valley Hospital Medical Center",
    "file_address": "620 Shadow Lane, Las Vegas, NV 89106|150 E Harmon Avenue, Las Vegas,NV 89109|6625 N 5th St, North Las Vegas, NV 89084|4135 South Bruce St, Las Vegas, NV 89119-9998",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "040029",
@@ -62,7 +62,7 @@
    "file_name": "Conway Hospital, Inc.",
    "file_address": "300 Singleton Ridge RD Conway, SC 29526-9142",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "040071",
@@ -71,7 +71,7 @@
    "file_name": "JEFFERSON REGIONAL MEDICAL CENTER",
    "file_address": "565 COAL VALLEY ROAD, JEFFERSON HILLS, PA  15025",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "041310",
@@ -80,7 +80,7 @@
    "file_name": "STONE COUNTY HOSPITAL INC.",
    "file_address": "1434 East Central Avenue, Wiggins, MS 39577",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "041317",
@@ -89,7 +89,7 @@
    "file_name": "Dallas County Hospital",
    "file_address": "610 10th St, Perry, IA, 50220",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "041330",
@@ -98,7 +98,7 @@
    "file_name": "Banner Community Hospital",
    "file_address": "2000 Campbell Drive, Torrington, WY 82240",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "050099",
@@ -107,7 +107,7 @@
    "file_name": "Encompass Health Rehabilitation Hospital of San Antonio",
    "file_address": "9119 Cinnamon Hill, San Antonio, TX 78240-5401",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "050179",
@@ -116,7 +116,7 @@
    "file_name": "Emanuel Medical Center",
    "file_address": "117 Kight Rd, Swainsboro, GA 30401, Swainsboro, GA 30401|N/A",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "050254",
@@ -125,7 +125,7 @@
    "file_name": "Marshall Medical Center North",
    "file_address": "8000 Alabama Highway 69, Guntersville AL 35976",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "050257",
@@ -134,7 +134,7 @@
    "file_name": "Good Samaritan Hospital",
    "file_address": "255 Lafayette Ave,Suffern,NY 10901",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "050534",
@@ -143,7 +143,7 @@
    "file_name": "Memorial Hospital",
    "file_address": "4500 Memorial Drive, Belleville, IL 62226 | 1404 Cross Street, Shiloh, IL 62269",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "060009",
@@ -152,7 +152,7 @@
    "file_name": "IOM Health System LP",
    "file_address": "7950 W. Jefferson Blvd, Fort Wayne, IN 46804",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "060030",
@@ -161,7 +161,7 @@
    "file_name": "Banner University Medical Center Phoenix",
    "file_address": "1111 East Mcdowell Road, Phoenix, AZ 85006|1111 E McDowell Road, Phoenix, AZ 85006",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "060075",
@@ -170,7 +170,7 @@
    "file_name": "Sioux Valley Memorial Hospital Association",
    "file_address": "300 Sioux Valley Drive, Cherokee, IA 51012",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "061306",
@@ -179,7 +179,7 @@
    "file_name": "HH Health System Lincoln Inc",
    "file_address": "106 Medical Center Blvd, Fayetteville, TN, 37334",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "070027",
@@ -188,7 +188,7 @@
    "file_name": "Adventhealth Manchester",
    "file_address": "210 Marie Langdon Drive, Manchester, KY 40962",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "070028",
@@ -197,7 +197,7 @@
    "file_name": "SAINT VINCENT HEALTH CENTER",
    "file_address": "232 WEST 25TH STREET, ERIE, PA 16544",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "083300",
@@ -206,7 +206,7 @@
    "file_name": "NEMOURS CHILDREN'S HOSPITAL",
    "file_address": "6535 Nemours Parkway|Orlando, FL 32827|2020 DANIELS ROAD SUITE A & B, WINTER GARDEN, FL 34787-4975|3300 W LAKE MARY BLVD, STE 100 LAKE MARY, FL 32746-3499",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "090005",
@@ -215,7 +215,7 @@
    "file_name": "Memorial Hospital",
    "file_address": "4500 Memorial Drive, Belleville, IL 62226 | 1404 Cross Street, Shiloh, IL 62269",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "100039",
@@ -224,7 +224,7 @@
    "file_name": "Aurora Sinai Medical Center of Aurora Health Care Metro Inc",
    "file_address": "945 N 12th St, Milwaukee, WI 53215",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "100130",
@@ -233,7 +233,7 @@
    "file_name": "Lakeside Hospital",
    "file_address": "4700 S I 10 Service Rd. W, Metairie, LA 70001",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "100151",
@@ -242,7 +242,7 @@
    "file_name": "Mayo Clinic Arizona",
    "file_address": "5777 East Mayo Boulevard, Phoenix, AZ 85054",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "100228",
@@ -251,7 +251,7 @@
    "file_name": "KAISER FOUNDATION HOSPITAL - WESTSIDE",
    "file_address": "2875 NW STUCKI AVE HILLSBORO OR 97124",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "100268",
@@ -260,7 +260,7 @@
    "file_name": "Aurora West Allis Medical Center",
    "file_address": "8901 W Lincoln Ave, West Allis, WI 53227",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "103300",
@@ -269,7 +269,7 @@
    "file_name": "Corewell Health Butterworth Hospital",
    "file_address": "100 Michigan St Ne, Grand Rapids, MI 49503",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "104016",
@@ -278,7 +278,7 @@
    "file_name": "Texarkana Behavioral Associates, L.C.",
    "file_address": "4253 North Crossover Road, Fayetteville, Arkansas 72703",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "110038",
@@ -287,7 +287,7 @@
    "file_name": "Memorial Hospital",
    "file_address": "4500 Memorial Drive, Belleville, IL 62226 | 1404 Cross Street, Shiloh, IL 62269",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "110054",
@@ -296,7 +296,7 @@
    "file_name": "Carolinas Medical Center",
    "file_address": "501 Billingsley Rd, Charlotte, NC 28211|16740 Davidson-Concord Rd, Davidson, NC 28036",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "110113",
@@ -305,7 +305,7 @@
    "file_name": "Community Memorial Hospital, Inc",
    "file_address": "809 Jackson St., Burke, SD 57523|314 Mellette St, Bonesteel, SD 57317|809 Jackson St., Burke, SD 57523",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "110124",
@@ -314,7 +314,7 @@
    "file_name": "Wayne Memorial Hospital",
    "file_address": "601 Park St. Honesdale PA 18431",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "110233",
@@ -323,7 +323,7 @@
    "file_name": "Southeastern Ohio Regional Medical Center",
    "file_address": "1341 North Clark Street, Cambridge, OH 43725",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "110781",
@@ -332,7 +332,7 @@
    "file_name": "Oakwood Healthcare Inc",
    "file_address": "10000 Telegraph Road, Taylor, MI 48180",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "111332",
@@ -341,7 +341,7 @@
    "file_name": "Brooks Memorial Hospital",
    "file_address": "529 Central Avenue, Dunkirk, NY 14048",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "123301",
@@ -350,7 +350,7 @@
    "file_name": "Franciscan Hospital For Children",
    "file_address": "30 Warren Street, Brighton, MA 02135",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "130025",
@@ -359,7 +359,7 @@
    "file_name": "Madison Healthcare Services",
    "file_address": "900 2nd Ave Madison, Minnesota 56256",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "144041",
@@ -368,7 +368,7 @@
    "file_name": "Laurel Oaks Behavioral Health Center",
    "file_address": "700 EAST COTTNWOOD ROAD, DOTHAN, AL 36301",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "150005",
@@ -377,7 +377,7 @@
    "file_name": "Hendricks Community Hospital",
    "file_address": "503 E Lincoln St, Hendricks , MN",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "150011",
@@ -386,7 +386,7 @@
    "file_name": "Marion General Hospital",
    "file_address": "1000 Mckinley Park Drive, Marion, OH 43302",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "150030",
@@ -395,7 +395,7 @@
    "file_name": "West Tennessee Healthcare Henry County Hospital",
    "file_address": "301 Tyson Avenue, Paris, TN 38242-4544",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "150112",
@@ -404,7 +404,7 @@
    "file_name": "Rehabilitation Hospital of Columbus",
    "file_address": "8321 Veterans Parkway, Columbus, GA 31909-2403",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "150195",
@@ -413,7 +413,7 @@
    "file_name": "Ingalls Memorial Hospital",
    "file_address": "One Ingalls Drive, Harvey, IL 60426",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "151319",
@@ -422,7 +422,7 @@
    "file_name": "Gibson Area Hospital",
    "file_address": "1120 N Melvin St, Gibson City, IL 60936",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "151330",
@@ -431,7 +431,7 @@
    "file_name": "Memorial Hospital",
    "file_address": "4500 Memorial Drive, Belleville, IL 62226 | 1404 Cross Street, Shiloh, IL 62269",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "151334",
@@ -440,7 +440,7 @@
    "file_name": "Norton Hospitals INC",
    "file_address": "One Audubon Plaza Drive, Louisville, KY 70217-1318",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "154050",
@@ -449,7 +449,7 @@
    "file_name": "Northeastern Health System Sequoyah",
    "file_address": "213 E Redwood Ave, Sallisaw, OK 74955",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "154051",
@@ -458,7 +458,7 @@
    "file_name": "Rockwall Regional Hospital LLC",
    "file_address": "3150 Horizon Road, Rockwall, TX 75032",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "160079",
@@ -467,7 +467,7 @@
    "file_name": "Baylor Scott & White Emergency Medical Center - Cedar Park",
    "file_address": "900 East Whitestone Boulevard, Cedar Park, TX 78613",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "160124",
@@ -476,7 +476,7 @@
    "file_name": "Lake Regional Health System",
    "file_address": "54 Hospital Dr., , Osage Beach, MO 65065",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "161342",
@@ -485,7 +485,7 @@
    "file_name": "Monroe County Healthcare Authority",
    "file_address": "2016 S. Alabama Avenue, Monroeville, AL, 36460-3044",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "161364",
@@ -494,7 +494,7 @@
    "file_name": "Jefferson County Hospital OK",
    "file_address": "US-81 & US-70, Waurika, OK 73573",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "170068",
@@ -503,7 +503,7 @@
    "file_name": "Universal Health Services of Rancho Springs, Inc.",
    "file_address": "25500 Medical Center Dr ,Murrieta,CA 92562-5965|36485 Inland Valley Dr,Wildomar, CA 92595-9681",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "171329",
@@ -512,7 +512,7 @@
    "file_name": "Caldwell Memorial Hospital",
    "file_address": "411 Main St, Columbia, LA 71418",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "171362",
@@ -521,7 +521,7 @@
    "file_name": "Citizens Medical Center",
    "file_address": "7939 Highway 165, Columbia, LA 71418",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "171363",
@@ -530,7 +530,7 @@
    "file_name": "Memorial Healthcare",
    "file_address": "826 West King Street, Owosso, MI 48867 | 826 West King Street, Owosso, MI 48867",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "180009",
@@ -539,7 +539,7 @@
    "file_name": "Children's Hospital of the King's Daughters",
    "file_address": "601 Children's Lane, Norfolk, VA 23507",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "180102",
@@ -548,7 +548,7 @@
    "file_name": "LOURDES COUNSELING CENTER",
    "file_address": "1175 Carondelet Drive Richland WA 99354",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "180149",
@@ -557,7 +557,7 @@
    "file_name": "Landmark Hospitals",
    "file_address": "604 Old 63 N. Columbia, MO 65203",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "181306",
@@ -566,7 +566,7 @@
    "file_name": "Memorial Hospital of Union County",
    "file_address": "500 London Ave,Marysville,OH,43040",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "194083",
@@ -575,7 +575,7 @@
    "file_name": "ALLEGIANCE BEHAVIORAL HEALTH CENTER OF PLAINVIEW",
    "file_address": "2601 Dimmit, Ste 400, Plainview, TX, 79072",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "194120",
@@ -584,7 +584,7 @@
    "file_name": "Mary Bridge Children's Hospital",
    "file_address": "317 Martin Luther King Jr Way, Tacoma, WA 98405",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "200020",
@@ -593,7 +593,7 @@
    "file_name": "York General Hospital",
    "file_address": "2222 N Lincoln Ave York NE 68467",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "210032",
@@ -602,7 +602,7 @@
    "file_name": "ChristianaCare",
    "file_address": "4755 Ogletown-Stanton Road, Newark, DE 19718|621 Middletown Odessa Rd, Middletown, DE 19709|501 W 14th St, Wilmington, DE 19801",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "210063",
@@ -611,7 +611,7 @@
    "file_name": "St Josephs University Medical Center Inc",
    "file_address": "703 Main Street, Paterson, NJ 07503|224 Hamburg Turnpike, Wayne, NJ 07470",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "220035",
@@ -620,7 +620,7 @@
    "file_name": "HSA NSMC LLC",
    "file_address": "1100 NW 95th St, Miami FL 33150",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "220073",
@@ -629,7 +629,7 @@
    "file_name": "The Miriam Hospital",
    "file_address": "164 Summit Avenue, Providence, RI 02906",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "220080",
@@ -638,7 +638,7 @@
    "file_name": "Holy Family Memorial Inc",
    "file_address": "2300 Western Ave, Manitowoc, WI 54220",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "231337",
@@ -647,7 +647,7 @@
    "file_name": "OSF Saint Francis Medical Center",
    "file_address": "530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614 | 530 Ne Glen Oak Ave, Peoria, IL 61637",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "240066",
@@ -656,7 +656,7 @@
    "file_name": "Lakeview Hospital",
    "file_address": "95 Judge Tanner Blvd, Covington, LA 70433",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "250085",
@@ -665,7 +665,7 @@
    "file_name": "Marion General Hospital",
    "file_address": "441 North Wabash Avenue, , Marion, IN 46952",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "250093",
@@ -674,7 +674,7 @@
    "file_name": "West Tennessee Healthcare Bolivar Hospital",
    "file_address": "650 Nuckolls Road, Bolivar, TN 38008-1532",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "250127",
@@ -683,7 +683,7 @@
    "file_name": "Choctaw County-City of Hugo Hospital  Trust Authority",
    "file_address": "1405 E. Kirk Street, Hugo, OK, 74743",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "250780",
@@ -692,7 +692,7 @@
    "file_name": "Hospital Authority of Jefferson County and the City of Louisville dba",
    "file_address": "1067 Peachtree Street, Louisville, Georgia 30434",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "260017",
@@ -701,7 +701,7 @@
    "file_name": "PHELPS MEMORIAL HEALTH CENTER",
    "file_address": "1215 Tibbals St Holdrege NE 68949",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "260141",
@@ -710,7 +710,7 @@
    "file_name": "Aurora Sinai Medical Center of Aurora Health Care Metro Inc",
    "file_address": "945 N 12th St, Milwaukee, WI 53215",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "263302",
@@ -719,7 +719,7 @@
    "file_name": "Children's Mercy Hospital Kansas",
    "file_address": "5808 West 110th St, Overland Park, KS 66211 | 5520 College Blvd, Overland Park, KS 66211 | 6750 West 135th St, Overland Park, KS 66223",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "271313",
@@ -728,7 +728,7 @@
    "file_name": "Pioneer Memorial Hospital and Health Services",
    "file_address": "315 N. Washington Street, Viborg, SD 57070",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "281308",
@@ -737,7 +737,7 @@
    "file_name": "Henderson Hospital",
    "file_address": "1050 W. Galleria Drive, Henderson, NV 89011|2581 Saint Rose PKWY,Henderson,NV 89074-7777|865 E Lake Mead Pkwy Henderson NV 89015-5501,Henderson,NV 89015-5501",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "281311",
@@ -746,7 +746,7 @@
    "file_name": "Franklin County Memorial Hospital",
    "file_address": "40 Union Church Rd, Meadville, MS, 39653",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "281320",
@@ -755,7 +755,7 @@
    "file_name": "UPMC Chautauqua",
    "file_address": "207 Foote Avenue, Jamestown, NY 14701",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "281357",
@@ -764,7 +764,7 @@
    "file_name": "Sidney Health Center",
    "file_address": "216 14th Ave SW, Sidney, MT 59270",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "291300",
@@ -773,7 +773,7 @@
    "file_name": "Roxborough Memorial Hospital",
    "file_address": "5800 Ridge Avenue Philadelphia, PA  19128 | 2701 DeKalb Pike East Norriton, PA  19401",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "310092",
@@ -782,7 +782,7 @@
    "file_name": "MultiCare Capital Medical Center",
    "file_address": "3900 Capital Mall DR SW, Olympia, WA 98502|4312 Pacific Ave SE, Lacey, WA 98503",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "310118",
@@ -791,7 +791,7 @@
    "file_name": "Hudson Hospital",
    "file_address": "405 Stageline Rd, Hudson, WI 54016",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "321306",
@@ -800,7 +800,7 @@
    "file_name": "Physicians Medical Center LLC",
    "file_address": "6020 W Parker Road, Plano, TX 75093",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "330059",
@@ -809,7 +809,7 @@
    "file_name": "UPMC Presbyterian",
    "file_address": "200 Lothrop Street, Pittsburgh, PA 15213|3459 5th Ave, Pittsburgh, PA 15213|5230 Centre Ave, Pittsburgh, PA 15232",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "330226",
@@ -818,7 +818,7 @@
    "file_name": "Coffee Medical Group",
    "file_address": "481 Interstate Dr., Manchester, TN, 37355",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "331321",
@@ -827,7 +827,7 @@
    "file_name": "University of Vermont Medical Center",
    "file_address": "111 Colchester Avenue, Burlington, VT 05401|790 College Parkway, Colchester, VT 05446",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "334065",
@@ -836,7 +836,7 @@
    "file_name": "UPMC Western Psychiatric Hospital",
    "file_address": "3811 Ohara St, Pittsburgh, PA 15213",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "350070",
@@ -845,7 +845,7 @@
    "file_name": "Essentia Health Ada",
    "file_address": "Essentia Health Ada, 201 9th St W Ada, MN 56510",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "351321",
@@ -854,7 +854,7 @@
    "file_name": "south_central_regional_medical_center",
    "file_address": "1220_jefferson_street_laurel_ms_39440",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "351323",
@@ -863,7 +863,7 @@
    "file_name": "Powell County Memorial Hospital Association",
    "file_address": "1100 Hollenbeck Ln, Deer Lodge, MT 59722",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "360230",
@@ -872,7 +872,7 @@
    "file_name": "AHS Hillcrest Medical Center, LLC",
    "file_address": "1120 S. Utica, Tulsa, OK 74104",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "363300",
@@ -881,7 +881,7 @@
    "file_name": "Baylor Scott & White McLane Children's Medical Center",
    "file_address": "1901 SW HK Dodgen Loop, Temple, TX 76502",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "370056",
@@ -890,7 +890,7 @@
    "file_name": "Comanche County Hospital",
    "file_address": "202 S. Frisco, Coldwater, KS, 67029",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "370222",
@@ -899,7 +899,7 @@
    "file_name": "Lutheran Musculoskeletal Center LLC",
    "file_address": "7952 W Jefferson Blvd, Fort Wayne, IN 46804",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "370246",
@@ -908,7 +908,7 @@
    "file_name": "Carrus Rehabilitation Partners",
    "file_address": "1810 W US Hwy 82, Sherman, TX 75092",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "371333",
@@ -917,7 +917,7 @@
    "file_name": "Hoopeston Community Memorial Hospital",
    "file_address": "701E Orange St, Hoopeston, IL  60942-1801|701E Orange St, Hoopeston, IL  60942-1801",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "381302",
@@ -926,7 +926,7 @@
    "file_name": "Lincoln Health",
    "file_address": "111 6th St, , Hugo, CO 80821",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "390324",
@@ -935,7 +935,7 @@
    "file_name": "Physicians Surgical Hospitals LLC",
    "file_address": "7100 SW 9th Ave, Amarillo, TX 79106 | 6819 Plum Creek Drive, Amarillo, TX 79124",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "414000",
@@ -944,7 +944,7 @@
    "file_name": "Bethesda Hospital Inc.",
    "file_address": "10500 Montgomery Road, Cincinnati, OH 45242|3125 Hamilton Mason Rd, Fairfield Twp, OH 45011|100 Arrow Springs BLVD, Lebanon, OH 45036",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "420104",
@@ -953,7 +953,7 @@
    "file_name": "Aurora Medical Center Mount Pleasant",
    "file_address": "13250 Washington Ave, Mount Pleasant, WI 53177",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "431308",
@@ -962,7 +962,7 @@
    "file_name": "Carlinville Area Hospital Association",
    "file_address": "20733 N Broad St, Carlinville, IL 62626",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "431313",
@@ -971,7 +971,7 @@
    "file_name": "Carlinville Area Hospital Association",
    "file_address": "20733 N Broad St, Carlinville, IL 62626",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "431315",
@@ -980,7 +980,7 @@
    "file_name": "Carlinville Area Hospital Association",
    "file_address": "20733 N Broad St, Carlinville, IL 62626",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "431318",
@@ -989,7 +989,7 @@
    "file_name": "Carlinville Area Hospital Association",
    "file_address": "20733 N Broad St, Carlinville, IL 62626",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "431327",
@@ -998,7 +998,7 @@
    "file_name": "Carlinville Area Hospital Association",
    "file_address": "20733 N Broad St, Carlinville, IL 62626",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "431334",
@@ -1007,7 +1007,7 @@
    "file_name": "Carlinville Area Hospital Association",
    "file_address": "20733 N Broad St, Carlinville, IL 62626",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "431336",
@@ -1016,7 +1016,7 @@
    "file_name": "Sanford Sheldon Medical Center",
    "file_address": "118 N 7th Ave, Sheldon, IA 51201-1235",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "440084",
@@ -1025,7 +1025,7 @@
    "file_name": "Aiken Regional Medical Centers",
    "file_address": "302 University Pkwy Aiken, SC 29801-6302|160 Austin Graybill Road, North Augusta, SC 29860",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "440228",
@@ -1034,7 +1034,7 @@
    "file_name": "Carondelet Marana Micro Hospital",
    "file_address": "5620 W Cortaro Farms Rd, Tucson, AZ 85742",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "441309",
@@ -1043,7 +1043,7 @@
    "file_name": "Marshall Medical Center North",
    "file_address": "8000 Alabama Highway 69, Guntersville AL 35976",
    "reason": "state-contradiction",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "450200",
@@ -1052,7 +1052,7 @@
    "file_name": "Central Louisiana Surgical Hospital",
    "file_address": "651 N Bolton Ave, Alexandria, LA 71301",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "490045",
@@ -1061,7 +1061,7 @@
    "file_name": "Novant Health Ballantyne Medical Center LLC",
    "file_address": "10905 Providence Rd W, Charlotte, NC 28277",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "491307",
@@ -1070,7 +1070,7 @@
    "file_name": "Wellstar Cobb Hospital",
    "file_address": "3950 Austell Rd, Austell, GA 30106",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   },
   {
    "ccn": "531319",
@@ -1079,7 +1079,7 @@
    "file_name": "Endeavor Health Evanston Hospital",
    "file_address": "2650 Ridge Ave, Evanston, IL 60201",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "670115",
@@ -1088,7 +1088,7 @@
    "file_name": "Cleveland Clinic Rehabilitation Hospitals, LLC d/b/a Cleveland Clinic Rehabilitation Hospital, Avon",
    "file_address": "33355 Health Campus Boulevard, Avon, OH 44011",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 coordinator read of the header against the registry row (run hl-wrong-hospital-fix-20261227): every address in the file's own header is in another state and the header names a different facility; the sweep classes it suspect (shared-brand) because the URL also serves other live CCNs"
   },
   {
    "ccn": "671302",
@@ -1097,7 +1097,7 @@
    "file_name": "MaineHealth",
    "file_address": "181 Main St, Norway, ME 04268",
    "reason": "name-mismatch-address-contradicts",
-   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state; no doubt flag"
   }
  ]
 }

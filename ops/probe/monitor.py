@@ -16,6 +16,7 @@ MAX_AGGREGATE_LAG_D = 7
 MAX_PUBLISH_AGE_H = 192     # quiet days publish nothing; the weekly harvest is the floor
 MAX_DETECT_AGE_H = 30       # detection runs daily
 MAX_IDENTITY_AGE_H = 200    # the identity sweep runs weekly
+MIN_IDENTITY_JUDGED = 0.4   # measured 2026-12-28: 3,407 of 5,609 judged (0.61); under this the sweep saw too little
 RESEND_H = 2
 ALERT_HOST = os.environ.get("HL_ALERT_HOST", "barkleesanders@100.93.165.20")
 
@@ -54,7 +55,13 @@ def identity_problems(sweep, now):
     out = {}
     if age_h(sweep["at"], now) > MAX_IDENTITY_AGE_H:
         out["identity_sweep_stale"] = f"last identity sweep {sweep['at']} is over {MAX_IDENTITY_AGE_H}h old"
-    wrong = sorted(r["ccn"] for r in sweep.get("rows", []) if r.get("class") == "wrong")
+    rows = sweep.get("rows", [])
+    judged = sum(r.get("class") in ("ok", "alias", "wrong", "suspect", "unproven") for r in rows)
+    live = sweep.get("live_priced") or 0
+    if not live or judged < MIN_IDENTITY_JUDGED * live:
+        out["identity_sweep_thin"] = (f"identity sweep {sweep['at']} judged only {judged} of {live} live pages "
+                                      "(sources unreachable from this host?): it is not evidence of a clean catalog")
+    wrong = sorted(r["ccn"] for r in rows if r.get("class") == "wrong")
     if wrong:
         out["identity_wrong"] = (f"{len(wrong)} live hospital page(s) serve a file whose own header is in another "
                                  f"state (another hospital's prices), e.g. {', '.join(wrong[:5])}: add them to "

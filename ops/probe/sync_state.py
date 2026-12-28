@@ -27,7 +27,10 @@ NEEDED = {"hl-fleet/publish_mini.py", "hl-fleet/data/header_aliases.json", "hl-f
 def check(path):
     with tarfile.open(path) as tf:
         missing = NEEDED - set(tf.getnames())
-    if missing: raise RuntimeError(f"state bundle missing {sorted(missing)}")
+        if missing: raise RuntimeError(f"state bundle missing {sorted(missing)}")
+        # the list beside a guard that does not read it enforces nothing (the two must land together)
+        if b"load_denylist" not in tf.extractfile("tools/hl-r2/hl_r2_guard.py").read():
+            raise RuntimeError("state bundle carries a guard that does not enforce the identity deny list")
 
 
 def _ssh(remote, **kw):
