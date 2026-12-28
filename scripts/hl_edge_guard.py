@@ -13,6 +13,35 @@ import hl_edge
 EDGE_REQUIRED_EXIT = 4
 
 
+def _parsable(entry: str) -> bool:
+    """False for a no_proxy entry that makes httpx raise while building a client."""
+    if "://" in entry:
+        return True
+    if "[" in entry or "]" in entry or entry.count(":") > 1:
+        return False  # IPv6 literal; some forms are "Invalid port" to httpx
+    _, colon, port = entry.partition(":")
+    return not colon or port.isdigit()
+
+
+def sanitize_no_proxy() -> None:
+    """Drop unparsable no_proxy/NO_PROXY entries from this process's environment.
+
+    The cron environment on the harvest host carries "[::1]", on which httpx
+    raises "Invalid port: ':1]'". Dropping an entry can only send more traffic
+    through the environment proxy, never around it.
+    """
+    for key in ("no_proxy", "NO_PROXY"):
+        raw = os.environ.get(key)
+        if not raw:
+            continue
+        entries = [e.strip() for e in raw.split(",") if e.strip()]
+        dropped = [e for e in entries if not _parsable(e)]
+        if dropped:
+            os.environ[key] = ",".join(e for e in entries if e not in dropped)
+            print(f"  {key}: ignoring unparsable {','.join(dropped)}",
+                  file=sys.stderr, flush=True)
+
+
 def require(env_file: str = "~/hospital-ledger.env") -> str:
     """Fail closed: a bulk discovery run goes through the proxy or does not run.
 
@@ -21,6 +50,7 @@ def require(env_file: str = "~/hospital-ledger.env") -> str:
     preflight exits EDGE_REQUIRED_EXIT before any hospital request. Added after
     the 2026-12-27 weekly harvest fetched hospital domains directly.
     """
+    sanitize_no_proxy()
     path = os.path.expanduser(env_file)
     if os.path.exists(path):
         with open(path) as f:

@@ -58,6 +58,36 @@ class Sabotage(unittest.TestCase):
                              "HL_FETCH_TOKEN": "x"}, connects=True)
 
 
+class NoProxy(unittest.TestCase):
+    """A bracketed IPv6 no_proxy entry must not stop the preflight (2026-12-27:
+    "Invalid port: ':1]'" on the harvest host)."""
+
+    ENV = {"HL_FETCH_PROXY": "https://proxy.invalid/api/fetch",
+           "HL_FETCH_TOKEN": "x",
+           "no_proxy": "localhost,127.0.0.1,[::1],[::1]:80,::1,fd00::/8,host:abc",
+           "NO_PROXY": "localhost,[::1]"}
+
+    def test_preflight_reaches_the_proxy_and_still_fails_closed(self):
+        for script in ENTRY_POINTS:
+            with self.subTest(script=script):
+                r = Sabotage.run_probe(self, script, self.ENV)
+                self.assertNotIn("Invalid port", r.stderr)
+                self.assertIn("CONNECTION-ATTEMPTED", r.stderr)
+                self.assertEqual(r.returncode, 4, r.stderr[-800:])
+
+    def test_only_unparsable_entries_are_dropped(self):
+        code = ("import os, sys; sys.path.insert(0, sys.argv[1]); "
+                "import httpx, hl_edge_guard; hl_edge_guard.sanitize_no_proxy(); "
+                "httpx.Client(verify=False).close(); print(os.environ['no_proxy'])")
+        env = dict(os.environ, no_proxy=" localhost, 127.0.0.1,[::1],"
+                   "10.0.0.0/8,.example.com,db:5432,*", NO_PROXY="[::1]")
+        r = subprocess.run([sys.executable, "-c", code, str(SCRIPTS)], env=env,
+                           capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        self.assertEqual(r.stdout.strip(),
+                         "localhost,127.0.0.1,10.0.0.0/8,.example.com,db:5432,*")
+
+
 class Static(unittest.TestCase):
     def test_every_client_is_edge_routed(self):
         for script in ENTRY_POINTS:
