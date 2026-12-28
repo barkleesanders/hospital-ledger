@@ -2376,6 +2376,177 @@
    "file_address": "24429 Tomball Parkway, Tomball, TX, 77375",
    "reason": "name-mismatch-address-contradicts",
    "decided": "2026-12-28 review-queue lane hl-rf3-review-queue: reviewer read of the file's own header (256 KiB head, tail where cached) against the registry row; live page re-verified 2026-12-28T05:12:56Z serving this exact URL. The file's header names Legent North Houston Surgical Hospital / Legent Hospital of Northwest Houston at 24429 Tomball Parkway, Tomball, TX, 77375, not LEGENT SURGICAL HOSPITAL PLANO in PLANO, TX: sibling Legent hospital in Tomball (Legent North Houston), while this hospital's own file is the one served on 024001/670112/670265. Disproof pass: 262144 bytes searched, registry name phrase hits 0, registry street hits 0, file NPIs located at the registry street 0. disproof failed: the registry hospital's own name, street and NPI location are absent from every cached byte of the file. Evidence: evidence/headers/670322.head (lane workdir), verdicts.jsonl"
+  },
+  {
+   "ccn": "014006",
+   "source_url": "https://apim.services.craneware.com/api-pricing-transparency/api/public/99dbb216f23f3deb517e3fb3a823bb70/charges/mrf",
+   "registry_name": "MOUNTAIN VIEW HOSPITAL (GADSDEN, AL)",
+   "file_name": "Mountain View Hospital",
+   "file_address": "2325 Coronado St,Idaho Falls,ID,83404",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:15Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['130065']"
+  },
+  {
+   "ccn": "051315",
+   "source_url": "https://hpt.trinity-health.org/382549295_mercy-health-lakeshore-campus_standardcharges.zip",
+   "registry_name": "TRINITY HOSPITAL (WEAVERVILLE, CA)",
+   "file_name": "Mercy Health Lakeshore Campus",
+   "file_address": "72 S. State St, Shelby, MI 49455",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:20Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['231320']"
+  },
+  {
+   "ccn": "100124",
+   "source_url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/health-plan-documents/coverage-information/machine-readable/941105628-santa-rosa-medical-center-standard-charges-ncal-en.csv",
+   "registry_name": "SANTA ROSA MEDICAL CENTER (MILTON, FL)",
+   "file_name": "KAISER FOUNDATION HOSPITAL - SANTA ROSA",
+   "file_address": "\"401 BICENTENNIAL WAY, SANTA ROSA, CA 95403\"",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:23Z via head): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['050690']"
+  },
+  {
+   "ccn": "150074",
+   "source_url": "https://uoflhealth.org/wp-content/uploads/2026/04/843178470_UofL-Health-Medical-Center-East_standardcharges.zip",
+   "registry_name": "COMMUNITY HOSPITAL EAST (INDIANAPOLIS, IN)",
+   "file_name": "UofL Health-Louisville Inc.",
+   "file_address": "3920 Dutchmans Lane, Louisville, KY 40207",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:28Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: not in registry"
+  },
+  {
+   "ccn": "161358",
+   "source_url": "https://waynehospital.org/files/galleries/610847215_Wayne-County-Hospital_standardcharges.csv",
+   "registry_name": "WAYNE COUNTY HOSPITAL (CORYDON, IA)",
+   "file_name": "Wayne County Hospital",
+   "file_address": "166 Hospital Street Monticello KY 42633",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:29Z via head): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['181321']"
+  },
+  {
+   "ccn": "181310",
+   "source_url": "https://sites.bmhcc.org/-/media/Pricing-Documents/TN/621166050_baptist-memorial-hospitalcarroll-county_standardcharges.zip",
+   "registry_name": "CARROLL COUNTY MEMORIAL HOSPITAL (CARROLLTON, KY)",
+   "file_name": "Baptist Memorial Hospital-Carroll County",
+   "file_address": "631 R.B. Wilson Drive, Huntingdon, TN 38344",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:30Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['440016']"
+  },
+  {
+   "ccn": "220066",
+   "source_url": "https://hpt.trinity-health.org/060646844_saint-marys-hospital_standardcharges.zip",
+   "registry_name": "MERCY MEDICAL CTR (SPRINGFIELD, MA)",
+   "file_name": "Saint Marys Hospital",
+   "file_address": "56 Franklin St, Waterbury, CT 06706",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:32Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['070016']"
+  },
+  {
+   "ccn": "230117",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/fl-csv/721529708_sacred-heart-health-system-inc_standardcharges.csv",
+   "registry_name": "BORGESS MEDICAL CENTER (KALAMAZOO, MI)",
+   "file_name": "Sacred Heart Health System, Inc.",
+   "file_address": "7800 US-98 Miramar Beach FL 32550",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:32Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: not in registry"
+  },
+  {
+   "ccn": "260022",
+   "source_url": "https://uoflhealth.org/wp-content/uploads/2026/04/843178470_UofL-Health-Medical-Center-Northeast_standardcharges.zip",
+   "registry_name": "NORTHEAST REGIONAL MEDICAL CENTER (KIRKSVILLE, MO)",
+   "file_name": "UofL Health-Louisville Inc.",
+   "file_address": "2401 Terra Crossing Boulevard, Louisville, KY 40245",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:35Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: not in registry"
+  },
+  {
+   "ccn": "269803",
+   "source_url": "https://www.bjc.org/hpt/1/370661172_AltonMemorialHospital_standardcharges.json",
+   "registry_name": "BARNES-JEWISH HOSPITAL (SAINT LOUIS, MO)",
+   "file_name": "Alton Memorial Hospital",
+   "file_address": "One Memorial Drive, Alton, IL 62202",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:36Z via head): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['140002']"
+  },
+  {
+   "ccn": "281322",
+   "source_url": "https://www.stmaryrehabilitationhospital.com/docs/irfstmaryrehabilitationhospitallibraries/mar2026/273938747_st-mary-rehabilitation-hospital_standardcharges.csv.zip",
+   "registry_name": "ST FRANCIS MEMORIAL HOSPITAL (WEST POINT, NE)",
+   "file_name": "St Mary Rehabilitation Hospital",
+   "file_address": "1208 Langhorne-Newtown Road Langhorne PA 19047",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:37Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['393055']"
+  },
+  {
+   "ccn": "29001E",
+   "source_url": "https://chilakewoodhealth.com/410758434-1922072776_lakewood-health-center_standardcharges.csv",
+   "registry_name": "ST ROSE DOMINICAN HOSPITAL SIENA CAMPUS (HENDERSON, NV)",
+   "file_name": "LAKEWOOD HEALTH CENTER",
+   "file_address": "600 Main Avenue, Baudette, MN 56623",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:37Z via head): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['241301']"
+  },
+  {
+   "ccn": "330024",
+   "source_url": "https://hpt.trinity-health.org/061422973_mount-sinai-rehabilitation-hospital-inc_standardcharges.zip",
+   "registry_name": "MOUNT SINAI HOSPITAL (NEW YORK, NY)",
+   "file_name": "Mount Sinai Rehabilitation Hospital, Inc",
+   "file_address": "490 Blue Hills Ave, Hartford, CT 06112",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:39Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['073025']"
+  },
+  {
+   "ccn": "330084",
+   "source_url": "https://www.uvmhealth.org/sites/default/files/030181058_porter-hospital-inc_standardcharges.csv",
+   "registry_name": "THE UNIVERSITY OF VERMONT HEALTH NETWORK-ALICE HY (MALONE, NY)",
+   "file_name": "Porter Hospital Inc",
+   "file_address": "115 Porter Drive, Middlebury, VT 05753|115 Porter Drive, Middlebury, VT 05753",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:39Z via head): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['471307']"
+  },
+  {
+   "ccn": "330246",
+   "source_url": "https://stcharleshealthcare.org/pricetransparency/93-0602940_StCharlesHealthSystem_Redmond_standardcharges.zip",
+   "registry_name": "ST CHARLES HOSPITAL (PORT JEFFERSON, NY)",
+   "file_name": "St. Charles Redmond",
+   "file_address": "1253 Northwest Canal Boulevard, Redmond, Oregon 97756",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:40Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: not in registry"
+  },
+  {
+   "ccn": "370243",
+   "source_url": "https://stctrprodsnsvc00455826e6.blob.core.windows.net/pt-final-posting-files/62-1669572_VALLEY-REGIONAL-MEDICAL-CENTER_standardcharges.json?si=dpx-pt-json-access-policy&spr=https&sv=2026-02-06&sr=c&sig=ks%2BgfAjyEHlZmeP2PYJ%2F9NpMuCoRStjTb2bhIy9Y6LM%3D",
+   "registry_name": "VALLEY COMMUNITY HOSPITAL (PAULS VALLEY, OK)",
+   "file_name": "VALLEY REGIONAL MEDICAL CENTER",
+   "file_address": "449 E Alton Gloor Blvd, BROWNSVILLE, TX, 78526 | 6902 W Expy 83, HARLINGEN, TX, 78552 | 100 A ALTON GLOOR, BROWNSVILLE, TX, 78526",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:44Z via head): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['450662']"
+  },
+  {
+   "ccn": "450253",
+   "source_url": "https://hpt.trinity-health.org/150532254_st-josephs-hospital-health-center_standardcharges.zip",
+   "registry_name": "BELLVILLE MEDICAL CENTER (BELLVILLE, TX)",
+   "file_name": "St Josephs Hospital Health Center",
+   "file_address": "301 Prospect Ave, Syracuse, NY 13203",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:50Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['330140']"
+  },
+  {
+   "ccn": "453065",
+   "source_url": "https://www.christushealth.org/-/media/christus-health/plan-care/files/bill-pay/machine-readable-files/720408984_coushattahealthcarecenter_standardcharges.ashx",
+   "registry_name": "CHRISTUS ST MICHAEL REHAB HOSPITAL (TEXARKANA, TX)",
+   "file_name": "Coushatta Health Care Center",
+   "file_address": "1635 Marvel St, Coushatta, LA 71019",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:26:54Z via head): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['191312']"
+  },
+  {
+   "ccn": "520075",
+   "source_url": "https://www.hshs.org/getmedia/8d02779d-f50b-422c-95e1-4f78ffb3c574/370792770_holy-family-hospital_standardcharges.zip",
+   "registry_name": "ST VINCENT HOSPITAL (GREEN BAY, WI)",
+   "file_name": "Hshs Holy Family Hospital Inc",
+   "file_address": "200 HEALTH CARE DR, GREENVILLE, IL 62246|200 HEALTH CARE DR, GREENVILLE, IL 62246|101 Healthcare Dr., Greenville, IL 62246",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane unjudged (header read 2026-12-28T05:27:00Z via zip-member): every address in the file's own header is in another state; live page re-checked and header re-read 2026-12-28T05:27:50Z; second-pass disproof attempted (9 checks), none succeeded; true owner per the admission function: ['140137']"
   }
  ]
 }
