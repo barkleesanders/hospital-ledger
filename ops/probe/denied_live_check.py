@@ -140,7 +140,7 @@ def check(state_dir, deny_path=None, read_index=site_index, read_head=site_price
     report = {"at": now.isoformat(), "hits": [], "other_file": [], "problems": {}, "takedown": None}
     found = {}
     try:
-        deny = G.load_denylist(deny_path or os.environ.get("HL_IDENTITY_DENYLIST") or None)
+        deny = G.load_denylist(deny_path)   # the list beside the guard unless a test passes one; no env redirect
     except G.DenylistError as exc:
         deny = None
         found["denied_check_denylist"] = f"denied-pair check has no usable deny list ({exc}); nothing was checked"
