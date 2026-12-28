@@ -38,7 +38,7 @@ BLOCKLIST_DOMAINS = {
     'cms.gov', 'data.cms.gov', 'hhs.gov', 'medicare.gov', 'usnews.com',
     'healthgrades.com', 'vitals.com', 'sharecare.com', 'beckers.com',
     'beckershospitalreview.com', 'modernhealthcare.com', 'fiercehealthcare.com',
-    'medicalnewstoday.com', 'webmd.com', 'mayoclinic.org',  # mayoclinic.org IS a hospital but rarely the target
+    'medicalnewstoday.com', 'webmd.com', 'yumpu.com', 'scribd.com', 'mayoclinic.org',  # mayoclinic.org IS a hospital but rarely the target
 }
 
 # Common transparency paths to try on a hospital domain

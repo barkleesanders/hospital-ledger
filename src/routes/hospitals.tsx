@@ -14,6 +14,7 @@ import { Breadcrumbs } from "../components/Breadcrumbs";
 import { Layout, PageHeader } from "../components/Layout";
 import type { Env } from "../index";
 import type { Bindings } from "../lib/data";
+import { stateFromCcn } from "../lib/ccn-state";
 import { titleCase } from "../lib/format";
 import { readR2Json } from "../lib/r2";
 import {
@@ -79,7 +80,7 @@ export async function loadEntries(
 			ccn,
 			name: h.name || `Hospital ${ccn}`,
 			city: g?.[0] ?? "",
-			state: g?.[1] ?? "",
+			state: g?.[1] ?? stateFromCcn(ccn),
 		});
 	}
 	return entries;
