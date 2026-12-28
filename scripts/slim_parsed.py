@@ -426,7 +426,7 @@ for _file_index, path in enumerate(parsed_paths):
         if it.get('setting'):
             rec['s'] = it['setting'][:3].lower()  # i/o
         if it.get('local_code'):
-            rec['lc'] = it['local_code'][:40]
+            rec['lc'] = str(it['local_code'])[:40]
         slim.append(rec)
         counts_by_type[code_type] += 1
 

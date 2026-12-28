@@ -140,6 +140,9 @@ function slimParsedRecord(parsed: unknown, ccn: string): SlimRecord | null {
 			code,
 			item?.billing_class ?? "",
 			item?.setting ?? "",
+			// Set only when the parser promoted a CPT/HCPCS code over the
+			// hospital's own; keeps services sharing that code apart.
+			(item as { local_code?: unknown })?.local_code ?? "",
 		]);
 		const prev = seen.get(key);
 		const prevPayerLen =
