@@ -54,3 +54,25 @@ when the file's bytes change. Turn it off with `systemctl --user disable --now h
 
 An interrupted live run leaves `cloud_inflight.json` in the state dir and
 `_pipeline/staging/<run>/pending.json` in R2. The next live run finishes it first.
+
+## Identity of what is already live (2026-12-27, CCN 070028)
+
+The publish gate judges the candidate about to be published. It never looked at a page that was
+already live, so a page seeded before the gate existed kept another hospital's prices, and the gate's
+refusal of a fresh copy of that same file was filed as a routine skip.
+
+- `run.sh identity` (weekly timer `hl-identity`) runs `identity_sweep.py`: one ranged GET of each live
+  page's own source file, the file's stated identity (`scripts/hl_source_identity.py`) judged by the one
+  admission function (`scripts/hl_admission.py`). It writes `identity_sweep.json` and `identity_wrong.json`
+  and never publishes. `wrong` = every address in the header is in another state, with no doubt attached;
+  everything less certain is `suspect` and waits for a person. `hl-monitor` alerts on any `wrong` row and
+  on a sweep that is missing or over 200 h old.
+- A clean sweep is not a clean catalog. Rows with no readable header or an unreachable source are not
+  judged; the sweep prints that count every run (measured 2026-12-28: 2,178 of 5,609).
+- `scripts/hl_identity_denylist.json` lists (CCN, source file) pairs proven to be another hospital's.
+  `scripts/hl_r2_guard.py` refuses any live write that would leave such a pair listed, with no opt-out
+  variable; a missing or invalid list refuses every live write. The list travels beside the guard
+  (Mini `~/tools/hl-r2/`, the state bundle, the cloud container).
+- `live_takedown.py plan|apply --dir WORK` unpublishes exactly the denied pairs that are live: index,
+  summary, manifest, under the publish lock and compare-and-swap. No object is deleted and
+  `meta/hospitals.json` is not touched, so compliance counts do not move.

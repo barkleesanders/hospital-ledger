@@ -1,5 +1,5 @@
 #!/bin/bash
-# run.sh detect|monitor|consume — Oracle user timers hl-detect, hl-monitor, hl-consume. consume-mini is the manual fallback.
+# run.sh detect|monitor|identity|consume — Oracle user timers hl-detect, hl-monitor, hl-consume. consume-mini is the manual fallback.
 set -u
 cd "$(dirname "$0")" || exit 1
 S="${HL_PROBE_STATE:-$HOME/.local/state/hl-probe}"; mkdir -p "$S"
@@ -12,6 +12,16 @@ detect)
   [ $rc -eq 0 ] || python3 monitor.py "$S"
   exit $rc ;;
 monitor) exec python3 monitor.py "$S" ;;
+identity)
+  # Weekly: read every live page's own source header and judge it (identity_sweep.py). Never publishes.
+  # The live index and registry are read through the site, the same objects the publisher writes.
+  for k in index:prices/index.json hospitals:hospitals.json; do
+    curl -fsS -m 300 -o "$S/${k%%:*}.json.tmp" "https://hospitalledger.com/data/${k#*:}" && mv "$S/${k%%:*}.json.tmp" "$S/${k%%:*}.json" \
+      || { echo "cannot read live ${k#*:}; identity sweep not run" >&2; exit 1; }
+  done
+  python3 identity_sweep.py sweep --dir "$S"; rc=$?
+  python3 monitor.py "$S"
+  exit $rc ;;
 consume|consume-mini)
   # consume: fetch, build, validate and publish off the Mini (cloud_consume.py).
   # consume-mini: the named fallback that builds and publishes on the Mini (consume.py). Run it by hand only.
@@ -22,5 +32,5 @@ consume|consume-mini)
   python3 "$script" --limit "${HL_CONSUME_LIMIT:-40}" --live; rc=$?
   [ $rc -eq 0 ] || { echo "$rc $(date -u +%FT%TZ)" > "$S/consume-failed"; python3 monitor.py "$S"; exit $rc; }
   rm -f "$S/consume-failed" ;;
-*) echo "usage: run.sh detect|monitor|consume|consume-mini" >&2; exit 2 ;;
+*) echo "usage: run.sh detect|monitor|identity|consume|consume-mini" >&2; exit 2 ;;
 esac

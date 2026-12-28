@@ -137,6 +137,28 @@ phase1_env() {
   echo "[phase1] gate OK (httpx 0.28.1)"
 }
 
+# ---------------------------------------------------------------- phase 1.5
+# Script contract (2026-12-27 incident): phase 0 re-extracted the October
+# bundle over $ROOT, putting back a probe_mrf_urls.py without --run-id/--method
+# and an r2_put.py without --guard-check, under this (newer) runner. Every
+# probe call was rejected by argparse, phase 2 still passed on an empty ledger,
+# and the run built 3,986/4,625 from the bundle's May probe rows, then looped
+# on the rejected guard check. A tree that cannot take the flags this runner
+# passes is a deterministic failure: stop (code 31) before any probe or build.
+phase15_contract() {
+  echo "[phase1.5] script contract"
+  local probe="$ROOT/scripts/probe_mrf_urls.py" put="$ROOT/scripts/r2_put.py" flag
+  for flag in --run-id --method; do
+    grep -q -e "'$flag'" "$probe" 2>/dev/null \
+      || { echo "[phase1.5] FAIL: scripts/probe_mrf_urls.py does not accept $flag (older than this runner; stale bundle re-extract?) — STOP"; return 1; }
+  done
+  grep -q -e '"--guard-check"' "$put" 2>/dev/null \
+    || { echo "[phase1.5] FAIL: scripts/r2_put.py does not accept --guard-check (older than this runner; stale bundle re-extract?) — STOP"; return 1; }
+  [ -f "$ROOT/scripts/hl_r2_guard.py" ] \
+    || { echo "[phase1.5] FAIL: scripts/hl_r2_guard.py missing — publish guard unavailable — STOP"; return 1; }
+  echo "[phase1.5] gate OK"
+}
+
 # ---------------------------------------------------------------- phase 2
 # Persistence doctrine (2026-11-15, Barklee directive): the probe is a
 # resumable ledger, not a one-shot pass. Each item is tried by up to three
@@ -214,6 +236,13 @@ phase2_probe() {
     --concurrency "$CONCURRENCY" --run-id "$RUN_ID" --method edge \
     || { method_errors=$((method_errors + 1)); echo "[phase2] probe (edge) operational error — continuing the ladder"; }
   probe_counts
+  # An empty ledger means the probe never seeded this run_id (rejected
+  # arguments, import error, missing table): 0 pending is then NOT coverage.
+  # Stop class (return 2 -> code 30): a retry cannot change it.
+  if [ $((PROBE_ANSWERED + PROBE_SKIPPED + PROBE_PENDING)) -eq 0 ]; then
+    echo "[phase2] FAIL: probe ledger is empty for run_id $RUN_ID — the probe never ran (see its error above); nothing was probed — STOP"
+    return 2
+  fi
   if [ "$PROBE_PENDING" -eq 0 ]; then echo "[phase2] gate OK (edge)"; return 0; fi
   echo "[phase2] $PROBE_PENDING item(s) unanswered by edge — method 2: mini leg"
   env -u HL_FETCH_PROXY "$VENV_PY" "$ROOT/scripts/probe_mrf_urls.py" --all \
@@ -317,15 +346,30 @@ phase6_validate() {
 }
 
 # ---------------------------------------------------------------- phase 7
+GUARD_REFUSALS=0
+GUARD_REFUSAL_LIMIT="${GUARD_REFUSAL_LIMIT:-3}"
 phase7_publish() {
   echo "[phase7] publish to R2"
   export R2_BUCKET="${PARSED_R2_BUCKET:-hl-mrf-parsed}"
   "$ROOT/.venv/bin/python" "$ROOT/scripts/r2_put.py" --check || { echo "[phase7] FAIL: r2 --check"; return 1; }
   # hl_r2_guard batch check: judge the whole batch before the first PUT.
+  # Return 3 (-> code 32, stop class) when a retry cannot help: r2_put.py
+  # rejected the arguments (exit 2), or the guard refused the rebuilt batch
+  # $GUARD_REFUSAL_LIMIT times in this run. A first refusal may be a race with
+  # another publisher, so it stays transient (code 28) until the limit.
   "$ROOT/.venv/bin/python" "$ROOT/scripts/r2_put.py" --guard-check \
     "$OUT/prices/index.json" prices/index.json "$OUT/meta/hospitals.json" meta/hospitals.json \
-    "$OUT/meta/summary.json" meta/summary.json "$OUT/meta/manifest.json" meta/manifest.json \
-    || { echo "[phase7] FAIL: guard check, nothing uploaded"; return 1; }
+    "$OUT/meta/summary.json" meta/summary.json "$OUT/meta/manifest.json" meta/manifest.json
+  local grc=$?
+  if [ "$grc" -eq 2 ]; then
+    echo "[phase7] FAIL: r2_put.py rejected the --guard-check arguments (exit 2), nothing uploaded — STOP"
+    return 3
+  elif [ "$grc" -ne 0 ]; then
+    GUARD_REFUSALS=$((GUARD_REFUSALS + 1))
+    echo "[phase7] FAIL: guard check (exit $grc, refusal $GUARD_REFUSALS of $GUARD_REFUSAL_LIMIT), nothing uploaded"
+    [ "$GUARD_REFUSALS" -ge "$GUARD_REFUSAL_LIMIT" ] && { echo "[phase7] guard keeps refusing this build — STOP"; return 3; }
+    return 1
+  fi
   local k attempt
   for k in prices/index.json meta/hospitals.json meta/summary.json meta/manifest.json; do
     # Per-key bounded retry (2026-10-23): the 2026-10-18 run died here when
@@ -393,6 +437,7 @@ run_all() {
   phase0_self_update || return 10
   snapshot_before   || return 11
   phase1_env        || return 21
+  phase15_contract  || return 31
   phase2_probe; local p2rc=$?
   if [ "$p2rc" -eq 2 ]; then return 30; elif [ "$p2rc" -ne 0 ]; then return 22; fi
   phase3_enforcement|| return 23
@@ -400,7 +445,8 @@ run_all() {
   phase45_guard     || return 25
   phase5_assemble   || return 26
   phase6_validate   || return 27
-  phase7_publish    || return 28
+  phase7_publish; local p7rc=$?
+  if [ "$p7rc" -eq 3 ]; then return 32; elif [ "$p7rc" -ne 0 ]; then return 28; fi
   phase8_livecheck  || return 29
   return 0
 }
@@ -409,7 +455,7 @@ map_exit() {
   case "$1" in
     0) echo 0 ;;
     27) echo 1 ;;   # validate failed
-    28) echo 3 ;;   # publish failed
+    28|32) echo 3 ;;   # publish failed (32: guard check cannot pass, stop class)
     29) echo 4 ;;   # live check failed
     *) echo 1 ;;
   esac
@@ -442,8 +488,9 @@ fi
 # operational 22, publish 28, live-check lag 29) resume the whole run until
 # it completes — phases are idempotent and phase 2 resumes from its ledger,
 # so a retry never redoes finished work. DATA-CLASS failures (env 21,
-# enforcement 23, build 24, guard 25, assemble 26, validate 27) and the
-# stop-class transport/environment incidents (30) STOP the run: the run
+# enforcement 23, build 24, guard 25, assemble 26, validate 27), the
+# stop-class transport/environment incidents (30), a script tree older than
+# this runner (31) and a guard check that cannot pass (32) STOP the run: the run
 # record + status file carry the shape, and the refresh skill's auto-tutor
 # step engages on it instead of a bare retry or a bare escalation.
 is_transient() { case "$1" in 10|22|28|29) return 0 ;; *) return 1 ;; esac }

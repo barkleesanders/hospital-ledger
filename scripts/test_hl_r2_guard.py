@@ -40,6 +40,75 @@ class Guard(unittest.TestCase):
         self.assertTrue(G.check([(__file__, "prices/index.json")], boom, {})[0])
 
 
+class IdentityDenylist(unittest.TestCase):
+    """A (CCN, source file) pair on the identity deny list can never be left live (070028, 2026-12-27)."""
+    WRONG = "https://www.example-system.org/charges/250965547_saint-vincent-health-center_standardcharges.csv"
+    RIGHT = "https://www.example-hospital.org/060646966_st-vincents-medical-center_standardcharges.csv"
+    ENTRY = {"ccn": "070028", "source_url": WRONG, "registry_name": "ST VINCENT'S MEDICAL CENTER",
+             "file_name": "SAINT VINCENT HEALTH CENTER", "file_address": "232 WEST 25TH STREET, ERIE, PA 16544",
+             "reason": "name-mismatch-address-contradicts", "decided": "2026-12-28 test fixture"}
+
+    def run_check(self, batch, live, entries=None, env=None, deny_path=None):
+        d = tempfile.mkdtemp()
+        self.addCleanup(__import__("shutil").rmtree, d)
+        pairs = []
+        for i, (key, doc) in enumerate(batch.items()):
+            p = os.path.join(d, f"b{i}.json")
+            with open(p, "w") as f:
+                json.dump(doc, f)
+            pairs.append((p, key))
+        if deny_path is None:
+            deny_path = os.path.join(d, "deny.json")
+            with open(deny_path, "w") as f:
+                json.dump({"version": 1, "entries": [self.ENTRY] if entries is None else entries}, f)
+        fetch = lambda k: (json.dumps(live[k]).encode(), "e") if k in live else (None, None)
+        return G.check(pairs, fetch, {"HL_IDENTITY_DENYLIST": deny_path, **(env or {})})[0]
+
+    def price(self, url, n=3, day="2026-12-01"):
+        return {"ccn": "070028", "source_url": url, "source_updated": day, "items": [{}] * n}
+
+    def test_planted_wrong_hospital_price_file_is_refused(self):
+        got = self.run_check({"prices/070028.json": self.price(self.WRONG)}, {})
+        self.assertEqual(len(got), 1)
+        self.assertIn("identity: 070028", got[0])
+        self.assertIn("SAINT VINCENT HEALTH CENTER", got[0])
+
+    def test_url_spelling_does_not_slip_past(self):
+        spelled = self.WRONG.replace("https://www.example-system.org", "HTTPS://WWW.Example-System.ORG").replace("saint-vincent", "saint%2Dvincent")
+        self.assertTrue(self.run_check({"prices/070028.json": self.price(spelled)}, {}))
+
+    def test_correct_hospital_file_passes(self):
+        self.assertEqual(self.run_check({"prices/070028.json": self.price(self.RIGHT)}, {}), [])
+
+    def test_same_file_under_another_ccn_is_not_this_lists_business(self):
+        other = dict(self.price(self.WRONG), ccn="390009")
+        self.assertEqual(self.run_check({"prices/390009.json": other}, {}), [])
+
+    def test_index_listing_the_live_wrong_file_is_refused_and_takedown_passes(self):
+        live = {"prices/070028.json": self.price(self.WRONG),
+                "prices/index.json": {"hospitals": [{"ccn": "070028", "n": 3}, {"ccn": "000001", "n": 1}]}}
+        keep = {"hospitals": [{"ccn": "070028", "n": 3}, {"ccn": "000001", "n": 1}]}
+        got = self.run_check({"prices/index.json": keep}, live)   # even an unchanged index
+        self.assertTrue(any("identity: index would list 070028" in p for p in got), got)
+        gone = {"hospitals": [{"ccn": "000001", "n": 1}]}
+        self.assertEqual(self.run_check({"prices/index.json": gone}, live, env={"HL_R2_ALLOW_TAKEDOWN": "070028"}), [])
+
+    def test_no_env_opt_out(self):
+        env = {"HL_R2_ALLOW_TAKEDOWN": "070028", "HL_R2_ALLOW_ROW_DROP": "070028", "HL_R2_ALLOW_OLDER_SOURCE": "070028"}
+        self.assertTrue(self.run_check({"prices/070028.json": self.price(self.WRONG)}, {}, env=env))
+
+    def test_missing_or_invalid_list_fails_closed(self):
+        ok = {"prices/000001.json": {"source_url": self.RIGHT, "items": [{}]}}
+        self.assertTrue(self.run_check(ok, {}, deny_path="/nonexistent/deny.json"))
+        self.assertTrue(self.run_check(ok, {}, entries=[{"ccn": "070028"}]))
+        self.assertTrue(self.run_check(ok, {}, entries=[dict(self.ENTRY, source_url="not a url")]))
+        self.assertTrue(self.run_check(ok, {}, entries=[self.ENTRY, self.ENTRY]))
+        self.assertEqual(self.run_check(ok, {}), [])
+
+    def test_shipped_list_is_valid(self):
+        G.load_denylist()
+
+
 class GuardFetch(unittest.TestCase):
     """The VM proxy cuts GET bodies short; the guard's read resumes, stays bounded, fails closed."""
 

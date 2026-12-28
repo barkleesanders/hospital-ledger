@@ -15,6 +15,7 @@ AGGREGATES = ("/api/procedure/70551", "/api/payer/bcbs", "/api/compliance-rankin
 MAX_AGGREGATE_LAG_D = 7
 MAX_PUBLISH_AGE_H = 192     # quiet days publish nothing; the weekly harvest is the floor
 MAX_DETECT_AGE_H = 30       # detection runs daily
+MAX_IDENTITY_AGE_H = 200    # the identity sweep runs weekly
 RESEND_H = 2
 ALERT_HOST = os.environ.get("HL_ALERT_HOST", "barkleesanders@100.93.165.20")
 
@@ -42,6 +43,22 @@ def problems(manifest, report, now, aggregates=None):
         out["detect_dead"] = f"no detection pass in {MAX_DETECT_AGE_H}h"
     elif report.get("exception"):
         out["detect_exception"] = report["exception"]
+    return out
+
+def identity_problems(sweep, now):
+    """The weekly identity sweep (identity_sweep.py): a live page serving another hospital's file is
+    an alert, and so is a sweep that has stopped running. No sweep on record is not a clean one."""
+    if sweep is None:
+        return {"identity_sweep_missing": "no identity sweep on record: live pages are not being checked "
+                                          "against their own files' headers"}
+    out = {}
+    if age_h(sweep["at"], now) > MAX_IDENTITY_AGE_H:
+        out["identity_sweep_stale"] = f"last identity sweep {sweep['at']} is over {MAX_IDENTITY_AGE_H}h old"
+    wrong = sorted(r["ccn"] for r in sweep.get("rows", []) if r.get("class") == "wrong")
+    if wrong:
+        out["identity_wrong"] = (f"{len(wrong)} live hospital page(s) serve a file whose own header is in another "
+                                 f"state (another hospital's prices), e.g. {', '.join(wrong[:5])}: add them to "
+                                 "scripts/hl_identity_denylist.json and run live_takedown.py")
     return out
 
 def upload_date(path):
@@ -120,6 +137,11 @@ def main():
         report = None
     aggregates = {p: upload_date(p) for p in AGGREGATES}
     found = problems(manifest, report, datetime.datetime.now(datetime.timezone.utc), aggregates)
+    try:
+        with open(os.path.join(state_dir, "identity_sweep.json")) as f: sweep = json.load(f)
+    except (FileNotFoundError, ValueError):
+        sweep = None
+    found.update(identity_problems(sweep, datetime.datetime.now(datetime.timezone.utc)))
     try:
         with open(os.path.join(state_dir, "consume-failed")) as f:
             found["consume_failed"] = "last consumer run failed (rc, time): " + f.read().strip()

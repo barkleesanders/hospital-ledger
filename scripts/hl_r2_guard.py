@@ -11,6 +11,14 @@ was built on an older copy of live than what R2 holds now, or would take data aw
   meta/summary.json   older generated_at, or counts that disagree with what will be live
   meta/manifest.json  older generated_at, or hashes that will not match live
 
+Identity (2026-12-27, CCN 070028): hl_identity_denylist.json beside this file names
+(CCN, source file) pairs whose file is another hospital's (the file's own header says so).
+No batch may leave such a pair live: a price file for that CCN built from that file is
+refused, and so is an index that lists that CCN with rows while its price file is that
+file. The list binds the CCN, the registry name and the source URL, so the hospital's own
+file publishes normally. A missing or invalid list refuses every live write (fail closed).
+There is no opt-out variable: a pair leaves the list by a reviewed edit of the file.
+
 HL_R2_BASE="key=sha256,..." (set by publish_mini) additionally requires live to still be
 the exact base the caller built on.
 
@@ -23,13 +31,83 @@ Deliberate changes need an explicit opt-in, per run:
 import datetime as dt
 import hashlib
 import json
+import os
 import re
+from urllib.parse import unquote, urlsplit
 
 INDEX, SUMMARY, HOSP, MANIFEST = ("prices/index.json", "meta/summary.json",
                                   "meta/hospitals.json", "meta/manifest.json")
 PRICE_RE = re.compile(r"prices/([0-9A-Z]{6})\.json")
 MIN_ROW_RATIO = 0.7
 MAX_UNBACKED_CHANGES = 100
+
+
+DENYLIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hl_identity_denylist.json")
+_DENY_KEYS = {"ccn", "source_url", "registry_name", "file_name", "file_address", "reason", "decided"}
+
+
+class DenylistError(ValueError):
+    """The identity deny list is missing or invalid. Every live write must be refused."""
+
+
+def _url(u):
+    """A source URL as compared here: scheme and host lower-cased, path unquoted, query kept."""
+    p = urlsplit(str(u or "").strip())
+    return (p.scheme.lower(), p.netloc.lower(), unquote(p.path), p.query)
+
+
+def load_denylist(path=None):
+    """{ccn: [entry, ...]}. Strict: an entry that could never match, or that does not say which
+    hospital the file names, is an error and not a silently ignored line."""
+    path = path or DENYLIST
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+    except (OSError, ValueError) as exc:
+        raise DenylistError(f"cannot read identity deny list {path}: {exc}") from exc
+    if not isinstance(doc, dict) or set(doc) != {"version", "entries"} or doc["version"] != 1 \
+            or not isinstance(doc["entries"], list):
+        raise DenylistError("identity deny list must be {\"version\": 1, \"entries\": [...]}")
+    out, seen = {}, set()
+    for i, e in enumerate(doc["entries"]):
+        if not isinstance(e, dict) or set(e) != _DENY_KEYS or not all(isinstance(v, str) for v in e.values()):
+            raise DenylistError(f"entries[{i}]: needs exactly the string fields {sorted(_DENY_KEYS)}")
+        if not re.fullmatch(r"[0-9A-Z]{6}", e["ccn"]):
+            raise DenylistError(f"entries[{i}]: {e['ccn']!r} is not a CCN")
+        if not re.match(r"^https?://\S+$", e["source_url"]):
+            raise DenylistError(f"entries[{i}] ({e['ccn']}): source_url must be the exact http(s) file")
+        for k in ("registry_name", "file_name", "reason", "decided"):
+            if not e[k].strip():
+                raise DenylistError(f"entries[{i}] ({e['ccn']}): {k} is empty")
+        pair = (e["ccn"], _url(e["source_url"]))
+        if pair in seen:
+            raise DenylistError(f"entries[{i}]: duplicate pair for {e['ccn']}")
+        seen.add(pair)
+        out.setdefault(e["ccn"], []).append(e)
+    return out
+
+
+def head_field(body, key):
+    """A top-level string field of a price file, read from its first bytes when it is there (the
+    files run to 100 MB and the publisher writes the header fields first), else from a full parse."""
+    m = re.search(rb'"' + key.encode() + rb'"\s*:\s*("(?:[^"\\]|\\.)*")', body[:65536])
+    if m:
+        return json.loads(m.group(1))
+    return json.loads(body).get(key)
+
+
+def _denied(deny, ccn, price_body):
+    """The deny entry a price file for `ccn` falls under, or None."""
+    if ccn not in deny or price_body is None:
+        return None
+    got = _url(head_field(price_body, "source_url"))
+    return next((e for e in deny[ccn] if _url(e["source_url"]) == got), None)
+
+
+def _deny_text(e):
+    return (f"{e['ccn']} ({e['registry_name']}): its price file is built from {e['source_url']}, whose own "
+            f"header names '{e['file_name']}' ({e['file_address'] or 'no address'}): another hospital's "
+            "prices (hl_identity_denylist.json)")
 
 
 def protected(key):
@@ -89,6 +167,20 @@ def check(pairs, fetch, env):
 
         def after(key):                       # what R2 will hold once this batch lands
             return batch[key] if key in batch else live(key)[0]
+
+        deny = load_denylist(env.get("HL_IDENTITY_DENYLIST") or None)
+        for key, body in batch.items():
+            m = PRICE_RE.fullmatch(key)
+            if m and _denied(deny, m.group(1), body):
+                problems.append("identity: " + _deny_text(_denied(deny, m.group(1), body)))
+            elif key == INDEX:
+                for row in json.loads(body)["hospitals"]:
+                    c = row.get("ccn")
+                    if c in deny and (row.get("n") or 0) > 0:
+                        pk = f"prices/{c}.json"         # read, judged and dropped: never cached
+                        hit = _denied(deny, c, batch[pk] if pk in batch else fetch(pk)[0])
+                        if hit:
+                            problems.append("identity: index would list " + _deny_text(hit))
 
         declared = dict(p.split("=", 1) for p in env.get("HL_R2_BASE", "").split(",") if p)
         for key, want in declared.items():

@@ -13,6 +13,13 @@ class Monitor(unittest.TestCase):
         self.assertIn("stale_publish", monitor.problems({"generated_at": "2026-12-10T00:00:00Z"}, R, NOW))
         self.assertEqual(set(monitor.problems(None, None, NOW)), {"manifest", "detect_dead"})
         self.assertIn("detect_exception", monitor.problems(M, {**R, "exception": "x"}, NOW))
+    def test_identity_sweep(self):
+        fresh = {"at": "2026-12-25T00:00:00Z", "rows": [{"ccn": "000001", "class": "ok"}, {"ccn": "000002", "class": "suspect"}]}
+        self.assertEqual(monitor.identity_problems(fresh, NOW), {})
+        self.assertEqual(set(monitor.identity_problems(None, NOW)), {"identity_sweep_missing"})
+        self.assertEqual(set(monitor.identity_problems({**fresh, "at": "2026-12-01T00:00:00Z"}, NOW)), {"identity_sweep_stale"})
+        got = monitor.identity_problems({**fresh, "rows": [{"ccn": "070028", "class": "wrong"}]}, NOW)
+        self.assertIn("070028", got["identity_wrong"])
     def test_aggregate_age(self):
         fresh, old = "Fri, 25 Dec 2026 00:00:00 GMT", "Sat, 01 Aug 2026 00:00:00 GMT"
         self.assertEqual(monitor.problems(M, R, NOW, {"/a": fresh}), {})

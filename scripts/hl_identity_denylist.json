@@ -1,0 +1,1103 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "ccn": "010016",
+   "source_url": "https://www.ohiohealth.com/siteassets/patients-and-visitors/preparing-for-your-visit/out-of-pocket-estimates/340714456_ohiohealth-shelby-hospital_standardcharges.json",
+   "registry_name": "SHELBY BAPTIST MEDICAL CENTER (ALABASTER, AL)",
+   "file_name": "Ohiohealth Shelby Hospital",
+   "file_address": "199 West Main Street, Shelby, OH 44875",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "010125",
+   "source_url": "https://www.mylrh.org/wp-content/uploads/2025/04/59-2650456_LakelandRegionalMedicalCenter_standardcharges.csv",
+   "registry_name": "LAKELAND COMMUNITY HOSPITAL (HALEYVILLE, AL)",
+   "file_name": "Lakeland Regional Health Medical Center",
+   "file_address": "1324 Lakeland Hills Bouldevard, Lakeland, FL",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "010149",
+   "source_url": "https://images.pricetransparency.healthcare/public-mrfs/banner/830279242_banner-wyoming-medical-center_standardcharges.csv",
+   "registry_name": "BAPTIST MEDICAL CENTER EAST (MONTGOMERY, AL)",
+   "file_name": "Banner Wyoming Medical Center",
+   "file_address": "1233 E 2nd Street, Casper, WY 82601|6550 East Second Street, Casper, WY 82609",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "011300",
+   "source_url": "https://www.washingtoncountyhospital.org/376020408_washington-county-hospital-district_standardcharges.csv",
+   "registry_name": "WASHINGTON COUNTY HOSPITAL (CHATOM, AL)",
+   "file_name": "Washington County Hospital",
+   "file_address": "705 S Grant St Nashville IL 62263",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "014014",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/8231/941156276-1104906569_fresno-community-hospital-and-medical-center_standardcharges.csv",
+   "registry_name": "BAYPOINTE BEHAVIORAL HEALTH (MOBILE, AL)",
+   "file_name": "Fresno Community Hospital and Medical Center",
+   "file_address": "7171 N. Cedar Ave., Fresno, CA 93720|3003 N Mariposa St., Fresno, CA 93703|2715 Fresno St., Fresno, CA 93721",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "034026",
+   "source_url": "https://uhsfilecdn.eskycity.net/ac/232973511_valley-hospital-medical-center_standardcharges.csv",
+   "registry_name": "VALLEY HOSPITAL (PHOENIX, AZ)",
+   "file_name": "Valley Hospital Medical Center",
+   "file_address": "620 Shadow Lane, Las Vegas, NV 89106|150 E Harmon Avenue, Las Vegas,NV 89109|6625 N 5th St, North Las Vegas, NV 89084|4135 South Bruce St, Las Vegas, NV 89119-9998",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "040029",
+   "source_url": "https://www.conwaymedicalcenter.com/uploads/570314381_conway-medical-center_standardcharges.csv",
+   "registry_name": "CONWAY REGIONAL MEDICAL CENTER, INC (CONWAY, AR)",
+   "file_name": "Conway Hospital, Inc.",
+   "file_address": "300 Singleton Ridge RD Conway, SC 29526-9142",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "040071",
+   "source_url": "https://www.ahn.org/content/dam/ahn/en/dmxahn/documents/patients-visitors/patients/financial-services/hospital-charges/251260215_jefferson-regional-medical-center_standardcharges.csv",
+   "registry_name": "JEFFERSON REGIONAL MEDICAL CENTER (PINE BLUFF, AR)",
+   "file_name": "JEFFERSON REGIONAL MEDICAL CENTER",
+   "file_address": "565 COAL VALLEY ROAD, JEFFERSON HILLS, PA  15025",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "041310",
+   "source_url": "https://mrf.panaceainc.com/Download.aspx?org=memorialhealthsystem&loc=memorialstonecounty&ref=",
+   "registry_name": "STONE COUNTY MEDICAL CENTER (MOUNTAIN VIEW, AR)",
+   "file_name": "STONE COUNTY HOSPITAL INC.",
+   "file_address": "1434 East Central Avenue, Wiggins, MS 39577",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "041317",
+   "source_url": "https://www.dallascohospital.org/sites/default/files/426037739_dallas-county-hospital_standardcharges.csv",
+   "registry_name": "DALLAS COUNTY MEDICAL CENTER (FORDYCE, AR)",
+   "file_name": "Dallas County Hospital",
+   "file_address": "610 10th St, Perry, IA, 50220",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "041330",
+   "source_url": "https://images.pricetransparency.healthcare/public-mrfs/banner/510147309_banner-community-hospital_standardcharges.csv",
+   "registry_name": "PIGGOTT COMMUNITY HOSPITAL (PIGGOTT, AR)",
+   "file_name": "Banner Community Hospital",
+   "file_address": "2000 Campbell Drive, Torrington, WY 82240",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "050099",
+   "source_url": "https://edge.sitecorecloud.io/encompasshee178-encompasshed9db-prodb258-07da/media/Project/EncompassHealth/encompasshealth/Files/1-price-transparency/631105930_Encompass-Health-Rehabilitation-Hospital-of-San-Antonio_standardcharges.csv",
+   "registry_name": "SAN ANTONIO REGIONAL HOSPITAL (UPLAND, CA)",
+   "file_name": "Encompass Health Rehabilitation Hospital of San Antonio",
+   "file_address": "9119 Cinnamon Hill, San Antonio, TX 78240-5401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "050179",
+   "source_url": "https://emanuelmedical.slicedhealth.io/pricer/58-6002922_EmanuelMedicalCenter_standardcharges.CSV",
+   "registry_name": "EMANUEL MEDICAL CENTER (TURLOCK, CA)",
+   "file_name": "Emanuel Medical Center",
+   "file_address": "117 Kight Rd, Swainsboro, GA 30401, Swainsboro, GA 30401|N/A",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "050254",
+   "source_url": "https://mmcenters.com/83-1651180_Marshall-Medical-Center-North_standardcharges.csv",
+   "registry_name": "MARSHALL MEDICAL CENTER (PLACERVILLE, CA)",
+   "file_name": "Marshall Medical Center North",
+   "file_address": "8000 Alabama Highway 69, Guntersville AL 35976",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "050257",
+   "source_url": "https://www.wmchealth.org/wp-content/uploads/2026/05/131740104_good-samaritan-hospital_standardcharges.csv",
+   "registry_name": "GOOD SAMARITAN HOSPITAL (BAKERSFIELD, CA)",
+   "file_name": "Good Samaritan Hospital",
+   "file_address": "255 Lafayette Ave,Suffern,NY 10901",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "050534",
+   "source_url": "https://www.bjc.org/hpt/26/370635502_MemorialHospital_standardcharges.json",
+   "registry_name": "JOHN F KENNEDY MEMORIAL HOSPITAL (INDIO, CA)",
+   "file_name": "Memorial Hospital",
+   "file_address": "4500 Memorial Drive, Belleville, IL 62226 | 1404 Cross Street, Shiloh, IL 62269",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "060009",
+   "source_url": "https://www.lutheranhospital.com/Uploads/Public/Documents/charge-masters/charge-masters-2024/351963748_lutheran-hospital_standardcharges.csv",
+   "registry_name": "LUTHERAN MEDICAL CENTER (WHEAT RIDGE, CO)",
+   "file_name": "IOM Health System LP",
+   "file_address": "7950 W. Jefferson Blvd, Fort Wayne, IN 46804",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "060030",
+   "source_url": "https://images.pricetransparency.healthcare/public-mrfs/banner/270036499_banner-university-medical-center-phoenix_standardcharges.csv",
+   "registry_name": "BANNER MCKEE MEDICAL CENTER (LOVELAND, CO)",
+   "file_name": "Banner University Medical Center Phoenix",
+   "file_address": "1111 East Mcdowell Road, Phoenix, AZ 85006|1111 E McDowell Road, Phoenix, AZ 85006",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "060075",
+   "source_url": "https://cherokeermc.org/hubfs/420707096_Sioux-Valley-Memorial-Hospital-Association_StandardCharges-6.csv",
+   "registry_name": "VALLEY VIEW HOSPITAL ASSOCIATION (GLENWOOD SPRINGS, CO)",
+   "file_name": "Sioux Valley Memorial Hospital Association",
+   "file_address": "300 Sioux Valley Drive, Cherokee, IA 51012",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "061306",
+   "source_url": "https://hhlincolnhealth.org/wp-content/uploads/882472117_hh-health-system-lincoln-inc_standardcharges.csv",
+   "registry_name": "LINCOLN HEALTH HOSPITAL (HUGO, CO)",
+   "file_name": "HH Health System Lincoln Inc",
+   "file_address": "106 Medical Center Blvd, Fayetteville, TN, 37334",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "070027",
+   "source_url": "https://cleverleypteusstatic.blob.core.windows.net/readable/610594620_adventhealth-manchester_standardcharges.json",
+   "registry_name": "MANCHESTER MEMORIAL HOSPITAL (MANCHESTER, CT)",
+   "file_name": "Adventhealth Manchester",
+   "file_address": "210 Marie Langdon Drive, Manchester, KY 40962",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "070028",
+   "source_url": "https://www.ahn.org/content/dam/ahn/en/dmxahn/documents/patients-visitors/patients/financial-services/hospital-charges/250965547_saint-vincent-health-center_standardcharges.csv",
+   "registry_name": "ST VINCENT'S MEDICAL CENTER (BRIDGEPORT, CT)",
+   "file_name": "SAINT VINCENT HEALTH CENTER",
+   "file_address": "232 WEST 25TH STREET, ERIE, PA 16544",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "083300",
+   "source_url": "https://www.nemours.org/content/dam/nemours/nemours-org/en/documents/590634433-1245520386_Nemours-Childrens-Hospital_standardcharges.csv",
+   "registry_name": "NEMOURS CHILDREN'S HOSPITAL, DELAWARE (WILMINGTON, DE)",
+   "file_name": "NEMOURS CHILDREN'S HOSPITAL",
+   "file_address": "6535 Nemours Parkway|Orlando, FL 32827|2020 DANIELS ROAD SUITE A & B, WINTER GARDEN, FL 34787-4975|3300 W LAKE MARY BLVD, STE 100 LAKE MARY, FL 32746-3499",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "090005",
+   "source_url": "https://www.bjc.org/hpt/26/370635502_MemorialHospital_standardcharges.json",
+   "registry_name": "SIBLEY MEMORIAL HOSPITAL (WASHINGTON, DC)",
+   "file_name": "Memorial Hospital",
+   "file_address": "4500 Memorial Drive, Belleville, IL 62226 | 1404 Cross Street, Shiloh, IL 62269",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "100039",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11256/390806181_aurora-sinai-medical-center-of-aurora-health-care-metro-inc_standardcharges.csv",
+   "registry_name": "BROWARD HEALTH MEDICAL CENTER (FORT LAUDERDALE, FL)",
+   "file_name": "Aurora Sinai Medical Center of Aurora Health Care Metro Inc",
+   "file_address": "945 N 12th St, Milwaukee, WI 53215",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "100130",
+   "source_url": "https://lcmchealthfiles.blob.core.windows.net/mrf/Lakeside%20Hospital-PricingTransparency-2026-03-25%2016_33_56.csv",
+   "registry_name": "LAKESIDE MEDICAL CENTER (BELLE GLADE, FL)",
+   "file_name": "Lakeside Hospital",
+   "file_address": "4700 S I 10 Service Rd. W, Metairie, LA 70001",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "100151",
+   "source_url": "https://mcorgstatic.blob.core.windows.net/cms-price/860800150_mayo-clinic-arizona_standardcharges.csv",
+   "registry_name": "MAYO CLINIC (JACKSONVILLE, FL)",
+   "file_name": "Mayo Clinic Arizona",
+   "file_address": "5777 East Mayo Boulevard, Phoenix, AZ 85054",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "100228",
+   "source_url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/health-plan-documents/coverage-information/machine-readable/941105628-westside-medical-center-standard-charges-nw-en.csv",
+   "registry_name": "WESTSIDE REGIONAL MEDICAL CENTER (PLANTATION, FL)",
+   "file_name": "KAISER FOUNDATION HOSPITAL - WESTSIDE",
+   "file_address": "2875 NW STUCKI AVE HILLSBORO OR 97124",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "100268",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11259/391022464_aurora-west-allis-medical-center_standardcharges.csv",
+   "registry_name": "WEST BOCA MEDICAL CENTER (BOCA RATON, FL)",
+   "file_name": "Aurora West Allis Medical Center",
+   "file_address": "8901 W Lincoln Ave, West Allis, WI 53227",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "103300",
+   "source_url": "https://assets.contentstack.io/v3/assets/blt3055f692fe7bf193/blt205df7e60982400c/381360529_corewell-health-helen-devos-childrens-hospital-hospital_standardcharges.csv",
+   "registry_name": "JOHNS HOPKINS ALL CHILDREN'S HOSPITAL (SAINT PETERSBURG, FL)",
+   "file_name": "Corewell Health Butterworth Hospital",
+   "file_address": "100 Michigan St Ne, Grand Rapids, MI 49503",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "104016",
+   "source_url": "https://www.vantagepointnwa.com/wp-content/uploads/pricing/2026/229/75-2888880_Texarkana-Behavioral-Associates-LLC_standardcharges.csv",
+   "registry_name": "RIVER POINT BEHAVIORAL HEALTH (JACKSONVILLE, FL)",
+   "file_name": "Texarkana Behavioral Associates, L.C.",
+   "file_address": "4253 North Crossover Road, Fayetteville, Arkansas 72703",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "110038",
+   "source_url": "https://www.bjc.org/hpt/26/370635502_MemorialHospital_standardcharges.json",
+   "registry_name": "ARCHBOLD MEMORIAL HOSPITAL (THOMASVILLE, GA)",
+   "file_name": "Memorial Hospital",
+   "file_address": "4500 Memorial Drive, Belleville, IL 62226 | 1404 Cross Street, Shiloh, IL 62269",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "110054",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11173/561398929-1053358945_carolinas-medical-center_standardcharges.csv",
+   "registry_name": "ATRIUM HEALTH FLOYD MEDICAL CENTER (ROME, GA)",
+   "file_name": "Carolinas Medical Center",
+   "file_address": "501 Billingsley Rd, Charlotte, NC 28211|16740 Davidson-Concord Rd, Davidson, NC 28036",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "110113",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/8021/460219795_community-memorial-hospital,-inc_standardcharges.csv",
+   "registry_name": "BURKE MEDICAL CENTER (WAYNESBORO, GA)",
+   "file_name": "Community Memorial Hospital, Inc",
+   "file_address": "809 Jackson St., Burke, SD 57523|314 Mellette St, Bonesteel, SD 57317|809 Jackson St., Burke, SD 57523",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "110124",
+   "source_url": "https://www.wmh.org/wp-content/uploads/2026/04/240798839_wayne-memorial-hospital_standardcharges.csv",
+   "registry_name": "WAYNE MEMORIAL HOSPITAL (JESUP, GA)",
+   "file_name": "Wayne Memorial Hospital",
+   "file_address": "601 Park St. Honesdale PA 18431",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "110233",
+   "source_url": "https://www.ohiohealth.com/siteassets/patients-and-visitors/preparing-for-your-visit/out-of-pocket-estimates/314391798_southeastern-ohio-regional-medical-center_standardcharges.json",
+   "registry_name": "SOUTHEASTERN REGIONAL MEDICAL CENTER, INC (NEWNAN, GA)",
+   "file_name": "Southeastern Ohio Regional Medical Center",
+   "file_address": "1341 North Clark Street, Cambridge, OH 43725",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "110781",
+   "source_url": "https://assets.contentstack.io/v3/assets/blt3055f692fe7bf193/blt038c460a72c2b256/381405141_1487605168_oakwood-healthcare-inc_standardcharges.csv",
+   "registry_name": "TAYLOR REGIONAL HOSPITAL (HAWKINSVILLE, GA)",
+   "file_name": "Oakwood Healthcare Inc",
+   "file_address": "10000 Telegraph Road, Taylor, MI 48180",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "111332",
+   "source_url": "https://cleverleypteusstatic.blob.core.windows.net/readable/160743301_brooks-memorial-hospital_standardcharges.json",
+   "registry_name": "ARCHBOLD BROOKS (QUITMAN, GA)",
+   "file_name": "Brooks Memorial Hospital",
+   "file_address": "529 Central Avenue, Dunkirk, NY 14048",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "123301",
+   "source_url": "https://franciscans.childrenshospital.org/sites/default/files/shoppable/042156082_Franciscan_Hospital_for_Children_Standardsharges.csv",
+   "registry_name": "SHRINERS HOSPITAL FOR CHILDREN (HONOLULU, HI)",
+   "file_name": "Franciscan Hospital For Children",
+   "file_address": "30 Warren Street, Brighton, MA 02135",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "130025",
+   "source_url": "https://mhsmn.org/wp-content/uploads/2024/09/411653496_madison-healthcare-services_standardcharges.csv",
+   "registry_name": "MADISON MEMORIAL HOSPITAL (REXBURG, ID)",
+   "file_name": "Madison Healthcare Services",
+   "file_address": "900 2nd Ave Madison, Minnesota 56256",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "144041",
+   "source_url": "https://uhsfilecdn.eskycity.net/bh/522090040_laurel-oaks_standardcharges.csv",
+   "registry_name": "SILVER OAKS BEHAVIORAL HOSPITAL (NEW LENOX, IL)",
+   "file_name": "Laurel Oaks Behavioral Health Center",
+   "file_address": "700 EAST COTTNWOOD ROAD, DOTHAN, AL 36301",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "150005",
+   "source_url": "https://d3842c36-0578-46fe-8c91-4fdfae3b80c9.filesusr.com/ugd/b898c2_e18b4f52b631439ab2150c2a9030af03.csv?dn=Price%20Transparency%20File.cs",
+   "registry_name": "HENDRICKS REGIONAL HEALTH (DANVILLE, IN)",
+   "file_name": "Hendricks Community Hospital",
+   "file_address": "503 E Lincoln St, Hendricks , MN",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "150011",
+   "source_url": "https://www.ohiohealth.com/siteassets/patients-and-visitors/preparing-for-your-visit/out-of-pocket-estimates/311070887_marion-general-hospital_standardcharges.json",
+   "registry_name": "MARION GENERAL HOSPITAL (MARION, IN)",
+   "file_name": "Marion General Hospital",
+   "file_address": "1000 Mckinley Park Drive, Marion, OH 43302",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "150030",
+   "source_url": "https://www.wth.org/wp-content/uploads/standard-charges/99-4256908-HCH-Standard-Charges.csv",
+   "registry_name": "HENRY COUNTY MEMORIAL HOSPITAL (NEW CASTLE, IN)",
+   "file_name": "West Tennessee Healthcare Henry County Hospital",
+   "file_address": "301 Tyson Avenue, Paris, TN 38242-4544",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "150112",
+   "source_url": "https://edge.sitecorecloud.io/encompasshee178-encompasshed9db-prodb258-07da/media/Project/EncompassHealth/encompasshealth/Files/1-price-transparency/853555662_Rehabilitation-Hospital-of-Columbus_standardcharges.csv",
+   "registry_name": "COLUMBUS REGIONAL HOSPITAL (COLUMBUS, IN)",
+   "file_name": "Rehabilitation Hospital of Columbus",
+   "file_address": "8321 Veterans Parkway, Columbus, GA 31909-2403",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "150195",
+   "source_url": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/files/pricing-transparency/2026/362170866_ingalls-memorial-hospital_standardcharges.json",
+   "registry_name": "UCHICAGO MEDICINE NORTHWEST INDIANA (CROWN POINT, IN)",
+   "file_name": "Ingalls Memorial Hospital",
+   "file_address": "One Ingalls Drive, Harvey, IL 60426",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "151319",
+   "source_url": "https://www.gibsonhospital.org/file/2582/370647938_gibson-area-hospital_standardcharges.csv",
+   "registry_name": "GIBSON GENERAL HOSPITAL (PRINCETON, IN)",
+   "file_name": "Gibson Area Hospital",
+   "file_address": "1120 N Melvin St, Gibson City, IL 60936",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "151330",
+   "source_url": "https://www.bjc.org/hpt/26/370635502_MemorialHospital_standardcharges.json",
+   "registry_name": "ADAMS MEMORIAL HOSPITAL (DECATUR, IN)",
+   "file_name": "Memorial Hospital",
+   "file_address": "4500 Memorial Drive, Belleville, IL 62226 | 1404 Cross Street, Shiloh, IL 62269",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "151334",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11466/610703799-1952307027_norton-hospitals-inc_standardcharges.csv",
+   "registry_name": "NORTON SCOTT HOSPITAL (SCOTTSBURG, IN)",
+   "file_name": "Norton Hospitals INC",
+   "file_address": "One Audubon Plaza Drive, Louisville, KY 70217-1318",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "154050",
+   "source_url": "https://nhssequoyah.com/wp-content/uploads/2026/03/731066229_northeastern-health-system-sequoyah_standardcharges.csv",
+   "registry_name": "NORTHEASTERN CENTER (AUBURN, IN)",
+   "file_name": "Northeastern Health System Sequoyah",
+   "file_address": "213 E Redwood Ave, Sallisaw, OK 74955",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "154051",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/13800/202848116_rockwall-regional-hospital-llc_standardcharges.csv",
+   "registry_name": "WELLSTONE REGIONAL HOSPITAL (JEFFERSONVILLE, IN)",
+   "file_name": "Rockwall Regional Hospital LLC",
+   "file_address": "3150 Horizon Road, Rockwall, TX 75032",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "160079",
+   "source_url": "https://wadcdn.azureedge.net/bswhealth/com/siteassets/pricing-transparency/203749695_baylor-scott--white-emergency-medical-center--cedar-park_standardcharges.csv",
+   "registry_name": "MERCY MEDICAL CENTER - CEDAR RAPIDS (CEDAR RAPIDS, IA)",
+   "file_name": "Baylor Scott & White Emergency Medical Center - Cedar Park",
+   "file_address": "900 East Whitestone Boulevard, Cedar Park, TX 78613",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "160124",
+   "source_url": "https://cdn.accureg.net/trans/lakeregional/237339737_Lake-Regional-Health-System_standardcharges.csv",
+   "registry_name": "LAKES REGIONAL HEALTHCARE (SPIRIT LAKE, IA)",
+   "file_name": "Lake Regional Health System",
+   "file_address": "54 Hospital Dr., , Osage Beach, MO 65065",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "161342",
+   "source_url": "https://mchcare.com/wp-content/uploads/2026/04/630438739_monroe-county-hospital_standardcharges.csv",
+   "registry_name": "MONROE COUNTY HOSPITAL (ALBIA, IA)",
+   "file_name": "Monroe County Healthcare Authority",
+   "file_address": "2016 S. Alabama Avenue, Monroeville, AL, 36460-3044",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "161364",
+   "source_url": "https://mrfs.hyvehealthcare.com/DuncanRegionalHealth/731008550_jefferson-county-hospital-ok_standardcharges.json",
+   "registry_name": "JEFFERSON COUNTY HEALTH CENTER (FAIRFIELD, IA)",
+   "file_name": "Jefferson County Hospital OK",
+   "file_address": "US-81 & US-70, Waurika, OK 73573",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "170068",
+   "source_url": "https://uhsfilecdn.eskycity.net/ac/233059262_southwest-healthcare-system_standardcharges.csv",
+   "registry_name": "SOUTHWEST MEDICAL CENTER (LIBERAL, KS)",
+   "file_name": "Universal Health Services of Rancho Springs, Inc.",
+   "file_address": "25500 Medical Center Dr ,Murrieta,CA 92562-5965|36485 Inland Valley Dr,Wildomar, CA 92595-9681",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "171329",
+   "source_url": "https://www.mycaldwellmemorial.com/wp-content/uploads/2020/12/720878037_caldwell-memorial-hospital_standardcharges.csv",
+   "registry_name": "CALDWELL REGIONAL MEDICAL CENTER (CALDWELL, KS)",
+   "file_name": "Caldwell Memorial Hospital",
+   "file_address": "411 Main St, Columbia, LA 71418",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "171362",
+   "source_url": "https://citizensmedcenter.com/720862035_citizens-medical-center-la_standardcharges.csv",
+   "registry_name": "CITIZENS MEDICAL CENTER (COLBY, KS)",
+   "file_name": "Citizens Medical Center",
+   "file_address": "7939 Highway 165, Columbia, LA 71418",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "171363",
+   "source_url": "https://memorialhealthcare.org/wp-content/uploads/2026/03/381358208_memorial-healthcare_standardcharges-1.json",
+   "registry_name": "COMMUNITY MEMORIAL HEALTHCARE, INC. (MARYSVILLE, KS)",
+   "file_name": "Memorial Healthcare",
+   "file_address": "826 West King Street, Owosso, MI 48867 | 826 West King Street, Owosso, MI 48867",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "180009",
+   "source_url": "https://www.chkd.org/media/5yhlxvtl/540506321_childrens-hospital-of-the-kings-daughters_standardcharges.csv",
+   "registry_name": "KING'S DAUGHTERS' MEDICAL CENTER (ASHLAND, KY)",
+   "file_name": "Children's Hospital of the King's Daughters",
+   "file_address": "601 Children's Lane, Norfolk, VA 23507",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "180102",
+   "source_url": "https://www.yourlourdes.com/docs/ahlourdeshealthlibraries/hcl/mrf3q25/364850536_lourdes-counseling-center_standardcharges.csv",
+   "registry_name": "MERCY HEALTH - LOURDES HOSPITAL (PADUCAH, KY)",
+   "file_name": "LOURDES COUNSELING CENTER",
+   "file_address": "1175 Carondelet Drive Richland WA 99354",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "180149",
+   "source_url": "https://static1.squarespace.com/static/666086b7963d0a7268b2c03e/t/67659a40dca8ae1540b1fefb/1734711872791/26-0355424_LandmarkHospitals_standardcharges-Columbia.CSV",
+   "registry_name": "TJ HEALTH COLUMBIA (COLUMBIA, KY)",
+   "file_name": "Landmark Hospitals",
+   "file_address": "604 Old 63 N. Columbia, MO 65203",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "181306",
+   "source_url": "https://apim.services.craneware.com/api-pricing-transparency/api/public/3db6d9983f7ff0556c8777f0755ff297/charges/mrf",
+   "registry_name": "METHODIST HOSPITAL UNION COUNTY (MORGANFIELD, KY)",
+   "file_name": "Memorial Hospital of Union County",
+   "file_address": "500 London Ave,Marysville,OH,43040",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "194083",
+   "source_url": "https://freedombehavioral.com/wp-content/uploads/2025/12/201871394_allegiance-behavioral-health-center-of-plainview_standardcharges.csv",
+   "registry_name": "FREEDOM BEHAVIORAL HOSPITAL OF BASTROP (BASTROP, LA)",
+   "file_name": "ALLEGIANCE BEHAVIORAL HEALTH CENTER OF PLAINVIEW",
+   "file_address": "2601 Dimmit, Ste 400, Plainview, TX, 79072",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "194120",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/8057/911352172-1306952726_mary-bridge-childrens-hospital_standardcharges.csv",
+   "registry_name": "STONEBRIDGE BEHAVIORAL HOSPITAL (LAKE CHARLES, LA)",
+   "file_name": "Mary Bridge Children's Hospital",
+   "file_address": "317 Martin Luther King Jr Way, Tacoma, WA 98405",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "200020",
+   "source_url": "https://apps.para-hcfs.com/PTT/FinalLinks/Reports.aspx?dbName=dbYGHYORKNE&type=CDMWithoutLabel",
+   "registry_name": "YORK HOSPITAL (YORK, ME)",
+   "file_name": "York General Hospital",
+   "file_address": "2222 N Lincoln Ave York NE 68467",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "210032",
+   "source_url": "https://documents.christianacare.org/Finance/510103684_christianacare_standardcharges.csv",
+   "registry_name": "UNION HOSPITAL OF CECIL COUNTY (ELKTON, MD)",
+   "file_name": "ChristianaCare",
+   "file_address": "4755 Ogletown-Stanton Road, Newark, DE 19718|621 Middletown Odessa Rd, Middletown, DE 19709|501 W 14th St, Wilmington, DE 19801",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "210063",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/8073/221487602_st-josephs-university-medical-center-inc_standardcharges.csv",
+   "registry_name": "UNIVERSITY OF MD ST JOSEPH MEDICAL CENTER (TOWSON, MD)",
+   "file_name": "St Josephs University Medical Center Inc",
+   "file_address": "703 Main Street, Paterson, NJ 07503|224 Hamburg Turnpike, Wayne, NJ 07470",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "220035",
+   "source_url": "https://northshoremc.org/pricetransparency/995020733_NorthShoreMedicalCenter_standardcharges.csv",
+   "registry_name": "NORTH SHORE MEDICAL CENTER - (SALEM, MA)",
+   "file_name": "HSA NSMC LLC",
+   "file_address": "1100 NW 95th St, Miami FL 33150",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "220073",
+   "source_url": "https://www.brownhealth.org/sites/default/files/2026-03/05-0258905_the-miriam-hospital_standardcharges.csv",
+   "registry_name": "BROWN UNIVERSITY HEALTH MORTON HOSPITAL (TAUNTON, MA)",
+   "file_name": "The Miriam Hospital",
+   "file_address": "164 Summit Avenue, Providence, RI 02906",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "220080",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/10297/390806395_holy-family-memorial-inc_standardcharges.csv",
+   "registry_name": "HOLY FAMILY HOSPITAL (METHUEN, MA)",
+   "file_name": "Holy Family Memorial Inc",
+   "file_address": "2300 Western Ave, Manitowoc, WI 54220",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "231337",
+   "source_url": "https://osf-p-001.sitecorecontenthub.cloud/api/public/content/370662569_osf-saint-francis-medical-center_standardcharges.json",
+   "registry_name": "OSF ST FRANCIS HOSPITAL AND MEDICAL GROUP (ESCANABA, MI)",
+   "file_name": "OSF Saint Francis Medical Center",
+   "file_address": "530 Ne Glen Oak Ave, Peoria, IL 61637 | 5200 N Hamilton Rd, Peoria, IL 61614 | 530 Ne Glen Oak Ave, Peoria, IL 61637",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "240066",
+   "source_url": "https://lcmchealthfiles.blob.core.windows.net/mrf/Lakeview%20Hospital-PricingTransparency-2026-03-25%2016_47_21.csv",
+   "registry_name": "LAKEVIEW MEMORIAL HOSPITAL (STILLWATER, MN)",
+   "file_name": "Lakeview Hospital",
+   "file_address": "95 Judge Tanner Blvd, Covington, LA 70433",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "250085",
+   "source_url": "https://www.marionhealth.com/documents/35-0868130_Marion-Health_Standard-Charges.csv",
+   "registry_name": "MARION GENERAL HOSPITAL (COLUMBIA, MS)",
+   "file_name": "Marion General Hospital",
+   "file_address": "441 North Wabash Avenue, , Marion, IN 46952",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "250093",
+   "source_url": "https://www.wth.org/wp-content/uploads/standard-charges/62-1624171_BH_Standard_Charges.csv",
+   "registry_name": "BOLIVAR MEDICAL CENTER (CLEVELAND, MS)",
+   "file_name": "West Tennessee Healthcare Bolivar Hospital",
+   "file_address": "650 Nuckolls Road, Bolivar, TN 38008-1532",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "250127",
+   "source_url": "https://choctawmemorial.com/wp-content/uploads/2026/04/736060815_choctaw-county-city-of-hugo-hospital-trust-authority-_standardcharges.csv",
+   "registry_name": "CHOCTAW HEALTH CENTER (PHILADELPHIA, MS)",
+   "file_name": "Choctaw County-City of Hugo Hospital  Trust Authority",
+   "file_address": "1405 E. Kirk Street, Hugo, OK, 74743",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "250780",
+   "source_url": "https://jeffersonhosp.com/wp-content/uploads/2025/01/581309961_JeffersonHospital_StandardCharges.csv",
+   "registry_name": "JEFFERSON COUNTY HOSPITAL (FAYETTE, MS)",
+   "file_name": "Hospital Authority of Jefferson County and the City of Louisville dba",
+   "file_address": "1067 Peachtree Street, Louisville, Georgia 30434",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "260017",
+   "source_url": "https://apps.para-hcfs.com/PTT/FinalLinks/Reports.aspx?dbName=dbPMHCHOLDREGENE&type=CDMWithoutLabel",
+   "registry_name": "PHELPS COUNTY REGIONAL MEDICAL CENTER (ROLLA, MO)",
+   "file_name": "PHELPS MEMORIAL HEALTH CENTER",
+   "file_address": "1215 Tibbals St Holdrege NE 68949",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "260141",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11256/390806181_aurora-sinai-medical-center-of-aurora-health-care-metro-inc_standardcharges.csv",
+   "registry_name": "UNIVERSITY OF MISSOURI HEALTH CARE (COLUMBIA, MO)",
+   "file_name": "Aurora Sinai Medical Center of Aurora Health Care Metro Inc",
+   "file_address": "945 N 12th St, Milwaukee, WI 53215",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "263302",
+   "source_url": "https://www.childrensmercy.org/siteassets/media-documents-for-depts-section/documents-for-your-visit/billing-and-insurance/440605373_childrens-mercy-hospital-kansas_standardcharges.csv",
+   "registry_name": "THE CHILDREN'S MERCY HOSPITAL (KANSAS CITY, MO)",
+   "file_name": "Children's Mercy Hospital Kansas",
+   "file_address": "5808 West 110th St, Overland Park, KS 66211 | 5520 College Blvd, Overland Park, KS 66211 | 6750 West 135th St, Overland Park, KS 66223",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "271313",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/8088/460260288_pioneer-memorial-hospital-and-health-services_standardcharges.csv",
+   "registry_name": "PIONEER MEDICAL CENTER (BIG TIMBER, MT)",
+   "file_name": "Pioneer Memorial Hospital and Health Services",
+   "file_address": "315 N. Washington Street, Viborg, SD 57070",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "281308",
+   "source_url": "https://uhsfilecdn.eskycity.net/ac/811112022_henderson-hospital_standardcharges.csv",
+   "registry_name": "HENDERSON COMMUNITY HOSPITAL (HENDERSON, NE)",
+   "file_name": "Henderson Hospital",
+   "file_address": "1050 W. Galleria Drive, Henderson, NV 89011|2581 Saint Rose PKWY,Henderson,NV 89074-7777|865 E Lake Mead Pkwy Henderson NV 89015-5501,Henderson,NV 89015-5501",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "281311",
+   "source_url": "https://cdn.prod.website-files.com/5ba3be6565e1d0eaad4c92a6/672e6fdbc3d1e3f4cc648f20_646001390_franklin-county-memorial-hospital_standardcharges.csv",
+   "registry_name": "FRANKLIN COUNTY MEMORIAL HOSPITAL (FRANKLIN, NE)",
+   "file_name": "Franklin County Memorial Hospital",
+   "file_address": "40 Union Church Rd, Meadville, MS, 39653",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "281320",
+   "source_url": "https://dam.upmc.com/-/media/upmc/locations/hospitals/documents/cdm-json-files/160743226_upmc-chautauqua_standardcharges.csv?la=en&rev=c8c5530d401e421ebeaa9cbdb4b5143e&hash=E4FEE0C45FF242D33570686690804835",
+   "registry_name": "MEMORIAL HOSPITAL (AURORA, NE)",
+   "file_name": "UPMC Chautauqua",
+   "file_address": "207 Foote Avenue, Jamestown, NY 14701",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "281357",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/8028/810233499_sidney-health-center_standardcharges.csv",
+   "registry_name": "SIDNEY REGIONAL MEDICAL CENTER (SIDNEY, NE)",
+   "file_name": "Sidney Health Center",
+   "file_address": "216 14th Ave SW, Sidney, MT 59270",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "291300",
+   "source_url": "https://roxboroughmemorial.com/wp-content/uploads/2026/04/454246163_RoxboroughMemorialHospital_standardcharges.JSON",
+   "registry_name": "MOUNT GRANT GENERAL HOSPITAL (HAWTHORNE, NV)",
+   "file_name": "Roxborough Memorial Hospital",
+   "file_address": "5800 Ridge Avenue Philadelphia, PA  19128 | 2701 DeKalb Pike East Norriton, PA  19401",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "310092",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/9371/911352172-1841258639_multicare-capital-medical-center_standardcharges.csv",
+   "registry_name": "CAPITAL HEALTH REGIONAL MEDICAL CENTER (TRENTON, NJ)",
+   "file_name": "MultiCare Capital Medical Center",
+   "file_address": "3900 Capital Mall DR SW, Olympia, WA 98502|4312 Pacific Ave SE, Lacey, WA 98503",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "310118",
+   "source_url": "https://www.healthpartners.com/content/dam/brand-identity/pdfs/care/390804125_hudsonhospital_standardcharges.csv",
+   "registry_name": "HUDSON REGIONAL HOSPITAL (SECAUCUS, NJ)",
+   "file_name": "Hudson Hospital",
+   "file_address": "405 Stageline Rd, Hudson, WI 54016",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "321306",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/13788/481281376_physicians-medical-center-llc_standardcharges.csv",
+   "registry_name": "LINCOLN COUNTY MEDICAL CENTER (RUIDOSO, NM)",
+   "file_name": "Physicians Medical Center LLC",
+   "file_address": "6020 W Parker Road, Plano, TX 75093",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "330059",
+   "source_url": "https://dam.upmc.com/-/media/upmc/locations/hospitals/documents/cdm-json-files/250965480_upmc-presbyterian-shadyside_standardcharges.csv?",
+   "registry_name": "MONTEFIORE MEDICAL CENTER (BRONX, NY)",
+   "file_name": "UPMC Presbyterian",
+   "file_address": "200 Lothrop Street, Pittsburgh, PA 15213|3459 5th Ave, Pittsburgh, PA 15213|5230 Centre Ave, Pittsburgh, PA 15232",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "330226",
+   "source_url": "https://cea75026-66bc-472a-a0d7-7ec217c282dd.usrfiles.com/ugd/cea750_447d3b2a93704da191d140732b3a870b.csv?dn=460485169_coffee-medical-group_standardcharges.csv",
+   "registry_name": "UNITY HOSPITAL (ROCHESTER, NY)",
+   "file_name": "Coffee Medical Group",
+   "file_address": "481 Interstate Dr., Manchester, TN, 37355",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "331321",
+   "source_url": "https://www.uvmhealth.org/sites/default/files/030219309_university-of-vermont-medical-center_standardcharges.csv",
+   "registry_name": "THE UNIVERSITY OF VERMONT HEALTH NETWORK-ALICE HY (MALONE, NY)",
+   "file_name": "University of Vermont Medical Center",
+   "file_address": "111 Colchester Avenue, Burlington, VT 05401|790 College Parkway, Colchester, VT 05446",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "334065",
+   "source_url": "https://dam.upmc.com/-/media/upmc/locations/hospitals/documents/cdm-json-files/250965480_upmc-western-psychiatric_standardcharges.csv?",
+   "registry_name": "WESTERN NY CHILDRENS PSYCHIATRIC CENTER (WEST SENECA, NY)",
+   "file_name": "UPMC Western Psychiatric Hospital",
+   "file_address": "3811 Ohara St, Pittsburgh, PA 15213",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "350070",
+   "source_url": "https://www.essentiahealth.org/standard-charges/2026/200479568_Essentia-Ada_standardcharges.csv",
+   "registry_name": "ESSENTIA HEALTH (FARGO, ND)",
+   "file_name": "Essentia Health Ada",
+   "file_address": "Essentia Health Ada, 201 9th St W Ada, MN 56510",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "351321",
+   "source_url": "https://scrmc.com/price-transparency/646001540_south-central-regional-medical-center_standardcharges.csv",
+   "registry_name": "SOUTH CENTRAL HEALTH (WISHEK, ND)",
+   "file_name": "south_central_regional_medical_center",
+   "file_address": "1220_jefferson_street_laurel_ms_39440",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "351323",
+   "source_url": "https://www.dlmed.org/wp-content/uploads/2026/01/Powell-County-Hospital-Standard-Charges.csv",
+   "registry_name": "CAVALIER COUNTY MEMORIAL HOSPITAL ASSOCIATION (LANGDON, ND)",
+   "file_name": "Powell County Memorial Hospital Association",
+   "file_address": "1100 Hollenbeck Ln, Deer Lodge, MT 59722",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "360230",
+   "source_url": "https://cdn.ardenthealthservices.com/price-transparency/77-0633896_AHS-Hillcrest-Medical-Center_standardcharges.csv",
+   "registry_name": "HILLCREST HOSPITAL (MAYFIELD HEIGHTS, OH)",
+   "file_name": "AHS Hillcrest Medical Center, LLC",
+   "file_address": "1120 S. Utica, Tulsa, OK 74104",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "363300",
+   "source_url": "https://wadcdn.azureedge.net/bswhealth/com/siteassets/pricing-transparency/741166904_baylor-scott--white-mclane-childrens-medical-center_standardcharges.csv",
+   "registry_name": "CINCINNATI CHILDREN'S HOSPITAL MEDICAL CENTER (CINCINNATI, OH)",
+   "file_name": "Baylor Scott & White McLane Children's Medical Center",
+   "file_address": "1901 SW HK Dodgen Loop, Temple, TX 76502",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "370056",
+   "source_url": "https://comanchecountyhospital.com/vimages/shared/vnews/stories/60187d4dbaf14/486057762_Comanche-County-Hospital_standardcharges.csv",
+   "registry_name": "COMANCHE COUNTY MEMORIAL HOSPITAL (LAWTON, OK)",
+   "file_name": "Comanche County Hospital",
+   "file_address": "202 S. Frisco, Coldwater, KS, 67029",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "370222",
+   "source_url": "https://www.theorthohospital.com/Uploads/Public/Documents/charge-masters/charge-masters-2024/261483076_the-orthopedic-hospital_standardcharges.csv",
+   "registry_name": "MCBRIDE ORTHOPEDIC HOSPITAL (OKLAHOMA CITY, OK)",
+   "file_name": "Lutheran Musculoskeletal Center LLC",
+   "file_address": "7952 W Jefferson Blvd, Fort Wayne, IN 46804",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "370246",
+   "source_url": "https://carrushealth.com/wp-content/uploads/2025/09/800513381_carrus-rehabilitation-hospital_standardcharges.csv",
+   "registry_name": "CARRUS LAKESIDE HOSPITAL (BRISTOW, OK)",
+   "file_name": "Carrus Rehabilitation Partners",
+   "file_address": "1810 W US Hwy 82, Sherman, TX 75092",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "371333",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11410/363637465_hoopeston-community-memorial-hospital_standardcharges.csv",
+   "registry_name": "CREEK NATION COMMUNITY HOSPITAL (OKEMAH, OK)",
+   "file_name": "Hoopeston Community Memorial Hospital",
+   "file_address": "701E Orange St, Hoopeston, IL  60942-1801|701E Orange St, Hoopeston, IL  60942-1801",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "381302",
+   "source_url": "https://cdn.accureg.net/trans/lincoln/84-0484566_Lincoln-Health_standardcharges.csv",
+   "registry_name": "SAMARITAN NORTH LINCOLN HOSPITAL (LINCOLN CITY, OR)",
+   "file_name": "Lincoln Health",
+   "file_address": "111 6th St, , Hugo, CO 80821",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "390324",
+   "source_url": "https://cdn.ardenthealthservices.com/price-transparency/73-1620274_Physicians-Surgical-Hospitals-Quail-Creek_standardcharges.csv",
+   "registry_name": "PHYSICIANS CARE SURGICAL HOSPITAL (ROYERSFORD, PA)",
+   "file_name": "Physicians Surgical Hospitals LLC",
+   "file_address": "7100 SW 9th Ave, Amarillo, TX 79106 | 6819 Plum Creek Drive, Amarillo, TX 79124",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "414000",
+   "source_url": "https://apps.trihealth.com/static/pricing/310537122_BETHESDAHOSPITALINC_STANDARDCHARGES.csv",
+   "registry_name": "BUTLER HOSPITAL (PROVIDENCE, RI)",
+   "file_name": "Bethesda Hospital Inc.",
+   "file_address": "10500 Montgomery Road, Cincinnati, OH 45242|3125 Hamilton Mason Rd, Fairfield Twp, OH 45011|100 Arrow Springs BLVD, Lebanon, OH 45036",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "420104",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/11245/390806347_aurora-medical-center-mount-pleasant_standardcharges.csv",
+   "registry_name": "MOUNT PLEASANT HOSPITAL (MOUNT PLEASANT, SC)",
+   "file_name": "Aurora Medical Center Mount Pleasant",
+   "file_address": "13250 Washington Ave, Mount Pleasant, WI 53177",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "431308",
+   "source_url": "https://machine-readable-files.com/carlinville-area-hospital/370645239_Carlinville-Area-Hospital-Association_standardcharges.csv",
+   "registry_name": "EUREKA COMMUNITY HEALTH SERVICES - CAH (EUREKA, SD)",
+   "file_name": "Carlinville Area Hospital Association",
+   "file_address": "20733 N Broad St, Carlinville, IL 62626",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "431313",
+   "source_url": "https://machine-readable-files.com/carlinville-area-hospital/370645239_Carlinville-Area-Hospital-Association_standardcharges.csv",
+   "registry_name": "FREEMAN MEDICAL CENTER - CAH (FREEMAN, SD)",
+   "file_name": "Carlinville Area Hospital Association",
+   "file_address": "20733 N Broad St, Carlinville, IL 62626",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "431315",
+   "source_url": "https://machine-readable-files.com/carlinville-area-hospital/370645239_Carlinville-Area-Hospital-Association_standardcharges.csv",
+   "registry_name": "WAGNER COMMUNITY MEMORIAL HOSPITAL - CAH (WAGNER, SD)",
+   "file_name": "Carlinville Area Hospital Association",
+   "file_address": "20733 N Broad St, Carlinville, IL 62626",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "431318",
+   "source_url": "https://machine-readable-files.com/carlinville-area-hospital/370645239_Carlinville-Area-Hospital-Association_standardcharges.csv",
+   "registry_name": "BOWDLE HOSPITAL - CAH (BOWDLE, SD)",
+   "file_name": "Carlinville Area Hospital Association",
+   "file_address": "20733 N Broad St, Carlinville, IL 62626",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "431327",
+   "source_url": "https://machine-readable-files.com/carlinville-area-hospital/370645239_Carlinville-Area-Hospital-Association_standardcharges.csv",
+   "registry_name": "ST MICHAEL'S HOSPITAL - CAH (TYNDALL, SD)",
+   "file_name": "Carlinville Area Hospital Association",
+   "file_address": "20733 N Broad St, Carlinville, IL 62626",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "431334",
+   "source_url": "https://machine-readable-files.com/carlinville-area-hospital/370645239_Carlinville-Area-Hospital-Association_standardcharges.csv",
+   "registry_name": "WINNER REGIONAL HEALTHCARE CENTER - CAH (WINNER, SD)",
+   "file_name": "Carlinville Area Hospital Association",
+   "file_address": "20733 N Broad St, Carlinville, IL 62626",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "431336",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/8369/460388596_sanford-sheldon-medical-center_standardcharges.csv",
+   "registry_name": "SANFORD VERMILLION MEDICAL CENTER (VERMILLION, SD)",
+   "file_name": "Sanford Sheldon Medical Center",
+   "file_address": "118 N 7th Ave, Sheldon, IA 51201-1235",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "440084",
+   "source_url": "https://uhsfilecdn.eskycity.net/ac/232791808_aiken-regional-medical-center_standardcharges.csv",
+   "registry_name": "SWEETWATER HOSPITAL ASSOCIATION (SWEETWATER, TN)",
+   "file_name": "Aiken Regional Medical Centers",
+   "file_address": "302 University Pkwy Aiken, SC 29801-6302|160 Austin Graybill Road, North Augusta, SC 29860",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "440228",
+   "source_url": "https://mrfs.hyvehealthcare.com/TenetHealth/474131755_carondelet-marana-micro-hospital_standardcharges.csv",
+   "registry_name": "SAINT FRANCIS BARTLETT MEDICAL CENTER (BARTLETT, TN)",
+   "file_name": "Carondelet Marana Micro Hospital",
+   "file_address": "5620 W Cortaro Farms Rd, Tucson, AZ 85742",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "441309",
+   "source_url": "https://mmcenters.com/83-1651180_Marshall-Medical-Center-North_standardcharges.csv",
+   "registry_name": "MARSHALL MEDICAL CENTER (LEWISBURG, TN)",
+   "file_name": "Marshall Medical Center North",
+   "file_address": "8000 Alabama Highway 69, Guntersville AL 35976",
+   "reason": "state-contradiction",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "450200",
+   "source_url": "https://www.christushealth.org/-/media/christus-health/plan-care/files/bill-pay/machine-readable-files/264732898_centrallouisianasurgicalhospital_standardcharges.ashx",
+   "registry_name": "WADLEY REGIONAL MEDICAL CENTER (TEXARKANA, TX)",
+   "file_name": "Central Louisiana Surgical Hospital",
+   "file_address": "651 N Bolton Ave, Alexandria, LA 71301",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "490045",
+   "source_url": "https://www2.novanthealth.org/Public_Files/regulatory/863305323_novant-health-ballantyne-medical-center-llc-dba-novant-health-ballantyne-medical-center_standardcharges.json",
+   "registry_name": "NOVANT PRINCE WILLIAM MEDICAL CENTER (MANASSAS, VA)",
+   "file_name": "Novant Health Ballantyne Medical Center LLC",
+   "file_address": "10905 Providence Rd W, Charlotte, NC 28277",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "491307",
+   "source_url": "https://www.wellstar.org/-/media/project/wellstar/org/documents/hospital-pricing-transparency-2026/58-0968382_wellstar-cobb-hospital_standardcharges-(1).csv?rev=37d31ca5733a4e1a89fd10c63fd8ba07&hash=47CA153811E7844B0CE7BFC3188781A6",
+   "registry_name": "PAGE MEMORIAL HOSPITAL, INC (LURAY, VA)",
+   "file_name": "Wellstar Cobb Hospital",
+   "file_address": "3950 Austell Rd, Austell, GA 30106",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "531319",
+   "source_url": "https://www.endeavorhealth.org/362167060_endeavor-health-evanston-hospital_standardcharges.json",
+   "registry_name": "EVANSTON REGIONAL HOSPITAL (EVANSTON, WY)",
+   "file_name": "Endeavor Health Evanston Hospital",
+   "file_address": "2650 Ridge Ave, Evanston, IL 60201",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "670115",
+   "source_url": "https://my.clevelandclinic.org/-/scassets/files/org/patients-visitors/hospital-standard-charge-files/471069448_cleveland-clinic-rehabilitation-hospital-avon_standardcharges.csv?la=en",
+   "registry_name": "CLEVELAND EMERGENCY HOSPITAL (HUMBLE, TX)",
+   "file_name": "Cleveland Clinic Rehabilitation Hospitals, LLC d/b/a Cleveland Clinic Rehabilitation Hospital, Avon",
+   "file_address": "33355 Health Campus Boulevard, Avon, OH 44011",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  },
+  {
+   "ccn": "671302",
+   "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/7980/010238552-1346299815_mainehealth_standardcharges.csv",
+   "registry_name": "STEPHENS MEMORIAL HOSPITAL (BRECKENRIDGE, TX)",
+   "file_name": "MaineHealth",
+   "file_address": "181 Main St, Norway, ME 04268",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 identity sweep (header read 2026-12-28T03:07Z): every address in the file's own header is in another state"
+  }
+ ]
+}
