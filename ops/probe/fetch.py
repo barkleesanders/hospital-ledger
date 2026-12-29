@@ -22,16 +22,19 @@ def via_mini(job):
     """Browser user agent first, then the same with browser headers: some hosts answer only the second."""
     dest, t0 = os.path.join(run, "src", job["ccn"]), time.time()
     for extra in mc.METHODS[1:]:
-        cmd = shlex.join(["curl", "-sS", "-L", "--fail", "-m", "600", "--max-filesize", str(mc.MAX_SOURCE_BYTES),
-                          *extra, job["url"]])
+        budget = mc.disk_budget(dest)
+        if budget <= 0: return mc.no_room(dest)
+        cmd = shlex.join(["curl", "-sS", "-L", "--fail", *mc.FETCH_LIMITS, "--max-filesize", str(budget), *extra, job["url"]])
         try:
             with open(dest, "wb") as out:
-                rc = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", MINI, cmd],
-                                    stdout=out, stderr=subprocess.DEVNULL, timeout=660).returncode
+                rc, _ = mc.bounded(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", MINI, cmd], dest, stdout=out)
         except subprocess.TimeoutExpired:
-            return None
-        if rc == 0 and 0 < os.path.getsize(dest) <= mc.MAX_SOURCE_BYTES and not mc.is_html(dest):
+            mc.drop(dest); return None
+        if rc in (None, 63):
+            mc.drop(dest); return mc.no_room(dest)
+        if rc == 0 and os.path.getsize(dest) > 0 and not mc.is_html(dest):
             return {"bytes": os.path.getsize(dest), "fetch_s": round(time.time() - t0, 1), "via": "mini"}
+        mc.drop(dest)
     return None
 
 
@@ -39,4 +42,5 @@ t = time.time()
 with ThreadPoolExecutor(8) as ex:
     res = dict(zip([j["ccn"] for j in jobs], ex.map(fetch, jobs)))
 print(json.dumps({"fetch_s": round(time.time() - t, 1), "ok": sum("bytes" in v for v in res.values()), "of": len(jobs),
-                  "bytes": sum(v.get("bytes", 0) for v in res.values()), "failed": {c: v["skip"][:120] for c, v in res.items() if "skip" in v}}))
+                  "bytes": sum(v.get("bytes", 0) for v in res.values()), "failed": {c: v["skip"][:120] for c, v in res.items() if "skip" in v},
+                  "deferred": {c: v["defer"] for c, v in res.items() if "defer" in v}}))

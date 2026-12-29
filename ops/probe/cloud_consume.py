@@ -15,13 +15,18 @@ import argparse, datetime, fcntl, json, os, subprocess, sys, tarfile, tempfile, 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import consume, r2_cloud, sync_state
+import consume, daytona_reparse, mini_consume, r2_cloud, sync_state
 
 S = consume.S
 RUNS = os.path.expanduser("~/.local/share/hl-cloud/runs")
 IMAGE = "hlcloud:1"
 LIB = os.path.expanduser("~/.local/lib/hl-cloud")       # hl-ingest, hl-ingest.x86_64 (build_ingest.sh)
 FAN_OUT_BYTES = 15 * 10**8        # above this, Daytona's faster build repays shipping the sources
+TMPFS_BYTES = 7 * 1024**3         # the build container's /Volumes/Share (RAM-backed): sources and parser work
+# measured 2026-12-29, parser c2ac70dd9fe338fb: 4,405,297,152 bytes of tmpfs at the peak for a 3,442,779,351-byte
+# CSV (1.28 x). The parser stops a build when its work disk has under 1 GiB free.
+WORK_FACTOR, WORK_FLOOR = 1.3, 1024**3
+DAYTONA_FREE = 4 * 1024**3        # free in the default 5 GiB sandbox once the image and tools are in
 DOCKER = ["sudo", "-n", "docker"]
 os.environ.setdefault("HL_PUBLISH_URL", "https://hl-publish.barkleesanders.workers.dev")
 
@@ -50,7 +55,7 @@ class Box:
 
     def __init__(self, name, env=()):
         self.name = name
-        cmd = DOCKER + ["run", "-d", "--rm", "--init", "--name", name, "--tmpfs", "/Volumes/Share:rw,exec,size=7g,mode=1777"]
+        cmd = DOCKER + ["run", "-d", "--rm", "--init", "--name", name, "--tmpfs", f"/Volumes/Share:rw,exec,size={TMPFS_BYTES},mode=1777"]
         path = env_file(env) if env else None
         try:
             # Values travel in a 0600 file read by docker. Never `sudo --preserve-env=NAME`: sudo writes
@@ -77,6 +82,36 @@ class Box:
 
     def close(self):
         subprocess.run(DOCKER + ["rm", "-f", self.name], stdout=subprocess.DEVNULL)
+
+
+def build_need(size):
+    """Work-disk bytes a build of `size` source bytes needs."""
+    return int(size * WORK_FACTOR) + WORK_FLOOR
+
+
+def host_capacity(path=None):
+    """The largest single source this host can fetch and build now."""
+    free = mini_consume.disk_budget(os.path.join(path or os.path.expanduser("~"), "x"))
+    return max(0, min(free, int((TMPFS_BYTES - WORK_FLOOR) / WORK_FACTOR)))
+
+
+def fit_build(sizes):
+    """{ccn: source bytes} -> (CCNs whose sources fit the build container together, {ccn: why not}).
+    Anything left out is deferred whole, never cut."""
+    keep, left, total = [], {}, 0
+    for c, n in sizes.items():
+        if build_need(total + n) > TMPFS_BYTES:
+            left[c] = f"build needs {build_need(total + n)} bytes of work disk, the container has {TMPFS_BYTES}"
+        else:
+            keep.append(c); total += n
+    return keep, left
+
+
+def pick_lane(jobs, sizes):
+    """Daytona for a large batch, unless one of its sandboxes could not hold its share."""
+    if sum(sizes.values()) <= FAN_OUT_BYTES: return "oracle"
+    shards = daytona_reparse.shard([{**j, "total": sizes[j["ccn"]]} for j in jobs], 8)
+    return "daytona" if all(build_need(sum(j["total"] for j in s)) <= DAYTONA_FREE for s in shards) else "oracle"
 
 
 def reparse(run, lane, aliases):
@@ -245,13 +280,14 @@ def site_registry():
         return {h["ccn"]: h for h in json.load(resp)}
 
 
-def discovery_jobs(batch, limit, only, holds, names):
+def discovery_jobs(batch, limit, only, holds, names, capacity=0):
     """The discovery bridge's candidates, in the capacity the detector's lists left."""
     have = {j["ccn"] for j in batch}
     candidates = [e for e in consume.load("candidates.json", []) if e["ccn"] not in have]
     if not candidates or len(batch) >= limit: return []
     jobs, left = consume.discovery_batch(candidates, only, holds, names, site_registry(), denied_pairs(), consume.load("skips.json", {}),
-                                         S, limit - len(batch), consume.MAX_BATCH_BYTES - sum(j.get("total") or 0 for j in batch), time.time())
+                                         S, limit - len(batch), consume.MAX_BATCH_BYTES - sum(j.get("total") or 0 for j in batch), time.time(),
+                                         0 if batch else capacity)
     for c, why in sorted(left.items()): print(f"discovery: {c} left out: {why}", flush=True)
     print(f"discovery: {len(jobs)} of {len(candidates)} candidates in this batch", flush=True)
     return jobs
@@ -290,13 +326,14 @@ def main():
     with urllib.request.urlopen(req, timeout=120) as resp:
         names = {h["ccn"]: h.get("name") or h["ccn"] for h in json.load(resp)["hospitals"]}
     only = set(a.ccns.split(",")) if a.ccns else None
+    capacity = host_capacity()
     if a.restore:
-        batch, left = consume.restore_batch(a.restore, only, holds, names, site_registry(), denied_pairs(), a.limit)
+        batch, left = consume.restore_batch(a.restore, only, holds, names, site_registry(), denied_pairs(), a.limit, capacity)
         for c, why in sorted(left.items()): print(f"restore: {c} left out: {why}", flush=True)
     else:
-        batch = consume.select(a.limit, only, holds, names, time.time())
+        batch = consume.select(a.limit, only, holds, names, time.time(), capacity)
         try:
-            batch += discovery_jobs(batch, a.limit, only, holds, names)
+            batch += discovery_jobs(batch, a.limit, only, holds, names, capacity)
         except Exception as e:       # the detector's batch still runs; no candidate is taken
             print(f"DISCOVERY CANDIDATES SKIPPED: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
     batch = consume.floor_replaced(batch, consume.load("state.json", {"urls": {}})["urls"])
@@ -308,9 +345,16 @@ def main():
     t0 = time.time()
     r = sh([sys.executable, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True)
     fetched = json.loads(r.stdout.strip().splitlines()[-1])
-    ok = [j for j in batch if j["ccn"] not in fetched["failed"]]
+    deferred = dict(fetched.get("deferred") or {})
+    sizes = {j["ccn"]: os.path.getsize(os.path.join(run, "src", j["ccn"])) for j in batch
+             if j["ccn"] not in fetched["failed"] and j["ccn"] not in deferred}
+    keep, too_big = fit_build(sizes)
+    deferred.update(too_big)
+    for c in too_big: os.remove(os.path.join(run, "src", c))
+    for c, why in deferred.items(): print(f"DEFERRED {c}: {why}", file=sys.stderr, flush=True)
+    ok = [j for j in batch if j["ccn"] in keep]
     with open(os.path.join(run, "jobs.fetched.json"), "w") as f: json.dump(ok, f)
-    lane = a.lane if a.lane != "auto" else ("daytona" if fetched["bytes"] > FAN_OUT_BYTES else "oracle")
+    lane = a.lane if a.lane != "auto" else pick_lane(ok, {c: sizes[c] for c in keep})
     timing = {"fetch_s": fetched["fetch_s"], "bytes": fetched["bytes"], "lane": lane, "state_from": source}
     t = time.time()
     if ok:
@@ -327,6 +371,7 @@ def main():
     with open(os.path.join(run, "reparse.jsonl")) as f:
         for r in map(json.loads, f): lines[r["ccn"]] = r
     for c, why in fetched["failed"].items(): lines[c] = {"ccn": c, "skip": why}
+    for c, why in deferred.items(): lines[c] = {"ccn": c, "defer": why}
     other = sorted({r["build_id"] for r in lines.values() if r.get("build_id") not in (None, build_id)})
     if other: raise SystemExit(f"a lane built with parser {other}, not {build_id}; nothing staged or published")
     with open(os.path.join(run, "reparse.jsonl"), "w") as f: f.writelines(json.dumps(r) + "\n" for r in lines.values())

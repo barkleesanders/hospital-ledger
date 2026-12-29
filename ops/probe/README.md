@@ -52,6 +52,23 @@ The Mini publisher does not take the R2 lock, so do not run it while a cloud run
 Held or skipped CCNs go to `skips.json` with the reason and are retried after 7 days or
 when the file's bytes change. Turn it off with `systemctl --user disable --now hl-consume.timer`.
 
+### Source size (2026-12-29)
+
+There is no per-file source size cap. The fetch and the native parser stream: a 3,442,779,351-byte CSV (340084)
+built at 16 MB parser RSS. What binds is checked where it binds, and a source that does not fit is **deferred**
+whole (`DEFERRED <ccn>: ...`), never cut and never recorded as a skip:
+
+| What | Bound | Where |
+|---|---|---|
+| Host disk | a fetch stops before free space goes under 8 GiB, the floor `hl-ingest` itself refuses to build below | `mini_consume.fetch`, `fetch.py` |
+| Build work space (RAM-backed, 7 GiB) | 1.3 x source bytes + 1 GiB (measured peak 1.28 x) | `cloud_consume.fit_build` |
+| Daytona sandbox | a batch goes there only if every shard fits 4 GiB the same way; else it builds on Oracle | `cloud_consume.pick_lane` |
+| Raw canonical | 1 GB (`canonical_stats` and the slim step load it whole), counted from the stream; over it = hold | `mini_consume.validate` |
+
+`MAX_BATCH_BYTES` (3 GB) bounds a batch of several files. One larger file runs alone when the host can take it;
+one the host cannot take is left out of selection, with a message, so it never blocks the others.
+A transfer is cut when it stalls (under 10 kB/s for 300 s), not after a fixed total time.
+
 ### Putting an unpublished hospital back (`--restore`, 2026-12-28)
 
 A CCN taken off the site (identity takedown) can never come back through the normal run: selection needs it
@@ -63,8 +80,8 @@ and wrong for a return.
 whose own header was judged ACCEPT against the registry (the replacements lane writes this file). A CCN is
 taken only if it is not in the live index, is in the registry, is not held or quarantined, and (CCN, URL) is
 not a denied pair; the deny list is read with the guard's own loader, and a missing, invalid or empty list
-takes nothing. At most 10 a run, inside the same 3 GB batch byte bound as a normal run (each entry's `size`;
-unknown counts as 1 GiB). The jobs are marked
+takes nothing. At most 10 a run, inside the same batch byte bound as a normal run (each entry's `size`;
+unknown counts as 1 GiB; see "Source size"). The jobs are marked
 `why="restore"`; for those only, validation accepts a missing live record (and refuses one that exists) and
 the diff check admits the new index row if it carries priced rows. Everything else runs as for any batch:
 fetch, native build, validation, the publisher's identity gate, dry run, diff, lock, compare-and-swap, guard,

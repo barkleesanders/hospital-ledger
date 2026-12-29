@@ -10,7 +10,7 @@ New canonicals are built into RUN_DIR/out and published with HL_PUBLISH_STORE=ou
 so the canonical store changes only after the live read-back passes. Anything held,
 failed or unpublished has its publish-tree state restored. Never deletes R2 objects.
 """
-import fcntl, gzip, hashlib, json, os, shutil, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request
+import fcntl, gzip, hashlib, json, os, shutil, subprocess, sys, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HOME = os.path.expanduser("~")
@@ -22,8 +22,16 @@ SITE = "https://hospitalledger.com"
 UAS = ["Mozilla/5.0 (HL research)",
        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"]
 QUARANTINE = {"150042"}
-MAX_SOURCE_BYTES = 1024 * 1024 * 1024   # measured: native build of a 1,006,844,181-byte source, 16 MiB peak, 312 MB raw canonical
-MAX_RAW_CANONICAL = 1_000_000_000   # above this publish_mini routes to Daytona slim
+# There is no per-file source size cap: the fetch and the native parser stream (measured 2026-12-29: a
+# 3,442,779,351-byte CSV built at 16 MB parser RSS). What binds is computed where it binds: free disk here,
+# the build's work space (cloud_consume.build_need) and the RAW canonical, which is loaded whole below.
+# hl-ingest refuses to build with less than 8 GiB free on the internal disk (guard.rs), so a fetch leaves that.
+DISK_RESERVE_BYTES = int(os.environ.get("HL_DISK_RESERVE_BYTES") or 8 * 1024 ** 3)
+# a stalled transfer is cut; a large one that keeps moving is not (a total time limit is a size limit)
+FETCH_LIMITS = ["--speed-limit", "10000", "--speed-time", "300", "-m", "7200"]
+FETCH_TIMEOUT = 7260
+# canonical_stats holds 6.7 bytes of RAM per raw byte (4.3 GB for the 637 MB of 340084); the slim step loads it whole too
+MAX_RAW_CANONICAL = 1_000_000_000   # above this: hold
 MIN_ROW_RATIO = 0.7                 # new row count vs the live one; below = hold for review
 MIN_PRICED_DROP = 0.2               # allowed drop in the share of rows carrying any price
 SUMMARY_DERIVED = {"generated_at", "count_definitions", "standardized_price_index_hospitals",
@@ -79,6 +87,42 @@ METHODS = [["-A", UAS[0]], ["-A", UAS[1]],
             "-H", "Accept-Language: en-US,en;q=0.9"]]
 
 
+def disk_budget(dest):
+    """Bytes a download to `dest` may still write."""
+    return shutil.disk_usage(os.path.dirname(dest)).free - DISK_RESERVE_BYTES
+
+
+def no_room(dest):
+    free = shutil.disk_usage(os.path.dirname(dest)).free
+    return {"defer": f"source does not fit: {free} bytes free, {DISK_RESERVE_BYTES} must stay free for the build"}
+
+
+def drop(path):
+    if os.path.exists(path): os.remove(path)
+
+
+def bounded(cmd, dest, stdout=None):
+    """Run a transfer that writes `dest`, stopping it before the disk goes under the reserve. Watching free
+    space covers servers that send no length and downloads running side by side.
+    -> (return code, or None when stopped for disk; stderr)"""
+    with tempfile.TemporaryFile() as err:
+        p = subprocess.Popen(cmd, stdout=stdout or subprocess.DEVNULL, stderr=err)
+        end = time.time() + FETCH_TIMEOUT
+        try:
+            while True:
+                try:
+                    p.wait(timeout=0.5)
+                    break
+                except subprocess.TimeoutExpired:
+                    if disk_budget(dest) <= 0: return None, ""
+                    if time.time() > end: raise
+        finally:
+            if p.poll() is None:
+                p.kill(); p.wait()
+        err.seek(0)
+        return p.returncode, err.read().decode(errors="replace")
+
+
 def fetch(job, run):
     """Three methods; a failure is a recorded skip, never a statement about the hospital."""
     ccn, url = job["ccn"], job["url"]
@@ -88,14 +132,18 @@ def fetch(job, run):
     errors, t0 = [], time.time()
     with sem:
         for extra in METHODS:
-            r = subprocess.run(["curl", "-sS", "-L", "--fail", "-m", "600", "--max-filesize", str(MAX_SOURCE_BYTES),
-                                "-o", dest, *extra, url], capture_output=True, text=True, timeout=660)
-            if r.returncode == 63:
-                return {"skip": "source over size cap"}
-            if r.returncode == 0 and os.path.getsize(dest) > 0 and not is_html(dest):
-                if os.path.getsize(dest) > MAX_SOURCE_BYTES: return {"skip": "source over size cap"}
+            budget = disk_budget(dest)
+            if budget <= 0: return no_room(dest)         # curl reads --max-filesize 0 as "no limit"
+            drop(dest)
+            rc, err = bounded(["curl", "-sS", "-L", "--fail", *FETCH_LIMITS, "--max-filesize", str(budget),
+                               "-o", dest, *extra, url], dest)
+            # 63 = the declared or received length passes the budget; 23 = the disk would not take the bytes
+            if rc in (None, 23, 63):
+                drop(dest); return no_room(dest)
+            if rc == 0 and os.path.exists(dest) and os.path.getsize(dest) > 0 and not is_html(dest):
                 return {"bytes": os.path.getsize(dest), "fetch_s": round(time.time() - t0, 1)}
-            errors.append(r.stderr.strip()[-120:] or "html or empty body")
+            drop(dest)                                   # a partial file is never left to be built
+            errors.append(err.strip()[-120:] or "html or empty body")
             time.sleep(3)
     return {"skip": "unreadable after 3 methods: " + " | ".join(errors)}
 
@@ -140,13 +188,23 @@ def canonical_stats(path):
             "priced_share": priced / len(items) if items else 0}
 
 
+def raw_over(path, cap):
+    """True when the gzip at `path` inflates to more than `cap` bytes. Counted by streaming, constant memory,
+    stops at the cap. The gzip trailer is not used: it holds the size modulo 4 GiB, so a canonical over
+    4 GiB could read as small and then be loaded whole by canonical_stats()."""
+    n = 0
+    with gzip.open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 22), b""):
+            n += len(b)
+            if n > cap: return True
+    return False
+
+
 def validate(job, run):
     """Canonical vs the live record. Returns {skip|hold: reason} or the numbers."""
     ccn = job["ccn"]
     path = os.path.join(run, "out", ccn + ".json.gz")
-    with open(path, "rb") as f:
-        f.seek(-4, os.SEEK_END)
-        if int.from_bytes(f.read(4), "little") > MAX_RAW_CANONICAL: return {"hold": "canonical over 1 GB raw"}
+    if raw_over(path, MAX_RAW_CANONICAL): return {"hold": "canonical over 1 GB raw"}
     new = canonical_stats(path)
     if job.get("why") == "restore":
         # an unpublished CCN has no live record to compare with; one that HAS a record is not a restore

@@ -97,4 +97,15 @@ try:
 finally:
     cloud_consume.sh = real_sh
     for k in ("HL_PUBLISH_TOKEN", "HL_RUN_ID", "HL_R2_ALLOW_ROW_DROP"): os.environ.pop(k, None)
+# Source size has no fixed cap; the build container and a Daytona sandbox hold what they measurably can.
+big = 3_442_779_351                                            # CCN 340084
+assert cloud_consume.fit_build({"340084": big}) == (["340084"], {})
+keep, left = cloud_consume.fit_build({"a": big, "b": big, "c": 1000})
+assert keep == ["a", "c"] and "work disk" in left["b"], (keep, left)
+assert cloud_consume.fit_build({"100151": 14_771_333_430})[0] == []
+jobs = [{"ccn": c} for c in "abcd"]
+assert cloud_consume.pick_lane(jobs, dict.fromkeys("abcd", 500_000_000)) == "daytona"
+assert cloud_consume.pick_lane([{"ccn": "a"}], {"a": big}) == "oracle", "a 3.4 GB source does not fit a 5 GiB sandbox"
+assert cloud_consume.pick_lane(jobs, dict.fromkeys("abcd", 10)) == "oracle"
+assert 0 <= cloud_consume.host_capacity(d) <= (cloud_consume.TMPFS_BYTES - cloud_consume.WORK_FLOOR) / cloud_consume.WORK_FACTOR
 print("cloud consumer: ok")

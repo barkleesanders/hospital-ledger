@@ -54,12 +54,12 @@ def reparse(run, jobs, workers=2, keep_src=False, validate=True):
         fetched = dict(zip([j["ccn"] for j in jobs], ex.map(fetch, jobs)))
     fetch_s = round(time.time() - t0, 1)
     results = {c: {"ccn": c, **v} for c, v in fetched.items()}
-    todo = [(j, run, validate) for j in jobs if "skip" not in fetched[j["ccn"]]]
+    todo = [(j, run, validate) for j in jobs if not {"skip", "defer"} & set(fetched[j["ccn"]])]
     todo.sort(key=lambda a: -fetched[a[0]["ccn"]]["bytes"])
     t = time.time()
     with mp.Pool(workers, initializer=_init, initargs=(run,)) as pool, open(os.path.join(run, "reparse.jsonl"), "w") as log:
         for c, r in results.items():
-            if "skip" in r: log.write(json.dumps(r) + "\n")
+            if {"skip", "defer"} & set(r): log.write(json.dumps(r) + "\n")
         for r in pool.imap_unordered(_one, todo):
             results[r["ccn"]].update(r)
             log.write(json.dumps(results[r["ccn"]]) + "\n"); log.flush()

@@ -17,9 +17,19 @@ class MiniLeg(unittest.TestCase):
             with open(os.path.join(run, "jobs.json"), "w") as f:
                 json.dump([{"ccn": "110008", "url": "https://assets.example.org/a.json"}], f)
             r = subprocess.run([sys.executable, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True,
-                               env={**os.environ, "PATH": t + os.pathsep + os.environ["PATH"]}, timeout=120)
+                               env={**os.environ, "PATH": t + os.pathsep + os.environ["PATH"], "HL_DISK_RESERVE_BYTES": "1"}, timeout=120)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertEqual(json.loads(r.stdout.splitlines()[-1])["ok"], 1, r.stdout)
+
+    def test_a_source_that_does_not_fit_is_deferred_not_skipped(self):
+        with tempfile.TemporaryDirectory() as run:
+            with open(os.path.join(run, "jobs.json"), "w") as f:
+                json.dump([{"ccn": "110008", "url": "https://assets.example.org/a.json"}], f)
+            r = subprocess.run([sys.executable, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True,
+                               env={**os.environ, "HL_DISK_RESERVE_BYTES": str(10**18)}, timeout=60)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            out = json.loads(r.stdout.splitlines()[-1])
+            self.assertEqual((out["ok"], out["failed"], list(out["deferred"])), (0, {}, ["110008"]), out)
 
 
 if __name__ == "__main__":

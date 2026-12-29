@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline checks for the consumer's selection and publish-diff gates."""
-import json, os, subprocess, tempfile, unittest
+import gzip, json, os, subprocess, tempfile, unittest
 import consume, mini_consume
 
 
@@ -46,7 +46,7 @@ class ReplacedFileFloor(unittest.TestCase):
         job = self.floors({"source_url": "https://h.example/old.csv"}, now_declares="2026-03-21")[0]
         run = tempfile.mkdtemp()
         os.makedirs(os.path.join(run, "out"))
-        open(os.path.join(run, "out", "000001.json.gz"), "wb").write(b"\0" * 8)
+        open(os.path.join(run, "out", "000001.json.gz"), "wb").write(gzip.compress(b"{}"))
         for date, held in (("2024-10-14", True), ("2026-03-21", False)):
             with mock.patch.object(mini_consume, "canonical_stats", return_value={"rows": 5, "priced_share": 1.0, "source_updated": date}), \
                  mock.patch.object(mini_consume, "get", return_value=b'{"items": []}'):
@@ -199,6 +199,105 @@ class Restore(unittest.TestCase):
         self.assertEqual(mini_consume.diff_check(out, base, batch, {"000009", "000008"}),
                          ([], {"000008": "restore built no priced rows"}))
         self.assertTrue(mini_consume.diff_check(out, base, ["000009"], {"000009"})[0])   # 000008 changed outside the batch
+
+
+class SourceSize(unittest.TestCase):
+    """No per-file size cap. What binds is computed: free disk, build work space, raw canonical."""
+    BIG = 3_442_779_351                                    # CCN 340084, measured 2026-12-29
+
+    def setUp(self):
+        import unittest.mock as mock
+        self.d = consume.S = tempfile.mkdtemp()
+        dump(os.path.join(self.d, "universe.json"), {c: {"url": "u" + c} for c in ["000001", "000002"]})
+        dump(os.path.join(self.d, "state.json"), {"urls": {"u000001": {"seen": {"total": self.BIG, "head_sha": "h"}},
+                                                           "u000002": {"seen": {"total": 10, "head_sha": "h"}}}})
+        dump(os.path.join(self.d, "stale.json"), [{"ccn": c, "url": "u" + c} for c in ["000001", "000002"]])
+        self.names = {"000001": "a", "000002": "b"}
+        self.quiet = mock.patch("builtins.print")
+        self.quiet.start(); self.addCleanup(self.quiet.stop)
+
+    def pick(self, **kw):
+        return [j["ccn"] for j in consume.select(9, None, set(), self.names, 1000.0, **kw)]
+
+    def test_a_file_over_the_batch_bound_runs_alone_when_the_host_can_take_it(self):
+        self.assertEqual(self.pick(alone_max=4_000_000_000), ["000001"])
+
+    def test_a_file_the_host_cannot_take_never_blocks_the_others(self):
+        self.assertEqual(self.pick(alone_max=1_000_000_000), ["000002"])
+
+    def test_restore_takes_one_large_file_alone(self):
+        path = os.path.join(self.d, "sourced.json")
+        dump(path, {"ccns": {c: {"url": "https://h.example/" + c, "size": self.BIG} for c in ["000001", "000002"]}})
+        jobs, left = consume.restore_batch(path, None, set(), {}, {c: {"name": c} for c in ["000001", "000002"]},
+                                           {("x", "y")}, 9, 4_000_000_000)
+        self.assertEqual([j["ccn"] for j in jobs], ["000001"])
+        self.assertIn("rerun", left["000002"])
+
+    def fake_curl(self, body):
+        bin_ = tempfile.mkdtemp()
+        with open(os.path.join(bin_, "curl"), "w") as f: f.write("#!/bin/sh\n" + body)
+        os.chmod(os.path.join(bin_, "curl"), 0o755)
+        import unittest.mock as mock
+        run = tempfile.mkdtemp(); os.makedirs(os.path.join(run, "src"))
+        return run, mock.patch.dict(os.environ, {"PATH": bin_ + os.pathsep + os.environ["PATH"]})
+
+    def fetch(self, body, free):
+        import collections, unittest.mock as mock
+        run, path = self.fake_curl(body)
+        usage = collections.namedtuple("u", "total used free")
+        with path, mock.patch.object(mini_consume.shutil, "disk_usage", side_effect=free(usage)):
+            got = mini_consume.fetch({"ccn": "000001", "url": "https://h.example/a.csv"}, run)
+        return got, os.path.exists(os.path.join(run, "src", "000001"))
+
+    # writes the path after -o
+    OUT = 'while [ "$1" != -o ]; do shift; done; out=$2; '
+
+    def test_curl_gets_the_free_disk_as_its_limit_not_a_fixed_size(self):
+        log = os.path.join(self.d, "argv")
+        got, _ = self.fetch(f'echo "$@" > {log}; ' + self.OUT + 'echo data > "$out"',
+                            lambda u: lambda p: u(0, 0, mini_consume.DISK_RESERVE_BYTES + 5 * 10**9))
+        self.assertEqual(got["bytes"], 5)
+        argv = open(log).read().split()
+        self.assertEqual(argv[argv.index("--max-filesize") + 1], str(5 * 10**9))
+
+    def test_no_disk_defers_and_never_calls_curl(self):
+        got, left = self.fetch("exit 99", lambda u: lambda p: u(0, 0, mini_consume.DISK_RESERVE_BYTES))
+        self.assertIn("does not fit", got["defer"])
+        self.assertFalse(left)
+
+    def test_disk_running_out_mid_transfer_stops_it_and_removes_the_partial_file(self):
+        calls = []
+        def free(u):
+            def f(p):
+                calls.append(1)
+                return u(0, 0, mini_consume.DISK_RESERVE_BYTES + (10**9 if len(calls) == 1 else 0))
+            return f
+        got, left = self.fetch(self.OUT + 'echo partial > "$out"; exec sleep 30', free)
+        self.assertIn("does not fit", got["defer"])
+        self.assertFalse(left)
+
+    def test_too_large_or_write_error_defers_and_a_failed_transfer_leaves_nothing(self):
+        roomy = lambda u: lambda p: u(0, 0, 10**12)
+        for rc in (23, 63):
+            got, left = self.fetch(self.OUT + f'echo partial > "$out"; exit {rc}', roomy)
+            self.assertIn("defer", got, rc); self.assertFalse(left)
+        import unittest.mock as mock
+        with mock.patch.object(mini_consume.time, "sleep"):
+            got, left = self.fetch(self.OUT + 'echo partial > "$out"; exit 18', roomy)
+        self.assertIn("unreadable", got["skip"]); self.assertFalse(left)
+
+    def test_raw_canonical_hold_counts_the_stream_not_the_gzip_trailer(self):
+        import unittest.mock as mock
+        run = tempfile.mkdtemp(); os.makedirs(os.path.join(run, "out"))
+        path = os.path.join(run, "out", "000001.json.gz")
+        with gzip.open(path, "wt") as f:
+            json.dump({"source_updated": "2026-04-01", "items": [{"gross_charge": 1.0}] * 300000}, f)   # about 6.6 MB raw
+        self.assertFalse(mini_consume.raw_over(path, 10**8))
+        with open(path, "r+b") as f:                     # a trailer that claims 7 bytes, as a wrap past 4 GiB would
+            f.seek(-4, os.SEEK_END); f.write((7).to_bytes(4, "little"))
+        self.assertTrue(mini_consume.raw_over(path, 1000))
+        with mock.patch.object(mini_consume, "MAX_RAW_CANONICAL", 1000):
+            self.assertEqual(mini_consume.validate({"ccn": "000001", "why": "restore"}, run), {"hold": "canonical over 1 GB raw"})
 
 
 class DiffCheck(unittest.TestCase):

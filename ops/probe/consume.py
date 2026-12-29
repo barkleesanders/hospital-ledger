@@ -34,7 +34,9 @@ def mini(cmd, **kw):
     return subprocess.run(SSH + [cmd], capture_output=True, text=True, timeout=kw.pop("timeout", 300), **kw)
 
 
-def select(limit, only, holds, names, now):
+def select(limit, only, holds, names, now, alone_max=MAX_BATCH_BYTES):
+    """MAX_BATCH_BYTES bounds a batch of several files. One larger file may run alone, up to `alone_max`,
+    what the building host can take now (cloud_consume.host_capacity)."""
     state, uni = load("state.json", {"urls": {}})["urls"], load("universe.json", {})
     skips = load("skips.json", {})
     flagged = [(c, e["url"], "changed") for e in load("changed.json", []) for c in e["ccns"]]
@@ -49,7 +51,10 @@ def select(limit, only, holds, names, now):
         k = skips.get(c)
         if k and not only and k["head_sha"] == fp["head_sha"] and now - k["at"] < RETRY_DAYS * 86400: continue
         total = fp.get("total") or 0
-        if size + total > MAX_BATCH_BYTES: continue
+        if total > alone_max:
+            print(f"select: {c} left out: source of {total} bytes is over what this host can take now ({alone_max})", file=sys.stderr)
+            continue
+        if batch and size + total > MAX_BATCH_BYTES: continue
         size += total
         batch.append({"ccn": c, "name": names[c], "url": url, "why": why, **fp})
         if len(batch) >= limit: break
@@ -57,12 +62,13 @@ def select(limit, only, holds, names, now):
 
 
 RESTORE_MAX = 10                    # a restore batch is read back by a person; keep it small
-RESTORE_UNKNOWN_BYTES = 1024 ** 3    # a source of unknown size is budgeted at the fetcher's per-file cap
+RESTORE_UNKNOWN_BYTES = 1024 ** 3    # a source of unknown size is budgeted at this
 
 
-def discovery_batch(candidates, only, holds, live_names, registry, denied, skips, state_dir, limit, room, now):
+def discovery_batch(candidates, only, holds, live_names, registry, denied, skips, state_dir, limit, room, now, alone_max=0):
     """Jobs for the discovery bridge's candidates (discovery_bridge.py, STATE/candidates.json), taken
-    after the detector's own lists with the capacity left (`limit` jobs, `room` bytes).
+    after the detector's own lists with the capacity left (`limit` jobs, `room` bytes). When the detector
+    took nothing, the caller passes `alone_max` and one file over `room` may run alone (see select).
 
     A CCN on the site: why="discovery", judged like any refresh (newer than live, rows, priced share,
     identity gate, diff, guard). A CCN not on the site: the restore path (restore_batch, at most
@@ -82,7 +88,7 @@ def discovery_batch(candidates, only, holds, live_names, registry, denied, skips
         elif c not in live_names: new[c] = e
         else:
             total = e.get("total") or RESTORE_UNKNOWN_BYTES
-            if len(jobs) >= limit or size + total > room: continue
+            if len(jobs) >= limit or (size + total > room and (jobs or total > alone_max)): continue
             size += total
             jobs.append({"ccn": c, "name": live_names[c], "url": url, "why": "discovery", "source": "discovery",
                          "total": e.get("total"), "head_sha": e["head_sha"], "floor": e.get("floor") or ""})
@@ -90,11 +96,12 @@ def discovery_batch(candidates, only, holds, live_names, registry, denied, skips
         path = os.path.join(state_dir, "discovery-new.json")
         with open(path, "w") as f:
             json.dump({"ccns": {c: {"url": e["url"], "size": e.get("total")} for c, e in new.items()}}, f)
-        taken, why = restore_batch(path, None, holds, live_names, registry, denied, limit - len(jobs))
+        taken, why = restore_batch(path, None, holds, live_names, registry, denied, limit - len(jobs),
+                                   alone_max or MAX_BATCH_BYTES)
         left.update(why)
         for j in taken:
             total = new[j["ccn"]].get("total") or RESTORE_UNKNOWN_BYTES
-            if size + total > room: left[j["ccn"]] = "over this batch's byte bound; rerun"; continue
+            if size + total > room and (jobs or total > alone_max): left[j["ccn"]] = "over this batch's byte bound; rerun"; continue
             size += total
             jobs.append({**j, "source": "discovery", "total": new[j["ccn"]].get("total"), "head_sha": new[j["ccn"]]["head_sha"]})
     return jobs, left
@@ -108,7 +115,7 @@ def _norm(url):
         return (url or "").strip()
 
 
-def restore_batch(path, only, holds, live_names, registry, denied, limit):
+def restore_batch(path, only, holds, live_names, registry, denied, limit, alone_max=MAX_BATCH_BYTES):
     """Jobs for CCNs that were taken off the site and now have a verified replacement file.
 
     select() can never pick these: it needs the CCN in the live index and its URL in the detector's
@@ -117,7 +124,8 @@ def restore_batch(path, only, holds, live_names, registry, denied, limit):
     A CCN is taken only when it is NOT in the live index (a listed CCN goes through select()), is in
     the registry, is not held or quarantined, and (ccn, url) is not a denied pair. `denied` is the set
     of (ccn, source_url) pairs of hl_identity_denylist.json; None or empty (unreadable list) takes nothing.
-    The batch obeys select()'s byte bound (MAX_BATCH_BYTES) using each entry's "size".
+    The batch obeys select()'s byte bounds (MAX_BATCH_BYTES, one larger file alone up to alone_max)
+    using each entry's "size".
     Returns (jobs, {ccn: why it was left out}). The jobs carry why="restore"; every later gate
     (build, validation, identity gate, dry run, diff, guard, byte-verify, read-back) still runs."""
     with open(path) as f: want = json.load(f)["ccns"]
@@ -138,8 +146,8 @@ def restore_batch(path, only, holds, live_names, registry, denied, limit):
         elif not url.startswith(("http://", "https://")): left[c] = "no http source url"
         elif (c, _norm(url)) in denied: left[c] = "denied (CCN, file) pair"
         elif len(jobs) >= min(limit, RESTORE_MAX): left[c] = "over this batch's bound; rerun"
-        elif total > MAX_BATCH_BYTES: left[c] = f"source of {total} bytes is over the batch byte bound"
-        elif size + total > MAX_BATCH_BYTES: left[c] = "over this batch's byte bound; rerun"
+        elif total > alone_max: left[c] = f"source of {total} bytes is over the batch byte bound for one file ({alone_max})"
+        elif jobs and size + total > MAX_BATCH_BYTES: left[c] = "over this batch's byte bound; rerun"
         else:
             size += total
             jobs.append({"ccn": c, "name": registry[c]["name"], "url": url, "why": "restore", "total": 0, "head_sha": "restore"})
@@ -273,7 +281,8 @@ def main():
     req = urllib.request.Request("https://hospitalledger.com/data/prices/index.json", headers={"User-Agent": "hl-consume/1"})
     with urllib.request.urlopen(req, timeout=120) as resp:
         names = {h["ccn"]: h.get("name") or h["ccn"] for h in json.load(resp)["hospitals"]}
-    batch = select(a.limit, set(a.ccns.split(",")) if a.ccns else None, holds, names, time.time())
+    # the Mini builds on the Share, where the fetcher's own disk check is the bound
+    batch = select(a.limit, set(a.ccns.split(",")) if a.ccns else None, holds, names, time.time(), float("inf"))
     batch = floor_replaced(batch, load("state.json", {"urls": {}})["urls"])
     if not batch:
         print("nothing to consume"); return 0
