@@ -94,7 +94,8 @@ a CCN the universe lacks is added; a URL the universe already has is never repla
 or a CCN not on the site, whose own header the identity gate ACCEPTs is listed in `candidates.json`.
 `run.sh consume` takes candidates after the detector's lists: a listed CCN as a normal refresh, an
 unlisted one through the restore path (at most 10 a run). Unreadable discovery data, holds or deny
-list keeps the previous universe and alerts (`discovery_bridge`).
+list keeps the previous universe and alerts (`discovery_bridge`). A candidate whose file is older
+than the date the publisher's own URL declares is held, even when the live record states no date.
 
 ## Code on the host follows main (`follow_main.py`)
 

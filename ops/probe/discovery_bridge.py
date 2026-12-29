@@ -82,6 +82,22 @@ def judge(ccn, url, registry):
     return "ok", row.get("reason", ""), head.get("total"), head["head_sha"]
 
 
+def declared(url):
+    """The update date (ISO) the file at `url` declares in its first bytes, or "" when unreadable."""
+    import detect, probe
+    d = detect.day(probe.one(url).get("updated_on"))
+    return str(d) if d else ""
+
+
+def floor(entry, declared=declared):
+    """The newest date the publisher's own URL is known to carry. A candidate older than it is held:
+    a legacy live record states no date, so "not newer than live" cannot see this (CCN 141347,
+    2026-12-29: a 2024 file replaced a page whose URL declared 2026)."""
+    import detect
+    days = [detect.day(str(entry.get("source_updated") or "")), detect.day(declared(entry["url"]))]
+    return str(max((d for d in days if d), default=""))
+
+
 def registry_rows():
     req = urllib.request.Request(REGISTRY, headers={"User-Agent": "hl-probe-client/1"})
     with urllib.request.urlopen(req, timeout=120) as r:
@@ -100,7 +116,7 @@ def save(path, obj):
     os.replace(path + ".tmp", path)
 
 
-def merge(state, universe, published, db=None, bundle=None, registry=None, judge=judge, now=None):
+def merge(state, universe, published, db=None, bundle=None, registry=None, judge=judge, now=None, declared=declared):
     """Add unknown CCNs to `universe` in place, write STATE/candidates.json, return the counts."""
     now = now or time.time()
     found = promotions(db or DB)
@@ -140,7 +156,10 @@ def merge(state, universe, published, db=None, bundle=None, registry=None, judge
     for c, u in ask:
         v = cache[f"{c} {u}"]
         if v["class"] == "ok":
-            candidates.append({"ccn": c, "url": u, "total": v["total"], "head_sha": v["head_sha"], "published": c in published})
+            have = universe.get(c)
+            older_than = floor(have, declared) if c in published and have and consume._norm(have["url"]) != consume._norm(u) else ""
+            candidates.append({"ccn": c, "url": u, "total": v["total"], "head_sha": v["head_sha"], "published": c in published,
+                               "floor": older_than})
         else:
             counts["refused"] += 1
     counts["candidates"] = len(candidates)

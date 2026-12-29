@@ -160,6 +160,8 @@ def validate(job, run):
     if not new["rows"] or not new["priced_share"]: return {**info, "hold": "no priced rows"}
     if not new["source_updated"]: return {**info, "hold": "file declares no update date"}
     if old_date and str(new["source_updated"])[:10] <= old_date: return {**info, "hold": "not newer than live"}
+    if job.get("floor") and str(new["source_updated"])[:10] < job["floor"]:
+        return {**info, "hold": f"older than the publisher's own file ({job['floor']})"}
     if new["priced_share"] < old_priced - MIN_PRICED_DROP: return {**info, "hold": "priced share dropped"}
     return info
 

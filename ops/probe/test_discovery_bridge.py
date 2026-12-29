@@ -40,7 +40,8 @@ class Bridge(unittest.TestCase):
         self.uni = {"000001": {"url": U + "publisher.csv", "from": "r2", "published": True}}
         judge = lambda c, u, r: ("wrong", "state", None, None) if c == "000005" else ("ok", "address-anchored", 10, "sha" + c)
         with mock.patch.object(B, "deny_pairs", lambda: DENY):
-            return B.merge(self.d, self.uni, {"000001"}, db=self.db, bundle=self.bundle, registry={}, judge=judge, **kw)
+            return B.merge(self.d, self.uni, {"000001"}, db=self.db, bundle=self.bundle, registry={}, judge=judge,
+                           declared=lambda u: "2026-03-21", **kw)
 
     def test_new_urls_enter_and_publisher_urls_are_kept(self):
         counts = self.run_merge()
@@ -50,13 +51,14 @@ class Bridge(unittest.TestCase):
         with open(os.path.join(self.d, "candidates.json")) as f: got = {e["ccn"]: e for e in json.load(f)}
         self.assertEqual(sorted(got), ["000001", "000002"])          # 000005 refused by the identity gate
         self.assertTrue(got["000001"]["published"]); self.assertFalse(got["000002"]["published"])
+        self.assertEqual((got["000001"]["floor"], got["000002"]["floor"]), ("2026-03-21", ""))
         self.assertEqual((counts["entered_universe"], counts["kept_publisher_url"], counts["held_or_denied"], counts["refused"]), (2, 1, 3, 1))
 
     def test_a_live_ccn_is_never_written_into_the_universe(self):
         self.uni = {}
         with mock.patch.object(B, "deny_pairs", lambda: DENY):
             B.merge(self.d, self.uni, {"000001"}, db=self.db, bundle=self.bundle, registry={},
-                    judge=lambda c, u, r: ("ok", "a", 10, "s"))
+                    judge=lambda c, u, r: ("ok", "a", 10, "s"), declared=lambda u: "")
         self.assertNotIn("000001", self.uni); self.assertIn("000002", self.uni)
         with open(os.path.join(self.d, "candidates.json")) as f:
             self.assertIn("000001", [e["ccn"] for e in json.load(f)])
@@ -103,6 +105,17 @@ class Batch(unittest.TestCase):
         jobs, left = self.take(holds=["000003"])
         self.assertEqual({c: j["why"] for c, j in jobs.items()}, {"000001": "discovery", "000002": "restore"})
         self.assertIn("hold", left["000003"]); self.assertIn("denied", left["000004"])
+
+    def test_a_file_older_than_the_publishers_is_held(self):
+        import mini_consume as mc
+        job = {"ccn": "000001", "why": "discovery", "floor": "2026-03-21"}
+        new = {"rows": 5, "priced_share": 1.0, "source_updated": "2024-10-14"}
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "out"))
+        with open(os.path.join(d, "out", "000001.json.gz"), "wb") as f: f.write(gzip.compress(b"{}"))
+        with mock.patch.object(mc, "canonical_stats", lambda p: new), mock.patch.object(mc, "get", lambda p: b"{}"):
+            self.assertIn("older than", mc.validate(job, d)["hold"])
+            new["source_updated"] = "2026-04-01"
+            self.assertNotIn("hold", mc.validate(job, d))
 
     def test_bounds_skips_and_unreadable_deny_list(self):
         jobs, left = self.take(denied={("000001", U + "000001-new.csv")})      # a denied pair on a listed CCN

@@ -84,7 +84,7 @@ def discovery_batch(candidates, only, holds, live_names, registry, denied, skips
             if len(jobs) >= limit or size + total > room: continue
             size += total
             jobs.append({"ccn": c, "name": live_names[c], "url": url, "why": "discovery", "source": "discovery",
-                         "total": e.get("total"), "head_sha": e["head_sha"]})
+                         "total": e.get("total"), "head_sha": e["head_sha"], "floor": e.get("floor") or ""})
     if new and len(jobs) < limit:
         path = os.path.join(state_dir, "discovery-new.json")
         with open(path, "w") as f:
