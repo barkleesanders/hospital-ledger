@@ -184,7 +184,8 @@ step() {  # step <name> <command...>: runs it, retrying transport refusals
 say "host=$(uname -n) at=$(date -u +%FT%TZ) root=$ROOT pid=$$ boot=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null | cut -c1-8)"
 say "$(proxy_note)"
 STEP=checks
-[ -f "$ROOT/scripts/grant_verified_hosts.py" ] || { say "missing $ROOT/scripts/grant_verified_hosts.py; nothing changed"; exit 1; }
+GRANT="${HL_GRANT_SCRIPT:-scripts/grant_verified_hosts.py}"
+(cd "$ROOT" && [ -f "$GRANT" ]) || { say "missing $ROOT/$GRANT; nothing changed"; exit 1; }
 [ -d "$HID" ] || { say "missing $HID; nothing changed"; exit 1; }
 if pgrep -f '(cms_hpt_[a-z_]*|promote_discoveries|grant_verified_hosts)\.py' >/dev/null; then
   say "a harvest, promotion or grant process is already running; nothing changed"; exit 1
@@ -226,7 +227,7 @@ say "promoted: $(cat "$RUN/promoted") (hospitals newly seeded this run, limit $L
 if ! done_already grant; then
   STEP=grant-before
   [ -s "$RUN/grant-before.json" ] || grant_state "$RUN/grant-before.json" || exit 1
-  step grant "$PY" -u -B scripts/grant_verified_hosts.py
+  step grant "$PY" -u -B "$GRANT"
   STEP=grant-count
   grant_state "$RUN/grant-after.json" || exit 1
   mark grant

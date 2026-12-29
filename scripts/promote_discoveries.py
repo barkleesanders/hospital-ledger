@@ -24,7 +24,8 @@ from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(ROOT, "db", "hospital_ledger.db")
-GOAL_HIDDEN = "/home/hatch/workspace/goals/hospital-ledger-weekly-refresh-counts-tier/hidden_files"
+GOAL_HIDDEN = os.environ.get("HL_GOAL_HIDDEN") or \
+    "/home/hatch/workspace/goals/hospital-ledger-weekly-refresh-counts-tier/hidden_files"
 GRANT_REQUESTS = os.path.join(GOAL_HIDDEN, "grant_requests_pending.json")
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; HospitalLedgerBot/1.0)"}

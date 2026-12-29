@@ -43,6 +43,7 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 "$VERIFY_PYTHON" scripts/test_harvest_edge_guard.py
 "$VERIFY_PYTHON" scripts/test_harvest_edge_leg.py
 "$VERIFY_PYTHON" scripts/test_hl_edge_resume.py
+"$VERIFY_PYTHON" scripts/test_hl_offvm.py
 "$VERIFY_PYTHON" scripts/test_harvest_shared_tokens.py
 "$VERIFY_PYTHON" scripts/test_harvest_verify_stream.py
 "$VERIFY_PYTHON" scripts/test_source_updated.py
