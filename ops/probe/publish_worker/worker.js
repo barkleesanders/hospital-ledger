@@ -48,6 +48,9 @@ async function refuse(req, env, key) {
 const meta = (key) => ({ httpMetadata: { contentType: key.endsWith(".json") ? "application/json" : "application/octet-stream" } });
 export default {
 	async fetch(req, env) {
+		// RFC 10095: never accept plain HTTP on workers.dev; refuse before auth, no redirect.
+		if (/^http:\/\/[^/]+\.workers\.dev(:\d+)?\//.test(req.url))
+		  return new Response('HTTPS required\n', { status: 403, headers: { 'cache-control': 'no-store' } });
 		if (!(await authed(req, env.PUBLISH_TOKEN))) return json({ error: "unauthorized" }, 401);
 		const url = new URL(req.url);
 		const [, route, ...rest] = url.pathname.split("/");
