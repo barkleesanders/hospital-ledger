@@ -75,6 +75,16 @@ class PublishedDate(Base):
             self.assertEqual(detect.main(), 0)
         self.assertEqual(state()["consumed_updated_on"], "2024-10-14")
 
+    def test_a_date_unreadable_at_baseline_is_filled_later(self):
+        u = "https://h.test/000001"
+        state = lambda: json.load(open(f"{self.d}/state.json"))["urls"][u]
+        self.web[u] = row(u)
+        self.run_()
+        self.assertIsNone(state()["consumed_updated_on"])
+        self.web[u] = row(u, upd="2026-01-01")
+        self.run_()
+        self.assertEqual(state()["consumed_updated_on"], "2026-01-01")
+
 class MiniLeg(Base):
     U = "https://h.test/000001"
     def setUp(self):

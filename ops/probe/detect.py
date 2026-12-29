@@ -131,8 +131,12 @@ def main():
                                 "consumed_updated_on": rows[u].get("updated_on")}; baseline += 1
         elif u not in volatile:
             # entries from before this field: while nothing is pending, updated_on still dates the consumed bytes
-            if not differs(s["consumed"], s["seen"]): s.setdefault("consumed_updated_on", s.get("updated_on"))
+            if not differs(s["consumed"], s["seen"]) and not s.get("consumed_updated_on"):
+                s["consumed_updated_on"] = s.get("updated_on")
             s["seen"] = now; s["updated_on"] = rows[u].get("updated_on")
+            # an unreadable date is not final: fill it the first time these same bytes show one
+            if not differs(s["consumed"], now) and not s.get("consumed_updated_on"):
+                s["consumed_updated_on"] = s["updated_on"]
         if u in via_mini: state["urls"][u].update(mini_leg=True, method=rows[u]["method"])
         live = day(rows[u].get("updated_on"))
         for c in ccns[u]:
