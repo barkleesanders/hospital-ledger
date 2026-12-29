@@ -1,5 +1,5 @@
 #!/bin/bash
-# run.sh detect|monitor|identity|denied-live|consume — Oracle user timers hl-detect, hl-monitor, hl-identity, hl-denied-live, hl-consume. consume-mini is the manual fallback.
+# run.sh detect|monitor|identity|denied-live|consume — Oracle user timers hl-detect, hl-monitor, hl-identity, hl-denied-live, hl-consume.
 set -u
 cd "$(dirname "$0")" || exit 1
 S="${HL_PROBE_STATE:-$HOME/.local/state/hl-probe}"; mkdir -p "$S"
@@ -37,15 +37,10 @@ identity)
   python3 identity_sweep.py sweep --dir "$S"; rc=$?
   python3 monitor.py "$S"
   exit $rc ;;
-consume|consume-mini)
-  # consume: fetch, build, validate and publish off the Mini (cloud_consume.py).
-  # consume-mini: the named fallback that builds and publishes on the Mini (consume.py). Run it by hand only.
-  script=cloud_consume.py; [ "$1" = consume ] || script=consume.py
-  if [ "$1" = consume-mini ] && [ -e "$S/cloud_inflight.json" ]; then
-    echo "an interrupted cloud publish is pending; finish it with run.sh consume first" >&2; exit 1
-  fi
-  python3 "$script" --limit "${HL_CONSUME_LIMIT:-40}" --live; rc=$?
+consume)
+  # fetch, build, validate and publish (cloud_consume.py).
+  python3 cloud_consume.py --limit "${HL_CONSUME_LIMIT:-40}" --live; rc=$?
   [ $rc -eq 0 ] || { echo "$rc $(date -u +%FT%TZ)" > "$S/consume-failed"; python3 monitor.py "$S"; exit $rc; }
   rm -f "$S/consume-failed" ;;
-*) echo "usage: run.sh counts|detect|monitor|identity|denied-live|consume|consume-mini" >&2; exit 2 ;;
+*) echo "usage: run.sh counts|detect|monitor|identity|denied-live|consume" >&2; exit 2 ;;
 esac

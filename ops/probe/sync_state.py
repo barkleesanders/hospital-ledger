@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """sync_state — the publisher's inputs (holds, gate, verdicts, registry DB, tree scripts, publish_mini.py).
 
-The Mini is still where the holds and verdicts are edited. When it answers, pull them and save
-the bundle to R2 (_pipeline/cloud/state.tar.gz); when it does not, use the R2 copy if it is at
-most MAX_AGE_DAYS old. Older or missing = fail closed. Returns (local bundle path, source, the Mini parser's build id).
+Source of record since 2026-12-29 (hl-mini-retire): this host, SOURCE (~/.local/share/hl-state), where
+holds and verdicts are edited. The R2 guard and deny list come from the deployed code (follows Artifacts
+main). Each sync packs them into one bundle and copies it to R2 (_pipeline/cloud/state.tar.gz), which is
+the restore copy (`sync_state.py --restore`), never a silent fallback. Anything missing = fail closed.
+Returns (local bundle path, source, this host's parser build id).
 """
 import json, os, subprocess, sys, tarfile, time
 
@@ -11,14 +13,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import r2_cloud
 
-MINI = os.environ.get("HL_MINI_SSH", "barkleesanders@100.93.165.20")
+SOURCE = os.environ.get("HL_STATE_SOURCE") or os.path.expanduser("~/.local/share/hl-state")
+INGEST = os.path.expanduser("~/.local/lib/hl-cloud/hl-ingest")
 CACHE = os.path.expanduser("~/.local/share/hl-cloud/state.tar.gz")
 KEY = "_pipeline/cloud/state.tar.gz"
-MAX_AGE_DAYS = 7
-REMOTE = ("cd \"$HOME\" && test -s hl-fleet/adjudicated_holds.txt && COPYFILE_DISABLE=1 tar czhf - --exclude '*.bak*' --exclude __pycache__ "
-          "hl-fleet/publish_mini.py hl-fleet/adjudicated_holds.txt hl-fleet/gate hl-fleet/verdicts "
-          "hl-publish-tree/scripts hl-publish-tree/db/hospital_ledger.db hl-fleet/data/header_aliases.json "
-          "tools/hl-r2/hl_r2_guard.py tools/hl-r2/hl_identity_denylist.json")
+ROOTS = ("hl-fleet/publish_mini.py", "hl-fleet/adjudicated_holds.txt", "hl-fleet/gate", "hl-fleet/verdicts",
+         "hl-publish-tree/scripts", "hl-publish-tree/db/hospital_ledger.db", "hl-fleet/data/header_aliases.json")
+GUARD = ("hl_r2_guard.py", "hl_identity_denylist.json")
 NEEDED = {"hl-fleet/publish_mini.py", "hl-fleet/data/header_aliases.json", "hl-fleet/adjudicated_holds.txt", "hl-fleet/gate/hl_publish_gate.py",
           "hl-publish-tree/db/hospital_ledger.db", "hl-publish-tree/scripts/build_site_data.py",
           "tools/hl-r2/hl_r2_guard.py", "tools/hl-r2/hl_identity_denylist.json"}
@@ -33,36 +34,53 @@ def check(path):
             raise RuntimeError("state bundle carries a guard that does not enforce the identity deny list")
 
 
-def _ssh(remote, **kw):
-    return subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", MINI, remote], check=True, **kw)
+def _keep(info):
+    name = os.path.basename(info.name)
+    return None if ".bak" in name or name == "__pycache__" or name.startswith("._") else info
+
+
+def pack(out, source=None, guard_dir=None):
+    source = source or SOURCE
+    # in the deployed copy the guard sits beside this file; in a repo checkout it is in scripts/
+    if guard_dir is None:
+        guard_dir = HERE if os.path.exists(os.path.join(HERE, GUARD[0])) else os.path.join(HERE, "..", "..", "scripts")
+    holds = os.path.join(source, "hl-fleet/adjudicated_holds.txt")
+    if not os.path.isfile(holds) or not os.path.getsize(holds):
+        raise SystemExit(f"no holds file under {source}; failing closed (restore: sync_state.py --restore)")
+    with tarfile.open(out, "w:gz", dereference=True) as tf:
+        for rel in ROOTS:
+            tf.add(os.path.join(source, rel), arcname=rel, filter=_keep)
+        for name in GUARD:
+            tf.add(os.path.join(guard_dir, name), arcname="tools/hl-r2/" + name)
+    check(out)
 
 
 def sync():
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     tmp = CACHE + ".new"
+    pack(tmp)
+    build = subprocess.run([INGEST, "--version"], check=True, capture_output=True, text=True, timeout=60).stdout.split()[-1]
+    os.replace(tmp, CACHE)
     try:
-        with open(tmp, "wb") as f: _ssh(REMOTE, stdout=f, timeout=600)
-        build = _ssh("$HOME/.local/bin/hl-ingest --version", capture_output=True, text=True, timeout=60).stdout.split()[-1]
-    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
-        # only "cannot reach the Mini" may use the R2 copy; a Mini that answers but lacks a holds file stops the run
-        if isinstance(e, subprocess.CalledProcessError) and e.returncode != 255:
-            raise SystemExit(f"the Mini answered but its publisher state is unreadable (rc={e.returncode}); failing closed")
-        print(f"Mini unreachable ({type(e).__name__}); using the R2 copy", file=sys.stderr)
-    else:
-        check(tmp); os.replace(tmp, CACHE)
-        try:
-            saved = r2_cloud.put(CACHE, KEY) and r2_cloud.put(_stamp(build), KEY + ".json")
-        except OSError:
-            saved = False
-        if not saved: print("warning: could not save the state bundle to R2", file=sys.stderr)
-        return CACHE, "mini", build
-    if not r2_cloud.get_file(KEY + ".json", tmp): raise SystemExit("no state bundle in R2; failing closed")
-    with open(tmp) as f: stamp = json.load(f)
-    at, build = stamp["at"], stamp["ingest_build"]
-    if time.time() - at > MAX_AGE_DAYS * 86400: raise SystemExit("R2 state bundle is too old; failing closed")
-    if not r2_cloud.get_file(KEY, CACHE): raise SystemExit("cannot read the state bundle; failing closed")
-    check(CACHE)
-    return CACHE, "r2", build
+        saved = r2_cloud.put(CACHE, KEY) and r2_cloud.put(_stamp(build), KEY + ".json")
+    except OSError:
+        saved = False
+    if not saved: print("warning: could not save the state bundle to R2", file=sys.stderr)
+    return CACHE, "oracle", build
+
+
+def restore(source=None):
+    """Rebuild SOURCE from the R2 copy. Refuses to write over an existing holds file."""
+    source = source or SOURCE
+    if os.path.exists(os.path.join(source, "hl-fleet/adjudicated_holds.txt")):
+        raise SystemExit(f"{source} already has a holds file; move it aside first")
+    os.makedirs(source, exist_ok=True)
+    tmp = os.path.join(source, "restore.tar.gz")
+    if not r2_cloud.get_file(KEY, tmp): raise SystemExit("cannot read the state bundle from R2")
+    check(tmp)
+    with tarfile.open(tmp) as tf:
+        tf.extractall(source, members=[m for m in tf.getmembers() if not m.name.startswith("tools/")], filter="data")
+    os.remove(tmp)
 
 
 def _stamp(build):
@@ -72,4 +90,4 @@ def _stamp(build):
 
 
 if __name__ == "__main__":
-    print(*sync())
+    restore() if "--restore" in sys.argv else print(*sync())

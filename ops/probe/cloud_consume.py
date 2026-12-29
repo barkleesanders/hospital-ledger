@@ -3,8 +3,7 @@
 
   cloud_consume.py [--limit N] [--ccns A,B] [--live] [--lane auto|oracle|daytona]
 
-The default consumer. consume.py (Mini build and publish) is the named fallback only:
-`run.sh consume-mini`. Without --live nothing live is written.
+The consumer. Without --live nothing live is written.
 
 Sources are fetched here (Daytona cannot reach hospital hosts), built with the native parser on
 this host or fanned out to Daytona, staged in R2, then validated and published by
@@ -328,8 +327,6 @@ def main():
     except BlockingIOError:
         print("another consumer holds the lock"); return 0
     os.environ["HL_PUBLISH_TOKEN"] = open(os.path.expanduser("~/.config/hl-cloud/token")).read().strip()
-    if consume.load("inflight.json", None):
-        raise SystemExit("an interrupted Mini run is pending; finish it with `run.sh consume-mini` first")
     bundle, source, build_id = sync_state.sync()
     with tarfile.open(bundle) as tf:
         text = tf.extractfile("hl-fleet/adjudicated_holds.txt").read().decode()
@@ -338,7 +335,7 @@ def main():
     with open(aliases, "wb") as f: f.write(alias_bytes)
     ours = subprocess.run([os.path.join(LIB, "hl-ingest"), "--version"], capture_output=True, text=True, check=True).stdout.split()[-1]
     if ours != build_id:
-        raise SystemExit(f"parser build {ours} differs from the Mini's {build_id}; run build_ingest.sh (failing closed)")
+        raise SystemExit(f"parser build {ours} differs from the state bundle's {build_id}; run build_ingest.sh (failing closed)")
     if a.live: recover(bundle)
     holds = {l.split()[0] for l in text.splitlines() if l.strip() and not l.startswith("#")}
     if not holds: raise SystemExit("empty holds file; failing closed")

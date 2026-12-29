@@ -394,14 +394,6 @@ class Settle(unittest.TestCase):
         self.assertEqual(consume.load("published.json", {}), {"000001": "h"})
         self.assertEqual([e["url"] for e in consume.load("ack.json", [])], ["u000001"])
 
-    def test_oracle_settle_holds_and_acks(self):
-        import unittest.mock as mock
-        done = subprocess.CompletedProcess([], 0, json.dumps(self.report), "")
-        with mock.patch.object(consume, "mini", return_value=done), mock.patch.object(consume.subprocess, "run"), \
-             mock.patch("builtins.print"):
-            self.assertEqual(consume.settle("/run", self.batch, True, 3), 3)
-        self.check(None)
-
     def test_cloud_settle_holds_and_acks(self):
         import cloud_consume
         import unittest.mock as mock

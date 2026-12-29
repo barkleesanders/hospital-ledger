@@ -8,7 +8,8 @@ Measured 2026-12-26: 5,408 URLs in ~100 s. The wave's full-download probe did
 - `run.sh detect` (daily) writes `changed.json`, `stale.json`, `report.json`
   under `~/.local/state/hl-probe/`. It never publishes.
 - `run.sh monitor` (hourly) is silent when healthy and sends one alert per new problem,
-  prefixed `[Hospital Ledger]`, re-sent every 2 h until the feed shows it acked. An ack is not proof a person saw it.
+  prefixed `[Hospital Ledger]`, posted to the
+  cloud alert queue (route `hl`) by `~/tools/fleet-alert/fleet_alert.py`; the queue owns delivery and re-delivery.
 - The monitor also alerts (`stale_aggregates`) when the procedure, payer, ranking or CPT-index
   copies are more than 7 days older than the last price publish. No publish rebuilds them; the
   alert clears after `build_aggregates.py` output is uploaded by hand through the gated path.
@@ -29,11 +30,12 @@ Measured 2026-12-26: 5,408 URLs in ~100 s. The wave's full-download probe did
 `run.sh consume` (timer `hl-consume`, 05, 11, 17 and 23:00 PT) runs `cloud_consume.py` on Oracle:
 
 1. State bundle (holds, identity gate, verdicts, header aliases, registry DB, tree scripts,
-   `publish_mini.py`): pulled from the Mini when it answers and saved to R2; otherwise the R2 copy
-   if at most 7 days old. Older or missing = nothing runs.
+   `publish_mini.py`): packed from `~/.local/share/hl-state/` on Oracle, the source of record since
+   2026-12-29 (edit holds and verdicts there). The R2 guard and deny list come from the deployed code.
+   A copy goes to R2; `sync_state.py --restore` rebuilds the folder from it. Anything missing = nothing runs.
 2. Fetch on Oracle (Daytona's network resets hospital hosts).
 3. Native `hl-ingest` build: in a container on Oracle, or 8 Daytona sandboxes above 1.5 GB.
-   The build id must equal the Mini's, else nothing runs (`build_ingest.sh` rebuilds).
+   `build_ingest.sh` builds it from Artifacts `hl-ingest` main.
 4. Canonicals staged in R2 `_pipeline/staging/<run>/`.
 5. `publish_stage.py` in a container runs `mini_consume.py` and `publish_mini.py` unmodified:
    the same validation, identity gate, dry run, diff against live, byte-verify and read-back.
@@ -46,8 +48,8 @@ Deploy: `wrangler deploy -c ops/probe/publish_worker/wrangler.jsonc`.
 
 Setup on a new host: `build_ingest.sh`, the token file, `sudo` docker, `~/tools/daytona-lane`.
 
-Fallback, by hand only: `run.sh consume-mini` (the Mini builds and publishes; `consume.py`).
-The Mini publisher does not take the R2 lock, so do not run it while a cloud run is publishing.
+The Mini build-and-publish fallback (`consume-mini`) was retired on 2026-12-29: that publisher did not
+take the R2 lock. The Mini is used only to fetch files that refuse the Worker and Oracle (Mini leg above).
 
 Held or skipped CCNs go to `skips.json` with the reason and are retried after 7 days or
 when the file's bytes change. Turn it off with `systemctl --user disable --now hl-consume.timer`.
@@ -117,8 +119,8 @@ than the date the publisher's own URL declares is held, even when the live recor
 ## Code on the host follows main (`follow_main.py`)
 
 `run.sh detect|consume|identity` updates `~/tools/hl-probe`, and `offvm.sh` updates
-`~/tools/hl-discovery/app` before a new run, from Artifacts `main` through the Mini (no clone stays
-here). Mini away, a deny list that would lose a pair, a hand-edited file or a file that does not
+`~/tools/hl-discovery/app` before a new run, from Artifacts `main` with the read-only
+token in `~/.config/hl-artifacts/` (1 year; `hl-monitor` warns 30 days ahead). No clone stays. Artifacts away, a deny list that would lose a pair, a hand-edited file or a file that does not
 parse: the last good copy runs and `FOLLOW-MAIN FAILED` is printed and alerted. State:
 `~/.local/state/hl-follow/`.
 
@@ -139,7 +141,7 @@ refusal of a fresh copy of that same file was filed as a routine skip.
 - `scripts/hl_identity_denylist.json` lists (CCN, source file) pairs proven to be another hospital's.
   `scripts/hl_r2_guard.py` refuses any live write that would leave such a pair listed, with no opt-out
   variable; a missing or invalid list refuses every live write. The list travels beside the guard
-  (Mini `~/tools/hl-r2/`, the state bundle, the cloud container).
+  (the state bundle, the cloud container).
 - `live_takedown.py plan|apply --dir WORK` unpublishes exactly the denied pairs that are live: index,
   summary, manifest, under the publish lock and compare-and-swap. No object is deleted and
   `meta/hospitals.json` is not touched, so compliance counts do not move.

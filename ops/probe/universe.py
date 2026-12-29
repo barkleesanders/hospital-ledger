@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Build universe.json {ccn: {url, source_updated, fetched_at, published}} for detect.py.
 
-Sources, newest fetch wins: R2 parsed heads (via the probe Worker), the Mini's
-local parsed files (mini_urls.py over ssh; cached copy if the Mini is away), then
+Sources, newest fetch wins: R2 parsed heads (via the probe Worker), the frozen
+list from the Mini's parsed files (mini_urls.json), then
 the repo's mrf_seed. CCN 150042 is quarantined and never listed. The weekly
 discovery's promotions are merged last (discovery_bridge.py): they add CCNs, never
 replace a URL. Unreadable discovery data keeps the previous universe, loudly.
 """
-import json, os, sqlite3, subprocess, sys, urllib.request
+import json, os, sqlite3, sys, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import r2_cloud
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,7 +17,7 @@ STATE = sys.argv[1] if len(sys.argv) > 1 else "."
 WORKER = os.environ.get("HL_PROBE_WORKER", "https://hl-probe.barkleesanders.workers.dev")
 INDEX = "https://hospitalledger.com/data/prices/index.json"
 SEED_DB = os.environ.get("HL_SEED_DB", os.path.join(HERE, "..", "..", "db", "hospital_ledger.db"))
-MINI = os.environ.get("HL_MINI_SSH", "barkleesanders@100.93.165.20")
+FROZEN_KEY = "_pipeline/cloud/mini_urls.json"     # source URLs the Mini's parsed files held on 2026-12-29
 QUARANTINE = {"150042"}
 
 def get(url, data=None, headers=None):
@@ -24,17 +26,11 @@ def get(url, data=None, headers=None):
         return json.load(r)
 
 def mini_urls():
+    """The frozen list: kept in STATE, restored from R2 when the state dir is new. Never read over SSH."""
     cache = os.path.join(STATE, "mini_urls.json")
-    try:
-        with open(os.path.join(HERE, "mini_urls.py")) as src:
-            out = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", MINI, "python3 -I -"],
-                                 stdin=src, capture_output=True, text=True, timeout=900, check=True).stdout
-        data = json.loads(out)
-        with open(cache, "w") as f: json.dump(data, f)
-        return data
-    except Exception as e:
-        print(f"mini sources unavailable ({type(e).__name__}); using cache", file=sys.stderr)
-        with open(cache) as f: return json.load(f)
+    if not os.path.exists(cache) and not r2_cloud.get_file(FROZEN_KEY, cache):
+        raise SystemExit("no frozen URL list here or in R2; keeping the previous universe")
+    with open(cache) as f: return json.load(f)
 
 def pick(r2, mini, seed_url):
     cands = [(n, r) for n, r in (("r2", r2), ("mini", mini)) if r and str(r.get("url") or "").startswith("http")]

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """follow_main app|probe — keep a deployed code copy on this host equal to Artifacts `main`.
 
-No clone stays here. The Mini holds the Artifacts credential: it mints a read token, reads main's
-SHA, and only when that differs from the deployed one streams `git archive main` as a tarball from a
-temporary bare clone it deletes. The tarball is staged, checked, then installed file by file
+No clone stays here. This host holds a repo-scoped read-only Artifacts token (TOKEN, 0600): it reads
+main's SHA, and only when that differs from the deployed one streams `git archive main` as a tarball
+from a temporary bare clone it deletes. The tarball is staged, checked, then installed file by file
 (temp + rename). Anything that goes wrong keeps the last good copy and prints one loud line.
 
   app    ~/tools/hl-discovery/app   requirements.txt, ops/hl-edge/, scripts/   (.venv and db untouched)
@@ -15,7 +15,7 @@ Always exits 0 unless used wrongly: a runner carries on with what it has.
 """
 import fcntl, hashlib, io, json, os, py_compile, subprocess, sys, tarfile, tempfile
 
-MINI = os.environ.get("HL_MINI_SSH_FOLLOW", "barkleesanders@100.93.165.20")
+TOKEN = os.path.expanduser("~/.config/hl-artifacts/hospital-ledger.token")
 REMOTE_URL = "https://370916317cb5ba9f1162c8e420fa86b4.artifacts.cloudflare.net/git/default/hospital-ledger.git"
 GATES = ("hl_admission.py", "hl_publish_gate.py", "hl_publish_gate_policy.json", "hl_r2_guard.py",
          "hl_source_identity.py", "hl_identity_denylist.json", "site_data_metrics.py",
@@ -31,13 +31,12 @@ SCRIPT = r'''
 set -eu
 have="$1"; shift
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-AF="$HOME/tools/artifacts-fleet/bin/artifacts-fleet"
 URL="''' + REMOTE_URL + r'''"
-"$AF" token hospital-ledger --exec -- sh -c 'git ls-remote "$1" refs/heads/main >"$2"' sh "$URL" "$T/head" >/dev/null
+git ls-remote "$URL" refs/heads/main >"$T/head"
 sha=$(cut -f1 "$T/head"); [ ${#sha} = 40 ]
 echo "$sha"
 [ "$sha" != "$have" ] || exit 0
-"$AF" token hospital-ledger --exec -- git clone -q --bare --depth 1 --single-branch --branch main "$URL" "$T/src.git" >/dev/null
+git clone -q --bare --depth 1 --single-branch --branch main "$URL" "$T/src.git" >/dev/null
 [ "$(git -C "$T/src.git" rev-parse HEAD)" = "$sha" ]
 git -C "$T/src.git" archive --format=tar.gz "$sha" -- "$@"
 '''
@@ -45,15 +44,19 @@ git -C "$T/src.git" archive --format=tar.gz "$sha" -- "$@"
 
 def fetch(have, paths):
     """(sha of main, tarball bytes or b'' when `have` is current)."""
-    r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", MINI,
-                        "bash -s -- " + " ".join([have or "none", *paths])],
-                       input=SCRIPT.encode(), capture_output=True, timeout=600)
+    with open(TOKEN) as f:
+        token = f.read().strip()
+    # the token travels in the environment, never in argv
+    env = dict(os.environ, GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="http.extraHeader",
+               GIT_CONFIG_VALUE_0="Authorization: Bearer " + token, GIT_TERMINAL_PROMPT="0")
+    r = subprocess.run(["bash", "-s", "--", have or "none", *paths],
+                       input=SCRIPT.encode(), capture_output=True, timeout=600, env=env)
     if r.returncode:
-        raise RuntimeError(f"Mini courier rc={r.returncode}: {r.stderr.decode(errors='replace').strip()[-200:]}")
+        raise RuntimeError(f"Artifacts read rc={r.returncode}: {r.stderr.decode(errors='replace').strip()[-200:]}")
     head, _, body = r.stdout.partition(b"\n")
     sha = head.decode()
     if len(sha) != 40:
-        raise RuntimeError("Mini courier returned no SHA")
+        raise RuntimeError("Artifacts read returned no SHA")
     return sha, body
 
 

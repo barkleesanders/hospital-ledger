@@ -6,7 +6,7 @@ receipt and the last detection pass. An agent is woken only by the alert.
 A queued alert is not a delivered one: until the reader acks it, it is sent again
 every RESEND_H hours. An ack shows the item was consumed, not that it was read.
 """
-import datetime, email.utils, json, os, shlex, subprocess, sys, urllib.request
+import datetime, email.utils, json, os, subprocess, sys, urllib.request
 
 SITE = "https://hospitalledger.com"
 MANIFEST = SITE + "/api/manifest"
@@ -18,7 +18,7 @@ MAX_DETECT_AGE_H = 30       # detection runs daily
 MAX_IDENTITY_AGE_H = 200    # the identity sweep runs weekly
 MIN_IDENTITY_JUDGED = 0.4   # measured 2026-12-28: 3,407 of 5,609 judged (0.61); under this the sweep saw too little
 RESEND_H = 2
-ALERT_HOST = os.environ.get("HL_ALERT_HOST", "barkleesanders@100.93.165.20")
+ALERT_CMD = os.environ.get("HL_ALERT_CMD") or os.path.expanduser("~/tools/fleet-alert/fleet_alert.py")
 
 def age_h(iso, now):
     return (now - datetime.datetime.fromisoformat(iso.replace("Z", "+00:00"))).total_seconds() / 3600
@@ -78,25 +78,35 @@ def upload_date(path):
             pass
     return None
 
-def remote(cmd):
+def relay(text):
+    """Queue on the cloud relay (route hl); the event id, or None if it did not queue."""
+    env = dict(os.environ, FLEET_ALERT_SSH="false")   # no Mini fallback: a failed post is retried next tick
     try:
-        r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", ALERT_HOST, cmd],
-                           capture_output=True, text=True, timeout=90)
+        r = subprocess.run([sys.executable, ALERT_CMD, "--source", "hl-detect", "--kind", "hl_health", "--detail", text],
+                           capture_output=True, text=True, timeout=90, env=env)
     except (OSError, subprocess.TimeoutExpired):
         return None
-    return r.stdout.strip() if r.returncode == 0 else None
-
-def relay(text):
-    """Queue on the lane-death-watch feed; the event id, or None if it did not queue."""
-    return remote("/usr/local/bin/python3 -I ~/tools/lane-death-watch/fleet_alert.py "
-                  f"--source hl-detect --kind hl_health --detail {shlex.quote(text)}") or None
+    return (r.stdout.strip() or None) if r.returncode == 0 else None
 
 def acked(eid):
-    """True / False from the feed's ack memory; None when it could not be read."""
-    code = ("import json,os,sys;s=json.load(open(os.path.expanduser("
-            "'~/.local/state/lane-death-watch/state.json')));print(int(sys.argv[1] in s['acked']))")
-    out = remote(f"/usr/local/bin/python3 -I -c {shlex.quote(code)} {shlex.quote(eid)}")
-    return {"1": True, "0": False}.get(out)
+    """The queue owns delivery: it re-hands an item until the consumer acks it after read-back, and its
+    own Worker cron emails the owner on a stall. So a queued alert needs no re-send from here."""
+    return True
+
+def token_problems(now, folder=os.path.expanduser("~/.config/hl-artifacts")):
+    """The host's read-only Artifacts tokens expire (1 year at most); say so 30 days ahead."""
+    out = {}
+    for name in ("hospital-ledger", "hl-ingest"):
+        try:
+            with open(os.path.join(folder, name + ".token")) as f:
+                expires = int(f.read().split("expires=")[1].split()[0])
+        except (OSError, IndexError, ValueError):
+            out["token_" + name] = f"the {name} read token on Oracle is missing or unreadable"
+            continue
+        days = (expires - now.timestamp()) / 86400
+        if days < 30:
+            out["token_" + name] = f"the {name} read token on Oracle expires in {max(days, 0):.0f} days"
+    return out
 
 def step(found, state_path, send=relay, is_acked=acked, now=None):
     """'healthy' | 'sent' | 'resent' | 'unacked' | 'acked' | 'send-failed'."""
@@ -160,6 +170,7 @@ def main():
             with open(os.path.join(state_dir, name)) as f: found[key] = f.read().strip()[:300]
         except FileNotFoundError:
             pass
+    found.update(token_problems(datetime.datetime.now(datetime.timezone.utc)))
     result = step(found, os.path.join(state_dir, "alert-state.json"))
     print(json.dumps({"result": result, "problems": found}))
     return 1 if result == "send-failed" else 0
