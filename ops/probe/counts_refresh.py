@@ -35,6 +35,10 @@ RUN_TTL_H = 48
 MRF_KEYS = ("mrf_url", "mrf_format", "mrf_bytes", "mrf_status", "mrf_verified", "mrf_source")
 
 
+class Held(ValueError):
+    """Built, but the change is too large to publish unreviewed (exit 3)."""
+
+
 def sha(b): return hashlib.sha256(b).hexdigest()
 def stamp(): return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 def dumps(o): return json.dumps(o, separators=(",", ":")).encode()
@@ -155,10 +159,6 @@ def build(base, hospitals_new, now):
     if [h["ccn"] for h in old] != [h["ccn"] for h in hospitals_new]:
         raise ValueError("registry CCN list changed")
     new = summarize(hospitals_new, summary, entries, now)
-    delta = new["compliant"] - summary["compliant"]
-    req = summary["cms_required_total"]
-    if delta < -MAX_DROP * req or delta > MAX_RISE * req:
-        raise ValueError(f"compliant would move {summary['compliant']} -> {new['compliant']}: held for a person")
     files = {HOSP: dumps(hospitals_new), SUMMARY: dumps(new)}
     manifest.update(generated_at=now, producer="hl-counts-oracle", refresh_tier="counts",
                     note=f"counts_refresh {now} compliant {summary['compliant']}->{new['compliant']}")
@@ -172,6 +172,14 @@ def build(base, hospitals_new, now):
               "live_mrf_total": [summary["live_mrf_total"], new["live_mrf_total"]],
               "turned_live": flips(False, True), "turned_dead": flips(True, False)}
     return files, report
+
+
+def check_move(report, required, accept=None):
+    """Hold a large change in `compliant`. accept = the count a person reviewed: that or more may publish."""
+    old, new = report["compliant"]
+    delta = new - old
+    if delta > MAX_RISE * required or (delta < -MAX_DROP * required and (accept is None or new < accept)):
+        raise Held(f"compliant would move {old} -> {new}: held for a person")
 
 
 def write(path, body):
@@ -276,7 +284,7 @@ def validate(run, files, index_b):
         raise ValueError("validate_site_data.py --tier counts failed")
 
 
-def publish(run, seeds, answers, denied, live, r2=r2_cloud):
+def publish(run, seeds, answers, denied, live, r2=r2_cloud, accept=None):
     """Lock, read live, build, validate, upload (manifest last), byte-verify."""
     owner = "hl-counts-" + os.path.basename(run)
     if live and not r2.lock("acquire", owner, 900):
@@ -291,9 +299,10 @@ def publish(run, seeds, answers, denied, live, r2=r2_cloud):
         probed = gates(hospitals, seeds, answers, denied)
         now = stamp()
         files, report = build(base, apply_probe(hospitals, seeds, answers, denied, now), now)
-        validate(run, files, base[INDEX])
         report["probe"] = probed
-        write(os.path.join(run, "report.json"), json.dumps(report, indent=1).encode())
+        write(os.path.join(run, "report.json"), json.dumps(report, indent=1).encode())     # also when held
+        check_move(report, json.loads(base[SUMMARY])["cms_required_total"], accept)
+        validate(run, files, base[INDEX])
         print(json.dumps({**report, "turned_live": len(report["turned_live"]), "turned_dead": len(report["turned_dead"])}))
         for key in (HOSP, SUMMARY, MANIFEST):              # what live held, kept for a rollback by hand
             path = os.path.join(run, "before", key)
@@ -328,6 +337,8 @@ def main(argv=None):
     ap.add_argument("--inflight", default=os.path.expanduser("~/.local/state/hl-probe/cloud_inflight.json"))
     ap.add_argument("--worker", default="https://hl-probe.barkleesanders.workers.dev/probe")
     ap.add_argument("--live", action="store_true")
+    ap.add_argument("--accept-compliant", type=int,
+                    help="publish a reviewed drop, provided compliant is not below this number")
     a = ap.parse_args(argv)
     os.makedirs(a.state, exist_ok=True)
     lock = open(os.path.join(a.state, "lock"), "w")
@@ -351,10 +362,13 @@ def main(argv=None):
         urls = sorted({u for h in json.loads(live_reg) for u, _ in candidates(h, seeds, denied)})
         run = run_dir(a.state)
         answers = probe_all(urls, os.path.join(run, "probe.jsonl"), make_fetch(probe_token, a.worker))
-        publish(run, seeds, answers, denied, a.live)
+        publish(run, seeds, answers, denied, a.live, accept=a.accept_compliant)
         if a.live:
             write(os.path.join(run, "complete"), stamp().encode())
         return 0
+    except Held as e:
+        print(f"HELD: {e}; see report.json in {run}", file=sys.stderr)
+        return 3
     except BlockingIOError:
         print("another counts refresh is running", file=sys.stderr)
         return 1

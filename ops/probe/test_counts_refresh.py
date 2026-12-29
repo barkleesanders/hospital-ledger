@@ -97,12 +97,12 @@ def live(n=200):
     return recs, {c.HOSP: hosp, c.SUMMARY: summ, c.MANIFEST: manifest, c.INDEX: index}
 
 
-def go(r2, answers, is_live=True):
-    run = tempfile.mkdtemp()
+def go(r2, answers, is_live=True, accept=None):
+    run = go.run = tempfile.mkdtemp()
     c.validate = lambda run, files, index: [
         (os.makedirs(os.path.dirname(os.path.join(run, "tree", k)), exist_ok=True),
          c.write(os.path.join(run, "tree", k), b)) for k, b in files.items()]
-    return c.publish(run, {}, {a["url"]: a for a in answers}, never, is_live, r2)
+    return c.publish(run, {}, {a["url"]: a for a in answers}, never, is_live, r2, accept)
 
 
 def refused(r2, answers):
@@ -126,6 +126,14 @@ r2 = R2(objs, held=True); assert "lock" in refused(r2, good) and not r2.puts
 r2 = R2(objs); assert "transport" in refused(r2, [unk(h["mrf_url"]) for h in recs]) and not r2.puts
 many = good[10:] + [gone(h["mrf_url"]) for h in recs[:10]]
 r2 = R2(objs); assert "held for a person" in refused(r2, many) and not r2.puts and r2.released == 1
+assert json.load(open(os.path.join(go.run, "report.json")))["turned_dead"] == [h["ccn"] for h in recs[:10]]
+r2 = R2(objs)
+try:
+    go(r2, many, accept=191)
+    raise AssertionError("below the reviewed count")
+except c.Held:
+    assert not r2.puts
+r2 = R2(objs); assert go(r2, many, accept=190) == 0 and r2.puts[-1] == c.MANIFEST
 r2 = R2(objs, fail=c.SUMMARY); assert "INCOMPLETE" in refused(r2, good) and c.MANIFEST not in r2.puts
 bad = dict(objs, **{c.SUMMARY: c.dumps(dict(json.loads(objs[c.SUMMARY]), compliant=1))})
 r2 = R2(bad); assert "reproduce" in refused(r2, good) and not r2.puts

@@ -8,5 +8,7 @@ Type=oneshot
 ExecStart=%h/tools/hl-probe/run.sh counts
 Restart=on-failure
 RestartSec=600
+# 3 = held for review: the same answers would hold again
+RestartPreventExitStatus=3
 TimeoutStartSec=2h
 MemoryMax=2G

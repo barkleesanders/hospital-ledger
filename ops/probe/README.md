@@ -148,7 +148,9 @@ Held (nothing uploaded, `hl-counts-alert` fires): compliant down more than 1% or
 required hospitals, under 85% of URLs answered or under 65% of live files readable, a summary this code
 cannot reproduce, a held publish lock, a pending consumer publish, or a guard refusal. Probe answers are
 checkpointed in `~/.local/state/hl-counts/runs/`; a run younger than 48 h resumes. The previous objects
-are kept in the run's `before/`. By hand without publishing: `python3 counts_refresh.py`.
+are kept in the run's `before/`. By hand without publishing: `python3 counts_refresh.py`. A held change exits 3:
+review `turned_dead` and `turned_live` in the run's `report.json`, then
+`python3 counts_refresh.py --live --accept-compliant N` (same probe answers, publishes only if compliant >= N).
 
 Install: copy `systemd/hl-counts*` to `~/.config/systemd/user/`, copy `counts_refresh.py` and
 `scripts/validate_site_data.py` beside `run.sh`. Enable the timer only after the VM job is disabled and
