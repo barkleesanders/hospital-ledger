@@ -39,6 +39,35 @@ assert apply([rec("000001", False)], [ok("https://x/new")], other)[0]["has_live_
 assert apply([rec("000001", False)], [ok("https://x/new")], other, lambda ccn, url: True)[0]["has_live_mrf"] is False
 assert apply([rec("150042")], [gone("https://x/150042")])[0] == rec("150042"), "quarantined CCN untouched"
 
+# a denied live file is another hospital's: it never stays counted, whatever the other candidates say
+wrong = lambda ccn, url: url == u
+for answers, seeds in (([], None), ([unk("https://x/new")], other), ([gone("https://x/new")], other)):
+    got = apply([rec("000001")], answers, seeds, wrong)[0]
+    assert got["has_live_mrf"] is False and not any(k in got for k in c.MRF_KEYS), "denied live file still counted"
+assert apply([rec("000001")], [ok("https://x/new")], other, wrong)[0]["mrf_url"] == "https://x/new"
+assert apply([rec("150042")], [], None, lambda ccn, url: True)[0] == rec("150042"), "quarantine beats the deny list"
+
+# the probe follows redirects; 403/429/timeouts are never "gone"
+import threading, http.server
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        code, loc = {"/moved": (301, "/file"), "/moved-dead": (301, "/nothing"), "/file": (206, None),
+                     "/blocked": (403, None), "/slow-down": (429, None)}.get(self.path, (404, None))
+        self.send_response(code)
+        if loc:
+            self.send_header("Location", loc)
+        self.send_header("Content-Length", "2")
+        self.end_headers()
+        self.wfile.write(b"a,")
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+os.environ["no_proxy"] = "127.0.0.1"
+for path, want in (("/moved", "ok"), ("/moved-dead", "gone"), ("/blocked", "unknown"), ("/slow-down", "unknown")):
+    got = c.verdict(c.probe.one(f"http://127.0.0.1:{srv.server_port}{path}"))
+    assert got == want, (path, got)
+srv.shutdown()
+
 # two vantage points must agree before a file counts as gone
 r = lambda s, **kw: dict({"url": u, "status": s}, **kw)
 assert c.verdict(c.settle(u, [r(404), r(403)])) == "unknown"

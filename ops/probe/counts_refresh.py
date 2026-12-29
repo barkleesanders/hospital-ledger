@@ -8,6 +8,8 @@ registry back). Only each hospital's MRF fields change, and only on evidence:
   a candidate file answers with data            -> has_live_mrf true, mrf_verified = this probe
   every candidate answers 404/410, twice        -> has_live_mrf false
   anything else (403, 5xx, timeout, HTML page)  -> the record is left exactly as it was
+  the live mrf_url is a denied pair             -> it is another hospital's file: unless another
+                                                   candidate answers with data, has_live_mrf false
 Candidates are the live mrf_url and the discovery database's mrf_seed rows, minus denied pairs.
 CCN 150042 is never touched. prices/ is never written. Probe answers are checkpointed per chunk,
 so a killed run resumes. Publishing takes the R2 publish lock, goes through hl_r2_guard, writes
@@ -77,13 +79,14 @@ def apply_probe(hospitals, seeds, answers, denied, now):
     out = []
     for rec in hospitals:
         cands = candidates(rec, seeds, denied)
-        if rec["ccn"] in QUARANTINE or not cands:
+        cur = rec.get("mrf_url") if rec.get("has_live_mrf") else None
+        wrong = bool(cur) and denied(rec["ccn"], cur)      # deny list is evidence; no probe needed
+        if rec["ccn"] in QUARANTINE or not (cands or wrong):
             out.append(rec)
             continue
         verdicts = [answers.get(u, {}).get("verdict", "unknown") for u, _ in cands]
-        cur = rec.get("mrf_url") if rec.get("has_live_mrf") else None
         pick = None
-        if cur and cands[0][0] == cur and verdicts[0] == "unknown":
+        if cur and cands and cands[0][0] == cur and verdicts[0] == "unknown":
             out.append(rec)            # the live file could not be judged: never swap or drop it
             continue
         for (url, fmt), v in zip(cands, verdicts):
@@ -97,7 +100,7 @@ def apply_probe(hospitals, seeds, answers, denied, now):
                        mrf_verified=a["at"], mrf_bytes=a.get("total") or (rec.get("mrf_bytes", 0) if url == cur else 0),
                        mrf_source=rec.get("mrf_source") if url == rec.get("mrf_url") else "tpafs-seed")
             out.append(new)
-        elif rec.get("has_live_mrf") and all(v == "gone" for v in verdicts):
+        elif wrong or (rec.get("has_live_mrf") and all(v == "gone" for v in verdicts)):
             out.append(dict({k: v for k, v in rec.items() if k not in MRF_KEYS}, has_live_mrf=False))
         else:
             out.append(rec)
