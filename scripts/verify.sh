@@ -65,6 +65,8 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 # A denied pair listed again by a publisher without the guard: alerted, taken down; unreadable = alert only.
 "$VERIFY_PYTHON" ops/probe/test_denied_live.py
 node ops/probe/test_publish_worker.mjs
+# Weekly counts rebuild off the VM: unjudged files keep their record, holds, resume, manifest last.
+"$VERIFY_PYTHON" ops/probe/test_counts_refresh.py
 # Was predeploy-only: red on pristine HEAD for weeks before anyone deployed (d930135).
 "$VERIFY_PYTHON" scripts/csp_audit.py
 npm run lint:observability

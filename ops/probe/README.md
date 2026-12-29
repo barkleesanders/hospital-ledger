@@ -137,3 +137,19 @@ refusal of a fresh copy of that same file was filed as a routine skip.
   `denied-live.jsonl`. Silent when nothing denied is live. The site caches for 300 s, so detection lags
   an upload by up to about 15 minutes. Install: copy the two units to `~/.config/systemd/user/`,
   `systemctl --user daemon-reload`, `systemctl --user enable --now hl-denied-live.timer`.
+
+## Weekly counts and compliance refresh (`counts_refresh.py`, 2026-12-29)
+
+Replaces the Muse VM job `hospital-ledger-counts-refresh`. `run.sh counts` (timer `hl-counts`, Sundays
+08:00 PT) rebuilds `meta/hospitals.json`, `meta/summary.json` and `meta/manifest.json` from the live copy
+plus one probe of every candidate MRF URL. It never writes `prices/`. A record changes only on evidence:
+data served = live, 404/410 from two vantage points on every candidate = not live, anything else = unchanged.
+Held (nothing uploaded, `hl-counts-alert` fires): compliant down more than 1% or up more than 5% of
+required hospitals, under 85% of URLs answered or under 65% of live files readable, a summary this code
+cannot reproduce, a held publish lock, a pending consumer publish, or a guard refusal. Probe answers are
+checkpointed in `~/.local/state/hl-counts/runs/`; a run younger than 48 h resumes. The previous objects
+are kept in the run's `before/`. By hand without publishing: `python3 counts_refresh.py`.
+
+Install: copy `systemd/hl-counts*` to `~/.config/systemd/user/`, copy `counts_refresh.py` and
+`scripts/validate_site_data.py` beside `run.sh`. Enable the timer only after the VM job is disabled and
+its `hl-counts-refresh.service` is inactive: the VM publishes without the R2 lock.

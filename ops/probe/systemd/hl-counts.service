@@ -1,0 +1,12 @@
+[Unit]
+Description=Hospital Ledger weekly counts refresh: probe, rebuild compliance, gated publish (off the Muse VM)
+StartLimitIntervalSec=86400
+StartLimitBurst=3
+OnFailure=hl-counts-alert.service
+[Service]
+Type=oneshot
+ExecStart=%h/tools/hl-probe/run.sh counts
+Restart=on-failure
+RestartSec=600
+TimeoutStartSec=2h
+MemoryMax=2G

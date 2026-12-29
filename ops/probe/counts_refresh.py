@@ -1,0 +1,367 @@
+#!/usr/bin/env python3
+"""counts_refresh — the weekly counts/compliance rebuild, off the Muse VM.
+
+  counts_refresh.py [--state DIR] [--live]        without --live: probe, build, validate, no upload
+
+The live meta/hospitals.json is the base, never a local ledger DB (a stale DB would roll the
+registry back). Only each hospital's MRF fields change, and only on evidence:
+  a candidate file answers with data            -> has_live_mrf true, mrf_verified = this probe
+  every candidate answers 404/410, twice        -> has_live_mrf false
+  anything else (403, 5xx, timeout, HTML page)  -> the record is left exactly as it was
+Candidates are the live mrf_url and the discovery database's mrf_seed rows, minus denied pairs.
+CCN 150042 is never touched. prices/ is never written. Probe answers are checkpointed per chunk,
+so a killed run resumes. Publishing takes the R2 publish lock, goes through hl_r2_guard, writes
+the manifest last and byte-verifies. Exit 0 = done, 1 = failed or held (nothing uploaded unless it
+says INCOMPLETE).
+"""
+import argparse, fcntl, hashlib, json, os, sqlite3, subprocess, sys, time
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+for p in (HERE, os.path.join(HERE, "..", "..", "scripts")):
+    if p not in sys.path:
+        sys.path.append(p)
+import probe
+import r2_cloud
+from site_data_metrics import price_index_metrics
+
+HOSP, SUMMARY, MANIFEST, INDEX = "meta/hospitals.json", "meta/summary.json", "meta/manifest.json", "prices/index.json"
+QUARANTINE = {"150042"}
+CHUNK = 400
+MAX_DROP, MAX_RISE = 0.01, 0.05     # change in compliant, as a share of required hospitals
+MIN_ANSWERED = 0.85                 # URLs that got any HTTP status
+MIN_CURRENT_OK = 0.65               # live mrf_urls that served data (detector measured 0.78 on 2026-12-28)
+RUN_TTL_H = 48
+MRF_KEYS = ("mrf_url", "mrf_format", "mrf_bytes", "mrf_status", "mrf_verified", "mrf_source")
+
+
+def sha(b): return hashlib.sha256(b).hexdigest()
+def stamp(): return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+def dumps(o): return json.dumps(o, separators=(",", ":")).encode()
+
+
+def verdict(row):
+    if row.get("status") in (200, 206):
+        html = row.get("html") or (row.get("ctype") or "").lower().startswith("text/html")
+        return "unknown" if html else "ok"
+    return "gone" if row.get("status") in (404, 410) else "unknown"
+
+
+def load_seeds(db_path):
+    with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as db:
+        rows = db.execute("select ccn, mrf_url, file_format from mrf_seed where mrf_url like 'http%' "
+                          "order by ccn, mrf_url").fetchall()
+    out = {}
+    for ccn, url, fmt in rows:
+        out.setdefault(ccn, []).append((url, fmt or ""))
+    return out
+
+
+def candidates(rec, seeds, denied):
+    """Ordered (url, format) for one hospital: the live URL first. denied(ccn, url) -> bool."""
+    out, seen = [], set()
+    cur = [(rec["mrf_url"], rec.get("mrf_format", ""))] if rec.get("mrf_url") else []
+    for url, fmt in cur + seeds.get(rec["ccn"], []):
+        if url.startswith("http") and url not in seen and not denied(rec["ccn"], url):
+            seen.add(url)
+            out.append((url, fmt))
+    return out
+
+
+def apply_probe(hospitals, seeds, answers, denied, now):
+    """New registry list from the live one. answers = {url: probe row with 'verdict'}."""
+    out = []
+    for rec in hospitals:
+        cands = candidates(rec, seeds, denied)
+        if rec["ccn"] in QUARANTINE or not cands:
+            out.append(rec)
+            continue
+        verdicts = [answers.get(u, {}).get("verdict", "unknown") for u, _ in cands]
+        cur = rec.get("mrf_url") if rec.get("has_live_mrf") else None
+        pick = None
+        if cur and cands[0][0] == cur and verdicts[0] == "unknown":
+            out.append(rec)            # the live file could not be judged: never swap or drop it
+            continue
+        for (url, fmt), v in zip(cands, verdicts):
+            if v == "ok":
+                pick = (url, fmt)
+                break
+        if pick:
+            url, fmt = pick
+            a = answers[url]
+            new = dict(rec, has_live_mrf=True, mrf_url=url, mrf_format=fmt, mrf_status=a["status"],
+                       mrf_verified=a["at"], mrf_bytes=a.get("total") or (rec.get("mrf_bytes", 0) if url == cur else 0),
+                       mrf_source=rec.get("mrf_source") if url == rec.get("mrf_url") else "tpafs-seed")
+            out.append(new)
+        elif rec.get("has_live_mrf") and all(v == "gone" for v in verdicts):
+            out.append(dict({k: v for k, v in rec.items() if k not in MRF_KEYS}, has_live_mrf=False))
+        else:
+            out.append(rec)
+    return out
+
+
+def summarize(hospitals, base, entries, now):
+    """scripts/build_site_data.py's summary, from registry records instead of the ledger DB."""
+    required = [h for h in hospitals if h["required"]]
+    compliant = [h for h in required if h["has_live_mrf"]]
+    missing = [h for h in required if not h["has_live_mrf"]]
+    enf = lambda h: h.get("enforcement_count", 0)
+    missing_enf = sorted((h for h in missing if enf(h) > 0), key=lambda h: -enf(h))
+    states, types = {}, {}
+    for h in required:
+        for table, key in ((states, h["state"]), (types, h["type"])):
+            t = table.setdefault(key, {"total": 0, "live": 0})
+            t["total"] += 1
+            t["live"] += bool(h["has_live_mrf"])
+    pct = lambda t: round(100 * t["live"] / t["total"], 1)
+    out = dict(base)
+    out.update({
+        "generated_at": now,
+        "total_facilities": len(hospitals),
+        "cms_required_total": len(required),
+        "live_mrf_total": sum(bool(h["has_live_mrf"]) for h in hospitals),
+        "compliant": len(compliant),
+        "compliance_pct": round(100 * len(compliant) / len(required), 1),
+        "missing": len(missing),
+        "under_enforcement": sum(enf(h) > 0 for h in required),
+        "missing_with_enforcement": len(missing_enf),
+        "enforcement_actions_total": sum(enf(h) for h in required),
+        **price_index_metrics(hospitals, entries),
+        "states": sorted(({"state": s, **t, "pct": pct(t)} for s, t in states.items() if t["total"] >= 5),
+                         key=lambda x: x["pct"]),
+        "types": sorted(({"type": k, **t, "pct": pct(t)} for k, t in types.items()), key=lambda x: -x["total"]),
+        "worst_offenders": [{"ccn": h["ccn"], "name": h["name"], "city": h["city"], "state": h["state"],
+                             "enforcement_count": enf(h)} for h in missing_enf[:25]],
+    })
+    return out
+
+
+PARITY = ("total_facilities", "cms_required_total", "live_mrf_total", "compliant", "compliance_pct", "missing",
+          "under_enforcement", "missing_with_enforcement", "enforcement_actions_total",
+          "standardized_price_index_hospitals", "standardized_price_hospitals", "standardized_price_rows")
+
+
+def build(base, hospitals_new, now):
+    """(files, report) from live objects {key: bytes}. Raises ValueError to hold the run."""
+    old = json.loads(base[HOSP])
+    summary, manifest = json.loads(base[SUMMARY]), json.loads(base[MANIFEST])
+    entries = json.loads(base[INDEX])["hospitals"]
+    again = summarize(old, summary, entries, summary["generated_at"])
+    drift = [k for k in PARITY if again.get(k) != summary.get(k)]
+    if drift:
+        raise ValueError(f"this code does not reproduce the live summary ({', '.join(drift)}): not publishing")
+    if manifest["artifacts"][INDEX]["sha256"] != sha(base[INDEX]):
+        raise ValueError("live manifest does not describe the live price index: not publishing over it")
+    if [h["ccn"] for h in old] != [h["ccn"] for h in hospitals_new]:
+        raise ValueError("registry CCN list changed")
+    new = summarize(hospitals_new, summary, entries, now)
+    delta = new["compliant"] - summary["compliant"]
+    req = summary["cms_required_total"]
+    if delta < -MAX_DROP * req or delta > MAX_RISE * req:
+        raise ValueError(f"compliant would move {summary['compliant']} -> {new['compliant']}: held for a person")
+    files = {HOSP: dumps(hospitals_new), SUMMARY: dumps(new)}
+    manifest.update(generated_at=now, producer="hl-counts-oracle", refresh_tier="counts",
+                    note=f"counts_refresh {now} compliant {summary['compliant']}->{new['compliant']}")
+    for key in (HOSP, SUMMARY):
+        manifest["artifacts"][key] = {"bytes": len(files[key]), "sha256": sha(files[key])}
+    for k in list(manifest.get("summary") or {}):
+        manifest["summary"][k] = new.get(k)
+    files[MANIFEST] = json.dumps(manifest, indent=2, sort_keys=True).encode()
+    flips = lambda a, b: sorted(x["ccn"] for x, y in zip(old, hospitals_new) if x["has_live_mrf"] is a and y["has_live_mrf"] is b)
+    report = {"at": now, "compliant": [summary["compliant"], new["compliant"]],
+              "live_mrf_total": [summary["live_mrf_total"], new["live_mrf_total"]],
+              "turned_live": flips(False, True), "turned_dead": flips(True, False)}
+    return files, report
+
+
+def write(path, body):
+    with open(path + ".tmp", "wb") as f:
+        f.write(body)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(path + ".tmp", path)
+
+
+def read(path):
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def run_dir(state):
+    """The unfinished run younger than RUN_TTL_H, else a new one."""
+    root = os.path.join(state, "runs")
+    os.makedirs(root, exist_ok=True)
+    for name in sorted(os.listdir(root), reverse=True)[:1]:
+        d = os.path.join(root, name)
+        age = time.time() - os.path.getmtime(d)
+        if not os.path.exists(os.path.join(d, "complete")) and age < RUN_TTL_H * 3600:
+            return d
+    d = os.path.join(root, stamp().replace(":", "").replace("-", ""))
+    os.makedirs(d)
+    return d
+
+
+def probe_all(urls, path, fetch):
+    """{url: row} with every URL answered once; appends to path one chunk at a time."""
+    done = {}
+    if os.path.exists(path):
+        for line in read(path).split(b"\n"):
+            try:
+                r = json.loads(line)
+                done[r["url"]] = r
+            except (ValueError, KeyError):
+                pass                                   # a torn last line: probed again
+    todo = [u for u in urls if u not in done]
+    print(f"probe: {len(urls)} urls, {len(done)} from checkpoint, {len(todo)} to go", flush=True)
+    for i in range(0, len(todo), CHUNK):
+        at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        rows = fetch(todo[i:i + CHUNK])
+        with open(path, "a") as f:
+            f.write("\n")
+            for r in rows:
+                keep = {"url": r["url"], "status": r.get("status"), "total": r.get("total"), "verdict": verdict(r), "at": at}
+                done[r["url"]] = keep
+                f.write(json.dumps(keep) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        print(f"probe: {min(i + CHUNK, len(todo))}/{len(todo)}", flush=True)
+    return done
+
+
+def settle(url, votes):
+    """One row from the vantage points that looked: data wins; gone needs two of them to say so."""
+    good = next((r for r in votes if verdict(r) == "ok"), None)
+    if good:
+        return good
+    gone = [r for r in votes if verdict(r) == "gone"]
+    if len(gone) >= 2:
+        return gone[0]
+    other = next((r for r in votes if verdict(r) != "gone" and r.get("status") is not None), None)
+    return other or {"url": url, "status": 0 if gone else None}     # 0: answered, not judged
+
+
+def make_fetch(token, worker):
+    def fetch(urls):
+        os.environ["HL_PROBE_TOKEN"] = token
+        votes = {r["url"]: [r] for r in probe.run_worker(urls, worker, 30)}
+        for r in probe.run_direct([u for u in urls if verdict(votes[u][0]) != "ok"], 64):
+            votes[r["url"]].append(r)
+        left = [u for u in urls if verdict(settle(u, votes[u])) == "unknown"]
+        for r in probe.run_mini(left):
+            votes[r["url"]].append(r)
+        return [dict(settle(u, votes[u]), url=u) for u in urls]
+    return fetch
+
+
+def gates(hospitals, seeds, answers, denied):
+    urls = {u for h in hospitals for u, _ in candidates(h, seeds, denied)}
+    answered = sum(answers.get(u, {}).get("status") is not None for u in urls) / max(1, len(urls))
+    cur = [h["mrf_url"] for h in hospitals if h.get("has_live_mrf") and h.get("mrf_url")]
+    ok = sum(answers.get(u, {}).get("verdict") == "ok" for u in cur) / max(1, len(cur))
+    if answered < MIN_ANSWERED or ok < MIN_CURRENT_OK:
+        raise ValueError(f"probe measured the transport, not the hospitals (answered {answered:.0%}, "
+                         f"live files readable {ok:.0%})")
+    return {"urls": len(urls), "answered": round(answered, 3), "live_files_ok": round(ok, 3)}
+
+
+def validate(run, files, index_b):
+    tree = os.path.join(run, "tree")
+    for key, body in {**files, INDEX: index_b}.items():
+        path = os.path.join(tree, key)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        write(path, body)
+    script = next(p for p in (os.path.join(HERE, "validate_site_data.py"),
+                              os.path.join(HERE, "..", "..", "scripts", "validate_site_data.py")) if os.path.exists(p))
+    if subprocess.run([sys.executable, script, tree, "--tier", "counts", "--quiet"]).returncode:
+        raise ValueError("validate_site_data.py --tier counts failed")
+
+
+def publish(run, seeds, answers, denied, live, r2=r2_cloud):
+    """Lock, read live, build, validate, upload (manifest last), byte-verify."""
+    owner = "hl-counts-" + os.path.basename(run)
+    if live and not r2.lock("acquire", owner, 900):
+        raise ValueError("publish lock held elsewhere")
+    try:
+        base, etags = {}, {}
+        for key in (HOSP, SUMMARY, MANIFEST, INDEX):
+            base[key], etags[key] = r2.guard_fetch(key)
+            if base[key] is None:
+                raise ValueError(f"live {key} is missing")
+        hospitals = json.loads(base[HOSP])
+        probed = gates(hospitals, seeds, answers, denied)
+        now = stamp()
+        files, report = build(base, apply_probe(hospitals, seeds, answers, denied, now), now)
+        validate(run, files, base[INDEX])
+        report["probe"] = probed
+        write(os.path.join(run, "report.json"), json.dumps(report, indent=1).encode())
+        print(json.dumps({**report, "turned_live": len(report["turned_live"]), "turned_dead": len(report["turned_dead"])}))
+        for key in (HOSP, SUMMARY, MANIFEST):              # what live held, kept for a rollback by hand
+            path = os.path.join(run, "before", key)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            write(path, base[key])
+        pairs = [x for key in (HOSP, SUMMARY, MANIFEST) for x in (os.path.join(run, "tree", key), key)]
+        if not live:
+            if r2.main(["--guard-check", *pairs]):
+                raise ValueError("hl_r2_guard would refuse this upload")
+            print("dry run: built, validated, guard passed; nothing uploaded")
+            return 0
+        cas = os.path.join(run, "cas.json")
+        write(cas, json.dumps({MANIFEST: etags[MANIFEST]}).encode())
+        os.environ.update(HL_LOCK_OWNER=owner, HL_CAS_FILE=cas,
+                          HL_R2_BASE=",".join(f"{k}={sha(base[k])}" for k in (HOSP, SUMMARY, MANIFEST)))
+        rc = r2.main(pairs)
+        landed = {k: r2.get_sha256(k) == sha(files[k]) for k in (HOSP, SUMMARY, MANIFEST)}
+        print(json.dumps({"rc": rc, "byte_verified": landed}))
+        if rc or not all(landed.values()):
+            raise ValueError("INCOMPLETE: upload or byte-verify failed; copies of the previous objects are in "
+                             + os.path.join(run, "before"))
+        return 0
+    finally:
+        if live:
+            r2.lock("release", owner)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--state", default=os.path.expanduser("~/.local/state/hl-counts"))
+    ap.add_argument("--db", default=os.path.expanduser("~/.local/state/hl-discovery/db/hospital_ledger.db"))
+    ap.add_argument("--inflight", default=os.path.expanduser("~/.local/state/hl-probe/cloud_inflight.json"))
+    ap.add_argument("--worker", default="https://hl-probe.barkleesanders.workers.dev/probe")
+    ap.add_argument("--live", action="store_true")
+    a = ap.parse_args(argv)
+    os.makedirs(a.state, exist_ok=True)
+    lock = open(os.path.join(a.state, "lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        import hl_r2_guard
+        deny = hl_r2_guard.load_denylist()
+        denied = lambda ccn, url: ccn in deny and bool(
+            hl_r2_guard._denied(deny, ccn, json.dumps({"source_url": url, "hospital_name": ""}).encode()))
+        if a.live and os.path.exists(a.inflight):
+            raise ValueError("an interrupted cloud publish is pending; hl-consume must finish it first")
+        os.environ.setdefault("HL_PUBLISH_URL", "https://hl-publish.barkleesanders.workers.dev")
+        with open(os.path.expanduser("~/.config/hl-cloud/token")) as f:
+            os.environ.setdefault("HL_PUBLISH_TOKEN", f.read().strip())
+        with open(os.path.expanduser("~/.config/hl-probe/token")) as f:
+            probe_token = f.read().strip()
+        seeds = load_seeds(a.db)
+        live_reg = r2_cloud.guard_fetch(HOSP)[0]
+        if live_reg is None:
+            raise ValueError(f"live {HOSP} is missing")
+        urls = sorted({u for h in json.loads(live_reg) for u, _ in candidates(h, seeds, denied)})
+        run = run_dir(a.state)
+        answers = probe_all(urls, os.path.join(run, "probe.jsonl"), make_fetch(probe_token, a.worker))
+        publish(run, seeds, answers, denied, a.live)
+        if a.live:
+            write(os.path.join(run, "complete"), stamp().encode())
+        return 0
+    except BlockingIOError:
+        print("another counts refresh is running", file=sys.stderr)
+        return 1
+    except (ValueError, OSError, RuntimeError, sqlite3.Error, KeyError) as e:
+        print(f"STOP: {type(e).__name__}: {e}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

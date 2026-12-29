@@ -1,0 +1,7 @@
+[Unit]
+Description=Weekly HL counts refresh, Sundays 08:00 PT (replaces the Muse VM job)
+[Timer]
+OnCalendar=Sun *-*-* 08:00:00 America/Los_Angeles
+Persistent=true
+[Install]
+WantedBy=timers.target

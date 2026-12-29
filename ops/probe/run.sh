@@ -20,6 +20,9 @@ detect)
   [ $rc -eq 0 ] || python3 monitor.py "$S"
   exit $rc ;;
 monitor) exec python3 monitor.py "$S" ;;
+counts)
+  # Weekly (hl-counts.timer): probe every candidate MRF URL, rebuild compliance, publish meta/* only.
+  exec python3 counts_refresh.py --live ;;
 denied-live)
   # Every 10 minutes: is a denied (CCN, source file) pair live? Alert, then live_takedown.py plan/apply.
   # Silent and rc 0 when none is. One at a time: a takedown can outlast the timer period.
@@ -44,5 +47,5 @@ consume|consume-mini)
   python3 "$script" --limit "${HL_CONSUME_LIMIT:-40}" --live; rc=$?
   [ $rc -eq 0 ] || { echo "$rc $(date -u +%FT%TZ)" > "$S/consume-failed"; python3 monitor.py "$S"; exit $rc; }
   rm -f "$S/consume-failed" ;;
-*) echo "usage: run.sh detect|monitor|identity|denied-live|consume|consume-mini" >&2; exit 2 ;;
+*) echo "usage: run.sh counts|detect|monitor|identity|denied-live|consume|consume-mini" >&2; exit 2 ;;
 esac

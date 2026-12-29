@@ -1,0 +1,5 @@
+[Unit]
+Description=Alert: the weekly counts refresh failed or was held
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash -c 'python3 -I %h/tools/fleet-alert/fleet_alert.py --source hl-counts --kind failed --detail "[Hospital Ledger] weekly counts refresh failed or was held on Oracle; see journalctl --user -u hl-counts"'
