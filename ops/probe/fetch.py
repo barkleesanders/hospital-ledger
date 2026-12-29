@@ -19,17 +19,19 @@ def fetch(job):
 
 
 def via_mini(job):
+    """Browser user agent first, then the same with browser headers: some hosts answer only the second."""
     dest, t0 = os.path.join(run, "src", job["ccn"]), time.time()
-    cmd = shlex.join(["curl", "-sS", "-L", "--fail", "-m", "600", "--max-filesize", str(mc.MAX_SOURCE_BYTES),
-                      "-A", mc.UAS[1], job["url"]])
-    try:
-        with open(dest, "wb") as out:
-            rc = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", MINI, cmd],
-                                stdout=out, stderr=subprocess.DEVNULL, timeout=660).returncode
-    except subprocess.TimeoutExpired:
-        return None
-    if rc == 0 and 0 < os.path.getsize(dest) <= mc.MAX_SOURCE_BYTES and not mc.is_html(dest):
-        return {"bytes": os.path.getsize(dest), "fetch_s": round(time.time() - t0, 1), "via": "mini"}
+    for extra in mc.METHODS[1:]:
+        cmd = shlex.join(["curl", "-sS", "-L", "--fail", "-m", "600", "--max-filesize", str(mc.MAX_SOURCE_BYTES),
+                          *extra, job["url"]])
+        try:
+            with open(dest, "wb") as out:
+                rc = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", MINI, cmd],
+                                    stdout=out, stderr=subprocess.DEVNULL, timeout=660).returncode
+        except subprocess.TimeoutExpired:
+            return None
+        if rc == 0 and 0 < os.path.getsize(dest) <= mc.MAX_SOURCE_BYTES and not mc.is_html(dest):
+            return {"bytes": os.path.getsize(dest), "fetch_s": round(time.time() - t0, 1), "via": "mini"}
     return None
 
 

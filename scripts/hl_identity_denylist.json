@@ -3735,6 +3735,15 @@
    "file_address": "269-01 76th Ave, New Hyde Park, NY, 11040",
    "reason": "name-mismatch-address-contradicts",
    "decided": "2026-12-29 hl-finish-compliant-as1: same file already denied for other CCNs from its header; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital. Registry link only."
+  },
+  {
+   "ccn": "150023",
+   "source_url": "https://www.spartanburgregional.com/sites/default/files/2026-04/474491361_union-medical-center_standardcharges.json",
+   "registry_name": "UNION HOSPITAL INC (TERRE HAUTE, IN)",
+   "file_name": "Union Medical Center",
+   "file_address": "322 West South Street, Union, SC 29379",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as2: header read through the Mini (name, SC address, NPI 1396129201); union.health cms-hpt.txt assigns Terre Haute its own file."
   }
  ]
 }

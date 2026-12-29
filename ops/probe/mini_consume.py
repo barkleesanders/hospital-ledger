@@ -73,18 +73,21 @@ def is_html(path):
 _hosts, _hosts_lock = {}, threading.Lock()
 
 
+# the three curl methods, in order; fetch.py's Mini leg uses the last two
+METHODS = [["-A", UAS[0]], ["-A", UAS[1]],
+           ["-A", UAS[1], "--http1.1", "--compressed", "-H", "Accept: text/csv,application/json,*/*",
+            "-H", "Accept-Language: en-US,en;q=0.9"]]
+
+
 def fetch(job, run):
     """Three methods; a failure is a recorded skip, never a statement about the hospital."""
     ccn, url = job["ccn"], job["url"]
     dest = os.path.join(run, "src", ccn)
     with _hosts_lock:
         sem = _hosts.setdefault(urllib.parse.urlparse(url).hostname, threading.Semaphore(2))
-    methods = [["-A", UAS[0]], ["-A", UAS[1]],
-               ["-A", UAS[1], "--http1.1", "--compressed", "-H", "Accept: text/csv,application/json,*/*",
-                "-H", "Accept-Language: en-US,en;q=0.9"]]
     errors, t0 = [], time.time()
     with sem:
-        for extra in methods:
+        for extra in METHODS:
             r = subprocess.run(["curl", "-sS", "-L", "--fail", "-m", "600", "--max-filesize", str(MAX_SOURCE_BYTES),
                                 "-o", dest, *extra, url], capture_output=True, text=True, timeout=660)
             if r.returncode == 63:
