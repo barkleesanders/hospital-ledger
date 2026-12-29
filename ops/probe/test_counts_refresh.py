@@ -54,6 +54,36 @@ for answers, seeds in (([], None), ([unk("https://x/new")], other), ([gone("http
 assert apply([rec("000001")], [ok("https://x/new")], other, wrong)[0]["mrf_url"] == "https://x/new"
 assert apply([rec("150042")], [], None, lambda ccn, url: True)[0] == rec("150042"), "quarantine beats the deny list"
 
+# a published page's source is a candidate, last, and still judged; an unreadable site stops the count
+pages = {"000001": "https://x.org/page.csv", "000002": "https://x.org/seeded", "000003": "", "000004": c.SITE + "/x",
+         "000005": "https://x.org/e", "000006": "https://x.org/f", "000007": "https://x.org/g", "000008": "https://x.org/h",
+         "000009": "https://x.org/i", "000010": "https://x.org/j"}
+entries = [{"ccn": k, "n": 3} for k in pages] + [{"ccn": "000099", "n": 0}]
+table = {"000001": [("https://x.org/old", "json")], "000002": [("https://x.org/seeded", "csv")]}
+got = c.add_page_sources(table, entries, pages.__getitem__)
+assert got["000001"] == [("https://x.org/old", "json"), ("https://x.org/page.csv", "csv")], got["000001"]
+assert got["000002"] == table["000002"] and "000003" not in got and "000004" not in got and "000099" not in got
+assert table["000001"] == [("https://x.org/old", "json")], "the seed table passed in is not changed"
+missing = rec("000001", False)
+assert apply([missing], [ok("https://x.org/page.csv")], got)[0]["mrf_url"] == "https://x.org/page.csv"
+assert apply([missing], [ok("https://x.org/page.csv")], got, judge=lambda r, u: "no")[0] == missing
+for bad in ("http://127.0.0.1:8899/mrf.json", "http://localhost/x", "http://10.0.0.5/x", "http://[::1]/x",
+            "https://web.archive.org/web/1/https://h.org/a.csv", c.SITE + "/x", "ftp://h.org/a", "http://[bad", "httpfoo"):
+    assert not c.public_source(bad), bad
+assert c.public_source("https://www.h.org/a.csv") and c.public_source("http://h.org/a.csv")
+c.SOURCES_DEADLINE_S, was = -1, c.SOURCES_DEADLINE_S
+try:
+    c.add_page_sources(table, entries, pages.__getitem__)
+    raise SystemExit("counted although the site never answered in time")
+except ValueError:
+    pass
+c.SOURCES_DEADLINE_S = was
+try:
+    c.add_page_sources(table, entries, lambda ccn: "")
+    raise SystemExit("counted although no page gave a source")
+except ValueError:
+    pass
+
 # the probe follows redirects; 403/429/timeouts are never "gone"
 import threading, http.server
 class H(http.server.BaseHTTPRequestHandler):

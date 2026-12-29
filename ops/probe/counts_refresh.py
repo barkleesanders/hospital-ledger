@@ -14,7 +14,10 @@ registry back). Only each hospital's MRF fields change, and only on evidence:
                                                    the existing link stays and counts by its own liveness
   the live mrf_url is a denied pair             -> it is another hospital's file: unless another
                                                    candidate answers with data, has_live_mrf false
-Candidates are the live mrf_url and the discovery database's mrf_seed rows, minus denied pairs.
+Candidates are the live mrf_url, the discovery database's mrf_seed rows and the source file of the
+hospital's published price page, minus denied pairs. A page's source is judged like any other new
+link: publishing a page never records its link in mrf_seed, so without this the count lists a
+hospital as missing while the site shows its own file (2026-12-29: 4090 counted, 4199 true).
 CCN 150042 is never touched. prices/ is never written. Probe answers are checkpointed per chunk,
 so a killed run resumes. Publishing takes the R2 publish lock, goes through hl_r2_guard, writes
 the manifest last and byte-verifies. Exit 0 = done, 1 = failed or held (nothing uploaded unless it
@@ -43,6 +46,9 @@ MAX_DROP, MAX_RISE = 0.01, 0.05     # change in compliant, as a share of require
 MIN_ANSWERED = 0.85                 # URLs that got any HTTP status
 MIN_CURRENT_OK = 0.65               # live mrf_urls that served data (detector measured 0.78 on 2026-12-28)
 RUN_TTL_H = 48
+SITE = "https://hospitalledger.com"
+MAX_BLANK_SOURCES = 0.20            # pages whose source cannot be read (24 of 5,609 have none, 2026-12-28)
+SOURCES_DEADLINE_S = 900            # measured 107 s for 5,392 pages; a hung site must not eat the 2 h unit
 BUNDLE = os.path.expanduser("~/.local/share/hl-cloud/state.tar.gz")     # holds + verdicts, kept by sync_state
 BUNDLE_MAX_DAYS = 7                                                     # sync_state.MAX_AGE_DAYS
 MRF_KEYS = ("mrf_url", "mrf_format", "mrf_bytes", "mrf_status", "mrf_verified", "mrf_source")
@@ -71,6 +77,45 @@ def load_seeds(db_path):
     out = {}
     for ccn, url, fmt in rows:
         out.setdefault(ccn, []).append((url, fmt or ""))
+    return out
+
+
+def public_source(url):
+    """True for a link a hospital could have published: http(s) on a public host name. A page's source
+    comes from stored data (two live pages named http://127.0.0.1:8899 on 2026-12-29), and an archive
+    copy or our own site is not the hospital's file."""
+    try:
+        parts = urlsplit(url)
+        host = (parts.hostname or "").rstrip(".")
+    except ValueError:
+        return False
+    if parts.scheme not in ("http", "https") or "." not in host or ":" in host or re.fullmatch(r"[0-9.]+", host):
+        return False
+    ours = urlsplit(SITE).hostname
+    return not any(host == d or host.endswith("." + d)
+                   for d in ("localhost", "local", "internal", "web.archive.org", ours))
+
+
+def add_page_sources(seeds, entries, fetch=None):
+    """seeds plus, last, the source file of each published price page. fetch(ccn) -> url or ''.
+    Raises when too many pages will not say, because that measures the site, not the hospitals."""
+    ccns = sorted(e["ccn"] for e in entries if e.get("n"))
+    fetch = fetch or (lambda c: identity_sweep.live_source_url(c, SITE))
+    stop = time.monotonic() + SOURCES_DEADLINE_S
+    with ThreadPoolExecutor(16) as ex:           # past the deadline a page counts as unread
+        got = dict(zip(ccns, ex.map(lambda c: fetch(c) if time.monotonic() < stop else "", ccns)))
+    blank = sum(not u for u in got.values())
+    if blank > MAX_BLANK_SOURCES * len(got):
+        raise ValueError(f"{blank} of {len(got)} price pages gave no source link: not counting without them")
+    out = {c: list(rows) for c, rows in seeds.items()}
+    added = 0
+    for ccn, url in got.items():
+        if not public_source(url) or any(url == u for u, _ in out.get(ccn, [])):
+            continue
+        ext = urlsplit(url).path.rsplit(".", 1)[-1].lower()
+        out.setdefault(ccn, []).append((url, ext if ext in ("csv", "json", "zip", "xlsx") else ""))
+        added += 1
+    print(f"page sources: {len(got)} pages read, {added} links not in the seed table, {blank} without one", flush=True)
     return out
 
 
@@ -455,10 +500,10 @@ def main(argv=None):
             os.environ.setdefault("HL_PUBLISH_TOKEN", f.read().strip())
         with open(os.path.expanduser("~/.config/hl-probe/token")) as f:
             probe_token = f.read().strip()
-        seeds = load_seeds(a.db)
-        live_reg = r2_cloud.guard_fetch(HOSP)[0]
-        if live_reg is None:
-            raise ValueError(f"live {HOSP} is missing")
+        live_reg, live_index = r2_cloud.guard_fetch(HOSP)[0], r2_cloud.guard_fetch(INDEX)[0]
+        if live_reg is None or live_index is None:
+            raise ValueError(f"live {HOSP} or {INDEX} is missing")
+        seeds = add_page_sources(load_seeds(a.db), json.loads(live_index)["hospitals"])
         urls = sorted({u for h in json.loads(live_reg) for u, _ in candidates(h, seeds, denied)})
         run = run_dir(a.state)
         answers = probe_all(urls, os.path.join(run, "probe.jsonl"), make_fetch(probe_token, a.worker))

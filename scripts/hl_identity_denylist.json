@@ -3510,6 +3510,231 @@
    "file_address": "269-01 76th Ave, New Hyde Park, NY, 11040",
    "reason": "name-mismatch-address-contradicts",
    "decided": "2026-12-28 lane suspects76: read the file's header twice (256 KiB capped), the registry row, NPPES and the publisher's cms-hpt.txt; the header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T22:00:39Z; 8-check disproof found nothing; second read by the coordinator 2026-12-28T22:12Z (live page, registry row; header of 194107 re-fetched)"
+  },
+  {
+   "ccn": "050191",
+   "source_url": "https://www.dignityhealth.org/content/dam/dignity-health/documents/mrf-json/southwest/json/471587223_arizona-general-hospital-laveen-hospital_standardcharges.json?target=%22_blank%22",
+   "registry_name": "ST MARY MEDICAL CENTER (LONG BEACH, CA)",
+   "file_name": "Arizona General Hospital - Laveen",
+   "file_address": "7171 S 51st Ave, Phoenix, AZ",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: header of the archived copy of the exact URL; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "060044",
+   "source_url": "https://www.dignityhealth.org/content/dam/dignity-health/documents/mrf-json/northern-california/json/941196203_st-elizabeth-community-hospital_standardcharges.json?target=%22_blank%22",
+   "registry_name": "ST ELIZABETH HOSPITAL (FORT MORGAN, CO)",
+   "file_name": "St. Elizabeth Community Hospital (Red Bluff)",
+   "file_address": "2550 Sister Mary Columba Dr, Red Bluff, CA",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: file name and publisher index; Fort Morgan has its own file; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "450643",
+   "source_url": "https://stctrprodsnsvc00455826e6.blob.core.windows.net/pt-final-posting-files/58-1162801_DOCTORS-HOSPITAL_standardcharges.json?si=pt-json-access-policy&spr=https&sv=2024-11-04&sr=c&sig=o5IofreS%2F7ETlsnhPakPWCwHVVUZRobywQ5wUKGjVuQ%3D",
+   "registry_name": "DOCTORS HOSPITAL OF LAREDO (LAREDO, TX)",
+   "file_name": "Doctors Hospital of Augusta",
+   "file_address": "Augusta, GA",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: EIN and name equal the own file of CCN 110177; Laredo index lists only its own files; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "171346",
+   "source_url": "https://www.dignityhealth.org/content/dam/dignity-health/documents/mrf-json/southern-california/json/815009488_glendale-memorial-hospital-and-health-center_standardcharges.json?target=%22_blank%22",
+   "registry_name": "HOSPITAL DISTRICT #6 PATTERSON HEALTH CENTER (ANTHONY, KS)",
+   "file_name": "Glendale Memorial Hospital and Health Center",
+   "file_address": "1420 S Central Ave, Glendale, CA",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: file name; Patterson index assigns its own file; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "050239",
+   "source_url": "https://www.dignityhealth.org/content/dam/dignity-health/documents/mrf-json/southern-california/json/815009488_glendale-memorial-hospital-and-health-center_standardcharges.json?target=%22_blank%22",
+   "registry_name": "GLENDALE ADVENTIST MEDICAL CENTER (GLENDALE, CA)",
+   "file_name": "Glendale Memorial Hospital and Health Center",
+   "file_address": "1420 S Central Ave, Glendale, CA",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: file name names a different Glendale hospital (CCN 050058); rows identical to 171346; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "050118",
+   "source_url": "https://stctrprodsnsvc00455826e6.blob.core.windows.net/pt-final-posting-files/58-1162801_DOCTORS-HOSPITAL_standardcharges.json?si=pt-json-access-policy&spr=https&sv=2024-11-04&sr=c&sig=o5IofreS%2F7ETlsnhPakPWCwHVVUZRobywQ5wUKGjVuQ%3D",
+   "registry_name": "DOCTORS HOSPITAL OF MANTECA (MANTECA, CA)",
+   "file_name": "Doctors Hospital of Augusta",
+   "file_address": "Augusta, GA",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: EIN and name equal the own file of CCN 110177; rows identical to 450643; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "050438",
+   "source_url": "https://www.northwell.edu/sites/northwell.edu/files/machine-readable-files/Huntington_Hospital_StandardCharges.zip",
+   "registry_name": "HUNTINGTON HOSPITAL (PASADENA, CA)",
+   "file_name": "Huntington Hospital (Northwell)",
+   "file_address": "Huntington, NY",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: northwell.edu cms-hpt.txt; Pasadena publishes its own file; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "360070",
+   "source_url": "https://www.dignityhealth.org/content/dam/dignity-health/documents/mrf-json/northern-california/json/941196203_mercy-medical-center-mt-shasta_standardcharges.json?target=%22_blank%22",
+   "registry_name": "MERCY MEDICAL CENTER (CANTON, OH)",
+   "file_name": "Mercy Medical Center Mt. Shasta",
+   "file_address": "914 Pine St, Mt Shasta, CA",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: file name and successor header; Canton has its own file; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "060031",
+   "source_url": "https://www.chihealth.com/content/dam/chihealthcom/documents/patients-and-visitors/financial-assistance/price-transparency-standard-charges/470376601_chi-health-st-francis_standardcharges.json",
+   "registry_name": "CENTURA HEALTH-PENROSE ST FRANCIS HEALTH SERVICES (COLORADO SPRINGS, CO)",
+   "file_name": "CHI Health St. Francis",
+   "file_address": "2620 West Faidley Ave, Grand Island, NE",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: header of the archived copy of the exact URL; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "111303",
+   "source_url": "https://glh.org/wp-content/uploads/2018/12/CDM_11-30-18_for_est.xlsx",
+   "registry_name": "JASPER MEMORIAL HOSPITAL (MONTICELLO, GA)",
+   "file_name": "Greenwood Leflore Hospital",
+   "file_address": "Greenwood, MS",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: workbook company property; 1854 of 1855 sampled rows equal the CCN 250099 page; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "111314",
+   "source_url": "https://lifebritestokes.com/wp-content/uploads/814216501_lifebrite-community-hospital-stokes_standardcharges.csv",
+   "registry_name": "LIFEBRITE COMMUNITY HOSPITAL OF EARLY (BLAKELY, GA)",
+   "file_name": "LifeBrite Community Hospital of Stokes",
+   "file_address": "Danbury, NC",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: file name and EIN; the Stokes page links it as its own; Early has its own index; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "140181",
+   "source_url": "https://www.northwell.edu/sites/northwell.edu/files/machine-readable-files/South_Shore_University_Hospital_StandardCharges.zip",
+   "registry_name": "SOUTH SHORE HOSPITAL (CHICAGO, IL)",
+   "file_name": "South Shore University Hospital",
+   "file_address": "Bay Shore, NY",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: northwell.edu cms-hpt.txt; no Chicago site listed; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "141320",
+   "source_url": "https://www.parisregionalhealth.com/docs/ahparisregionalhealthlibraries/hcl/mrf3q25/331073948_paris-regional-medical-center_standardcharges.csv",
+   "registry_name": "PARIS COMMUNITY HOSPITAL (PARIS, IL)",
+   "file_name": "Paris Regional Medical Center",
+   "file_address": "865 Deshong Dr, Paris, TX",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: file header; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "141320",
+   "source_url": "https://www.parisregionalhealth.com/docs/ahparisregionalhealthlibraries/hcl/mrf3q263/331073948_paris-regional-medical-center_standardcharges.csv",
+   "registry_name": "PARIS COMMUNITY HOSPITAL (PARIS, IL)",
+   "file_name": "Paris Regional Medical Center",
+   "file_address": "865 Deshong Dr, Paris, TX",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: file header; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital. Registry link to the same file."
+  },
+  {
+   "ccn": "171365",
+   "source_url": "https://stctrprodsnsvc00455826e6.blob.core.windows.net/pt-final-posting-files/62-1113733_HENRICO-DOCTORS-HOSPITAL---FOREST_standardcharges.json?si=pt-json-access-policy&spr=https&sv=2024-11-04&sr=c&sig=o5IofreS%2F7ETlsnhPakPWCwHVVUZRobywQ5wUKGjVuQ%3D",
+   "registry_name": "HANOVER HOSPITAL (HANOVER, KS)",
+   "file_name": "Henrico Doctors' Hospital",
+   "file_address": "Richmond, VA",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: header of the current file; nothing covers Hanover, KS; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "171365",
+   "source_url": "https://stctrprodsnsvc00455826e6.blob.core.windows.net/pt-final-posting-files/62-1113733_HENRICO-DOCTORS-HOSPITAL---FOREST_standardcharges.json?si=dpx-pt-json-access-policy&spr=https&sv=2026-02-06&sr=c&sig=ks%2BgfAjyEHlZmeP2PYJ%2f9NpMuCoRStjTb2bhIy9Y6LM%3D",
+   "registry_name": "HANOVER HOSPITAL (HANOVER, KS)",
+   "file_name": "Henrico Doctors' Hospital",
+   "file_address": "Richmond, VA",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: header of the current file; nothing covers Hanover, KS; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital. Registry link to the same file."
+  },
+  {
+   "ccn": "310050",
+   "source_url": "https://www.commonspirit.org/content/dam/commonspiritorg/en/chisj/soky/finance/price-transparency/611334601_the-womens-hospital-at-saint-joseph-east_standardcharges.json",
+   "registry_name": "SAINT CLARE'S HOSPITAL/ DENVILLE CAMPUS (DENVILLE, NJ)",
+   "file_name": "Saint Joseph East / The Women's Hospital",
+   "file_address": "150 N Eagle Creek Dr, Lexington, KY",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: header of the archived copy of the exact URL; rows identical to CCN 180143; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "330151",
+   "source_url": "https://web-ih-sc-prd-hdl-wus2.azurewebsites.net/-/media/files/intermountain-health/locations/hospital-prices/810231785_st-james-healthcare_standardcharges.ashx",
+   "registry_name": "ST JAMES HOSPITAL (HORNELL, NY)",
+   "file_name": "St. James Healthcare",
+   "file_address": "400 S Clark St, Butte, MT",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: file header; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "281362",
+   "source_url": "https://www.northwell.edu/sites/northwell.edu/files/machine-readable-files/Phelps_Hospital_StandardCharges.zip",
+   "registry_name": "PHELPS MEMORIAL HEALTH CENTER (HOLDREGE, NE)",
+   "file_name": "Phelps Hospital (Northwell)",
+   "file_address": "701 N Broadway, Sleepy Hollow, NY",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: archived zip header of the exact URL; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "510008",
+   "source_url": "https://wvumedicine.org/wp-content/uploads/2026/04/340719172_Barnesville-Hospital-Association-Inc._standardcharges.csv",
+   "registry_name": "BERKELEY MEDICAL CENTER (MARTINSBURG, WV)",
+   "file_name": "Barnesville Hospital",
+   "file_address": "639 W Main St, Barnesville, OH",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: wvumedicine.org cms-hpt.txt assigns this file to Barnesville; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "241377",
+   "source_url": "https://www.allinahealth.org/-/media/allina-health/files/customer-service/billing-and-insurance/price-transparency/363261413_allina-health-faribault-medical-center_standardcharges.csv",
+   "registry_name": "ST FRANCIS MEDICAL CENTER (BRECKENRIDGE, MN)",
+   "file_name": "Allina Health Faribault Medical Center",
+   "file_address": "200 State Ave, Faribault, MN",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: file name and Allina index; every live row pair is in the CCN 240071 page and none in the own file; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital."
+  },
+  {
+   "ccn": "111314",
+   "source_url": "https://lifebritestokes.com/pricing-transparency/",
+   "registry_name": "LIFEBRITE COMMUNITY HOSPITAL OF EARLY (BLAKELY, GA)",
+   "file_name": "LifeBrite Community Hospital of Stokes",
+   "file_address": "Danbury, NC",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: file name and EIN; the Stokes page links it as its own; Early has its own index; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital. Registry link: the Stokes pricing page."
+  },
+  {
+   "ccn": "330045",
+   "source_url": "https://www.northwell.edu/sites/northwell.edu/files/machine-readable-files/Cohen_Childrens_Medical_Center_StandardCharges.zip",
+   "registry_name": "NS/LIJ HS HUNTINGTON HOSPITAL (HUNTINGTON, NY)",
+   "file_name": "Cohen Children's Medical Center",
+   "file_address": "269-01 76th Ave, New Hyde Park, NY, 11040",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: same file already denied for other CCNs from its header; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital. Registry link only."
+  },
+  {
+   "ccn": "330043",
+   "source_url": "https://www.northwell.edu/sites/northwell.edu/files/machine-readable-files/Cohen_Childrens_Medical_Center_StandardCharges.zip",
+   "registry_name": "NS/LIJ HS SOUTHSIDE HOSPITAL (BAY SHORE, NY)",
+   "file_name": "Cohen Children's Medical Center",
+   "file_address": "269-01 76th Ave, New Hyde Park, NY, 11040",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: same file already denied for other CCNs from its header; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital. Registry link only."
+  },
+  {
+   "ccn": "330261",
+   "source_url": "https://www.northwell.edu/sites/northwell.edu/files/machine-readable-files/Cohen_Childrens_Medical_Center_StandardCharges.zip",
+   "registry_name": "PHELPS HOSPITAL (SLEEPY HOLLOW, NY)",
+   "file_name": "Cohen Children's Medical Center",
+   "file_address": "269-01 76th Ave, New Hyde Park, NY, 11040",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-29 hl-finish-compliant-as1: same file already denied for other CCNs from its header; live rows compared against the owner; independent second read (lanes/review) found no assignment to this hospital. Registry link only."
   }
  ]
 }
