@@ -14,7 +14,7 @@ def backup(db_path, out):
     """A consistent gzip copy even while another connection is writing."""
     with tempfile.TemporaryDirectory() as tmp:
         raw = os.path.join(tmp, "copy.db")
-        a = sqlite3.connect(db_path, timeout=30)
+        a = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=30)  # a missing database is an error
         b = sqlite3.connect(raw)
         a.backup(b)
         b.close()
