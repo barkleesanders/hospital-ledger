@@ -55,7 +55,8 @@ mc.diff_check = restore_preflight.wrap(mc.diff_check, os.path.join(os.path.expan
 # Re-runs of live pages: hold anything lost or unchanged, keep a rollback copy. Not on a resume: part of
 # the batch may already be uploaded, and its rollback copy must not be replaced by the new page.
 if "--resume" not in sys.argv:
-    mc.diff_check = reparse_gate.wrap(mc.diff_check, run, os.environ["HL_RUN_ID"], r2_cloud.guard_fetch, r2_cloud.put, mc.log)
+    mc.diff_check = reparse_gate.wrap(mc.diff_check, run, os.environ["HL_RUN_ID"], r2_cloud.guard_fetch, r2_cloud.put,
+                                    restore_preflight.load_guard(os.path.join(os.path.expanduser("~"), "tools", "hl-r2")), mc.log)
 owner = "hl-cloud-" + os.environ["HL_RUN_ID"]           # stable, so a resume re-takes its own lock
 if not r2_cloud.lock("acquire", owner, 7200):
     sys.exit("publish lock held elsewhere; nothing done")

@@ -5,6 +5,8 @@ os.environ.setdefault("HL_PROBE_STATE", tempfile.mkdtemp())
 os.environ["HL_REPARSE_STATE"] = tempfile.mkdtemp()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cloud_consume, mini_consume, reparse_all, reparse_gate as g
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
+import hl_r2_guard as guard
 
 
 def item(desc="Chest x-ray", code="71046", payers=(("A", 50), ("B", 40)), **more):
@@ -36,6 +38,15 @@ class Losses(unittest.TestCase):
         higher = item(payers=tuple((f"H{i}", 90 + i) for i in range(5)), pc=7)
         self.assertEqual(g.losses(page(item()), page(higher)), {})
 
+    def test_a_sibling_row_never_stands_in(self):
+        both = page(item(s="inp"), item(code="999"))
+        self.assertIn("codes", g.losses(both, page(item(s="inp"))))
+        self.assertIn("setting", g.losses(page(item(s="out")), page(item(s="inp"))))
+        self.assertIn("payer_rate_values", g.losses(page(item()), page(item(payers=(("A", 1), ("B", 40))))))
+
+    def test_merged_rows_keep_every_payer_rate(self):
+        self.assertIn("payer_rates", g.losses(page(item(lc="1"), item(lc="2")), page(item(lc="1", pc=2))))
+
     def test_changed_description_matches_by_code(self):
         self.assertEqual(g.losses(page(item("Caf\ufffd visit")), page(item("Cafe visit"))), {})
 
@@ -50,7 +61,7 @@ class Gate(unittest.TestCase):
         def put(local, key):
             with open(local, "rb") as f: saved[key] = f.read()
             return put_ok
-        check = g.wrap(lambda *a: ([], {}), run, "R1", lambda k: (json.dumps(old).encode(), "e"), put, lambda m: None)
+        check = g.wrap(lambda *a: ([], {}), run, "R1", lambda k: (json.dumps(old).encode(), "e"), put, guard, lambda m: None)
         return check(out, {"index": {"000001": {"n": 1}}}, ["000001"])[1], saved
 
     def test_loss_and_unchanged_are_held_without_a_rollback_write(self):
@@ -58,6 +69,10 @@ class Gate(unittest.TestCase):
         self.assertTrue(holds["000001"].startswith("loss: gross")); self.assertEqual(saved, {})
         holds, _ = self.run_gate(page(item(), fetched_at="a"), page(item(), fetched_at="b"))
         self.assertTrue(holds["000001"].startswith("unchanged:"))
+
+    def test_a_page_the_live_guard_would_refuse_is_held_first(self):
+        holds, saved = self.run_gate(page(item()), page(item(), item("MRI", "70551"), source_updated="2025-01-01"))
+        self.assertIn("guard would refuse", holds["000001"]); self.assertEqual(saved, {})
 
     def test_gain_saves_the_old_page_first_and_holds_if_it_cannot(self):
         old, new = page(item()), page(item(), item("MRI", "70551"))
@@ -115,8 +130,18 @@ class Driver(unittest.TestCase):
                        "ccns": {"2": {"hold": "loss: gross 1"}, "3": {"skip": "unreadable after 3 methods"},
                                 "4": {"hold": "unchanged: same"}, "5": {"defer": "no disk"}}}, f)
         self.assertTrue(reparse_all.settle_batch(jobs, list("12345"), {}))
-        self.assertEqual({c: r["state"] for c, r in reparse_all.checkpoint().items()},
-                         {"1": "published", "2": "held", "3": "held", "4": "unchanged", "5": "retry"})
+        self.assertEqual({c: r["state"] for c, r in reparse_all.checkpoint().items() if c in "12345"},
+                         {"1": "published", "2": "held", "3": "retry", "4": "unchanged", "5": "retry"})
+
+    def test_a_dead_run_counts_a_try_and_a_later_recovery_is_seen(self):
+        run, jobs = tempfile.mkdtemp(), os.path.join(tempfile.mkdtemp(), "j.json")
+        with open(jobs + ".run", "w") as f: f.write(run)
+        self.assertFalse(reparse_all.settle_batch(jobs, ["9"], {"9": {"tries": 2}}))
+        self.assertEqual(reparse_all.checkpoint()["9"]["state"], "failed")
+        with open(os.path.join(run, "report.json"), "w") as f: json.dump({"published": ["9"]}, f)
+        reparse_all.reconcile()
+        self.assertEqual(reparse_all.checkpoint()["9"]["state"], "published")
+        self.assertEqual(reparse_all.classify({"skip": "unreadable after 3 methods: x"}, (), "9")[0], "retry")
 
     def test_no_batch_starts_just_before_a_consume_tick(self):
         at = lambda h, m: datetime.datetime(2026, 12, 30, h, m, tzinfo=datetime.timezone.utc)

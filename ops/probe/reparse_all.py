@@ -19,8 +19,11 @@ D = os.environ.get("HL_REPARSE_STATE") or os.path.expanduser("~/.local/state/hl-
 SITE = "https://hospitalledger.com"
 NEVER = {"150042", "050616"}                # quarantine; owner keeps 050616 unpublished
 UNKNOWN_BYTES = 5 * 10**8                   # batch budget for a source the detector never sized
-TICKS_UTC, QUIET_MIN = (1, 7, 13, 19), 20   # hl-consume (05/11/17/23 PT)
+TICKS_UTC, QUIET_MIN = (1, 7, 13, 19), 30   # hl-consume (05/11/17/23 PT)
 MAX_TRIES = 3
+# reasons that are about this run or this host, not about the file: tried again, up to MAX_TRIES
+TRANSIENT = ("rollback copy", "reparse gate could not judge", "unreadable after", "fetch error", "fetch host error",
+             "validation error", "deny list unreadable", "guard would refuse: guard could not")
 
 
 def read(name, default):
@@ -121,6 +124,7 @@ def classify(line, published, c):
     if c in published: return "published", ""
     why = line.get("skip") or line.get("hold")
     if why:
+        if why.startswith(TRANSIENT): return "retry", why
         if why.startswith("unchanged:"): return "unchanged", why
         return "held", why
     if line.get("defer"): return "retry", "deferred: " + str(line["defer"])
@@ -136,31 +140,50 @@ def quiet_seconds(now):
     return 0
 
 
+def record(c, state, why, done, **more):
+    tries = done.get(c, {}).get("tries", 0) + 1
+    if state == "retry" and tries >= MAX_TRIES: state = "failed"
+    mark(c, state, why[:600], tries=tries, **more)
+
+
+def read_report(run):
+    try:
+        with open(os.path.join(run, "report.json")) as f: return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
 def settle_batch(jobs_path, batch, done):
-    """Record a dispatched batch from its run's report. False when there is no finished report."""
+    """Record a dispatched batch from its run's report. A run that died without one counts as a try for each
+    CCN. False when the batch did not finish."""
     try:
         with open(jobs_path + ".run") as f: run = f.read().strip()
-        with open(os.path.join(run, "report.json")) as f: rep = json.load(f)
-    except (FileNotFoundError, ValueError):
+    except FileNotFoundError:
         return False
-    status = str(rep.get("status", ""))
+    rep = read_report(run)
+    status = str(rep.get("status", "no report (the run died)"))
     published = set(rep.get("published") or [])
     finished = bool(published) or status in ("every candidate held", "nothing to publish")
     for c in batch:
         state, why = classify(rep.get("ccns", {}).get(c, {}), published, c)
-        if not finished and state == "published": continue
-        if not finished and state == "retry": why = "batch did not finish: " + status[:200]
-        tries = done.get(c, {}).get("tries", 0) + 1
-        if state == "retry" and tries >= MAX_TRIES: state = "failed"
-        mark(c, state, why[:600], tries=tries, run=os.path.basename(run))
-    if finished:
-        shutil.rmtree(os.path.join(run, "prebuilt"), ignore_errors=True)   # published canonicals are in R2
+        if not finished and state in ("published", "retry"): state, why = "retry", "batch did not finish: " + status[:200]
+        record(c, state, why, done, run=run)
+    for d in ("src", "daytona") + (("prebuilt",) if finished else ()):    # published canonicals are in R2
+        shutil.rmtree(os.path.join(run, d), ignore_errors=True)
     return finished
+
+
+def reconcile():
+    """A publish the consumer finished later (recover()) is recorded as published."""
+    for c, r in checkpoint().items():
+        if r["state"] in ("retry", "failed") and r.get("run") and c in (read_report(r["run"]).get("published") or []):
+            mark(c, "published", run=r["run"])
 
 
 def run(limit, lane):
     bad = 0
     while not os.path.exists(os.path.join(D, "STOP")):
+        reconcile()
         planned, done = read("plan.json", {}), checkpoint()
         inflight = read("inflight.json", None)
         if inflight:       # a killed driver: the consumer may have finished (or recovered) the batch
@@ -185,14 +208,15 @@ def run(limit, lane):
             with open(jobs + ".left") as f: left = json.load(f).items()
         except FileNotFoundError:
             pass
-        for c, why in left: mark(c, "held", why[:600])
+        for c, why in left: record(c, *classify({"hold": why}, (), c), done)
         ran = os.path.exists(jobs + ".run")
+        left = list(left)
         ok = settle_batch(jobs, [c for c in ccns if c not in dict(left)], done) if ran else False
         os.remove(os.path.join(D, "inflight.json"))
         states = collections.Counter(r["state"] for c, r in checkpoint().items() if c in ccns)
         print(f"reparse: batch of {len(ccns)} rc={rc} {round(time.time() - t)}s {dict(states)}; "
               f"{len(checkpoint())}/{len(planned)} recorded", flush=True)
-        if ok or (not ran and len(left) == len(ccns)):
+        if ok or (not ran and len(left) == len(ccns) and not any(w.startswith("deny list") for _, w in left)):
             bad = 0
         elif not ran and rc == 0:
             print("reparse: the consumer did not start a run (lock held); waiting", flush=True); time.sleep(240)
