@@ -17,7 +17,7 @@ builds and publishes candidates through every gate a normal or restore run has; 
 Fail closed: discovery data or the holds or deny list that cannot be read raises, and universe.py keeps
 the previous universe and candidates.
 """
-import gzip, json, os, shutil, sqlite3, sys, tarfile, tempfile, time, urllib.request
+import datetime, gzip, json, os, shutil, sqlite3, sys, tarfile, tempfile, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -95,7 +95,8 @@ def floor(entry, declared=declared):
     2026-12-29: a 2024 file replaced a page whose URL declared 2026)."""
     import detect
     days = [detect.day(str(entry.get("source_updated") or "")), detect.day(declared(entry["url"]))]
-    return str(max((d for d in days if d), default=""))
+    # a date after today is a typo in the file; as a floor it would hold every later update
+    return str(max((d for d in days if d and d <= datetime.date.today()), default=""))
 
 
 def registry_rows():

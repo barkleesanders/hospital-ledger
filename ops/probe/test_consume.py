@@ -9,6 +9,50 @@ def dump(path, obj):
     with open(path, "w") as f: json.dump(obj, f)
 
 
+class ReplacedFileFloor(unittest.TestCase):
+    """A normal refresh of an undated live record must not publish a file older than the one it replaces."""
+    JOB = {"ccn": "000001", "url": "https://h.example/new.csv", "why": "stale"}
+
+    def floors(self, live, job=None, urls=None, now_declares=""):
+        import unittest.mock as mock, discovery_bridge
+        def read(ccn):
+            if isinstance(live, Exception): raise live
+            return live
+        with mock.patch("builtins.print"):
+            return consume.floor_replaced([job or self.JOB], urls or {}, live_record=read,
+                                          floor=lambda e: discovery_bridge.floor(e, declared=lambda u: now_declares))
+
+    def test_floor_comes_from_the_replaced_url(self):
+        old = {"source_url": "https://h.example/old.csv"}
+        self.assertEqual(self.floors(old, now_declares="2026-03-21")[0]["floor"], "2026-03-21")
+        seen = {"https://h.example/old.csv": {"updated_on": "3/21/2026"}}      # the old URL is gone now
+        self.assertEqual(self.floors(old, urls=seen)[0]["floor"], "2026-03-21")
+        self.assertEqual(self.floors(old, job={**self.JOB, "floor": "2026-05-01"}, now_declares="2026-03-21")[0]["floor"], "2026-05-01")
+        self.assertEqual(self.floors(old, now_declares="2999-01-01")[0]["floor"], "")   # a typo holds nothing
+
+    def test_same_url_update_is_held_to_the_published_date(self):
+        url = self.JOB["url"]
+        seen = {url: {"updated_on": "2024-10-14", "consumed_updated_on": "03/21/2026"}}
+        got = self.floors({"source_url": url}, urls=seen, now_declares="2024-10-14")
+        self.assertEqual(got[0]["floor"], "2026-03-21")
+
+    def test_dated_restore_and_unreadable(self):
+        self.assertNotIn("floor", self.floors({"source_url": "u", "source_updated": "2026-01-01"}, now_declares="2026-03-21")[0])
+        self.assertNotIn("floor", self.floors(OSError("x"), job={**self.JOB, "why": "restore"})[0])
+        self.assertEqual(self.floors(OSError("site down")), [])
+
+    def test_validate_holds_the_older_file(self):
+        import unittest.mock as mock
+        job = self.floors({"source_url": "https://h.example/old.csv"}, now_declares="2026-03-21")[0]
+        run = tempfile.mkdtemp()
+        os.makedirs(os.path.join(run, "out"))
+        open(os.path.join(run, "out", "000001.json.gz"), "wb").write(b"\0" * 8)
+        for date, held in (("2024-10-14", True), ("2026-03-21", False)):
+            with mock.patch.object(mini_consume, "canonical_stats", return_value={"rows": 5, "priced_share": 1.0, "source_updated": date}), \
+                 mock.patch.object(mini_consume, "get", return_value=b'{"items": []}'):
+                self.assertEqual("older than" in mini_consume.validate(job, run).get("hold", ""), held, date)
+
+
 class Select(unittest.TestCase):
     def setUp(self):
         self.d = consume.S = tempfile.mkdtemp()

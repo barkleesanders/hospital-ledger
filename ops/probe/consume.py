@@ -8,6 +8,7 @@ suffixed keys and recorded skips are excluded. detect.py --ack runs only for URL
 every CCN in the batch was verified live. Ledger: consume.jsonl, skips.json.
 """
 import argparse, datetime, fcntl, json, os, re, shlex, subprocess, sys, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = os.environ.get("HL_PROBE_STATE") or os.path.expanduser("~/.local/state/hl-probe")
@@ -145,6 +146,37 @@ def restore_batch(path, only, holds, live_names, registry, denied, limit):
     return jobs, left
 
 
+def floor_replaced(jobs, urls, live_record=None, floor=None):
+    """A live record that states no date cannot be compared by "not newer than live", so each job gets
+    a floor from the file it replaces (the live record's own source_url): what that URL declares now, or
+    what the detector last saw it declare (`urls` is state.json's). mini_consume.validate holds a file
+    older than job["floor"]. A restore has no live record. A live record that cannot be read leaves the
+    job out of this run; it stays queued."""
+    if live_record is None: from mini_consume import live_record
+    if floor is None: from discovery_bridge import floor
+    import detect
+
+    def one(job):
+        if job.get("why") == "restore": return job
+        try:
+            live = live_record(job["ccn"])
+            old = live.get("source_url")
+            if live.get("source_updated") or not old: return job
+            seen = urls.get(old) or {}
+            newest = floor({"url": old, "source_updated": seen.get("updated_on")})
+            # a file replaced at the same URL: only the detector's record of the published bytes still dates it
+            was = detect.day(seen.get("consumed_updated_on"))
+            if was and was <= datetime.date.today(): newest = max(newest, str(was))
+        except Exception as e:
+            print(f"{job['ccn']} left for the next run: cannot date the file it replaces ({type(e).__name__}: {e})"[:300],
+                  file=sys.stderr, flush=True)
+            return None
+        return {**job, "floor": max(job.get("floor") or "", newest)}
+
+    with ThreadPoolExecutor(8) as ex:
+        return [j for j in ex.map(one, jobs) if j]
+
+
 def settle(run, batch, live, rc):
     """Apply a finished run's report: skip ledger, ack, stale list, history."""
     rep = mini(f"cat {run}/report.json")
@@ -242,6 +274,7 @@ def main():
     with urllib.request.urlopen(req, timeout=120) as resp:
         names = {h["ccn"]: h.get("name") or h["ccn"] for h in json.load(resp)["hospitals"]}
     batch = select(a.limit, set(a.ccns.split(",")) if a.ccns else None, holds, names, time.time())
+    batch = floor_replaced(batch, load("state.json", {"urls": {}})["urls"])
     if not batch:
         print("nothing to consume"); return 0
     run = f"{ROOT}/runs/{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}"

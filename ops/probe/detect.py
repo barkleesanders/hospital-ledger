@@ -63,7 +63,10 @@ def main():
     state = load(P("state.json"), {"urls": {}, "best_share": 0})
     if a.ack:
         for e in load(a.ack, []):
-            state["urls"][e["url"]]["consumed"] = fp(e)
+            # the date of the bytes now published: what a later same-URL update must not be older than
+            s = state["urls"][e["url"]]
+            s["consumed"] = fp(e)
+            if not differs(s["consumed"], s["seen"]) and s.get("updated_on"): s["consumed_updated_on"] = s["updated_on"]
         save(P("state.json"), state); return 0
     uni = {c: v for c, v in load(P("universe.json"), {}).items() if c not in QUARANTINE}
     if not uni: raise SystemExit("empty universe")
@@ -124,8 +127,11 @@ def main():
     for u in good:
         now = fp(rows[u]); s = state["urls"].get(u)
         if s is None:
-            state["urls"][u] = {"consumed": now, "seen": now, "updated_on": rows[u].get("updated_on")}; baseline += 1
+            state["urls"][u] = {"consumed": now, "seen": now, "updated_on": rows[u].get("updated_on"),
+                                "consumed_updated_on": rows[u].get("updated_on")}; baseline += 1
         elif u not in volatile:
+            # entries from before this field: while nothing is pending, updated_on still dates the consumed bytes
+            if not differs(s["consumed"], s["seen"]): s.setdefault("consumed_updated_on", s.get("updated_on"))
             s["seen"] = now; s["updated_on"] = rows[u].get("updated_on")
         if u in via_mini: state["urls"][u].update(mini_leg=True, method=rows[u]["method"])
         live = day(rows[u].get("updated_on"))

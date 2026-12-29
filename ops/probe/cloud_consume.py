@@ -299,6 +299,7 @@ def main():
             batch += discovery_jobs(batch, a.limit, only, holds, names)
         except Exception as e:       # the detector's batch still runs; no candidate is taken
             print(f"DISCOVERY CANDIDATES SKIPPED: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+    batch = consume.floor_replaced(batch, consume.load("state.json", {"urls": {}})["urls"])
     if not batch:
         print("nothing to consume"); return 0
     stamp = f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}"

@@ -51,6 +51,30 @@ class Detect(Base):
         probe.run_worker = lambda urls, *a, **k: [dict(row(u, status=None), error="shard: HTTPError 401") for u in urls]
         rc, r = self.run_(); self.assertEqual(rc, 2); self.assertIn("Worker lane failed", r["exception"])
 
+class PublishedDate(Base):
+    """state.json keeps the date of the published bytes while a newer version of the same URL waits."""
+    def test_change_keeps_the_published_date_until_ack(self):
+        u = "https://h.example/a.csv"
+        json.dump({"000001": {"url": u}}, open(f"{self.d}/universe.json", "w"))
+        state = lambda: json.load(open(f"{self.d}/state.json"))["urls"][u]
+        import unittest.mock as mock
+        def pas(date, sha):
+            row = {"url": u, "status": 200, "total": 10, "head_sha": sha, "updated_on": date}
+            with mock.patch.object(detect.probe, "run_worker", return_value=[row]), \
+                 mock.patch.object(detect.probe, "run_direct", side_effect=lambda urls, n: [row for _ in urls]), \
+                 mock.patch.object(detect.sys, "argv", ["detect.py", "--dir", self.d]), mock.patch("builtins.print"):
+                self.assertEqual(detect.main(), 0)
+        pas("2026-03-21", "a")
+        self.assertEqual(state()["consumed_updated_on"], "2026-03-21")
+        legacy = json.load(open(f"{self.d}/state.json")); del legacy["urls"][u]["consumed_updated_on"]
+        json.dump(legacy, open(f"{self.d}/state.json", "w"))
+        pas("2024-10-14", "b")                                  # an older file put back at the same URL
+        self.assertEqual((state()["updated_on"], state()["consumed_updated_on"]), ("2024-10-14", "2026-03-21"))
+        json.dump([{"url": u, "total": 10, "head_sha": "b"}], open(f"{self.d}/ack.json", "w"))
+        with mock.patch.object(detect.sys, "argv", ["detect.py", "--dir", self.d, "--ack", f"{self.d}/ack.json"]):
+            self.assertEqual(detect.main(), 0)
+        self.assertEqual(state()["consumed_updated_on"], "2024-10-14")
+
 class MiniLeg(Base):
     U = "https://h.test/000001"
     def setUp(self):
