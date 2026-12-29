@@ -27,16 +27,29 @@ mkdir -p "$STATE/goal" "$STATE/out" "$STATE/db" || exit 1
 [ -L "$APP/db" ] || { [ ! -e "$APP/db" ] && ln -s "$STATE/db" "$APP/db"; } || exit 1
 # Not while a run holds the lock, and not between the two halves of a resume.
 if [ ! -d "$run" ] || [ -f "$run/complete" ]; then
+  # A lost database comes back from the R2 copy, not from the bare registry.
+  if [ ! -e "$STATE/db/hospital_ledger.db" ] && python3 "$R2" --get-file _pipeline/cloud/discovery/hospital_ledger.db.gz "$STATE/db/restore.gz" >/dev/null 2>&1; then
+    gunzip -c "$STATE/db/restore.gz" >"$STATE/db/restore" && mv "$STATE/db/restore" "$STATE/db/hospital_ledger.db" || exit 1
+    echo "discovery database restored from R2"
+  fi
   python3 "$APP/ops/hl-edge/offvm_db.py" "$STATE/db/hospital_ledger.db" "$BUNDLE" || exit 1
 fi
 
 rc=0
 bash "$APP/ops/hl-edge/vm-run.sh" || rc=$?
 
-# End state: the receipt, the grant files and the database as they are now.
+# Another run holds the lock: its files are not ours to copy.
+[ "$rc" = 75 ] && exit "$rc"
+
+# End state: the receipt, the grant files and a consistent copy of the database
+# as it is now, also kept under today's date so a bad week can be undone.
 cp "$STATE"/goal/* "$STATE/out/" 2>/dev/null
-gzip -c "$STATE/db/hospital_ledger.db" >"$STATE/out/hospital_ledger.db.gz"
+if ! python3 "$APP/ops/hl-edge/offvm_db.py" --backup "$STATE/db/hospital_ledger.db" "$STATE/out/hospital_ledger.db.gz"; then
+  echo "database backup failed"; rm -f "$STATE/out/hospital_ledger.db.gz"; [ "$rc" = 0 ] && rc=6
+fi
 for f in "$STATE"/out/*; do
   python3 "$R2" "$f" "_pipeline/cloud/discovery/$(basename "$f")" >/dev/null || { echo "R2 copy failed: $f"; [ "$rc" = 0 ] && rc=6; }
 done
+db="$STATE/out/hospital_ledger.db.gz"
+[ ! -f "$db" ] || python3 "$R2" "$db" "_pipeline/cloud/discovery/hospital_ledger-$(date -u +%F).db.gz" >/dev/null || { echo "R2 dated copy failed"; [ "$rc" = 0 ] && rc=6; }
 exit "$rc"

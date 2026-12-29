@@ -42,8 +42,10 @@ class OffVm(unittest.TestCase):
         with tarfile.open(t / "state.tar.gz", "w:gz") as tf:
             tf.add(reg / "hospital_ledger.db", "hl-publish-tree/db/hospital_ledger.db")
         r2 = t / "r2.py"
-        r2.write_text("import shutil, sys, os\nos.makedirs(os.environ['R2_DIR'], exist_ok=True)\n"
-                      "shutil.copy(sys.argv[1], os.path.join(os.environ['R2_DIR'], os.path.basename(sys.argv[2])))\n")
+        r2.write_text("import shutil, sys, os\nd = os.environ['R2_DIR']\nos.makedirs(d, exist_ok=True)\n"
+                      "if sys.argv[1] == '--get-file':\n    src = os.path.join(d, os.path.basename(sys.argv[2]))\n"
+                      "    sys.exit(1) if not os.path.exists(src) else shutil.copy(src, sys.argv[3])\n"
+                      "else:\n    shutil.copy(sys.argv[1], os.path.join(d, os.path.basename(sys.argv[2])))\n")
         (t / "env").write_text("HL_FETCH_TOKEN=x\n")
         self.env = dict(os.environ, HOME=str(t), HL_OFFVM_STATE=str(t / "state"),
                         HL_OFFVM_ENV=str(t / "env"), HL_STATE_BUNDLE=str(t / "state.tar.gz"),
@@ -75,6 +77,16 @@ class OffVm(unittest.TestCase):
         self.assertEqual((self.app / "calls").read_text().split().count("cms_hpt_harvester.py"), 1)
         self.assertIn("RESULT: COMPLETE", (self.t / "r2" / "weekly-receipt.txt").read_text())
         self.assertTrue((self.t / "r2" / "hospital_ledger.db.gz").stat().st_size)
+
+    def test_lost_database_comes_back_from_r2(self):
+        self.assertEqual(self.start().wait(timeout=120), 0)
+        self.assertTrue(list((self.t / "r2").glob("hospital_ledger-*.db.gz")))
+        shutil.rmtree(self.t / "state")
+        p = self.start()
+        out = p.communicate(timeout=120)[0]
+        self.assertIn("restored from R2", out)
+        db = sqlite3.connect(self.t / "state" / "db" / "hospital_ledger.db")
+        self.assertTrue(db.execute("SELECT 1 FROM mrf_seed WHERE ccn='n1'").fetchone())
 
     def test_resume_with_nothing_unfinished_does_nothing(self):
         p = self.start("--resume")

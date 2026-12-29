@@ -5,9 +5,23 @@ Rows this lane discovered are never overwritten. Fails closed with no source.
 
 Usage: offvm_db.py <database> <state.tar.gz>
 """
-import os, shutil, sqlite3, sys, tarfile, tempfile
+import gzip, os, shutil, sqlite3, sys, tarfile, tempfile
 
 MEMBER = "hl-publish-tree/db/hospital_ledger.db"
+
+
+def backup(db_path, out):
+    """A consistent gzip copy even while another connection is writing."""
+    with tempfile.TemporaryDirectory() as tmp:
+        raw = os.path.join(tmp, "copy.db")
+        a = sqlite3.connect(db_path, timeout=30)
+        b = sqlite3.connect(raw)
+        a.backup(b)
+        b.close()
+        a.close()
+        with open(raw, "rb") as f, gzip.open(out + ".tmp", "wb") as g:
+            shutil.copyfileobj(f, g)
+        os.replace(out + ".tmp", out)
 
 
 def main(db_path, bundle):
@@ -34,4 +48,7 @@ def main(db_path, bundle):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    if sys.argv[1] == "--backup":
+        backup(*sys.argv[2:4])
+    else:
+        main(*sys.argv[1:3])
