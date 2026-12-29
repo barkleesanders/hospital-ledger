@@ -67,6 +67,10 @@ got = c.probe_all(urls, ck, lambda chunk: again.extend(chunk) or [{"url": x, "st
 assert len(got) == len(urls) and again == urls[c.CHUNK:], len(again)
 
 
+import follow_main
+assert follow_main.layout("probe", "scripts/validate_site_data.py") == "validate_site_data.py", "the deployed gate must follow main"
+
+
 class R2:
     def __init__(self, objs, held=False, fail=None):
         self.objs, self.held, self.fail, self.puts, self.released = dict(objs), held, fail, [], 0

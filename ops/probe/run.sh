@@ -6,7 +6,7 @@ S="${HL_PROBE_STATE:-$HOME/.local/state/hl-probe}"; mkdir -p "$S"
 export HL_SEED_DB="${HL_SEED_DB:-$S/hospital_ledger.db}"
 # The deployed copy follows Artifacts main (follow_main.py): a failure says so and keeps the last good copy.
 case "${1:-}" in
-detect|consume|identity)
+detect|consume|identity|counts)
   if [ -z "${HL_FOLLOWED:-}" ] && [ -f follow_main.py ]; then
     python3 follow_main.py probe || echo "FOLLOW-MAIN FAILED (probe): follow_main.py did not run -- running the last good copy" >&2
     HL_FOLLOWED=1 exec bash ./run.sh "$@"

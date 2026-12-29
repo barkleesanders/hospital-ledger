@@ -18,7 +18,8 @@ import fcntl, hashlib, io, json, os, py_compile, subprocess, sys, tarfile, tempf
 MINI = os.environ.get("HL_MINI_SSH_FOLLOW", "barkleesanders@100.93.165.20")
 REMOTE_URL = "https://370916317cb5ba9f1162c8e420fa86b4.artifacts.cloudflare.net/git/default/hospital-ledger.git"
 GATES = ("hl_admission.py", "hl_publish_gate.py", "hl_publish_gate_policy.json", "hl_r2_guard.py",
-         "hl_source_identity.py", "hl_identity_denylist.json", "site_data_metrics.py")
+         "hl_source_identity.py", "hl_identity_denylist.json", "site_data_metrics.py",
+         "validate_site_data.py")
 TARGETS = {
     "app": {"dir": "~/tools/hl-discovery/app", "paths": ["requirements.txt", "ops/hl-edge", "scripts"],
             "need": ["ops/hl-edge/offvm.sh", "ops/hl-edge/vm-run.sh", "scripts/promote_discoveries.py"]},
