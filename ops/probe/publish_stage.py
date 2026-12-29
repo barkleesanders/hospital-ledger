@@ -11,6 +11,7 @@ import json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mini_consume as mc
 import r2_cloud
+import reparse_gate
 import restore_preflight
 
 run = os.path.abspath(sys.argv[1])
@@ -51,6 +52,10 @@ mc.fetch, mc.build, mc.upload = fetch, build, upload_recorded
 # Restores only: the guard is asked per CCN before the upload. A CCN it would refuse is held and dropped
 # (one refusal no longer fails the batch); a stored denied pair is exempted by name (restore_preflight.py).
 mc.diff_check = restore_preflight.wrap(mc.diff_check, os.path.join(os.path.expanduser("~"), "tools", "hl-r2"), r2_cloud.guard_fetch, os.environ, mc.log)
+# Re-runs of live pages: hold anything lost or unchanged, keep a rollback copy. Not on a resume: part of
+# the batch may already be uploaded, and its rollback copy must not be replaced by the new page.
+if "--resume" not in sys.argv:
+    mc.diff_check = reparse_gate.wrap(mc.diff_check, run, os.environ["HL_RUN_ID"], r2_cloud.guard_fetch, r2_cloud.put, mc.log)
 owner = "hl-cloud-" + os.environ["HL_RUN_ID"]           # stable, so a resume re-takes its own lock
 if not r2_cloud.lock("acquire", owner, 7200):
     sys.exit("publish lock held elsewhere; nothing done")

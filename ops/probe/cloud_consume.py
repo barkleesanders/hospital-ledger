@@ -133,7 +133,7 @@ def reparse(run, lane, aliases):
         return
     box = Box("hl-build-" + os.path.basename(run))
     try:
-        box.put(HERE, "/Volumes/Share/app", ["reparse.py", "mini_consume.py", "normhash.py"])
+        box.put(HERE, "/Volumes/Share/app", ["reparse.py", "mini_consume.py", "reparse_gate.py", "normhash.py"])
         box.put(LIB, "/Volumes/Share/app", ["hl-ingest"])
         box.put(os.path.dirname(aliases), "/Volumes/Share/app", [os.path.basename(aliases)])
         box.put(run, "/Volumes/Share/run", ["src"])
@@ -152,7 +152,7 @@ def publish(run, bundle, mode):
     os.environ["HL_RUN_ID"] = os.path.basename(run)
     box = Box("hl-publish-" + os.path.basename(run), env=("HL_PUBLISH_URL", "HL_PUBLISH_TOKEN", "HL_RUN_ID"))
     try:
-        box.put(HERE, "/Volumes/Share/app", ["publish_stage.py", "mini_consume.py", "r2_cloud.py", "restore_preflight.py"])
+        box.put(HERE, "/Volumes/Share/app", ["publish_stage.py", "mini_consume.py", "r2_cloud.py", "restore_preflight.py", "reparse_gate.py"])
         home = "/Volumes/Share/home"
         with open(bundle, "rb") as f:
             box.exec(["mkdir", "-p", home])
@@ -212,6 +212,7 @@ def settle(run, batch, live):
     if live:
         skips = consume.load("skips.json", {})
         for j in batch:
+            if j.get("why") == "reparse": continue       # a re-run keeps its own checkpoint (reparse_all.py)
             v = rep["ccns"].get(j["ccn"], {})
             why = v.get("skip") or v.get("hold")
             key = j["ccn"] + (":discovery" if j.get("source") == "discovery" else "")
@@ -293,6 +294,24 @@ def discovery_jobs(batch, limit, only, holds, names, capacity=0):
     return jobs
 
 
+def reparse_jobs(path, holds, names, denied):
+    """(jobs, {ccn: why left out}) for a re-run of live pages from their own source files. `path` holds
+    [{ccn, url, total}], url being the live record's source_url. Holds, the quarantine, 050616, a denied
+    pair and an unreadable deny list take nothing."""
+    with open(path) as f: want = json.load(f)
+    if not denied: return [], {e["ccn"]: "deny list unreadable or empty; failing closed" for e in want}
+    bad = {(c, consume._norm(u)) for c, u in denied}
+    jobs, left = [], {}
+    for e in want:
+        c, url = e["ccn"], str(e.get("url") or "")
+        if c in ("150042", "050616") or c in holds: left[c] = "quarantined or adjudicated hold"
+        elif c not in names: left[c] = "no longer in the live index"
+        elif not url.startswith(("http://", "https://")): left[c] = "live record has no http source url"
+        elif (c, consume._norm(url)) in bad: left[c] = "denied (CCN, file) pair"
+        else: jobs.append({"ccn": c, "name": names[c], "url": url, "why": "reparse", "total": e.get("total") or 0, "head_sha": "reparse"})
+    return jobs, left
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=20)
@@ -301,6 +320,7 @@ def main():
     ap.add_argument("--lane", default="auto", choices=["auto", "oracle", "daytona"])
     ap.add_argument("--restore", metavar="SOURCED_JSON",
                     help="republish unpublished CCNs from verified replacement URLs (consume.restore_batch); at most 10 a run")
+    ap.add_argument("--reparse", metavar="JOBS_JSON", help="re-run these live pages from their own source files (reparse_all.py)")
     a = ap.parse_args()
     lock = open(os.path.join(S, "consume.lock"), "w")        # shared with consume.py: one consumer at a time
     try:
@@ -327,7 +347,11 @@ def main():
         names = {h["ccn"]: h.get("name") or h["ccn"] for h in json.load(resp)["hospitals"]}
     only = set(a.ccns.split(",")) if a.ccns else None
     capacity = host_capacity()
-    if a.restore:
+    if a.reparse:
+        batch, left = reparse_jobs(a.reparse, holds, names, denied_pairs())
+        for c, why in sorted(left.items()): print(f"reparse: {c} left out: {why}", flush=True)
+        with open(a.reparse + ".left", "w") as f: json.dump(left, f)
+    elif a.restore:
         batch, left = consume.restore_batch(a.restore, only, holds, names, site_registry(), denied_pairs(), a.limit, capacity)
         for c, why in sorted(left.items()): print(f"restore: {c} left out: {why}", flush=True)
     else:
@@ -342,6 +366,8 @@ def main():
     stamp = f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}"
     run = os.path.join(RUNS, stamp); os.makedirs(os.path.join(run, "src"))
     with open(os.path.join(run, "jobs.json"), "w") as f: json.dump(batch, f)
+    if a.reparse:
+        with open(a.reparse + ".run", "w") as f: f.write(run)
     t0 = time.time()
     r = sh([sys.executable, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True)
     fetched = json.loads(r.stdout.strip().splitlines()[-1])

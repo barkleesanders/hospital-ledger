@@ -13,6 +13,9 @@ failed or unpublished has its publish-tree state restored. Never deletes R2 obje
 import fcntl, gzip, hashlib, json, os, shutil, subprocess, sys, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reparse_gate
+
 HOME = os.path.expanduser("~")
 FLEET = os.path.join(HOME, "hl-fleet")
 STORE = os.path.realpath(os.path.join(FLEET, "results"))
@@ -220,7 +223,10 @@ def validate(job, run):
             "source_updated": new["source_updated"], "old_source_updated": old_date}
     if not new["rows"] or not new["priced_share"]: return {**info, "hold": "no priced rows"}
     if not new["source_updated"]: return {**info, "hold": "file declares no update date"}
-    if old_date and str(new["source_updated"])[:10] <= old_date: return {**info, "hold": "not newer than live"}
+    date, rerun = str(new["source_updated"])[:10], job.get("why") == "reparse"
+    # a re-run of the page's own file may carry the same date; an older one is always held
+    if old_date and rerun and date < old_date: return {**info, "hold": "older than live"}
+    if old_date and not rerun and date <= old_date: return {**info, "hold": "not newer than live"}
     if job.get("floor") and str(new["source_updated"])[:10] < job["floor"]:
         return {**info, "hold": f"older than the publisher's own file ({job['floor']})"}
     if new["priced_share"] < old_priced - MIN_PRICED_DROP: return {**info, "hold": "priced share dropped"}
@@ -401,6 +407,10 @@ def upload(run, good, res, counts, timing, report):
         if now["manifest"]["artifacts"]["prices/index.json"]["sha256"] != sha(os.path.join(outdir, "prices/index.json")):
             bad.append("manifest")
         bad += [c for c in good if str(live_record(c).get("source_updated"))[:10] != str(res[c]["source_updated"])[:10]]
+        # a re-run can keep the date, so the served page must be the one just built
+        for c in sorted(reparse_gate.reparse_ccns(run) & set(good)):
+            with open(os.path.join(outdir, "prices", c + ".json")) as f: built = json.load(f).get("fetched_at")
+            if live_record(c).get("fetched_at") != built: bad.append(c)
         if not bad: break
         time.sleep(20)
     timing["live_verify_s"] = round(time.time() - t, 1)

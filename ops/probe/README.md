@@ -173,3 +173,14 @@ review `turned_dead` and `turned_live` in the run's `report.json`, then
 Install: copy `systemd/hl-counts*` to `~/.config/systemd/user/`, copy `counts_refresh.py` and
 `scripts/validate_site_data.py` beside `run.sh`. Enable the timer only after the VM job is disabled and
 its `hl-counts-refresh.service` is inactive: the VM publishes without the R2 lock.
+
+## Re-running every live page (`reparse_all.py`, 2026-12-29)
+
+After a parser change, unchanged source files are never picked up by the consumer. `reparse_all.py plan`
+reads each live record's `source_url`; `reparse_all.py run` feeds batches to
+`cloud_consume.py --reparse FILE --live` with a per-CCN checkpoint in `~/.local/state/hl-reparse/`.
+For these jobs only, a file with the same date as the live page may publish (an older one is held), and
+`reparse_gate.py` holds any page that would lose a service, a price or payer rates, skips pages that would
+not change, and saves the old object to R2 `_pipeline/cloud/reparse/rollback/<run>/<ccn>.json` first.
+Stop: `touch ~/.local/state/hl-reparse/STOP`. Counts: `reparse_all.py report`.
+

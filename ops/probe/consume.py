@@ -213,7 +213,7 @@ def ack(batch, published):
     """Ack a URL once every CCN on it has been published at these bytes, in this run or earlier ones."""
     done, uni = load("published.json", {}), load("universe.json", {})
     # restore and discovery URLs are not in the detector's state yet: nothing to ack, detect lists them next pass
-    batch = [j for j in batch if j.get("why") not in ("restore", "discovery")]
+    batch = [j for j in batch if j.get("why") not in ("restore", "discovery", "reparse")]
     for j in batch:
         if j["ccn"] in published: done[j["ccn"]] = j["head_sha"]
     save("published.json", done)
