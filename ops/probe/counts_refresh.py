@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (HERE, os.path.join(HERE, "..", "..", "scripts")):
     if p not in sys.path:
         sys.path.append(p)
+import hl_admission
 import hl_publish_gate
 import identity_sweep
 import probe
@@ -98,7 +99,7 @@ def gate_inputs(bundle):
                 continue
             rows = csv.DictReader(tf.extractfile(name).read().decode("utf-8", "replace").splitlines(), delimiter="\t")
             for r in rows:                    # as publish_mini: anything that is not ACCEPT is a REJECT
-                v = "ACCEPT" if r.get("verdict") == "ACCEPT" else "REJECT"
+                v = hl_admission.ACCEPT if r.get("verdict") == hl_admission.ACCEPT else "REJECT"
                 verdicts.setdefault(r.get("ccn"), []).append((int(m.group(1)), r.get("url") or "", v, r.get("detail") or ""))
     if not holds or not verdicts:
         raise ValueError("publisher state bundle has no holds or no verdicts")
