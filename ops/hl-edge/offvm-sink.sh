@@ -3,4 +3,4 @@
 # then copies it to R2 so each finished step is durable off this host.
 sh -c "$1" || exit 1
 f="${1##*> }"
-[ -f "$f" ] && python3 "$HL_R2_CLOUD" "$f" "_pipeline/discovery/$(basename "$f")" >/dev/null
+[ -f "$f" ] && python3 "$HL_R2_CLOUD" "$f" "_pipeline/cloud/discovery/$(basename "$f")" >/dev/null

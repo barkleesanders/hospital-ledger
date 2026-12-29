@@ -37,6 +37,6 @@ bash "$APP/ops/hl-edge/vm-run.sh" || rc=$?
 cp "$STATE"/goal/* "$STATE/out/" 2>/dev/null
 gzip -c "$STATE/db/hospital_ledger.db" >"$STATE/out/hospital_ledger.db.gz"
 for f in "$STATE"/out/*; do
-  python3 "$R2" "$f" "_pipeline/discovery/$(basename "$f")" >/dev/null || { echo "R2 copy failed: $f"; [ "$rc" = 0 ] && rc=6; }
+  python3 "$R2" "$f" "_pipeline/cloud/discovery/$(basename "$f")" >/dev/null || { echo "R2 copy failed: $f"; [ "$rc" = 0 ] && rc=6; }
 done
 exit "$rc"
