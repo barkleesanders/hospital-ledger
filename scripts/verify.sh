@@ -53,6 +53,7 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 "$VERIFY_PYTHON" ops/probe/test_monitor.py
 "$VERIFY_PYTHON" ops/probe/test_consume.py
 "$VERIFY_PYTHON" ops/probe/test_cloud.py
+"$VERIFY_PYTHON" ops/probe/test_fetch_mini.py
 # Discovery intake and follow-main (2026-12-29): promotions reach the universe without replacing a URL,
 # unreadable data fails closed; a deployed copy follows main or keeps the last good one.
 "$VERIFY_PYTHON" ops/probe/test_discovery_bridge.py
