@@ -5,8 +5,9 @@ The discovery run (ops/hl-edge/offvm.sh, hl-discovery.timer) writes its promotio
 database, which nothing on the publish path read (2026-12-29: 186 promotions, none seen). This reads
 that database and, for each CCN's newest promoted URL:
 
-  CCN not in the universe     the URL is added (from="discovery") so the detector watches it
-  CCN in the universe         the universe URL is KEPT. A different discovery URL is never written over it
+  CCN not on the site and not in the universe   the URL is added (from="discovery") so the detector watches it
+  CCN on the site or already in the universe    never written into the universe: the publisher's URL stands
+                                                (identity_sweep reads the universe URL for a live page)
 
 and, for every URL that differs from what the universe holds or whose CCN is not on the site, judges
 the file's own header with the identity sweep (hl_source_identity + hl_admission). Only the gate's
@@ -121,11 +122,11 @@ def merge(state, universe, published, db=None, bundle=None, registry=None, judge
             url = have["url"]
         else:
             url = urls[0]
-            if have:
+            if have or c in published:
                 counts["kept_publisher_url"] += 1
             else:
                 universe[c] = {"url": url, "source_updated": None, "fetched_at": None, "from": "discovery",
-                               "published": c in published}
+                               "published": False}
                 counts["entered_universe"] += 1
         ask.append((c, url))
     registry = registry if registry is not None else registry_rows()

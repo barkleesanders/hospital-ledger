@@ -52,6 +52,15 @@ class Bridge(unittest.TestCase):
         self.assertTrue(got["000001"]["published"]); self.assertFalse(got["000002"]["published"])
         self.assertEqual((counts["entered_universe"], counts["kept_publisher_url"], counts["held_or_denied"], counts["refused"]), (2, 1, 3, 1))
 
+    def test_a_live_ccn_is_never_written_into_the_universe(self):
+        self.uni = {}
+        with mock.patch.object(B, "deny_pairs", lambda: DENY):
+            B.merge(self.d, self.uni, {"000001"}, db=self.db, bundle=self.bundle, registry={},
+                    judge=lambda c, u, r: ("ok", "a", 10, "s"))
+        self.assertNotIn("000001", self.uni); self.assertIn("000002", self.uni)
+        with open(os.path.join(self.d, "candidates.json")) as f:
+            self.assertIn("000001", [e["ccn"] for e in json.load(f)])
+
     def test_unreadable_discovery_or_holds_fails_closed(self):
         for path, body in ((self.db, b"not a gzip"), (self.bundle, b"not a tar")):
             with open(path, "rb") as f: good = f.read()
@@ -153,6 +162,19 @@ class Follow(unittest.TestCase):
             self.assertEqual(self.read("universe.py"), b"x = 1\n")
         ok, line = self.go("c" * 40, **{"universe.py": b"x = 2\n"})
         self.assertTrue(ok, line); self.assertEqual(self.read("universe.py"), b"x = 2\n")
+
+    def test_interrupted_install_does_not_block_later_updates(self):
+        self.go("a" * 40)
+        real = os.replace
+
+        def die(src, dst):
+            if dst.endswith("universe.py"): raise OSError("disk full")
+            real(src, dst)
+        with mock.patch.object(F.os, "replace", die):
+            ok, _ = self.go("b" * 40, **{"run.sh": b"echo 2\n", "universe.py": b"x = 2\n"})
+        self.assertFalse(ok); self.assertEqual(self.read("run.sh"), b"echo 2\n")
+        ok, line = self.go("c" * 40, **{"run.sh": b"echo 3\n", "universe.py": b"x = 3\n"})
+        self.assertTrue(ok, line); self.assertEqual(self.read("universe.py"), b"x = 3\n")
 
     def test_hand_edit_is_not_overwritten(self):
         self.go("a" * 40)

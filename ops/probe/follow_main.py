@@ -94,7 +94,7 @@ def deny(data):
     return {(e["ccn"], e["source_url"]) for e in json.loads(data)["entries"]}
 
 
-def check(target, files, root, manifest):
+def check(target, files, root, manifest, pending):
     """Refuse the whole update on any doubt."""
     missing = [n for n in TARGETS[target]["need"] if n not in files]
     if missing:
@@ -119,10 +119,31 @@ def check(target, files, root, manifest):
             lost = deny(now) - deny(data)
             if lost:
                 raise RuntimeError(f"main's {rel} drops {len(lost)} denied pair(s) this host has: add them to the repo")
-        if manifest and rel in manifest and digest(now) != manifest[rel]:
+        # `pending` = what an interrupted install was writing: its files are ours, not a hand edit
+        if manifest and rel in manifest and digest(now) not in (manifest[rel], pending.get(rel)):
             edited.append(rel)
     if edited:
         raise RuntimeError(f"edited by hand here and not in main: {sorted(edited)[:5]}; merge it, then this updates")
+
+
+def requirements(files, root):
+    """A changed requirements.txt is installed into the copy's .venv BEFORE the code that needs it."""
+    pip = os.path.join(root, ".venv", "bin", "pip")
+    new = files.get("requirements.txt")
+    if not new or not os.path.exists(pip) or read(os.path.join(root, "requirements.txt")) == new[0]:
+        return
+    with tempfile.NamedTemporaryFile(suffix=".txt") as f:
+        f.write(new[0]); f.flush()
+        r = subprocess.run([pip, "install", "-q", "-r", f.name], capture_output=True, text=True, timeout=900)
+    if r.returncode:
+        raise RuntimeError(f"new requirements.txt does not install: {r.stderr.strip()[-200:]}")
+
+
+def save_record(state, record):
+    os.makedirs(os.path.dirname(state), exist_ok=True)
+    with open(state + ".tmp", "w") as f:
+        json.dump(record, f)
+    os.replace(state + ".tmp", state)
 
 
 def install(files, root, manifest):
@@ -164,14 +185,13 @@ def follow(target, root=None, state=None, fetch=fetch):
                 raise RuntimeError("no tarball for a new main")
             return True, f"follow-main {target}: current at {sha[:10]}"
         files = members(target, tarball)
-        check(target, files, root, manifest)
+        check(target, files, root, manifest, record.get("pending", {}))
+        requirements(files, root)
+        wanted = {r: digest(d) for r, (d, _) in files.items()}
+        save_record(state, {"sha": have, "files": manifest, "pending": wanted})
         changed = install(files, root, manifest)
-        os.makedirs(os.path.dirname(state), exist_ok=True)
-        with open(state + ".tmp", "w") as f:
-            json.dump({"sha": sha, "files": {r: digest(d) for r, (d, _) in files.items()}}, f)
-        os.replace(state + ".tmp", state)
-        note = "; requirements.txt changed, .venv NOT rebuilt" if manifest.get("requirements.txt") not in (None, digest(files.get("requirements.txt", (b"",))[0])) else ""
-        return True, f"follow-main {target}: installed {sha[:10]} ({changed} files changed){note}"
+        save_record(state, {"sha": sha, "files": wanted})
+        return True, f"follow-main {target}: installed {sha[:10]} ({changed} files changed)"
     except Exception as e:
         return False, (f"FOLLOW-MAIN FAILED ({target}): {type(e).__name__}: {e}"[:500]
                        + f" -- running the last good copy ({(have or 'unrecorded')[:10]})")
