@@ -295,7 +295,10 @@ def main():
         for c, why in sorted(left.items()): print(f"restore: {c} left out: {why}", flush=True)
     else:
         batch = consume.select(a.limit, only, holds, names, time.time())
-        batch += discovery_jobs(batch, a.limit, only, holds, names)
+        try:
+            batch += discovery_jobs(batch, a.limit, only, holds, names)
+        except Exception as e:       # the detector's batch still runs; no candidate is taken
+            print(f"DISCOVERY CANDIDATES SKIPPED: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
     if not batch:
         print("nothing to consume"); return 0
     stamp = f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}"
