@@ -179,13 +179,16 @@ def settle(run, batch, live):
         for j in batch:
             v = rep["ccns"].get(j["ccn"], {})
             why = v.get("skip") or v.get("hold")
-            if why: skips[j["ccn"]] = {"url": j["url"], "head_sha": j["head_sha"], "why": why[:300], "at": time.time()}
-            elif j["ccn"] in published: skips.pop(j["ccn"], None)
+            key = j["ccn"] + (":discovery" if j.get("source") == "discovery" else "")
+            if why: skips[key] = {"url": j["url"], "head_sha": j["head_sha"], "why": why[:300], "at": time.time()}
+            elif j["ccn"] in published: skips.pop(key, None)
         consume.save("skips.json", skips)
+        done = {(j["ccn"], j["url"]) for j in batch if j.get("source") == "discovery" and j["ccn"] in published}
+        if done:
+            consume.save("candidates.json", [e for e in consume.load("candidates.json", []) if (e["ccn"], e["url"]) not in done])
     if published:
         rep["store_failed"] = store(run, sorted(published))
-        # a restored CCN's URL is not in the detector's state yet: nothing to ack, the next daily detect lists it
-        rep["acked_urls"] = consume.ack([j for j in batch if j.get("why") != "restore"], published)
+        rep["acked_urls"] = consume.ack(batch, published)
         consume.save("stale.json", [e for e in consume.load("stale.json", []) if e["ccn"] not in published])
     return rep
 
@@ -236,6 +239,24 @@ def denied_pairs():
     return None
 
 
+def site_registry():
+    req = urllib.request.Request("https://hospitalledger.com/data/hospitals.json", headers={"User-Agent": "hl-consume/1"})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        return {h["ccn"]: h for h in json.load(resp)}
+
+
+def discovery_jobs(batch, limit, only, holds, names):
+    """The discovery bridge's candidates, in the capacity the detector's lists left."""
+    have = {j["ccn"] for j in batch}
+    candidates = [e for e in consume.load("candidates.json", []) if e["ccn"] not in have]
+    if not candidates or len(batch) >= limit: return []
+    jobs, left = consume.discovery_batch(candidates, only, holds, names, site_registry(), denied_pairs(), consume.load("skips.json", {}),
+                                         S, limit - len(batch), consume.MAX_BATCH_BYTES - sum(j.get("total") or 0 for j in batch), time.time())
+    for c, why in sorted(left.items()): print(f"discovery: {c} left out: {why}", flush=True)
+    print(f"discovery: {len(jobs)} of {len(candidates)} candidates in this batch", flush=True)
+    return jobs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=20)
@@ -270,13 +291,11 @@ def main():
         names = {h["ccn"]: h.get("name") or h["ccn"] for h in json.load(resp)["hospitals"]}
     only = set(a.ccns.split(",")) if a.ccns else None
     if a.restore:
-        req = urllib.request.Request("https://hospitalledger.com/data/hospitals.json", headers={"User-Agent": "hl-consume/1"})
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            registry = {h["ccn"]: h for h in json.load(resp)}
-        batch, left = consume.restore_batch(a.restore, only, holds, names, registry, denied_pairs(), a.limit)
+        batch, left = consume.restore_batch(a.restore, only, holds, names, site_registry(), denied_pairs(), a.limit)
         for c, why in sorted(left.items()): print(f"restore: {c} left out: {why}", flush=True)
     else:
         batch = consume.select(a.limit, only, holds, names, time.time())
+        batch += discovery_jobs(batch, a.limit, only, holds, names)
     if not batch:
         print("nothing to consume"); return 0
     stamp = f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}"

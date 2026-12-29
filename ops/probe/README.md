@@ -87,6 +87,23 @@ logs the preserved values to the journal and `/var/log/auth.log` (found 2026-12-
 An interrupted live run leaves `cloud_inflight.json` in the state dir and
 `_pipeline/staging/<run>/pending.json` in R2. The next live run finishes it first.
 
+## Discovery promotions (`discovery_bridge.py`, 2026-12-29)
+
+The weekly discovery writes promotions into its own database. The daily `universe.py` pass reads it:
+a CCN the universe lacks is added; a URL the universe already has is never replaced. A different URL,
+or a CCN not on the site, whose own header the identity gate ACCEPTs is listed in `candidates.json`.
+`run.sh consume` takes candidates after the detector's lists: a listed CCN as a normal refresh, an
+unlisted one through the restore path (at most 10 a run). Unreadable discovery data, holds or deny
+list keeps the previous universe and alerts (`discovery_bridge`).
+
+## Code on the host follows main (`follow_main.py`)
+
+`run.sh detect|consume|identity` updates `~/tools/hl-probe`, and `offvm.sh` updates
+`~/tools/hl-discovery/app` before a new run, from Artifacts `main` through the Mini (no clone stays
+here). Mini away, a deny list that would lose a pair, a hand-edited file or a file that does not
+parse: the last good copy runs and `FOLLOW-MAIN FAILED` is printed and alerted. State:
+`~/.local/state/hl-follow/`.
+
 ## Identity of what is already live (2026-12-27, CCN 070028)
 
 The publish gate judges the candidate about to be published. It never looked at a page that was

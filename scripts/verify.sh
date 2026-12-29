@@ -53,6 +53,9 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 "$VERIFY_PYTHON" ops/probe/test_monitor.py
 "$VERIFY_PYTHON" ops/probe/test_consume.py
 "$VERIFY_PYTHON" ops/probe/test_cloud.py
+# Discovery intake and follow-main (2026-12-29): promotions reach the universe without replacing a URL,
+# unreadable data fails closed; a deployed copy follows main or keeps the last good one.
+"$VERIFY_PYTHON" ops/probe/test_discovery_bridge.py
 # Restore preflight (2026-12-28): the guard is asked per CCN before the upload; only a stored denied pair,
 # not listed, gate-passed and with 500 rows or more is exempted from the row/date comparison.
 "$VERIFY_PYTHON" ops/probe/test_restore_preflight.py

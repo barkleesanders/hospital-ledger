@@ -27,6 +27,12 @@ mkdir -p "$STATE/goal" "$STATE/out" "$STATE/db" || exit 1
 [ -L "$APP/db" ] || { [ ! -e "$APP/db" ] && ln -s "$STATE/db" "$APP/db"; } || exit 1
 # Not while a run holds the lock, and not between the two halves of a resume.
 if [ ! -d "$run" ] || [ -f "$run/complete" ]; then
+  # A new run starts on main; one run stays on one version. A failure keeps the last good copy.
+  follow="${HL_FOLLOW:-$HOME/tools/hl-probe/follow_main.py}"
+  if [ -z "${HL_FOLLOWED:-}" ] && [ -f "$follow" ]; then
+    python3 "$follow" app || echo "FOLLOW-MAIN FAILED (app): the updater did not run -- running the last good copy" >&2
+    HL_FOLLOWED=1 exec bash "$0" "$@"
+  fi
   # A lost database comes back from the R2 copy, not from the bare registry.
   if [ ! -e "$STATE/db/hospital_ledger.db" ] && python3 "$R2" --get-file _pipeline/cloud/discovery/hospital_ledger.db.gz "$STATE/db/restore.gz" >/dev/null 2>&1; then
     gunzip -c "$STATE/db/restore.gz" >"$STATE/db/restore" && mv "$STATE/db/restore" "$STATE/db/hospital_ledger.db" || exit 1

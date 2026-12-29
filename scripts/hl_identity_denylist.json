@@ -3483,6 +3483,33 @@
    "file_address": "6411 Fannin, Houston, TX 77030",
    "reason": "name-mismatch-address-contradicts",
    "decided": "2026-12-28 lane rf4-unjudged: the file's own header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T06:29:36Z; 7-check disproof found nothing"
+  },
+  {
+   "ccn": "194107",
+   "source_url": "https://oceanshealthcare.com/wp-content/uploads/2026/06/203890581_Oceans-Behavioral-Hosptial-of-Baton-Rouge-South_standardcharges.csv",
+   "registry_name": "BATON ROUGE BEHAVIORAL HOSPITAL (BATON ROUGE, LA)",
+   "file_name": "Oceans Behavioral Hosptial of Baton Rouge",
+   "file_address": "11135 Florida Boulevard; Baton Rouge, LA 70518",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane suspects76: read the file's header twice (256 KiB capped), the registry row, NPPES and the publisher's cms-hpt.txt; the header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T22:00:39Z; 8-check disproof found nothing; second read by the coordinator 2026-12-28T22:12Z (live page, registry row; header of 194107 re-fetched)"
+  },
+  {
+   "ccn": "330395",
+   "source_url": "https://www.northwell.edu/sites/northwell.edu/files/machine-readable-files/Cohen_Childrens_Medical_Center_StandardCharges.zip",
+   "registry_name": "ST JOHN'S EPISCOPAL HOSPITAL AT SOUTH SHORE (FAR ROCKAWAY, NY)",
+   "file_name": "Cohen Children's Medical Center",
+   "file_address": "269-01 76th Ave, New Hyde Park, NY, 11040",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane suspects76: read the file's header twice (256 KiB capped), the registry row, NPPES and the publisher's cms-hpt.txt; the header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T22:00:39Z; 8-check disproof found nothing; second read by the coordinator 2026-12-28T22:12Z (live page, registry row; header of 194107 re-fetched)"
+  },
+  {
+   "ccn": "339801",
+   "source_url": "https://www.northwell.edu/sites/northwell.edu/files/machine-readable-files/Cohen_Childrens_Medical_Center_StandardCharges.zip",
+   "registry_name": "NORTH SHORE UNIVERSITY HOSPITAL - MANHASSET T C (MANHASSET, NY)",
+   "file_name": "Cohen Children's Medical Center",
+   "file_address": "269-01 76th Ave, New Hyde Park, NY, 11040",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-28 lane suspects76: read the file's header twice (256 KiB capped), the registry row, NPPES and the publisher's cms-hpt.txt; the header names a different facility and no header address is the registry hospital's; live page re-checked and source re-read 2026-12-28T22:00:39Z; 8-check disproof found nothing; second read by the coordinator 2026-12-28T22:12Z (live page, registry row; header of 194107 re-fetched)"
   }
  ]
 }

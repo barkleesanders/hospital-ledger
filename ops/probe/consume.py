@@ -59,6 +59,46 @@ RESTORE_MAX = 10                    # a restore batch is read back by a person; 
 RESTORE_UNKNOWN_BYTES = 1024 ** 3    # a source of unknown size is budgeted at the fetcher's per-file cap
 
 
+def discovery_batch(candidates, only, holds, live_names, registry, denied, skips, state_dir, limit, room, now):
+    """Jobs for the discovery bridge's candidates (discovery_bridge.py, STATE/candidates.json), taken
+    after the detector's own lists with the capacity left (`limit` jobs, `room` bytes).
+
+    A CCN on the site: why="discovery", judged like any refresh (newer than live, rows, priced share,
+    identity gate, diff, guard). A CCN not on the site: the restore path (restore_batch, at most
+    RESTORE_MAX), the one existing path for a CCN with no live record. Holds, 150042, denied pairs and
+    an unreadable deny list take nothing; a held candidate waits RETRY_DAYS unless its bytes change.
+    Returns (jobs, {ccn: why it was left out})."""
+    if not denied: return [], {c["ccn"]: "deny list unreadable or empty; failing closed" for c in candidates}
+    bad = {(c, _norm(u)) for c, u in denied}
+    jobs, left, new, size = [], {}, {}, 0
+    for e in candidates:
+        c, url = e["ccn"], e["url"]
+        if only and c not in only: continue
+        k = skips.get(c + ":discovery")
+        if c == "150042" or c in holds: left[c] = "quarantined or adjudicated hold"
+        elif (c, _norm(url)) in bad: left[c] = "denied (CCN, file) pair"
+        elif k and not only and k["url"] == url and k["head_sha"] == e["head_sha"] and now - k["at"] < RETRY_DAYS * 86400: continue
+        elif c not in live_names: new[c] = e
+        else:
+            total = e.get("total") or RESTORE_UNKNOWN_BYTES
+            if len(jobs) >= limit or size + total > room: continue
+            size += total
+            jobs.append({"ccn": c, "name": live_names[c], "url": url, "why": "discovery", "source": "discovery",
+                         "total": e.get("total"), "head_sha": e["head_sha"]})
+    if new and len(jobs) < limit:
+        path = os.path.join(state_dir, "discovery-new.json")
+        with open(path, "w") as f:
+            json.dump({"ccns": {c: {"url": e["url"], "size": e.get("total")} for c, e in new.items()}}, f)
+        taken, why = restore_batch(path, None, holds, live_names, registry, denied, limit - len(jobs))
+        left.update(why)
+        for j in taken:
+            total = new[j["ccn"]].get("total") or RESTORE_UNKNOWN_BYTES
+            if size + total > room: left[j["ccn"]] = "over this batch's byte bound; rerun"; continue
+            size += total
+            jobs.append({**j, "source": "discovery", "total": new[j["ccn"]].get("total"), "head_sha": new[j["ccn"]]["head_sha"]})
+    return jobs, left
+
+
 def _norm(url):
     try:
         p = urllib.parse.urlsplit((url or "").strip())
@@ -132,6 +172,8 @@ def settle(run, batch, live, rc):
 def ack(batch, published):
     """Ack a URL once every CCN on it has been published at these bytes, in this run or earlier ones."""
     done, uni = load("published.json", {}), load("universe.json", {})
+    # restore and discovery URLs are not in the detector's state yet: nothing to ack, detect lists them next pass
+    batch = [j for j in batch if j.get("why") not in ("restore", "discovery")]
     for j in batch:
         if j["ccn"] in published: done[j["ccn"]] = j["head_sha"]
     save("published.json", done)

@@ -56,6 +56,16 @@ class OffVm(unittest.TestCase):
                                 env=self.env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                 text=True, start_new_session=True)
 
+    def test_failed_follow_main_still_runs_the_last_good_copy(self):
+        follow = self.t / "follow.py"
+        follow.write_text("import sys\nsys.exit(1)\n")
+        self.env["HL_FOLLOW"] = str(follow)
+        p = self.start()
+        out = p.communicate(timeout=120)[0]
+        self.assertEqual(p.returncode, 0, out)
+        self.assertEqual(out.count("FOLLOW-MAIN FAILED (app)"), 1, out)
+        self.assertIn("RESULT: COMPLETE", (self.t / "r2" / "weekly-receipt.txt").read_text())
+
     def test_killed_run_resumes_and_grants_only_backed_hosts(self):
         hang = self.app / "hang.cms_hpt_expand.py"
         hang.touch()
@@ -71,6 +81,7 @@ class OffVm(unittest.TestCase):
         out = p.communicate(timeout=120)[0]
         self.assertEqual(p.returncode, 0, out)
         self.assertIn("skip harvest", out)
+        self.assertNotIn("FOLLOW-MAIN", out)          # no updater on this host: nothing said
         self.assertIn("promoted: 1 ", out)
         self.assertIn("granted (hosts newly marked granted this run): 1", out)
         self.assertIn("held hosts: unbacked.invalid", out)

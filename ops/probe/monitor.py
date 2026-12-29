@@ -154,6 +154,12 @@ def main():
             found["consume_failed"] = "last consumer run failed (rc, time): " + f.read().strip()
     except FileNotFoundError:
         pass
+    for key, name in (("discovery_bridge", "discovery-failed"), ("follow_probe", "follow-failed-probe"),
+                      ("follow_app", "follow-failed-app")):
+        try:
+            with open(os.path.join(state_dir, name)) as f: found[key] = f.read().strip()[:300]
+        except FileNotFoundError:
+            pass
     result = step(found, os.path.join(state_dir, "alert-state.json"))
     print(json.dumps({"result": result, "problems": found}))
     return 1 if result == "send-failed" else 0

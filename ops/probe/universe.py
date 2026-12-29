@@ -3,7 +3,9 @@
 
 Sources, newest fetch wins: R2 parsed heads (via the probe Worker), the Mini's
 local parsed files (mini_urls.py over ssh; cached copy if the Mini is away), then
-the repo's mrf_seed. CCN 150042 is quarantined and never listed.
+the repo's mrf_seed. CCN 150042 is quarantined and never listed. The weekly
+discovery's promotions are merged last (discovery_bridge.py): they add CCNs, never
+replace a URL. Unreadable discovery data keeps the previous universe, loudly.
 """
 import json, os, sqlite3, subprocess, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -63,6 +65,16 @@ def main():
                       "fetched_at": rec.get("fetched_at"), "from": name, "published": c in published}
     if sum(v["published"] for v in uni.values()) < 0.9 * len(idx):
         raise SystemExit("universe covers under 90% of the published index; keeping the old one")
+    flag = os.path.join(STATE, "discovery-failed")
+    try:
+        import discovery_bridge
+        counts = discovery_bridge.merge(STATE, uni, published)
+    except Exception as e:
+        line = f"DISCOVERY BRIDGE FAILED: {type(e).__name__}: {e}"[:400] + " -- keeping the previous universe and candidates"
+        with open(flag, "w") as f: f.write(line)
+        raise SystemExit(line)
+    if os.path.exists(flag): os.remove(flag)
+    print("discovery bridge: " + json.dumps(counts))
     path = os.path.join(STATE, "universe.json")
     with open(path + ".tmp", "w") as f: json.dump(uni, f)
     os.replace(path + ".tmp", path)

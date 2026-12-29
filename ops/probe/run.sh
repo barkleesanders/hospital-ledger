@@ -4,6 +4,14 @@ set -u
 cd "$(dirname "$0")" || exit 1
 S="${HL_PROBE_STATE:-$HOME/.local/state/hl-probe}"; mkdir -p "$S"
 export HL_SEED_DB="${HL_SEED_DB:-$S/hospital_ledger.db}"
+# The deployed copy follows Artifacts main (follow_main.py): a failure says so and keeps the last good copy.
+case "${1:-}" in
+detect|consume|identity)
+  if [ -z "${HL_FOLLOWED:-}" ] && [ -f follow_main.py ]; then
+    python3 follow_main.py probe || echo "FOLLOW-MAIN FAILED (probe): follow_main.py did not run -- running the last good copy" >&2
+    HL_FOLLOWED=1 exec bash ./run.sh "$@"
+  fi ;;
+esac
 case "${1:-}" in
 detect)
   HL_PROBE_TOKEN="$(cat "$HOME/.config/hl-probe/token")" || exit 1; export HL_PROBE_TOKEN
