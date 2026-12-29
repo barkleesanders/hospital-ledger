@@ -7,6 +7,71 @@
       "reason": "Same facility rebranded under PAM Health. The publisher registry has no row for 372004 (mrf_seed names it 'Curahealth Oklahoma City'), and its store canonical carries no source_identity, so identity rests on the W12/b83 adjudication of 2026-11-10: the file's own header (re-fetched and read directly) names 'Curahealth Oklahoma LLC', location 'PAM Health Specialty Hospital of Oklahoma City', 1407 North Robinson Avenue, Oklahoma City, OK 73103, NPI 1447601877. Recorded as the known false refusal in PR2B-RESULT.md. Approved by the owner 2026-11-23. Covers this one file only.",
       "source_url": "https://sthpiprd.blob.core.windows.net/machine-readable-files/10000/812471465_curahealth-oklahoma-llc_standardcharges.csv",
       "anchor": {"city": "Oklahoma City", "state": "OK", "zip": "73103"}
+    },
+    {
+      "hospital_id": "060031",
+      "accepted_names": [
+        "Penrose Hospital"
+      ],
+      "reason": "Approved by the owner 2026-12-29: the hospital's own index (https://mountain.commonspirit.org/cms-hpt.txt, entry 'Penrose Hospital') lists this file, but the file uses a different name from the registry ('CENTURA HEALTH-PENROSE ST FRANCIS HEALTH SERVICES'). The file's own header, read 2026-12-29, names 'CATHOLIC HEALTH INITIATIVES COLORADO', location 'Penrose Hospital', address '2222 N. Nevada Ave, Colorado Springs, CO 80907', which is the registry campus. The identity gate still applies. Covers this one file only.",
+      "source_url": "https://csdam.widen.net/content/dvtvn30byf/original/840405257-1932112125_catholic-health-initiatives-colorado-penrose-hospital_standardcharges.csv",
+      "anchor": {
+        "city": "Colorado Springs",
+        "state": "CO",
+        "zip": "80907"
+      }
+    },
+    {
+      "hospital_id": "141320",
+      "accepted_names": [
+        "Horizon Health"
+      ],
+      "reason": "Approved by the owner 2026-12-29: the hospital's own index (https://myhorizonhealth.org/cms-hpt.txt, entry 'Horizon Health Hospital and Medical Foundation of Paris, Inc') lists this file, but the file uses a different name from the registry ('PARIS COMMUNITY HOSPITAL'). The file's own header, read 2026-12-29, names 'Horizon Health', location 'Horizon Health|Hospital and Medical Foundation of Paris, Inc', address '721 E Court St, Paris, IL 61944|721 East Court Street, Paris, ILLINOIS 61944', which is the registry campus. The identity gate still applies. Covers this one file only.",
+      "source_url": "https://horizonhealth.slicedhealth.io/pricer/370860281-1679502322_horizon-health_standardcharges.csv",
+      "anchor": {
+        "city": "Paris",
+        "state": "IL",
+        "zip": "61944"
+      }
+    },
+    {
+      "hospital_id": "360070",
+      "accepted_names": [
+        "Cleveland Clinic Mercy Hospital"
+      ],
+      "reason": "Approved by the owner 2026-12-29: the hospital's own index (https://my.clevelandclinic.org/cms-hpt.txt, entry 'mercy hospital') lists this file, but the file uses a different name from the registry ('MERCY MEDICAL CENTER'). The file's own header, read 2026-12-29, names 'Cleveland Clinic Mercy Hospital', location 'Mercy Hospital', address '1320 Mercy Drive Northwest, Canton, OH 44708', which is the registry campus. The identity gate still applies. Covers this one file only.",
+      "source_url": "https://clevelandclinic.pt.panaceainc.com/MRFDownload/clevelandclinic/mercy",
+      "anchor": {
+        "city": "Canton",
+        "state": "OH",
+        "zip": "44708"
+      }
+    },
+    {
+      "hospital_id": "510008",
+      "accepted_names": [
+        "City Hospital, Inc."
+      ],
+      "reason": "Approved by the owner 2026-12-29: the hospital's own index (https://wvumedicine.org/cms-hpt.txt, entry 'Berkeley Medical Center') lists this file, but the file uses a different name from the registry ('BERKELEY MEDICAL CENTER'). The file's own header, read 2026-12-29, names 'City Hospital, Inc.', location 'WVU Medicine|City Hospital, Inc.', address '2500 Hospital Dr,Martinsburg,WV,25401', which is the registry campus. The identity gate still applies. Covers this one file only.",
+      "source_url": "https://wvumedicine.org/wp-content/uploads/2026/08/550383321_City-Hospital-Inc._standardcharges.csv",
+      "anchor": {
+        "city": "Martinsburg",
+        "state": "WV",
+        "zip": "25401"
+      }
+    },
+    {
+      "hospital_id": "150023",
+      "accepted_names": [
+        "Union Hospital Terre Haute"
+      ],
+      "reason": "Approved by the owner 2026-12-29: the hospital's own index (https://union.health/cms-hpt.txt, entry 'Union Hospital Terre Haute') lists this file, but the file uses a different name from the registry ('UNION HOSPITAL INC'). The file's own header, read 2026-12-29, names 'Union Hospital Terre Haute', location 'Union Hospital Terre Haute', address '1606 N 7th St Terre Haute IN 47804', which is the registry campus. The identity gate still applies. Covers this one file only.",
+      "source_url": "https://union.health/Upload/Docs/StandardCharge/350876396_union-hospital-terre-haute_standardcharges.csv",
+      "anchor": {
+        "city": "Terre Haute",
+        "state": "IN",
+        "zip": "47804"
+      }
     }
   ]
 }

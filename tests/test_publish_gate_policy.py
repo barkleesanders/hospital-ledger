@@ -286,7 +286,8 @@ class ShippedPolicy(unittest.TestCase):
 
     def test_the_only_overrides_are_the_ones_the_owner_named(self):
         # adding a rebrand is an owner decision: it must be added here on purpose.
-        self.assertEqual(sorted(self.policy.overrides), ["372004"])
+        self.assertEqual(sorted(self.policy.overrides),
+                         ["060031", "141320", "150023", "360070", "372004", "510008"])
 
     def test_every_shipped_override_publishes_its_file_in_the_live_shape_and_not_without(self):
         # each override must publish its own pinned file as the Mini holds it (no registry row, no
@@ -304,19 +305,85 @@ class ShippedPolicy(unittest.TestCase):
 
     def test_every_shipped_override_is_exercised_by_the_fixture_header(self):
         rebrands = {p["ccn"]: p for p in FX["unproven_controls"]["name_differs_known_false_refusal"]}
+        rebrands.update({p["ccn"]: p for p in ALIASES})
         for ccn, ov in self.policy.overrides.items():
             with self.subTest(ccn=ccn):
                 self.assertIn(ccn, rebrands, "an override with no fixture case is untested")
                 p = rebrands[ccn]
                 s = p["source"]
-                head = {"source_url": ov.source_url, "source_identity": {
-                    "hospital_name": s["hospital_name"], "hospital_address_city": s["city"],
-                    "hospital_address_state": s["state"], "hospital_address_zip": s["zip"]}}
+                head = {"source_url": ov.source_url, "source_identity":
+                        s if "hospital_address" in s else {
+                            "hospital_name": s["hospital_name"], "hospital_address_city": s["city"],
+                            "hospital_address_state": s["state"], "hospital_address_zip": s["zip"]}}
                 with_ov, _ = pg.gate_from_policy(ccn, head, p["registry"], holds=set(), policy=self.policy)
                 without, _ = pg.gate_from_policy(ccn, head, p["registry"], holds=set(),
                                                  policy=pg.Policy(unproven=self.policy.unproven))
                 self.assertIsNone(with_ov)
                 self.assertIsNotNone(without)
+
+
+ALIASES = FX["owner_approved_aliases_20261229"]["cases"]
+
+
+class OwnerApprovedAliases(unittest.TestCase):
+    """The five aliases of 2026-12-29, under the shipped policy: each admits its own campus's
+    file for its own CCN and nothing else."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.policy = pg.load_policy()
+
+    def gate(self, case, ccn=None, url=None, registry=None, policy=None, **header):
+        head = {"source_url": url or case["source_url"],
+                "source_identity": dict(case["source"], **header)}
+        return pg.gate_from_policy(ccn or case["ccn"], head, registry or case["registry"],
+                                   holds=set(), policy=policy or self.policy)
+
+    def test_each_is_pinned_to_one_name_and_the_file_the_index_lists(self):
+        self.assertEqual(sorted(c["ccn"] for c in ALIASES),
+                         ["060031", "141320", "150023", "360070", "510008"])
+        for c in ALIASES:
+            with self.subTest(ccn=c["ccn"]):
+                ov = self.policy.overrides[c["ccn"]]
+                self.assertEqual(ov.source_url, c["source_url"])
+                self.assertEqual(len(ov.accepted_names), 1)
+                self.assertIn(ov.accepted_names[0],
+                              (c["source"]["hospital_name"], c["source"]["location_name"]))
+
+    def test_passes_with_the_alias_and_is_refused_without_it(self):
+        for c in ALIASES:
+            with self.subTest(ccn=c["ccn"]):
+                reason, warns = self.gate(c)
+                self.assertIsNone(reason)
+                self.assertTrue(any(w.startswith("override applied: " + c["ccn"]) for w in warns))
+                reason, _ = self.gate(c, policy=pg.Policy())
+                self.assertIn("identity mismatch", reason)
+
+    def test_a_wrong_address_is_refused(self):
+        for c in ALIASES:
+            for addr in ("1 Main St, Paris, TX 75460",
+                         "1 Main St, Elsewhere, %s 00000" % c["registry"]["state"]):
+                with self.subTest(ccn=c["ccn"], address=addr):
+                    self.assertIsNotNone(self.gate(c, hospital_address=addr)[0])
+
+    def test_another_ccn_gets_no_help(self):
+        for c in ALIASES:
+            with self.subTest(ccn=c["ccn"]):
+                self.assertIsNotNone(self.gate(c, ccn="999999")[0])
+
+    def test_another_file_gets_no_help(self):
+        for c in ALIASES:
+            with self.subTest(ccn=c["ccn"]):
+                self.assertIsNotNone(self.gate(c, url=OTHER_URL)[0])
+
+    def test_union_regional_campus_is_not_aliased(self):
+        # same system, same city, its own address: the owner's approval does not cover it
+        c = next(c for c in ALIASES if c["ccn"] == "150023")
+        regional = {"hospital_name": "Union Hospital Regional", "location_name": "Union Hospital Regional",
+                    "hospital_address": "3901 S 7th St Terre Haute IN 47802"}
+        url = c["source_url"].replace("-terre-haute_", "-regional_")
+        self.assertIsNotNone(self.gate(c, url=url, **regional)[0])
+        self.assertIsNotNone(self.gate(c, **regional)[0])
 
 
 class KnownPairsUnderPolicy(unittest.TestCase):

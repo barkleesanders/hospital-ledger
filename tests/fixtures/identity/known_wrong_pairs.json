@@ -210,5 +210,85 @@
     "name_differs_known_false_refusal": [
       {"ccn": "372004", "registry": {"name": "Curahealth Oklahoma City", "state": "OK"}, "source": {"hospital_name": "Curahealth Oklahoma LLC", "city": "Oklahoma City", "state": "OK", "zip": "73103"}, "expected_outcome": "REFUSE", "note": "same facility rebranded (b83): the seed name and the header name are not token-consistent, so admission fails closed. Reported, not hidden."}
     ]
+  },
+  "owner_approved_aliases_20261229": {
+    "_comment": "Header fields read from each pinned file on 2026-12-29; registry rows from hospitals.json the same day. The owner approved these five aliases.",
+    "cases": [
+      {
+        "ccn": "060031",
+        "source_url": "https://csdam.widen.net/content/dvtvn30byf/original/840405257-1932112125_catholic-health-initiatives-colorado-penrose-hospital_standardcharges.csv",
+        "registry": {
+          "name": "CENTURA HEALTH-PENROSE ST FRANCIS HEALTH SERVICES",
+          "city": "COLORADO SPRINGS",
+          "state": "CO",
+          "zip": "80907"
+        },
+        "source": {
+          "hospital_name": "CATHOLIC HEALTH INITIATIVES COLORADO",
+          "location_name": "Penrose Hospital",
+          "hospital_address": "2222 N. Nevada Ave, Colorado Springs, CO 80907"
+        }
+      },
+      {
+        "ccn": "141320",
+        "source_url": "https://horizonhealth.slicedhealth.io/pricer/370860281-1679502322_horizon-health_standardcharges.csv",
+        "registry": {
+          "name": "PARIS COMMUNITY HOSPITAL",
+          "city": "PARIS",
+          "state": "IL",
+          "zip": "61944"
+        },
+        "source": {
+          "hospital_name": "Horizon Health",
+          "location_name": "Horizon Health|Hospital and Medical Foundation of Paris, Inc",
+          "hospital_address": "721 E Court St, Paris, IL 61944|721 East Court Street, Paris, ILLINOIS 61944"
+        }
+      },
+      {
+        "ccn": "360070",
+        "source_url": "https://clevelandclinic.pt.panaceainc.com/MRFDownload/clevelandclinic/mercy",
+        "registry": {
+          "name": "MERCY MEDICAL CENTER",
+          "city": "CANTON",
+          "state": "OH",
+          "zip": "44708"
+        },
+        "source": {
+          "hospital_name": "Cleveland Clinic Mercy Hospital",
+          "location_name": "Mercy Hospital",
+          "hospital_address": "1320 Mercy Drive Northwest, Canton, OH 44708"
+        }
+      },
+      {
+        "ccn": "510008",
+        "source_url": "https://wvumedicine.org/wp-content/uploads/2026/08/550383321_City-Hospital-Inc._standardcharges.csv",
+        "registry": {
+          "name": "BERKELEY MEDICAL CENTER",
+          "city": "MARTINSBURG",
+          "state": "WV",
+          "zip": "25401"
+        },
+        "source": {
+          "hospital_name": "City Hospital, Inc.",
+          "location_name": "WVU Medicine|City Hospital, Inc.",
+          "hospital_address": "2500 Hospital Dr,Martinsburg,WV,25401"
+        }
+      },
+      {
+        "ccn": "150023",
+        "source_url": "https://union.health/Upload/Docs/StandardCharge/350876396_union-hospital-terre-haute_standardcharges.csv",
+        "registry": {
+          "name": "UNION HOSPITAL INC",
+          "city": "TERRE HAUTE",
+          "state": "IN",
+          "zip": "47804"
+        },
+        "source": {
+          "hospital_name": "Union Hospital Terre Haute",
+          "location_name": "Union Hospital Terre Haute",
+          "hospital_address": "1606 N 7th St Terre Haute IN 47804"
+        }
+      }
+    ]
   }
 }
