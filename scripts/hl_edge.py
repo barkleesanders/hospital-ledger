@@ -296,6 +296,17 @@ def curl_argv(argv: list[str], url: str) -> list[str]:
     return [out[0], "-H", f"@{_auth_header_file()}", *out[1:]]
 
 
+ENV_FALLBACK = "HL_EDGE_EGRESS_FALLBACK"
+# The harvest host's local resilient-egress proxy. Refused connections elsewhere.
+DEFAULT_FALLBACK = "http://127.0.0.1:8899"
+
+
+def _latch_egress(proxy: str) -> None:
+    """Point every later client in this process (and its children) at `proxy`."""
+    for key in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"):
+        os.environ[key] = proxy
+
+
 def preflight(timeout: float = 20) -> str:
     """Prove the proxy is reachable and accepts the token, without a real fetch.
 
@@ -307,14 +318,33 @@ def preflight(timeout: float = 20) -> str:
     if not enabled():
         return "edge proxy disabled (direct fetch)"
     base, token = _config()
-    r = httpx.get(
-        f"{base}?url=",
-        headers={"authorization": f"Bearer {token}"},
-        timeout=timeout,
-    )
+    def ask(**kw):
+        return httpx.get(
+            f"{base}?url=",
+            headers={"authorization": f"Bearer {token}"},
+            timeout=timeout,
+            **kw,
+        )
+
+    note = ""
+    try:
+        r = ask()
+    except httpx.TransportError as e:
+        # The environment proxy did not carry the request (2026-12-28: "407
+        # Proxy Authentication Required" on some runs and not others). Try the
+        # other leg once; if that fails too, report the first error.
+        fallback = os.environ.get(ENV_FALLBACK, DEFAULT_FALLBACK).strip()
+        if not fallback:
+            raise
+        try:
+            r = ask(proxy=fallback, trust_env=False)
+        except httpx.TransportError:
+            raise e from None
+        _latch_egress(fallback)
+        note = f" (egress fallback {fallback} after {type(e).__name__}: {e})"
     kind = r.headers.get("x-hl-proxy-error")
     if r.status_code == 400 and kind == "bad_url":
-        return f"edge proxy ok: {base}"
+        return f"edge proxy ok: {base}{note}"
     raise EdgeConfigError(f"edge proxy preflight failed: HTTP {r.status_code} {kind or ''} at {base}")
 
 

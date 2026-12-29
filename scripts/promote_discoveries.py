@@ -144,6 +144,24 @@ def main():
                                       "preverified": rec.get("http") in (200, 206)})
 
     promoted, skipped, new_hosts = [], [], set()
+
+    def stage_hosts():
+        # Grant requests (never the granted file). Written before each commit, so
+        # a killed run leaves no seeded hospital whose host was never staged.
+        if args.dry_run or not new_hosts:
+            return
+        try:
+            with open(GRANT_REQUESTS) as f:
+                staged = json.load(f)
+        except (json.JSONDecodeError, OSError):
+            staged = {}
+        for h in sorted(new_hosts):
+            staged.setdefault(h, {"requested_at": now, "status": "pending",
+                                  "ccns": sorted({p["ccn"] for p in promoted if p["host"] == h})})
+        with open(GRANT_REQUESTS + ".tmp", "w") as f:
+            json.dump(staged, f, indent=1)
+        os.replace(GRANT_REQUESTS + ".tmp", GRANT_REQUESTS)
+
     # Parallel HEAD verification (10 workers); DB writes stay single-threaded
     def verify_one(c):
         if c.get("preverified"):
@@ -194,24 +212,13 @@ def main():
         promoted.append({"ccn": ccn, "url": url, "format": fmt, "host": host})
         new_hosts.add(host)
         if not args.dry_run and len(promoted) % COMMIT_EVERY == 0:
+            stage_hosts()
             db.commit()
 
+    stage_hosts()
     if not args.dry_run:
         db.commit()
     db.close()
-
-    # Stage grant requests (never touch the granted file)
-    if new_hosts:
-        try:
-            staged = json.load(open(GRANT_REQUESTS)) if os.path.exists(GRANT_REQUESTS) else {}
-        except (json.JSONDecodeError, OSError):
-            staged = {}
-        for h in sorted(new_hosts):
-            staged.setdefault(h, {"requested_at": now, "status": "pending",
-                                  "ccns": sorted({p["ccn"] for p in promoted if p["host"] == h})})
-        if not args.dry_run:
-            with open(GRANT_REQUESTS, "w") as f:
-                json.dump(staged, f, indent=1)
 
     print(json.dumps({
         "promoted": len(promoted), "skipped": len(skipped),

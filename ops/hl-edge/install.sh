@@ -70,10 +70,20 @@ line="$(cd "$ROOT/scripts" && "$PY" -B -c 'import sys; sys.path.insert(0, "."); 
 say "preflight: $line"
 [ "$(sha256sum "$ENVF" | cut -d' ' -f1)" = "$env_before" ] || { say "env file changed"; exit 1; }
 
-# Inventory: any other copy the weekly job might run instead.
-say "copies of the harvest scripts under HOME:"
-{ find "$HOME" \( -name node_modules -o -name backups -o -name .git \) -prune -o -type f \
-  \( -name cms_hpt_expand.py -o -name cms_hpt_harvester.py -o -name promote_discoveries.py -o -name grant_verified_hosts.py \) -print 2>/dev/null || true; } |
-  while read -r p; do say "  $(sha256sum "$p" | cut -c1-12) $p"; done
 DONE=1
 say "RESULT: INSTALLED (backup $BK)"
+
+# Inventory: any other copy the weekly job might run instead. Information only:
+# it runs after the install is final, and a bounded scan (2026-12-28: an
+# unbounded one died on the VM and rolled a good install back).
+say "copies of the harvest scripts under HOME:"
+census="$(mktemp)"
+rc=0
+timeout -k 5 "${HL_CENSUS_TIMEOUT_S:-60}" find "$HOME" -maxdepth 8 \
+  \( -name node_modules -o -name backups -o -name .git -o -name .cache -o -name .venv \) -prune -o -type f \
+  \( -name cms_hpt_expand.py -o -name cms_hpt_harvester.py -o -name promote_discoveries.py -o -name grant_verified_hosts.py \) -print \
+  >"$census" 2>/dev/null || rc=$?
+while read -r p; do say "  $(sha256sum "$p" 2>/dev/null | cut -c1-12) $p"; done < <(head -n 100 "$census")
+[ "$rc" = 124 ] || [ "$rc" = 137 ] && say "  census stopped at its time limit; list is partial"
+rm -f "$census"
+exit 0
