@@ -19,13 +19,19 @@ Usage:
   hl_lessons_gate.py discharge <run_id> <lessons_file>
   hl_lessons_gate.py note <record_json_file>   (manual/testing)
 
+The real skill is a registry skill, so discharge stages the registry head,
+appends and publishes through skills-append-publish.sh. A refused publish
+exits 2 and the debt stays owed. HL_APPEND_DRY=1 publishes nothing.
+
 Lessons file format: one or more lines starting with "SKILL-LESSON:".
 A no-lessons run discharges with a single line
 "SKILL-LESSON: none -- <reason of at least a few words>".
 """
 import json
 import os
+import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -36,6 +42,37 @@ SKILL_PATH = Path(os.environ.get(
     "/home/hatch/workspace/custom-skills/"
     "local-autoresearch-hospital-ledger/SKILL.md"))
 SKILL_ANCHOR = "\n## Available connectors"
+# The skill lives in the registry: an append that is not published forks the
+# skill. So the real log is written by stage + append + publish, never by
+# editing the workspace copy. HL_SKILL_PATH (tests, manual) keeps the file write.
+SKILL_NAME = "autoresearch-hospital-ledger"
+APPEND_PUBLISH = Path(os.environ.get(
+    "HL_APPEND_PUBLISH",
+    Path.home() / "tools/agentprofile/skills-append-publish.sh"))
+
+
+def _publish_block(block):
+    """Append `block` above the anchor in the registry head and publish.
+
+    Raises ValueError when not published; the caller keeps the debt owed.
+    """
+    dry = os.environ.get("HL_APPEND_DRY") == "1"
+    with tempfile.TemporaryDirectory() as tmp:
+        lines = Path(tmp) / "lines"
+        lines.write_text(block)
+        cmd = ["bash", str(APPEND_PUBLISH), SKILL_NAME, str(lines),
+               "--before", SKILL_ANCHOR.strip()]
+        try:
+            res = subprocess.run(cmd + (["--dry-run"] if dry else []),
+                                 capture_output=True, text=True,
+                                 stdin=subprocess.DEVNULL, timeout=900)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            raise ValueError(f"APPEND-PUBLISH FAILED, debt stays owed: {e}")
+    if res.returncode != 0:
+        tail = (res.stderr.strip() or res.stdout.strip())[-600:]
+        raise ValueError("APPEND-PUBLISH FAILED (exit "
+                         f"{res.returncode}), debt stays owed: {tail}")
+    return dry
 
 
 def _load_debt():
@@ -124,15 +161,19 @@ def discharge(run_id, lessons_file):
     if entry.get("status") == "discharged":
         return f"{run_id}: already discharged at {entry.get('discharged_at')}"
     lessons = _read_lessons(lessons_file)
-    skill = SKILL_PATH.read_text()
-    if SKILL_ANCHOR not in skill:
-        raise ValueError("skill anchor '## Available connectors' not found; "
-                         "refusing to append blindly")
     date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     block = (f"\n- {date}: Lessons for run {run_id} "
              f"(discharged via hl_lessons_gate).\n"
              + "".join(f"  {line}\n" for line in lessons))
-    SKILL_PATH.write_text(skill.replace(SKILL_ANCHOR, block + SKILL_ANCHOR, 1))
+    if os.environ.get("HL_SKILL_PATH"):
+        skill = SKILL_PATH.read_text()
+        if SKILL_ANCHOR not in skill:
+            raise ValueError("skill anchor '## Available connectors' not found; "
+                             "refusing to append blindly")
+        SKILL_PATH.write_text(
+            skill.replace(SKILL_ANCHOR, block + SKILL_ANCHOR, 1))
+    elif _publish_block(block):
+        return f"{run_id}: DRY-RUN OK, nothing published, debt still owed"
     entry["status"] = "discharged"
     entry["discharged_at"] = datetime.now(timezone.utc).isoformat()
     entry["lessons"] = lessons
