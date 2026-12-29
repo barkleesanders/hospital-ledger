@@ -308,6 +308,17 @@ export async function fetchProxyHandler(
 		);
 	}
 
+	// The runtime throws RangeError on a reply status outside 200-599, so a
+	// hospital's nonstandard code (6xx, 999) is reported as a failed connection.
+	if (upstream.status < 200 || upstream.status > 599) {
+		await upstream.body?.cancel();
+		return proxyError(
+			502,
+			"connect",
+			`upstream returned nonstandard status (HTTP ${upstream.status})`,
+		);
+	}
+
 	if (
 		method === "GET" &&
 		upstream.body &&

@@ -272,6 +272,26 @@ describe("Cloudflare-generated origin failures", () => {
 	});
 });
 
+describe("nonstandard upstream status", () => {
+	it.each([101, 600, 999])(
+		"reports %i as a failed connection instead of throwing",
+		async (status) => {
+			// `new Response` rejects these codes, so override a real one.
+			const res502 = upstream("x", { status: 502 });
+			Object.defineProperty(res502, "status", { value: status });
+			vi.stubGlobal("fetch", async () => res502);
+			for (const method of ["GET", "HEAD"]) {
+				const res = await app()(q(MRF), { method, headers: auth });
+				expect(res.status).toBe(502);
+				expect(res.headers.get("x-hl-proxy-error")).toBe("connect");
+				if (method === "GET") {
+					expect(await res.text()).toContain(`HTTP ${status}`);
+				}
+			}
+		},
+	);
+});
+
 describe("HEAD against a bot shield", () => {
 	it("re-asks with GET and reports the challenge instead of a fake 'alive' 202", async () => {
 		const fetchSpy = vi.fn(async (_u: string, init: RequestInit) =>
