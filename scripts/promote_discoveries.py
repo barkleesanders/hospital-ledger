@@ -156,8 +156,10 @@ def main():
         except (json.JSONDecodeError, OSError):
             staged = {}
         for h in sorted(new_hosts):
-            staged.setdefault(h, {"requested_at": now, "status": "pending",
-                                  "ccns": sorted({p["ccn"] for p in promoted if p["host"] == h})})
+            entry = staged.setdefault(h, {"requested_at": now, "status": "pending", "ccns": []})
+            if entry.get("status") == "pending":
+                mine = {p["ccn"] for p in promoted if p["host"] == h}
+                entry["ccns"] = sorted(mine.union(entry.get("ccns", [])))
         with open(GRANT_REQUESTS + ".tmp", "w") as f:
             json.dump(staged, f, indent=1)
         os.replace(GRANT_REQUESTS + ".tmp", GRANT_REQUESTS)

@@ -36,12 +36,18 @@ flock -n 9 || { echo "another run holds $STATE/lock; nothing changed"; exit 75; 
 # recently is reported again, not repeated: each new run may promote another
 # $LIMIT. HL_NEW_RUN=1 starts one anyway.
 if [ -d "$RUN" ]; then
-  started="$(cat "$RUN/started" 2>/dev/null)"
-  [[ "$started" =~ ^[0-9]+$ ]] || started=0
-  age_h=$((($(date +%s) - started) / 3600))
+  # A completed run ages from completion, an unfinished one from its start.
+  if [ -f "$RUN/complete" ]; then
+    since="$(stat -c %Y "$RUN/complete")"
+  else
+    since="$(cat "$RUN/started" 2>/dev/null)"
+  fi
+  [[ "$since" =~ ^[0-9]+$ ]] || since=0
+  age_h=$((($(date +%s) - since) / 3600))
   recent=0
   [ "$age_h" -lt "${HL_STATE_MAX_AGE_H:-48}" ] && recent=1
   if [ -f "$RUN/complete" ] && [ "$recent" = 1 ] && [ "${HL_NEW_RUN:-0}" != 1 ]; then
+    grep -q '^RESULT: COMPLETE' "$R" || echo "RESULT: COMPLETE" >>"$R"
     cat "$R"
     echo "this run already completed; nothing repeated (HL_NEW_RUN=1 starts a new one)"
     timeout -k 5 300 "$MINI" "mkdir -p $DEST && cat > $DEST/weekly-receipt.txt" <"$R" 9>&- || true
@@ -151,7 +157,7 @@ promote_once() {
   "$PY" -u -B scripts/promote_discoveries.py --limit "$left" || rc=$?
   # 3: too many candidates gave no answer. Those that did answer are promoted and
   # stay ranked behind the silent ones, so stopping here would stop every resume.
-  if [ "$rc" = 3 ] && [ "$(seeded)" -gt "$now" ]; then
+  if [ "$rc" = 3 ] && [ "$(seeded)" -gt "$(cat "$RUN/seeded-before")" ]; then
     echo "TRANSPORT: some candidates got no answer; keeping what was promoted" >&2
     return 0
   fi

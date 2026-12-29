@@ -21,11 +21,17 @@ import os, sqlite3, sys, time
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 name = os.path.basename(sys.argv[0])
 def flag(kind): return os.path.join(root, kind + "." + name)
+def hang():
+    with open(flag("pid"), "w") as f: f.write(str(os.getpid()))
+    os.replace(flag("pid"), flag("hanging"))
+    time.sleep(600)
 with open(os.path.join(root, "calls"), "a") as f:
     f.write(" ".join([name, *sys.argv[1:]]) + "\n")
 if os.path.exists(flag("fail")):
     rc = int(open(flag("fail")).read()); os.remove(flag("fail")); sys.exit(rc)
 if name == "promote_discoveries.py":
+    if os.path.exists(flag("silent")):
+        sys.exit(3)
     db = sqlite3.connect(os.path.join(root, "db", "hospital_ledger.db"))
     limit = int(sys.argv[sys.argv.index("--limit") + 1])
     have = db.execute("SELECT COUNT(*) FROM mrf_seed").fetchone()[0]
@@ -35,9 +41,9 @@ if name == "promote_discoveries.py":
         if i == 119 and os.path.exists(flag("partial")):
             os.remove(flag("partial")); sys.exit(3)
         if i == 119 and os.path.exists(flag("hang")):
-            open(flag("hanging"), "w").close(); time.sleep(600)
+            hang()
 if os.path.exists(flag("hang")):
-    open(flag("hanging"), "w").close(); time.sleep(600)
+    hang()
 '''
 
 
@@ -123,6 +129,20 @@ class Resume(FakeTree):
         self.assertEqual(rc, 0, out)
         self.assertEqual(len(self.calls("promote_discoveries.py")), 1)
         self.assertIn("promoted: 120 ", out)
+
+    def test_resume_with_only_silent_candidates_still_grants(self):
+        self.kill_during("promote_discoveries.py")
+        (self.root / "silent.promote_discoveries.py").touch()
+        rc, out = self.run_to_end()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("RESULT: COMPLETE", out)
+
+    def test_old_start_recent_completion_is_not_repeated(self):
+        self.assertEqual(self.run_to_end()[0], 0)
+        (self.state / "run" / "started").write_text("1")
+        rc, out = self.run_to_end()
+        self.assertIn("already completed", out)
+        self.assertEqual(len(self.calls("promote_discoveries.py")), 1)
 
     def test_empty_started_file_does_not_wedge_the_run(self):
         run = self.state / "run"
@@ -301,6 +321,34 @@ p.main()
         self.assertEqual(set(staged), {u.split("/")[2] for u in seeded})
 
 
+    def test_a_host_keeps_every_hospital_across_batches(self):
+        t = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, t, True)
+        db = sqlite3.connect(t / "db")
+        db.execute("CREATE TABLE mrf_rediscovered (ccn, candidate_url, head_status, alive, score)")
+        db.execute("CREATE TABLE mrf_seed (ccn, mrf_url, mrf_url_status, file_format,"
+                   " entry_date, last_updated_date)")
+        db.executemany("INSERT INTO mrf_rediscovered VALUES (?,?,200,1,1)",
+                       [(f"c{i}", f"https://one.invalid/{i}.csv") for i in range(25)])
+        db.commit()
+        db.close()
+        code = """
+import sys
+sys.path.insert(0, sys.argv[1])
+import promote_discoveries as p
+p.DB, p.GRANT_REQUESTS = sys.argv[2], sys.argv[3]
+p.hl_edge_guard.require = lambda *a: None
+p.head_verify = lambda url: (True, 200, "")
+sys.argv = ["promote"]
+sys.exit(p.main())
+"""
+        r = subprocess.run([sys.executable, "-c", code, str(SCRIPTS), str(t / "db"),
+                            str(t / "staged.json")], capture_output=True, text=True, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        staged = json.loads((t / "staged.json").read_text())
+        self.assertEqual(len(staged["one.invalid"]["ccns"]), 25)
+
+
 class Command(FakeTree):
     """vm-command.sh: a killed caller does not stop the run; a rerun follows it."""
 
@@ -331,7 +379,7 @@ class Command(FakeTree):
         time.sleep(1)
         # Release the stand-in step: end its sleep the way a slow step would end.
         hang.unlink()
-        subprocess.run(["pkill", "-TERM", "-f", "scripts/cms_hpt_expand.py"])
+        os.kill(int((self.root / "hanging.cms_hpt_expand.py").read_text()), signal.SIGTERM)
         out = second.communicate(timeout=120)[0]
         self.assertIn("already in progress", out)
         self.assertIn("RESULT: STOPPED at harvest-expand", out)
