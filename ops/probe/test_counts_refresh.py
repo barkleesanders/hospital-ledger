@@ -21,8 +21,11 @@ def rec(ccn, live=True, **kw):
     return r
 
 
-def apply(recs, answers, seeds=None, denied=never):
-    return c.apply_probe(recs, seeds or {}, {a["url"]: a for a in answers}, denied, "now")
+allow = lambda rec, url: None
+
+
+def apply(recs, answers, seeds=None, denied=never, judge=allow, refused=None):
+    return c.apply_probe(recs, seeds or {}, {a["url"]: a for a in answers}, denied, "now", judge, refused)
 
 
 u = "https://x/000001"
@@ -34,7 +37,11 @@ assert dead["has_live_mrf"] is False and not any(k in dead for k in c.MRF_KEYS)
 other = {"000001": [("https://x/new", "json")]}
 assert apply([rec("000001")], [unk(u), ok("https://x/new")], other)[0] == rec("000001"), "unjudged live file is kept"
 assert apply([rec("000001")], [gone(u), ok("https://x/new")], other)[0]["mrf_url"] == "https://x/new"
-assert apply([rec("000001")], [gone(u), unk("https://x/new")], other)[0] == rec("000001"), "one unknown keeps it"
+assert apply([rec("000001")], [gone(u), unk("https://x/new")], other)[0]["has_live_mrf"] is False, \
+    "a dead link is not held up by an alternative that cannot be judged"
+assert apply([rec("000001", False)], [ok("https://x/new")], other, judge=lambda r, url: "no")[0] == rec("000001", False)
+assert c.apply_probe([rec("000001", False)], other, {"https://x/new": ok("https://x/new")}, never, "now")[0]["has_live_mrf"] \
+    is False, "with no gate given, nothing is swapped in"
 assert apply([rec("000001", False)], [ok("https://x/new")], other)[0]["has_live_mrf"] is True
 assert apply([rec("000001", False)], [ok("https://x/new")], other, lambda ccn, url: True)[0]["has_live_mrf"] is False
 assert apply([rec("150042")], [gone("https://x/150042")])[0] == rec("150042"), "quarantined CCN untouched"
@@ -96,6 +103,63 @@ got = c.probe_all(urls, ck, lambda chunk: again.extend(chunk) or [{"url": x, "st
 assert len(got) == len(urls) and again == urls[c.CHUNK:], len(again)
 
 
+# the 161364 shape: the live link is another hospital's by name and denied, the seed is a third file naming
+# "JEFFERSON COUNTY HOSPITAL" for "JEFFERSON COUNTY HEALTH CENTER". The real gate reads the real header.
+import io, tarfile
+FILES = {"/theirs": b"hospital_name,last_updated_on,hospital_address\nJEFFERSON COUNTY HOSPITAL,2026-01-01,"
+                    b"\"1 Main St, Waurika, OK 73573\"\n",
+         "/ours": b"hospital_name,last_updated_on,hospital_address\nJefferson County Health Center,2026-01-01,"
+                  b"\"2000 S Main St, Fairfield, IA 52556\"\n"}
+class F(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/to-denied":
+            self.send_response(302); self.send_header("Location", "/theirs"); self.end_headers()
+            return
+        body = FILES.get(self.path)
+        self.send_response(200 if body else 404)
+        self.send_header("Content-Length", str(len(body or b"")))
+        self.end_headers()
+        self.wfile.write(body or b"")
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), F)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+base_url = f"http://127.0.0.1:{srv.server_port}"
+d = tempfile.mkdtemp()
+def bundle(name, holds=b"999999 held\n"):
+    path = os.path.join(d, name)
+    with tarfile.open(path, "w:gz") as tf:
+        for member, data in (("hl-fleet/adjudicated_holds.txt", holds),
+                             ("hl-fleet/verdicts/d1_verdicts_b1.tsv", b"ccn\turl\tverdict\tdetail\n999999\tx\tREJECT\t\n")):
+            info = tarfile.TarInfo(member); info.size = len(data)
+            tf.addfile(info, io.BytesIO(data))
+    return path
+jeff = rec("161364", name="JEFFERSON COUNTY HEALTH CENTER", city="FAIRFIELD", state="IA", zip="52556")
+old, theirs, ours = jeff["mrf_url"], base_url + "/theirs", base_url + "/ours"
+jdeny = lambda ccn, url: url == old
+judge = c.make_judge(bundle("state.tar.gz"), jdeny)
+assert "identity mismatch" in judge(jeff, theirs), judge(jeff, theirs)
+assert judge(jeff, ours) is None, judge(jeff, ours)
+assert judge(jeff, base_url + "/missing"), "an unreadable file cannot be judged, so no swap"
+assert "redirect" in c.make_judge(bundle("s2.tar.gz"), lambda ccn, url: url == theirs)(jeff, base_url + "/to-denied")
+assert "hold" in c.make_judge(bundle("s3.tar.gz", b"161364 held\n"), never)(jeff, ours)
+for broken in (os.path.join(d, "absent"), bundle("s4.tar.gz", b"# empty\n")):
+    assert "cannot judge" in c.make_judge(broken, never)(jeff, ours), "no hold list, no swap"
+
+def swap(url, deny, live_rec=jeff, answers=()):
+    seeds, ans, refused = {"161364": [(url, "csv")]}, {a["url"]: a for a in [ok(url), *answers]}, []
+    asked = c.judge_swaps([live_rec], seeds, ans, deny, judge)
+    got = c.apply_probe([live_rec], seeds, ans, deny, "now", lambda r, x: asked.get((r["ccn"], x), "not read"), refused)
+    return got[0], refused
+got, refused = swap(theirs, jdeny)                       # denied live link, wrong replacement: not counted
+assert got["has_live_mrf"] is False and "mrf_url" not in got and len(refused) == 1, got
+got, refused = swap(theirs, never, answers=[gone(old)])  # dead live link, wrong replacement: not counted
+assert got["has_live_mrf"] is False and "mrf_url" not in got and len(refused) == 1, got
+got, refused = swap(ours, jdeny)                         # the hospital's own file: swapped
+assert got["mrf_url"] == ours and got["has_live_mrf"] and not refused, (got, refused)
+got, refused = swap(theirs, never, answers=[ok(old)])    # a live link that answers is never judged or moved
+assert got["mrf_url"] == old and not refused, got
+srv.shutdown()
+
 import follow_main
 assert follow_main.layout("probe", "scripts/validate_site_data.py") == "validate_site_data.py", "the deployed gate must follow main"
 
@@ -135,7 +199,7 @@ def go(r2, answers, is_live=True, accept=None):
     c.validate = lambda run, files, index: [
         (os.makedirs(os.path.dirname(os.path.join(run, "tree", k)), exist_ok=True),
          c.write(os.path.join(run, "tree", k), b)) for k, b in files.items()]
-    return c.publish(run, {}, {a["url"]: a for a in answers}, never, is_live, r2, accept)
+    return c.publish(run, {}, {a["url"]: a for a in answers}, never, is_live, r2, accept, allow)
 
 
 def refused(r2, answers):
@@ -172,4 +236,13 @@ bad = dict(objs, **{c.SUMMARY: c.dumps(dict(json.loads(objs[c.SUMMARY]), complia
 r2 = R2(bad); assert "reproduce" in refused(r2, good) and not r2.puts
 bad = dict(objs, **{c.INDEX: c.dumps({"hospitals": []})})
 r2 = R2(bad); refused(r2, good); assert not r2.puts
+# the run's report carries how many links were refused
+recs2, objs2 = live()
+r2 = R2(objs2); run = tempfile.mkdtemp()
+seeds = {"000001": [("https://x/new", "csv")]}
+answers = {a["url"]: a for a in [ok(h["mrf_url"]) for h in recs2[1:]] + [gone(recs2[0]["mrf_url"]), ok("https://x/new")]}
+assert c.publish(run, seeds, answers, never, False, r2, None, lambda r, url: "identity mismatch") == 0
+got = json.load(open(os.path.join(run, "report.json")))
+assert got["swaps_refused"]["links"] == 1 == got["swaps_refused"]["hospitals"] and got["swaps_accepted"] == 0, got
+assert got["turned_dead"] == ["000001"]
 print("ok")

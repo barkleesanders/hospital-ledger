@@ -8,6 +8,10 @@ registry back). Only each hospital's MRF fields change, and only on evidence:
   a candidate file answers with data            -> has_live_mrf true, mrf_verified = this probe
   every candidate answers 404/410, twice        -> has_live_mrf false
   anything else (403, 5xx, timeout, HTML page)  -> the record is left exactly as it was
+  a URL the record is not counted on today      -> used only if the publish identity gate (hl_publish_gate on
+                                                   the file's own header) accepts it for that CCN and neither it
+                                                   nor its redirect target is denied. Refused or cannot be judged:
+                                                   the existing link stays and counts by its own liveness
   the live mrf_url is a denied pair             -> it is another hospital's file: unless another
                                                    candidate answers with data, has_live_mrf false
 Candidates are the live mrf_url and the discovery database's mrf_seed rows, minus denied pairs.
@@ -16,13 +20,17 @@ so a killed run resumes. Publishing takes the R2 publish lock, goes through hl_r
 the manifest last and byte-verifies. Exit 0 = done, 1 = failed or held (nothing uploaded unless it
 says INCOMPLETE).
 """
-import argparse, fcntl, hashlib, json, os, sqlite3, subprocess, sys, time
+import argparse, csv, fcntl, glob, hashlib, json, os, re, sqlite3, subprocess, sys, tarfile, tempfile, threading, time
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (HERE, os.path.join(HERE, "..", "..", "scripts")):
     if p not in sys.path:
         sys.path.append(p)
+import hl_publish_gate
+import identity_sweep
 import probe
 import r2_cloud
 from site_data_metrics import price_index_metrics
@@ -34,6 +42,8 @@ MAX_DROP, MAX_RISE = 0.01, 0.05     # change in compliant, as a share of require
 MIN_ANSWERED = 0.85                 # URLs that got any HTTP status
 MIN_CURRENT_OK = 0.65               # live mrf_urls that served data (detector measured 0.78 on 2026-12-28)
 RUN_TTL_H = 48
+BUNDLE = os.path.expanduser("~/.local/share/hl-cloud/state.tar.gz")     # holds + verdicts, kept by sync_state
+BUNDLE_MAX_DAYS = 7                                                     # sync_state.MAX_AGE_DAYS
 MRF_KEYS = ("mrf_url", "mrf_format", "mrf_bytes", "mrf_status", "mrf_verified", "mrf_source")
 
 
@@ -74,8 +84,78 @@ def candidates(rec, seeds, denied):
     return out
 
 
-def apply_probe(hospitals, seeds, answers, denied, now):
-    """New registry list from the live one. answers = {url: probe row with 'verdict'}."""
+def gate_inputs(bundle):
+    """(holds, {ccn: verdict rows}) from the publisher's state bundle. Raises when it cannot be trusted."""
+    if time.time() - os.path.getmtime(bundle) > BUNDLE_MAX_DAYS * 86400:
+        raise ValueError("publisher state bundle is too old")
+    holds, verdicts = set(), {}
+    with tarfile.open(bundle) as tf:
+        text = tf.extractfile("hl-fleet/adjudicated_holds.txt").read().decode()
+        holds = {l.split()[0] for l in text.splitlines() if l.strip() and not l.startswith("#")}
+        for name in sorted(tf.getnames()):
+            m = re.fullmatch(r"hl-fleet/verdicts/d1_verdicts_b(\d+)\.tsv", name)
+            if not m:
+                continue
+            rows = csv.DictReader(tf.extractfile(name).read().decode("utf-8", "replace").splitlines(), delimiter="\t")
+            for r in rows:                    # as publish_mini: anything that is not ACCEPT is a REJECT
+                v = "ACCEPT" if r.get("verdict") == "ACCEPT" else "REJECT"
+                verdicts.setdefault(r.get("ccn"), []).append((int(m.group(1)), r.get("url") or "", v, r.get("detail") or ""))
+    if not holds or not verdicts:
+        raise ValueError("publisher state bundle has no holds or no verdicts")
+    return holds, verdicts
+
+
+def make_judge(bundle, denied):
+    """judge(record, url) -> why this URL may NOT replace the record's link, or None. Fails closed."""
+    try:
+        holds, verdicts = gate_inputs(bundle)
+    except Exception as e:
+        print(f"identity gate inputs unreadable ({type(e).__name__}: {e}): no link will be swapped", file=sys.stderr)
+        why = "cannot judge: holds/verdicts unreadable"
+        return lambda rec, url: why
+    hosts, lock = {}, threading.Lock()
+
+    def judge(rec, url):
+        try:
+            ccn = rec["ccn"]
+            if denied(ccn, url):
+                return "deny list"
+            with lock:
+                slot = hosts.setdefault(urlsplit(url).hostname, threading.Semaphore(2))
+            with slot:
+                ask = url.replace(" ", "%20")
+                head, final, total = identity_sweep.read_head(ask)
+                if head is None:
+                    return f"cannot judge: unreadable ({final})"
+                if final != ask and denied(ccn, final):
+                    return "deny list (redirect target)"
+                ident, _ = identity_sweep.extract_source_identity_ranged(
+                    identity_sweep.ranged_reader(ask, head, total), head=head)
+            registry = {k: rec.get(k) for k in ("name", "city", "state", "zip")}
+            return hl_publish_gate.gate_from_policy(ccn, {"source_url": url, "source_identity": ident},
+                                                    dict(registry, aliases=[]), holds, verdicts.get(ccn, []))[0]
+        except Exception as e:
+            return f"cannot judge: {type(e).__name__}: {e}"[:200]
+    return judge
+
+
+def judge_swaps(hospitals, seeds, answers, denied, judge):
+    """{(ccn, url): refusal or None} for every replacement apply_probe will ask about, read in parallel."""
+    asked = {}
+    def one(rec):
+        def remember(r, url):
+            asked[r["ccn"], url] = why = judge(r, url)
+            return why
+        apply_probe([rec], seeds, answers, denied, "", remember)
+    with ThreadPoolExecutor(12) as ex:
+        list(ex.map(one, hospitals))
+    return asked
+
+
+def apply_probe(hospitals, seeds, answers, denied, now, judge=lambda rec, url: "no identity gate", refused=None):
+    """New registry list from the live one. answers = {url: probe row with 'verdict'}. Only here does a URL
+    enter the registry. judge(record, url) -> None to allow a link the record is not counted on today;
+    refusals are appended to `refused`."""
     out = []
     for rec in hospitals:
         cands = candidates(rec, seeds, denied)
@@ -90,9 +170,15 @@ def apply_probe(hospitals, seeds, answers, denied, now):
             out.append(rec)            # the live file could not be judged: never swap or drop it
             continue
         for (url, fmt), v in zip(cands, verdicts):
-            if v == "ok":
+            if v != "ok":
+                continue
+            why = None if url == cur else judge(rec, url)
+            if why is None:
                 pick = (url, fmt)
                 break
+            if refused is not None:
+                refused.append({"ccn": rec["ccn"], "url": url, "why": why})
+        cur_gone = bool(cur) and bool(cands) and cands[0][0] == cur and verdicts[0] == "gone"
         if pick:
             url, fmt = pick
             a = answers[url]
@@ -100,7 +186,7 @@ def apply_probe(hospitals, seeds, answers, denied, now):
                        mrf_verified=a["at"], mrf_bytes=a.get("total") or (rec.get("mrf_bytes", 0) if url == cur else 0),
                        mrf_source=rec.get("mrf_source") if url == rec.get("mrf_url") else "tpafs-seed")
             out.append(new)
-        elif wrong or (rec.get("has_live_mrf") and all(v == "gone" for v in verdicts)):
+        elif wrong or cur_gone or (rec.get("has_live_mrf") and all(v == "gone" for v in verdicts)):
             out.append(dict({k: v for k, v in rec.items() if k not in MRF_KEYS}, has_live_mrf=False))
         else:
             out.append(rec)
@@ -287,7 +373,7 @@ def validate(run, files, index_b):
         raise ValueError("validate_site_data.py --tier counts failed")
 
 
-def publish(run, seeds, answers, denied, live, r2=r2_cloud, accept=None):
+def publish(run, seeds, answers, denied, live, r2=r2_cloud, accept=None, judge=None):
     """Lock, read live, build, validate, upload (manifest last), byte-verify."""
     owner = "hl-counts-" + os.path.basename(run)
     if live and not r2.lock("acquire", owner, 900):
@@ -301,12 +387,22 @@ def publish(run, seeds, answers, denied, live, r2=r2_cloud, accept=None):
         hospitals = json.loads(base[HOSP])
         probed = gates(hospitals, seeds, answers, denied)
         now = stamp()
-        files, report = build(base, apply_probe(hospitals, seeds, answers, denied, now), now)
+        judge = judge or make_judge(BUNDLE, denied)
+        asked = judge_swaps(hospitals, seeds, answers, denied, judge)
+        refused = []
+        new = apply_probe(hospitals, seeds, answers, denied, now,
+                          lambda rec, url: asked.get((rec["ccn"], url), "cannot judge: not read"), refused)
+        files, report = build(base, new, now)
         report["probe"] = probed
+        report["swaps_refused"] = {"links": len(refused), "hospitals": len({r["ccn"] for r in refused}), "list": refused}
+        report["swaps_accepted"] = sum(why is None for why in asked.values())
         write(os.path.join(run, "report.json"), json.dumps(report, indent=1).encode())     # also when held
+        print(f"identity gate: {report['swaps_accepted']} new links accepted, {len(refused)} refused "
+              f"({report['swaps_refused']['hospitals']} hospitals)", flush=True)
         check_move(report, json.loads(base[SUMMARY])["cms_required_total"], accept)
         validate(run, files, base[INDEX])
-        print(json.dumps({**report, "turned_live": len(report["turned_live"]), "turned_dead": len(report["turned_dead"])}))
+        print(json.dumps({**report, "turned_live": len(report["turned_live"]), "turned_dead": len(report["turned_dead"]),
+                          "swaps_refused": {k: report["swaps_refused"][k] for k in ("links", "hospitals")}}))
         for key in (HOSP, SUMMARY, MANIFEST):              # what live held, kept for a rollback by hand
             path = os.path.join(run, "before", key)
             os.makedirs(os.path.dirname(path), exist_ok=True)
