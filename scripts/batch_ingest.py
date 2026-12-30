@@ -339,22 +339,41 @@ def pick_best_mrf(conn, ccn):
     return best['url'], best['name']
 
 
-def load_parsed_record(ccn):
-    path = parsed_path(ccn)
+HEAD_LIMIT = 1 << 20
+
+
+def load_record_head(path):
+    """The fields written before "items", without decoding the items.
+
+    A parsed record or price preview can be hundreds of MB; decoding it here cost
+    a multiple of that in memory, per worker, to read three strings and a count.
+    Falls back to the whole document when the head is not in the expected order.
+    """
+    marker = b'"items":['
     try:
+        with open(path, 'rb') as f:
+            head = f.read(65536)
+            while marker not in head and len(head) < HEAD_LIMIT:
+                more = f.read(65536)
+                if not more:
+                    break
+                head += more
+        if marker in head:
+            record = json.loads(head[:head.index(marker)] + b'"items":[]}')
+            if all(k in record for k in ('hospital_name', 'source_url')):
+                return record
         with open(path) as f:
             return json.load(f)
-    except (OSError, json.JSONDecodeError):
+    except (OSError, ValueError):
         return None
+
+
+def load_parsed_record(ccn):
+    return load_record_head(parsed_path(ccn))
 
 
 def load_price_preview_record(ccn):
-    path = os.path.join(SITE_PRICE_DIR, f'{ccn}.json')
-    try:
-        with open(path) as f:
-            return json.load(f)
-    except (OSError, json.JSONDecodeError):
-        return None
+    return load_record_head(os.path.join(SITE_PRICE_DIR, f'{ccn}.json'))
 
 
 def parsed_row_count(ccn):
@@ -461,8 +480,8 @@ def ingest_candidate_subprocess(ccn, candidate, timeout_seconds):
         log_path = write_parse_error_log(ccn, candidate, 0, proc.stderr, proc.stdout, note='no_output')
         return False, 0, '', f'no_output:{elapsed:.1f}s [log:{log_path}]'
 
-    items = record.get('items') or []
-    row_count = int(record.get('row_count') or len(items) or 0)
+    # The child exited 0, so the record is complete and row_count is len(items).
+    row_count = int(record.get('row_count') or len(record.get('items') or []) or 0)
     fmt = str(record.get('format_detected') or '')
     detail = f"{elapsed:.1f}s" if row_count > 0 else f"zero_items:{elapsed:.1f}s"
     return row_count > 0, row_count, fmt, detail
