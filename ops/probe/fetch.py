@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """fetch RUN_DIR — stage every source in RUN_DIR/jobs.json into RUN_DIR/src (same 3-method fetch as the Mini)."""
-import json, os, shlex, subprocess, sys, time
+import json, os, shlex, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mini_consume as mc
@@ -11,8 +11,25 @@ run = os.path.abspath(sys.argv[1]); os.makedirs(os.path.join(run, "src"), exist_
 with open(os.path.join(run, "jobs.json")) as f: jobs = json.load(f)
 
 
+def prefetched(job):
+    """A file another lane already downloaded (hosts that answer only a real browser). HL_PREFETCHED holds
+    <ccn> files and manifest.json {ccn: {url, bytes}}; used only when both url and size match the job."""
+    src = os.environ.get("HL_PREFETCHED")
+    if not src: return None
+    with open(os.path.join(src, "manifest.json")) as f: want = json.load(f).get(job["ccn"])
+    if not want or want["url"] != job["url"]: return None
+    path, dest = os.path.join(src, job["ccn"]), os.path.join(run, "src", job["ccn"])
+    size = os.path.getsize(path)
+    if size != want["bytes"] or mc.is_html(path): return None
+    if size > mc.disk_budget(dest): return mc.no_room(dest)
+    shutil.copyfile(path, dest)
+    return {"bytes": size, "fetch_s": 0.0, "via": "prefetched"}
+
+
 def fetch(job):
-    """This host first; a URL it cannot read is tried once through the Mini's connection."""
+    """A prefetched file first; else this host; a URL it cannot read is tried once through the Mini's connection."""
+    r = prefetched(job)
+    if r: return r
     r = mc.fetch(job, run)
     if not str(r.get("skip", "")).startswith("unreadable"): return r
     return via_mini(job) or r

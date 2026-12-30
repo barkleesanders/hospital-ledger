@@ -31,6 +31,27 @@ class MiniLeg(unittest.TestCase):
             out = json.loads(r.stdout.splitlines()[-1])
             self.assertEqual((out["ok"], out["failed"], list(out["deferred"])), (0, {}, ["110008"]), out)
 
+    def test_a_prefetched_file_is_used_only_when_url_and_size_match(self):
+        body = '{"hospital_name":"x"}'
+        for url, size, ok in (("https://h.example.org/a.json", len(body), 1),
+                              ("https://h.example.org/b.json", len(body), 0),
+                              ("https://h.example.org/a.json", len(body) + 1, 0)):
+            with tempfile.TemporaryDirectory() as t:
+                for name in ("curl", "ssh"):
+                    with open(os.path.join(t, name), "w") as f: f.write("#!/bin/sh\nexit 22\n")
+                    os.chmod(os.path.join(t, name), 0o755)
+                run = os.path.join(t, "run"); os.makedirs(run)
+                with open(os.path.join(t, "110008"), "w") as f: f.write(body)
+                with open(os.path.join(t, "manifest.json"), "w") as f:
+                    json.dump({"110008": {"url": "https://h.example.org/a.json", "bytes": size}}, f)
+                with open(os.path.join(run, "jobs.json"), "w") as f:
+                    json.dump([{"ccn": "110008", "url": url}], f)
+                r = subprocess.run([sys.executable, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True,
+                                   env={**os.environ, "PATH": t + os.pathsep + os.environ["PATH"], "HL_DISK_RESERVE_BYTES": "1",
+                                        "HL_PREFETCHED": t}, timeout=120)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertEqual(json.loads(r.stdout.splitlines()[-1])["ok"], ok, r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
