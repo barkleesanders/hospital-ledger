@@ -4,15 +4,17 @@
  * site/_*_template.html files.
  */
 
+// Built once: toLocaleString with options builds a new Intl.NumberFormat on
+// every call, which was two thirds of a procedure page's CPU (up to 500
+// hospitals, each price printed for phone and desktop; measured 2026-12-30).
+const CENTS = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+const DOLLARS = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+
 export function fmtMoney(n: unknown): string {
 	if (n === null || n === undefined) return "—";
 	const num = Number(n);
 	if (!Number.isFinite(num)) return "—";
-	const maxFractionDigits = num < 100 ? 2 : 0;
-	return (
-		"$" +
-		num.toLocaleString("en-US", { maximumFractionDigits: maxFractionDigits })
-	);
+	return `$${(num < 100 ? CENTS : DOLLARS).format(num)}`;
 }
 
 const HTML_ESCAPES: Record<string, string> = {
