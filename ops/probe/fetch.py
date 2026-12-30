@@ -19,8 +19,8 @@ def prefetched(job):
     with open(os.path.join(src, "manifest.json")) as f: want = json.load(f).get(job["ccn"])
     if not want or want["url"] != job["url"]: return None
     path, dest = os.path.join(src, job["ccn"]), os.path.join(run, "src", job["ccn"])
-    size = os.path.getsize(path)
-    if size != want["bytes"] or mc.is_html(path): return None
+    size = os.path.getsize(path) if os.path.isfile(path) else 0
+    if not size or size != want["bytes"] or mc.is_html(path): return None
     if size > mc.disk_budget(dest): return mc.no_room(dest)
     shutil.copyfile(path, dest)
     return {"bytes": size, "fetch_s": 0.0, "via": "prefetched"}
