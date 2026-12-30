@@ -10,5 +10,6 @@ Restart=on-failure
 RestartSec=600
 # 3 = held for review: the same answers would hold again
 RestartPreventExitStatus=3
-TimeoutStartSec=2h
+# about 35 min of probing, up to 60 waiting for the consumer, then the upload
+TimeoutStartSec=3h
 MemoryMax=2G

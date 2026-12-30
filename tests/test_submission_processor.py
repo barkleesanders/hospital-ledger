@@ -8,11 +8,13 @@ normalized CMS-template builder (data out == data in, nothing
 invented), and one submission end to end with a fake store: the report,
 a file put back for later, a failed parse, and a listing left to a person.
 """
+import contextlib
 import importlib.util
 import json
 import os
 import re
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -250,8 +252,8 @@ class ListingGateTests(unittest.TestCase):
         rec.update(kw)
         return rec
 
-    def listing(self, rec, priced=1, complete=True, listed=()):
-        return ps.attempt_listing(rec, priced, complete, self.db, set(listed).__contains__)
+    def listing(self, rec, priced=1, complete=True, listed=(), held=frozenset({"999998"})):
+        return ps.attempt_listing(rec, priced, complete, self.db, set(listed).__contains__, held)
 
     def test_full_pass_waits_for_a_person(self):
         out = self.listing(self.base_rec())
@@ -286,11 +288,25 @@ class ListingGateTests(unittest.TestCase):
         self.assertEqual(out["status"], "refused")
         self.assertIn("already listed", out["reason"])
 
-    def test_quarantined_ccn_refused(self):
-        rec = self.base_rec(ccn_claimed="150042")
-        out = self.listing(rec)
-        self.assertEqual(out["status"], "refused")
-        self.assertIn("quarantined", out["reason"])
+    def test_held_ccns_are_refused_and_an_unreadable_hold_list_refuses_all(self):
+        for ccn, held in (("150042", set()), ("050616", set()), ("050075", {"050075"}), ("050075", None)):
+            out = self.listing(self.base_rec(ccn_claimed=ccn), held=held)
+            self.assertEqual(out["status"], "refused", ccn)
+            self.assertIn("held by Hospital Ledger", out["reason"])
+
+    def test_the_hold_file_unreadable_or_empty_is_none(self):
+        saved = ps.HOLDS_FILE
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                ps.HOLDS_FILE = os.path.join(d, "holds.txt")
+                self.assertIsNone(ps.held_ccns())
+                open(ps.HOLDS_FILE, "w").close()
+                self.assertIsNone(ps.held_ccns())
+                with open(ps.HOLDS_FILE, "w") as f:
+                    f.write("# why\n050616 wrong hospital\n")
+                self.assertEqual(ps.held_ccns(), {"050616"})
+        finally:
+            ps.HOLDS_FILE = saved
 
 
 class FakeStore:
@@ -310,8 +326,59 @@ class FakeStore:
         with open(path, "rb") as f:
             self.objs[key] = f.read()
 
+    def put_record(self, rec):
+        ps.merge_verify(rec, self.fresh or {})
+        self.put_json(ps.record_key(rec["id"]), rec)
+
     def get_json(self, key):
         return self.fresh or self.objs.get(key)
+
+
+class RecordWriteTests(unittest.TestCase):
+    """Store.put_record against a fake hl-publish: compare-and-swap, with the site's verification kept."""
+
+    def write(self, answers, live):
+        import r2_cloud
+        puts, answers = [], list(answers)
+        saved = r2_cloud.guard_fetch, r2_cloud.call
+        def call(method, path, body, headers):
+            puts.append((json.loads(body), headers["x-if-match"]))
+            return answers.pop(0), {}, b""
+        r2_cloud.guard_fetch, r2_cloud.call = (lambda key: (json.dumps(live).encode(), f"e{len(puts)}")), call
+        rec = {"id": "x", "status": "processed", "verify": {"status": "pending"}, "listing": {"status": "awaiting_verification"}}
+        try:
+            ps.Store.put_record(object.__new__(ps.Store), rec)
+        finally:
+            r2_cloud.guard_fetch, r2_cloud.call = saved
+        return puts
+
+    def test_retries_on_a_lost_race_with_the_new_version(self):
+        puts = self.write([412, 200], {"verify": {"status": "verified"}})
+        self.assertEqual([m for _, m in puts], ["e0", "e1"])
+        self.assertEqual(puts[-1][0]["listing"]["status"], "awaiting_processing")
+
+    def test_any_other_answer_raises(self):
+        with self.assertRaises(RuntimeError):
+            self.write([500], {"verify": {}})
+
+
+class ValidatorTests(unittest.TestCase):
+    def test_runs_pinned_without_network_or_token(self):
+        with tempfile.TemporaryDirectory() as home:
+            saved, os.environ["HOME"] = os.environ.get("HOME"), home
+            js = os.path.join(home, ".local/share/hl-cloud", "cms-validator-" + ps.VALIDATOR_VERSION,
+                              "node_modules", ps.VALIDATOR, "dist")
+            os.makedirs(js)
+            open(os.path.join(js, "index.js"), "w").close()
+            try:
+                cmd = ps.validator_command("/w/raw.csv", "csv")
+            finally:
+                os.environ["HOME"] = saved
+        self.assertEqual(cmd[cmd.index("--network") + 1], "none")
+        self.assertIn("--memory", cmd)
+        self.assertIn("@sha256:", ps.VALIDATOR_IMAGE)
+        self.assertNotIn("-e", cmd)
+        self.assertNotIn("--env-file", cmd)
 
 
 class ProcessTests(unittest.TestCase):
@@ -328,16 +395,17 @@ class ProcessTests(unittest.TestCase):
         src.commit()                    # a backup waits for ever on an open transaction
         src.backup(out)
         src.close(), out.close()
-        self.saved = (ps.REGISTRY_DB, ps.official_validator, os.environ.get("HOME"))
+        self.saved = (ps.REGISTRY_DB, ps.official_validator, os.environ.get("HOME"), ps.held_ccns)
+        ps.held_ccns = lambda: {"999998"}
         ps.REGISTRY_DB, ps.official_validator = db, lambda path, fmt: ("skipped: test", [])
         os.environ["HOME"] = self.home.name
         self.told = []
 
     def tearDown(self):
-        ps.REGISTRY_DB, ps.official_validator, os.environ["HOME"] = self.saved
+        ps.REGISTRY_DB, ps.official_validator, os.environ["HOME"], ps.held_ccns = self.saved
         self.home.cleanup()
 
-    def run_one(self, parse=None, **kw):
+    def run_one(self, parse=None, store=None, tell=None, **kw):
         import hashlib
         rec = {"id": self.SID, "ccn_claimed": "050075", "hospital_name_claimed": "Example General Hospital",
                "filename": "charges.json", "raw_key": f"submissions/{self.SID}/raw/charges.json", "status": "uploaded",
@@ -346,8 +414,12 @@ class ProcessTests(unittest.TestCase):
         items = [{"description": "X", "code": "1", "code_type": "CPT", "gross_charge": 5.0}]
         good = lambda path, rec, work: ("json", items, "2026-11-01", {}, {
             "complete": True, "input_sha256": hashlib.sha256(self.DOC).hexdigest(), "source_rows": 1, "build_id": "b"})
-        store = FakeStore(self.DOC)
-        ps.process_one(store, rec, mp, set().__contains__, parse or good, lambda t, k="failed": self.told.append((k, t)))
+        store = store or FakeStore(self.DOC)
+        def told(text, kind="failed"):
+            self.told.append((kind, text))
+            return True
+        self.ok = ps.process_one(store, rec, mp, set().__contains__, parse or good, tell or told,
+                                 lambda wait: contextlib.nullcontext())
         self.assertEqual(os.listdir(os.path.join(self.home.name, ".local/share/hl-cloud")), [], "the work folder is removed")
         return store, store.objs[ps.record_key(self.SID)]
 
@@ -378,11 +450,49 @@ class ProcessTests(unittest.TestCase):
         self.assertEqual(len(self.told), 2)
 
     def test_a_failed_parse_is_told_without_internals(self):
-        def parse(*a): raise RuntimeError("/home/secret/path rc=1")
+        def parse(*a): raise ps.BadFile("/home/secret/path rc=1")
         _, rec = self.run_one(parse)
         self.assertEqual(rec["status"], "process_failed")
         self.assertNotIn("secret", json.dumps(rec))
         self.assertIn("secret", self.told[0][1])
+
+    def test_a_host_fault_is_retried_and_ends_after_the_cap(self):
+        def parse(*a): raise subprocess.CalledProcessError(125, ["docker"])
+        processing = None
+        for n in range(1, ps.MAX_ATTEMPTS + 1):
+            _, rec = self.run_one(parse, processing=processing)
+            processing = rec["processing"]
+            self.assertEqual((rec["status"], processing["attempts"]), ("uploaded", n))
+        _, rec = self.run_one(parse, processing=processing)
+        self.assertEqual(rec["status"], "process_failed")
+
+    def test_waiting_for_the_host_is_not_an_attempt(self):
+        def parse(*a): raise TimeoutError("busy")
+        _, rec = self.run_one(parse, processing={"attempts": 1})
+        self.assertEqual(rec["processing"]["attempts"], 1)
+
+    def test_a_truncated_download_is_a_host_fault(self):
+        store = FakeStore(self.DOC)
+        def cut(key, path): raise RuntimeError("truncated")
+        store.download = cut
+        _, rec = self.run_one(store=store)
+        self.assertEqual(rec["status"], "uploaded")
+
+    def test_an_alert_that_cannot_be_sent_never_undoes_the_record(self):
+        def tell(*a): raise subprocess.TimeoutExpired("alert", 90)
+        _, rec = self.run_one(tell=tell)
+        self.assertEqual(rec["status"], "processed")
+        self.assertFalse(self.ok, "the unit must exit non-zero")
+
+    def test_a_verification_that_lands_late_is_kept_and_rearms_the_listing(self):
+        class Late(FakeStore):
+            def put_record(self, rec):      # the submitter verifies just before the last write
+                if rec["status"] == "processed":
+                    self.fresh = {"verify": {"status": "verified", "domain": "example.org"}}
+                super().put_record(rec)
+        _, rec = self.run_one(store=Late(self.DOC), verify={"status": "pending"})
+        self.assertEqual((rec["verify"]["status"], rec["listing"]["status"]), ("verified", "awaiting_processing"))
+        self.assertTrue(ps.claimable(rec))
 
     def test_wrong_size_stops_before_the_parser(self):
         def parse(*a): raise AssertionError("parsed")

@@ -62,7 +62,10 @@ Timer `hl-submissions`, every 15 minutes: `scripts/process_submissions.py` claim
 parses them with `hl-ingest` in a disposable container (while no consumer batch runs), and writes the report
 and CMS-template file back through `hl-publish`. It never publishes: a submission that passes every listing
 check is recorded `publish_deferred` and alerted for a person. A file over 1 GiB stays `uploaded`, is alerted,
-and is tried again after 6 hours. Units: `systemd/hl-submissions*`.
+and is tried again after 6 hours. Units: `systemd/hl-submissions*`. A fault of this host (docker, R2, busy publisher) is
+retried, at most 4 runs; only a fault of the file ends as `process_failed`. Uploads are untrusted: the parser and
+the pinned CMS validator run in containers without a token, the validator also without a network. While a file is
+processed the job holds `consume.lock`, so an `hl-consume` tick can be skipped; its jobs stay queued for the next.
 
 ### Source size (2026-12-29)
 

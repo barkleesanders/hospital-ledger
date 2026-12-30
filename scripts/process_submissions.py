@@ -20,8 +20,10 @@ under submissions/<id>/, reached through the hl-publish Worker), and for each on
      not already listed. A qualifying one is recorded `publish_deferred` and alerted: a person
      publishes it. This script never writes a verdict, a price page or an index.
 
-No R2 deletes; CCN 150042 is refused before anything else. One run at a time (run.sh takes a lock),
-and the parser runs only while no publisher batch does: both use RAM-backed work disks.
+No R2 deletes; CCN 150042 is refused before anything else. One run at a time (LOCK), and a file is
+processed only while no publisher batch runs: both use RAM-backed work disks. Uploaded files are
+untrusted: the parser and the CMS validator read them in containers that hold no token.
+A fault of this host puts the record back to `uploaded`; only a fault of the file fails it.
 
 Usage: process_submissions.py [--id <submission-id>]
 Env overrides: HL_REGISTRY_DB, HL_PUBLISH_URL, HL_PUBLISH_TOKEN.
@@ -30,6 +32,8 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import fcntl
+import glob
 import gzip
 import hashlib
 import json
@@ -55,17 +59,26 @@ PROCESSOR_VERSION = "2.0.0"
 
 REGISTRY_DB = os.environ.get("HL_REGISTRY_DB") or os.path.expanduser(
     "~/.local/share/hl-state/hl-publish-tree/db/hospital_ledger.db")
+HOLDS_FILE = os.path.expanduser("~/.local/share/hl-state/hl-fleet/adjudicated_holds.txt")
 QUARANTINED_CCN = "150042"
+NEVER_LISTED = {QUARANTINED_CCN, "050616"}
+WORK_ROOT = "~/.local/share/hl-cloud"
+WORK_PREFIX = "hl-submission-"          # work folders and containers; leftovers of a killed run are removed by name
+LOCK = "~/.local/state/hl-probe/submissions.lock"
 SITE_INDEX = "prices/index.json"
 
 # What this host takes on: a larger source, or a parse that inflates past the canonical cap, stays
 # `uploaded` and is alerted. Never a truncation, never a false failure sent to the submitter.
 MAX_SOURCE_BYTES = 1024**3
-MAX_CANONICAL_BYTES = 400 * 1024**2     # items are loaded whole for the report
+MAX_CANONICAL_BYTES = 200 * 1024**2     # items are loaded whole: measured peak about 9 x this, the unit has 4 GiB
 JSON_DOC_MAX = 100 * 1024**2            # above this the JSON header is read from the first MiB
 CONSUMER_WAIT_S = 3600
 # The official CMS validator loads the whole file in Node. Above this the report says it was skipped.
 OFFICIAL_VALIDATOR_MAX = 200 * 1024**2
+VALIDATOR = "@cmsgov/hpt-validator-cli"
+VALIDATOR_VERSION = "1.12.0"
+VALIDATOR_IMAGE = "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"  # node 24 LTS
+MAX_ATTEMPTS = 4                        # runs that died or hit a host fault before a person has to look
 STALE_CLAIM_SECONDS = 2 * 3600
 RETRY_SECONDS = 6 * 3600                # a file this host could not take is tried (and alerted) again after this
 ALERT_CMD = os.path.expanduser("~/tools/fleet-alert/fleet_alert.py")
@@ -73,6 +86,10 @@ ALERT_CMD = os.path.expanduser("~/tools/fleet-alert/fleet_alert.py")
 
 class NotNow(Exception):
     """This host cannot take the file now; the record goes back to `uploaded` and is alerted."""
+
+
+class BadFile(Exception):
+    """The file itself cannot be processed: the only thing that ends a submission as failed."""
 
 
 KNOWN_CODE_TYPES = {
@@ -129,6 +146,23 @@ class Store:
             f.flush()
             self.put_file(key, f.name)
 
+    def put_record(self, rec):
+        """Write the record over the version just read, keeping a site verification that landed since."""
+        key = record_key(rec["id"])
+        for _ in range(4):
+            body, etag = r2_cloud.guard_fetch(key)
+            if body is None:
+                raise RuntimeError(f"{key} is gone")
+            merge_verify(rec, json.loads(body))
+            rec["updated_at"] = utcnow()
+            status, _, out = r2_cloud.call("PUT", "/o/" + r2_cloud.q(key), json.dumps(rec).encode(),
+                                           {"x-if-match": etag, "Content-Type": "application/octet-stream"})
+            if status == 200:
+                return
+            if status != 412:
+                raise RuntimeError(f"PUT {key} -> {status} {out[:200]!r}")
+        raise RuntimeError(f"{key} keeps changing")
+
     def ids(self):
         out, cursor = [], ""
         while True:
@@ -153,10 +187,19 @@ def alert(text, kind="failed"):
     return r.returncode == 0
 
 
+def merge_verify(rec, fresh):
+    """The Worker owns `verify`. A verification that arrived after the listing was decided re-arms it."""
+    if (fresh.get("verify") or {}).get("status") != "verified" or rec["verify"].get("status") == "verified":
+        return
+    rec["verify"] = fresh["verify"]
+    if (rec.get("listing") or {}).get("status") == "awaiting_verification":
+        rec["listing"] = {**rec["listing"], "status": "awaiting_processing", "reason": ""}
+    log("submission-verify-merged", id=rec["id"])
+
+
 def native_parse(raw_path, rec, workdir):
     """(format, items, declared date, in-file identity, receipt) from hl-ingest in a disposable container."""
     import cloud_consume as cc
-    import consume
     import mini_consume
     import sync_state
     ccn, run = rec["ccn_claimed"], os.path.join(workdir, "run")
@@ -166,24 +209,23 @@ def native_parse(raw_path, rec, workdir):
         json.dump([{"ccn": ccn, "name": rec["hospital_name_claimed"],
                     "url": f"https://hospitalledger.com/submit/status/{rec['id']}/{rec['filename']}"}], f)
     app, inside = "/Volumes/Share/app", "/Volumes/Share/run"
-    with consume.publisher_idle(CONSUMER_WAIT_S):
-        box = cc.Box("hl-submission-" + rec["id"][:8])
-        try:
-            box.put(cc.HERE, app, ["reparse.py", "mini_consume.py", "normhash.py"])
-            box.put(cc.LIB, app, ["hl-ingest"])
-            box.put(os.path.join(sync_state.SOURCE, "hl-fleet", "data"), app, ["header_aliases.json"])
-            box.put(run, inside, ["src", "jobs.json"])
-            box.exec(["python3", app + "/reparse.py", inside, "--jobs", "1", "--no-validate"],
-                     stdout=subprocess.DEVNULL, timeout=3600)
-            box.get(inside, run, ["reparse.jsonl", "out"])
-        finally:
-            box.close()
+    box = cc.Box(WORK_PREFIX + rec["id"][:8])
+    try:
+        box.put(cc.HERE, app, ["reparse.py", "mini_consume.py", "normhash.py"])
+        box.put(cc.LIB, app, ["hl-ingest"])
+        box.put(os.path.join(sync_state.SOURCE, "hl-fleet", "data"), app, ["header_aliases.json"])
+        box.put(run, inside, ["src", "jobs.json"])
+        box.exec(["python3", app + "/reparse.py", inside, "--jobs", "1", "--no-validate"],
+                 stdout=subprocess.DEVNULL, timeout=3600)
+        box.get(inside, run, ["reparse.jsonl", "out"])
+    finally:
+        box.close()
     with open(os.path.join(run, "reparse.jsonl")) as f:
         res = json.loads(f.readline())
     if "defer" in res:
         raise NotNow(res["defer"])
     if "norm_sha" not in res:
-        raise RuntimeError("the file could not be parsed: " + str(res.get("skip") or res.get("hold")))
+        raise BadFile("the file could not be parsed: " + str(res.get("skip") or res.get("hold")))
     path = os.path.join(run, "out", ccn + ".json.gz")
     if mini_consume.raw_over(path, MAX_CANONICAL_BYTES):
         raise NotNow(f"the parsed file is over {MAX_CANONICAL_BYTES} bytes")
@@ -535,6 +577,24 @@ def fleet_findings(header, items, fmt, complete):
     return F
 
 
+def validator_command(raw_path, fmt):
+    """The pinned CMS validator in a container with no network, no token and nothing of this host but
+    the package and the file. The package is installed once, without its install scripts."""
+    root = os.path.join(os.path.expanduser(WORK_ROOT), "cms-validator-" + VALIDATOR_VERSION)
+    main_js = f"node_modules/{VALIDATOR}/dist/index.js"
+    if not os.path.exists(os.path.join(root, main_js)):
+        env = {k: os.environ[k] for k in ("HOME", "PATH") if k in os.environ}
+        subprocess.run(["npm", "install", "--prefix", root, "--ignore-scripts", "--no-audit", "--no-fund",
+                        f"{VALIDATOR}@{VALIDATOR_VERSION}"], check=True, capture_output=True, timeout=300, env=env)
+    inside = "/in/file" + os.path.splitext(raw_path)[1]
+    cmd = ["sudo", "-n", "docker", "run", "--rm", "--network", "none", "--memory", "2g", "--pids-limit", "128",
+           "--read-only", "--tmpfs", "/tmp", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+           "--user", str(os.getuid()), "-v", f"{root}:/v:ro",
+           "-v", f"{os.path.abspath(raw_path)}:{inside}:ro", VALIDATOR_IMAGE, "timeout", "840", "node", "/v/" + main_js,
+           inside, "3.0.0", "--output", "json", "--error-limit", "50"]
+    return cmd + (["--format", fmt] if fmt in ("csv", "json") else [])
+
+
 def official_validator(raw_path, fmt):
     """Run the official CMS validator when it is runnable. Returns
     (status, findings) where status says, in words, what happened —
@@ -544,20 +604,10 @@ def official_validator(raw_path, fmt):
         return (f"skipped: file is {size} bytes, above the "
                 f"{OFFICIAL_VALIDATOR_MAX}-byte ceiling for the official "
                 "validator in this lane", [])
-    exe = shutil.which("cms-hpt-validator")
-    if exe:
-        cmd = [exe]
-    elif shutil.which("npx"):
-        cmd = ["npx", "-y", "@cmsgov/hpt-validator-cli"]
-    else:
-        return "unavailable: neither cms-hpt-validator nor npx is installed", []
-    cmd += [raw_path, "3.0.0", "--output", "json", "--error-limit", "50"]
-    if fmt in ("csv", "json"):
-        cmd += ["--format", fmt]
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+        proc = subprocess.run(validator_command(raw_path, fmt), capture_output=True, text=True, timeout=900)
     except Exception as e:
-        return f"unavailable: validator execution failed ({e})", []
+        return f"unavailable: validator execution failed ({type(e).__name__})", []
     try:
         result = json.loads(proc.stdout.strip() or "{}")
     except json.JSONDecodeError:
@@ -731,14 +781,23 @@ def known_domains(db, ccn):
     return hosts
 
 
-def attempt_listing(rec, priced, complete, db, listed):
+def held_ccns():
+    """Adjudicated holds, or None when they cannot be read (nothing is then listed)."""
+    try:
+        with open(HOLDS_FILE) as f:
+            return {l.split()[0] for l in f if l.strip() and not l.startswith("#")} or None
+    except OSError:
+        return None
+
+
+def attempt_listing(rec, priced, complete, db, listed, held):
     """Returns the listing dict for the record. Every refusal carries its reason; nothing here can
-    list a hospital. `listed(ccn)` says whether the live index already has the hospital."""
+    list a hospital. `listed(ccn)`: is it in the live index; `held`: adjudicated holds (None = unreadable)."""
     ccn = rec["ccn_claimed"]
     L = {"status": "refused", "reason": "", "verdict_batch": "",
          "published_n": None}
-    if ccn == QUARANTINED_CCN:
-        L["reason"] = "CCN 150042 is quarantined fleet-wide and is never listed."
+    if ccn in NEVER_LISTED or held is None or ccn in held:
+        L["reason"] = f"CCN {ccn} is held by Hospital Ledger and is not listed from a submission."
         return L
     if not rec.get("opt_in_listing"):
         L["status"] = "not_opted_in"
@@ -788,14 +847,118 @@ def record_key(sid):
     return f"submissions/{sid}/submission.json"
 
 
-def process_one(store, rec, mp, listed, parse=native_parse, tell=alert):
+def finish(store, rec, p, raw_path, got, workdir, mp, listed, parse):
+    """Parse, judge, write the report and the record. Returns what to tell a person, or None."""
     sid = rec["id"]
-    p = rec["processing"] = rec.get("processing") or {}
-    p.update(claimed_at=utcnow(), processor_version=PROCESSOR_VERSION)
-    rec["status"] = "processing"
-    store.put_json(record_key(sid), rec)
-    workdir = tempfile.mkdtemp(prefix="hl-submission-", dir=os.path.expanduser("~/.local/share/hl-cloud"))
+    fmt, items, declared, native, receipt = parse(raw_path, rec, workdir)
+    complete = receipt.get("complete") is True and receipt.get("input_sha256") == got["sha256"]
+    priced = sum(1 for it in items
+                 if it.get("gross_charge") or it.get("cash_discount") or it.get("payer_rates"))
+    header, basis = read_header(raw_path, rec["filename"], native, mp)
+
+    db = registry()
     try:
+        verdict, detail = identity_gate(header, rec["hospital_name_claimed"], db, rec["ccn_claimed"])
+        row = db.execute("SELECT name FROM hospitals WHERE ccn = ?", (rec["ccn_claimed"],)).fetchone()
+    finally:
+        db.close()
+    detail = f"{detail} [identity basis: {basis}]"
+    registry_name = row["name"] if row else rec["hospital_name_claimed"]
+    off_status, off_findings = official_validator(raw_path, fmt)
+    findings = off_findings + fleet_findings(header, items, fmt, complete)
+
+    normalized = build_normalized(header, items, registry_name, (declared or dt.date.today().isoformat())[:10])
+    normalized_filename = f"{rec['ccn_claimed']}_{slugify(registry_name)}_standardcharges.json"
+    normalized_path = os.path.join(workdir, normalized_filename)
+    with open(normalized_path, "w") as f:
+        json.dump(normalized, f, separators=(",", ":"))
+    normalized_key = f"submissions/{sid}/normalized/{normalized_filename}"
+    store.put_file(normalized_key, normalized_path)
+
+    # A site verification can land while we work: take it before the listing decision.
+    merge_verify(rec, store.get_json(record_key(sid)) or {})
+    rec["_identity_verdict"], rec["_identity_detail"] = verdict, detail
+    db = registry()
+    try:
+        listing = attempt_listing(rec, priced, complete, db, listed, held_ccns())
+    finally:
+        db.close()
+        del rec["_identity_verdict"], rec["_identity_detail"]
+
+    report = {
+        "submission_id": sid,
+        "generated_at": utcnow(),
+        "hospital_claimed": rec["hospital_name_claimed"],
+        "ccn_claimed": rec["ccn_claimed"],
+        "filename": rec["filename"],
+        "size_bytes": got["size"],
+        "sha256": got["sha256"],
+        "format_detected": fmt,
+        "items_parsed": len(items),
+        "priced_items": priced,
+        "source_entry_count": receipt.get("source_rows"),
+        "engines": {
+            "fleet_parser": f"hl-ingest build {receipt.get('build_id')}, format={fmt}",
+            "official_validator": off_status,
+            "fleet_checks": "ran",
+        },
+        "identity": {"verdict": verdict, "detail": detail},
+        "findings": findings,
+        "normalized": {
+            "filename": normalized_filename,
+            "entries": len(normalized["standard_charge_information"]),
+            "note": "built from the submitted file's own data only; "
+                    "fields the file does not carry are omitted, and "
+                    "the findings above say which",
+        },
+        "listing": listing,
+    }
+    report_key = f"submissions/{sid}/report.json"
+    store.put_json(report_key, report)
+    md_path = os.path.join(workdir, "report.md")
+    with open(md_path, "w") as f:
+        # The submitter's own report in the private, token-gated
+        # submissions prefix — it necessarily names the hospital.
+        # codeql[py/clear-text-storage-sensitive-data]
+        f.write(render_report_md(report))
+    store.put_file(f"submissions/{sid}/report.md", md_path)
+
+    p.update({
+        "format_detected": fmt,
+        "source_entry_count": receipt.get("source_rows"),
+        "items_parsed": len(items),
+        "priced_items": priced,
+        "identity_verdict": verdict,
+        "identity_detail": detail,
+        "findings": findings,
+        "report_key": report_key,
+        "normalized_key": normalized_key,
+        "normalized_filename": normalized_filename,
+    })
+    rec["listing"], rec["status"] = listing, "processed"
+    store.put_record(rec)
+    log("submission-processed", id=sid, format=fmt, items=len(items),
+        priced=priced, identity=verdict, listing=listing["status"], findings=len(findings))
+    if listing["status"] == "publish_deferred":
+        return (f"submission {sid} (CCN {rec['ccn_claimed']}) passed every listing check and waits for a person "
+                "to publish it", "needs_person")
+    return None
+
+
+def process_one(store, rec, mp, listed, parse=native_parse, tell=alert, idle=None):
+    """True unless a person had to be told and could not be."""
+    if idle is None:
+        import consume
+        idle = consume.publisher_idle
+    sid, note = rec["id"], None
+    p = rec["processing"] = rec.get("processing") or {}
+    p.update(claimed_at=utcnow(), processor_version=PROCESSOR_VERSION, attempts=(p.get("attempts") or 0) + 1)
+    rec["status"] = "processing"
+    store.put_record(rec)
+    workdir = tempfile.mkdtemp(prefix=WORK_PREFIX, dir=os.path.expanduser(WORK_ROOT))
+    try:
+        if p["attempts"] > MAX_ATTEMPTS:
+            raise BadFile(f"{MAX_ATTEMPTS} runs did not finish this file")
         if rec["size_bytes_declared"] > MAX_SOURCE_BYTES:
             raise NotNow(f"the file is {rec['size_bytes_declared']} bytes, over the {MAX_SOURCE_BYTES} this host takes")
         if shutil.disk_usage(workdir).free < rec["size_bytes_declared"] * 4 + 8 * 1024**3:
@@ -803,124 +966,37 @@ def process_one(store, rec, mp, listed, parse=native_parse, tell=alert):
         raw_path = os.path.join(workdir, "raw" + os.path.splitext(rec["filename"])[1])
         got = store.download(rec["raw_key"], raw_path)
         if got is None:
-            raise RuntimeError("raw object missing from R2 after a completed upload")
+            raise BadFile("raw object missing from R2 after a completed upload")
         p.update(sha256=got["sha256"], size_bytes_actual=got["size"])
         if got["size"] != rec["size_bytes_declared"]:
             rec["status"] = "size_mismatch"
-            store.put_json(record_key(sid), rec)
+            store.put_record(rec)
             log("submission-size-mismatch", id=sid, declared=rec["size_bytes_declared"], actual=got["size"])
-            return
-        fmt, items, declared, native, receipt = parse(raw_path, rec, workdir)
-        complete = receipt.get("complete") is True and receipt.get("input_sha256") == got["sha256"]
-        priced = sum(1 for it in items
-                     if it.get("gross_charge") or it.get("cash_discount") or it.get("payer_rates"))
-        header, basis = read_header(raw_path, rec["filename"], native, mp)
-
-        db = registry()
-        try:
-            verdict, detail = identity_gate(header, rec["hospital_name_claimed"], db, rec["ccn_claimed"])
-            row = db.execute("SELECT name FROM hospitals WHERE ccn = ?", (rec["ccn_claimed"],)).fetchone()
-        finally:
-            db.close()
-        detail = f"{detail} [identity basis: {basis}]"
-        registry_name = row["name"] if row else rec["hospital_name_claimed"]
-        off_status, off_findings = official_validator(raw_path, fmt)
-        findings = off_findings + fleet_findings(header, items, fmt, complete)
-
-        normalized = build_normalized(header, items, registry_name, (declared or dt.date.today().isoformat())[:10])
-        normalized_filename = f"{rec['ccn_claimed']}_{slugify(registry_name)}_standardcharges.json"
-        normalized_path = os.path.join(workdir, normalized_filename)
-        with open(normalized_path, "w") as f:
-            json.dump(normalized, f, separators=(",", ":"))
-        normalized_key = f"submissions/{sid}/normalized/{normalized_filename}"
-        store.put_file(normalized_key, normalized_path)
-
-        # A site verification can land while we work; the Worker's write is the newer truth for
-        # the verify block. Merge it before the listing decision and the final record write.
-        fresh = store.get_json(record_key(sid))
-        if fresh and (fresh.get("verify") or {}).get("status") == "verified" \
-                and rec["verify"].get("status") != "verified":
-            rec["verify"] = fresh["verify"]
-            log("submission-verify-merged", id=sid)
-        rec["_identity_verdict"], rec["_identity_detail"] = verdict, detail
-        db = registry()
-        try:
-            listing = attempt_listing(rec, priced, complete, db, listed)
-        finally:
-            db.close()
-            del rec["_identity_verdict"], rec["_identity_detail"]
-
-        report = {
-            "submission_id": sid,
-            "generated_at": utcnow(),
-            "hospital_claimed": rec["hospital_name_claimed"],
-            "ccn_claimed": rec["ccn_claimed"],
-            "filename": rec["filename"],
-            "size_bytes": got["size"],
-            "sha256": got["sha256"],
-            "format_detected": fmt,
-            "items_parsed": len(items),
-            "priced_items": priced,
-            "source_entry_count": receipt.get("source_rows"),
-            "engines": {
-                "fleet_parser": f"hl-ingest build {receipt.get('build_id')}, format={fmt}",
-                "official_validator": off_status,
-                "fleet_checks": "ran",
-            },
-            "identity": {"verdict": verdict, "detail": detail},
-            "findings": findings,
-            "normalized": {
-                "filename": normalized_filename,
-                "entries": len(normalized["standard_charge_information"]),
-                "note": "built from the submitted file's own data only; "
-                        "fields the file does not carry are omitted, and "
-                        "the findings above say which",
-            },
-            "listing": listing,
-        }
-        report_key = f"submissions/{sid}/report.json"
-        store.put_json(report_key, report)
-        md_path = os.path.join(workdir, "report.md")
-        with open(md_path, "w") as f:
-            # The submitter's own report in the private, token-gated
-            # submissions prefix — it necessarily names the hospital.
-            # codeql[py/clear-text-storage-sensitive-data]
-            f.write(render_report_md(report))
-        store.put_file(f"submissions/{sid}/report.md", md_path)
-
-        p.update({
-            "format_detected": fmt,
-            "source_entry_count": receipt.get("source_rows"),
-            "items_parsed": len(items),
-            "priced_items": priced,
-            "identity_verdict": verdict,
-            "identity_detail": detail,
-            "findings": findings,
-            "report_key": report_key,
-            "normalized_key": normalized_key,
-            "normalized_filename": normalized_filename,
-        })
-        rec["listing"], rec["status"] = listing, "processed"
-        store.put_json(record_key(sid), rec)
-        log("submission-processed", id=sid, format=fmt, items=len(items),
-            priced=priced, identity=verdict, listing=listing["status"], findings=len(findings))
-        if listing["status"] == "publish_deferred":
-            tell(f"submission {sid} (CCN {rec['ccn_claimed']}) passed every listing check and waits for a person to publish it", "needs_person")
-    except (NotNow, TimeoutError) as e:
-        rec["status"] = "uploaded"          # claimed_at stays: it paces the retry
-        store.put_json(record_key(sid), rec)
-        log("submission-deferred", id=sid, why=str(e)[:300])
-        tell(f"submission {sid} is waiting: {str(e)[:200]}")
-    except Exception as e:
+            return True
+        with idle(CONSUMER_WAIT_S):
+            note = finish(store, rec, p, raw_path, got, workdir, mp, listed, parse)
+    except BadFile as e:
         rec["status"] = "process_failed"
         p["identity_detail"] = "processing failed: the file could not be processed; the Hospital Ledger team has been told"
-        log("submission-process-failed", id=sid, error=f"{type(e).__name__}: {e}"[:400])
-        try:
-            store.put_json(record_key(sid), rec)
-        finally:
-            tell(f"submission {sid} failed to process: {type(e).__name__}: {str(e)[:200]}")
+        store.put_record(rec)
+        log("submission-process-failed", id=sid, error=str(e)[:400])
+        note = (f"submission {sid} failed to process: {str(e)[:200]}", "failed")
+    except Exception as e:                  # this host or R2, not the file: `uploaded` again, claimed_at paces the retry
+        if isinstance(e, (NotNow, TimeoutError)):
+            p["attempts"] -= 1              # waiting is not a failed run
+        rec["status"] = "uploaded"
+        log("submission-deferred", id=sid, why=f"{type(e).__name__}: {e}"[:400])
+        store.put_record(rec)
+        note = (f"submission {sid} is waiting: {type(e).__name__}: {str(e)[:200]}", "failed")
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
+    if note is None:
+        return True
+    try:
+        return tell(*note)
+    except (OSError, subprocess.SubprocessError) as e:
+        log("submission-alert", queued=False, text=note[0], error=type(e).__name__)
+        return False
 
 
 def claimable(rec, now=None):
@@ -949,6 +1025,16 @@ def live_ccns():
     return ccns
 
 
+def clear_leftovers():
+    """Work folders and containers of a run that was killed. Safe under LOCK: only one run exists."""
+    for path in glob.glob(os.path.join(os.path.expanduser(WORK_ROOT), WORK_PREFIX + "*")):
+        shutil.rmtree(path, ignore_errors=True)
+    ids = subprocess.run(["sudo", "-n", "docker", "ps", "-aq", "--filter", "name=^" + WORK_PREFIX],
+                         capture_output=True, text=True, check=True, timeout=60).stdout.split()
+    if ids:
+        subprocess.run(["sudo", "-n", "docker", "rm", "-f", *ids], capture_output=True, check=True, timeout=120)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", help="process exactly this submission id")
@@ -957,7 +1043,12 @@ def main():
     if not os.environ.get("HL_PUBLISH_TOKEN"):
         with open(os.path.expanduser("~/.config/hl-cloud/token")) as f:
             os.environ["HL_PUBLISH_TOKEN"] = f.read().strip()
-    store, claimed = Store(), 0
+    lock = open(os.path.expanduser(LOCK), "a")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:                 # a parse can outlast the timer period
+        return 0
+    store, claimed, told = Store(), 0, True
     for sid in [args.id] if args.id else store.ids():
         rec = store.get_json(record_key(sid))
         if rec is None:
@@ -969,14 +1060,16 @@ def main():
             rec["status"] = "process_failed"
             rec["processing"] = {**(rec.get("processing") or {}), "identity_detail":
                                  "CCN 150042 is quarantined fleet-wide; submission refused"}
-            store.put_json(record_key(sid), rec)
+            store.put_record(rec)
             log("submission-quarantined", id=sid)
             continue
         import mrf_parse
+        if not claimed:
+            clear_leftovers()
         claimed += 1
-        process_one(store, rec, mrf_parse, live_ccns().__contains__)
+        told = process_one(store, rec, mrf_parse, live_ccns().__contains__) and told
     log("processor-done", claimed=claimed)
-    return 0
+    return 0 if told else 1                 # 1 = someone had to be told and the alert did not queue
 
 
 if __name__ == "__main__":

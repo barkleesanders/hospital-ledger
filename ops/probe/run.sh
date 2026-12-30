@@ -29,8 +29,8 @@ denied-live)
   exec flock -n "$S/denied-live.lock" python3 denied_live_check.py "$S" ;;
 submissions)
   # Every 15 minutes: hospital files uploaded at /submit -> report and CMS-template file. Never publishes.
-  # Silent and rc 0 when none is waiting. One at a time: a parse can outlast the timer period.
-  exec flock -n -E 0 "$S/submissions.lock" python3 process_submissions.py ;;
+  # The python with requirements.txt installed (follow_main.py app keeps it current): mrf_parse.py needs httpx.
+  exec "${HL_PYTHON:-$HOME/tools/hl-discovery/app/.venv/bin/python}" -B process_submissions.py ;;
 identity)
   # Weekly: read every live page's own source header and judge it (identity_sweep.py). Never publishes.
   # The live index and registry are read through the site, the same objects the publisher writes.

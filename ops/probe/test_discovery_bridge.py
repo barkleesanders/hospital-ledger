@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Discovery intake and follow-main: offline checks."""
-import gzip, io, json, os, sqlite3, sys, tarfile, tempfile, unittest
+import gzip, io, json, os, shutil, sqlite3, subprocess, sys, tarfile, tempfile, unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -186,6 +186,19 @@ class Follow(unittest.TestCase):
         ok, line = self.go("a" * 40, **{"../../scripts/slim_parsed.py": b"x = 1\n"})
         self.assertTrue(ok, line); self.assertEqual(self.read("slim_parsed.py"), b"x = 1\n")
         self.assertIn("current", self.go("a" * 40)[1])
+
+    def test_the_submissions_job_finds_every_module_in_the_flat_copy(self):
+        repo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+        with tempfile.TemporaryDirectory() as flat:
+            for sub in ("ops/probe", "scripts"):
+                for name in os.listdir(os.path.join(repo, sub)):
+                    to = F.layout("probe", f"{sub}/{name}")
+                    if to and os.path.isfile(os.path.join(repo, sub, name)):
+                        shutil.copy(os.path.join(repo, sub, name), os.path.join(flat, to))
+            r = subprocess.run([sys.executable, "-B", "-c", "import sys; sys.path[:] = [p for p in sys.path if p] + ['.']\n"
+                                "import process_submissions, mrf_parse, cloud_consume, mini_consume, consume, sync_state, r2_cloud"],
+                               cwd=flat, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-600:])
 
     def test_interrupted_install_does_not_block_later_updates(self):
         self.go("a" * 40)
