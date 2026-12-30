@@ -229,12 +229,19 @@ def run(limit, lane):
     return 0
 
 
+def reason(why):
+    """One line per cause: "loss: gross", "refused by publisher gate: ... name-mismatch", ..."""
+    m = re.match(r"(loss[^:]*: \w+)", why)
+    if m: return m.group(1)
+    m = re.search(r"category=([\w:-]+)", why)
+    if m: return "publisher gate: " + m.group(1)
+    return re.split(r"[:(;]", why)[0].strip()
+
+
 def report():
     planned, done = read("plan.json", {}), checkpoint()
     states = collections.Counter(r["state"] for r in done.values())
-    reasons = collections.Counter(re.split(r"[:(;]", r["why"])[0].strip() + (
-        ": " + r["why"][6:].split(" ")[0] if r["why"].startswith("loss: ") else "")
-        for r in done.values() if r["state"] in ("held", "failed", "retry"))
+    reasons = collections.Counter(reason(r["why"]) for r in done.values() if r["state"] in ("held", "failed", "retry"))
     print(json.dumps({"planned": len(planned), "recorded": len(done), "pending": len(set(planned) - set(done)),
                       "states": dict(states), "reasons": dict(reasons.most_common(30))}, indent=1))
 

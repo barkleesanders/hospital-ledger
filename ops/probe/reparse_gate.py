@@ -19,6 +19,10 @@ WHY = "reparse"
 ROLLBACK = "_pipeline/cloud/reparse/rollback"
 PRICES = ("gross", "cash", "min", "max")
 TOP = 5
+# Older parser builds listed a wide CSV's column HEADERS as insurer names ("standard_charge|UHC|...") and read
+# statistics columns as rates. Those are read for what they are before comparing.
+NOT_A_RATE = re.compile(r"^(median_amount|estimated_amount|count|additional_\w+|\d+(st|nd|rd|th)_percentile)$")
+NAME_CUT = 40                       # slim_parsed cuts payer names here
 
 
 def _text(s):
@@ -27,6 +31,21 @@ def _text(s):
 
 def _codes(item):
     return {str(c) for c in (item.get("code"), item.get("lc")) if c}
+
+
+def header_payers(item):
+    """(rows without statistics columns and with real insurer names, True when the page used column headers)."""
+    rows, headers = [], False
+    for p in item.get("payers") or []:
+        raw = str(p.get("p") or "")
+        parts = [x.strip() for x in raw.split("|")]
+        head = parts[0].lower()
+        if len(parts) > 1 and NOT_A_RATE.match(head): headers = True; continue
+        if len(parts) > 1 and head == "standard_charge":
+            headers = True
+            rows.append((parts[1], p.get("r"), len(parts) == 2 and len(raw) >= NAME_CUT)); continue
+        rows.append((raw, p.get("r"), False))
+    return rows, headers
 
 
 def losses(old, new):
@@ -66,17 +85,25 @@ def losses(old, new):
             gone = {round(float(i[f]), 2) for i in items if i.get(f) is not None} - \
                    {round(float(i[f]), 2) for i in found if i.get(f) is not None}
             if gone: lost(f, f"{label}: {sorted(gone)[0]}", len(gone))
-        fewer = sum(i.get("pc") or 0 for i in items) - sum(i.get("pc") or 0 for i in found)
-        if fewer > 0: lost("payer_rates", label, fewer)
-        rates = {(p.get("p"), p.get("r")) for i in found for p in i.get("payers") or []}
+        read = [header_payers(i) for i in items]
+        rates = {(_text(p.get("p")), p.get("r")) for i in found for p in i.get("payers") or []}
         names = {p for p, _ in rates}
         floors = [min(p["r"] for p in i["payers"]) for i in found if len(i.get("payers") or []) >= TOP]
-        for i in items:
-            for p in i.get("payers") or []:
-                if (p.get("p"), p.get("r")) in rates or any(f >= p.get("r", 0) for f in floors): continue
-                lost("payer_rate_values" if p.get("p") in names else "payers", f"{label}: {p.get('p')} {p.get('r')}")
+        if any(headers for _, headers in read):
+            # the old count included columns that are not rates: require at least what the page really showed
+            fewer = max(len(rows) for rows, _ in read) - sum(i.get("pc") or 0 for i in found)
+        else:
+            fewer = sum(i.get("pc") or 0 for i in items) - sum(i.get("pc") or 0 for i in found)
+        if fewer > 0: lost("payer_rates", label, fewer)
+        for rows, _ in read:
+            for payer, rate, cut in rows:
+                want = _text(payer)
+                same = {n for n in names if n == want or (cut and n.startswith(want))}
+                if any((n, rate) in rates for n in same) or any(f >= (rate or 0) for f in floors): continue
+                lost("payer_rate_values" if same else "payers", f"{label}: {payer} {rate}")
     # rows merged together must still carry every payer rate between them
     for items in services.values():
+        if any(header_payers(i)[1] for i in items): continue
         found = by_desc.get(_text(items[0].get("desc"))) or []
         fewer = sum(i.get("pc") or 0 for i in items) - sum(i.get("pc") or 0 for i in found)
         if found and fewer > 0 and "payer_rates" not in out: lost("payer_rates", str(items[0].get("desc"))[:40], fewer)
@@ -106,7 +133,9 @@ def judge(ccn, old_bytes, new_bytes):
     old, new = json.loads(old_bytes), json.loads(new_bytes)
     if unchanged(old, new): return "unchanged: the new parse gives the same page"
     found = losses(old, new)
-    return "loss: " + describe(found) if found else None
+    if not found: return None
+    newer = str(new.get("source_updated") or "") > str(old.get("source_updated") or "") and old.get("source_updated")
+    return ("loss (the file is newer than the page): " if newer else "loss: ") + describe(found)
 
 
 def wrap(diff_check, run, run_id, fetch, put, guard, log=print):

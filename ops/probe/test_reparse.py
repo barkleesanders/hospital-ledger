@@ -47,6 +47,13 @@ class Losses(unittest.TestCase):
     def test_merged_rows_keep_every_payer_rate(self):
         self.assertIn("payer_rates", g.losses(page(item(lc="1"), item(lc="2")), page(item(lc="1", pc=2))))
 
+    def test_column_headers_shown_as_insurers_are_read_as_insurers(self):
+        old = item(payers=(("standard_charge|UHC|Tiered|negotiate", 50), ("median_amount|UHC|Tiered", 9),
+                           ("standard_charge|Hawaii Community Health ", 40)), pc=3)
+        new = item(payers=(("UHC", 50), ("Hawaii Community Health Alliance", 40)))
+        self.assertEqual(g.losses(page(old), page(new)), {})
+        self.assertIn("payers", g.losses(page(old), page(item(payers=(("UHC", 50), ("Other", 40))))))
+
     def test_changed_description_matches_by_code(self):
         self.assertEqual(g.losses(page(item("Caf\ufffd visit")), page(item("Cafe visit"))), {})
 
