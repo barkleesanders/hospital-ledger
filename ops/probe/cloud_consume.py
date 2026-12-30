@@ -133,7 +133,7 @@ def reparse(run, lane, aliases):
         return
     box = Box("hl-build-" + os.path.basename(run))
     try:
-        box.put(HERE, "/Volumes/Share/app", ["reparse.py", "mini_consume.py", "reparse_gate.py", "normhash.py"])
+        box.put(HERE, "/Volumes/Share/app", ["reparse.py", "mini_consume.py", "normhash.py"])
         box.put(LIB, "/Volumes/Share/app", ["hl-ingest"])
         box.put(os.path.dirname(aliases), "/Volumes/Share/app", [os.path.basename(aliases)])
         box.put(run, "/Volumes/Share/run", ["src"])

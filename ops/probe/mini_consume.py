@@ -13,9 +13,6 @@ failed or unpublished has its publish-tree state restored. Never deletes R2 obje
 import fcntl, gzip, hashlib, json, os, shutil, subprocess, sys, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import reparse_gate
-
 HOME = os.path.expanduser("~")
 FLEET = os.path.join(HOME, "hl-fleet")
 STORE = os.path.realpath(os.path.join(FLEET, "results"))
@@ -391,6 +388,14 @@ def main():
         restore_tree([c for c in backed if c not in published], run)
 
 
+def reparse_ccns(run):
+    """CCNs of this run that are re-runs of live pages. Kept here: this file is shipped on its own."""
+    try:
+        with open(os.path.join(run, "jobs.json")) as f: return {j["ccn"] for j in json.load(f) if j.get("why") == "reparse"}
+    except FileNotFoundError:
+        return set()
+
+
 def upload(run, good, res, counts, timing, report):
     """Publish, read back, install. pending.json stays until all three are done, so any
     failure or crash is finished by --resume. Returns the CCNs published and installed."""
@@ -408,7 +413,7 @@ def upload(run, good, res, counts, timing, report):
             bad.append("manifest")
         bad += [c for c in good if str(live_record(c).get("source_updated"))[:10] != str(res[c]["source_updated"])[:10]]
         # a re-run can keep the date, so the served page must be the one just built
-        for c in sorted(reparse_gate.reparse_ccns(run) & set(good)):
+        for c in sorted(reparse_ccns(run) & set(good)):
             with open(os.path.join(outdir, "prices", c + ".json")) as f: built = json.load(f).get("fetched_at")
             if live_record(c).get("fetched_at") != built: bad.append(c)
         if not bad: break
