@@ -7,7 +7,7 @@ main). Each sync packs them into one bundle and copies it to R2 (_pipeline/cloud
 the restore copy (`sync_state.py --restore`), never a silent fallback. Anything missing = fail closed.
 Returns (local bundle path, source, this host's parser build id).
 """
-import json, os, subprocess, sys, tarfile, time
+import json, os, subprocess, sys, tarfile, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -57,7 +57,9 @@ def pack(out, source=None, guard_dir=None):
 
 def sync():
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-    tmp = CACHE + ".new"
+    # one temp file per call: the consumer, the counts run and discovery can sync at the same moment
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(CACHE), suffix=".new")
+    os.close(fd)
     pack(tmp)
     build = subprocess.run([INGEST, "--version"], check=True, capture_output=True, text=True, timeout=60).stdout.split()[-1]
     os.replace(tmp, CACHE)

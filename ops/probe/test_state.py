@@ -50,6 +50,19 @@ class State(unittest.TestCase):
         with mock.patch.object(monitor.subprocess, "run", return_value=mock.Mock(returncode=2, stdout="")):
             self.assertIsNone(monitor.relay("t"))
 
+    def test_two_syncs_at_once_do_not_share_a_temp_file(self):
+        cache = os.path.join(tempfile.mkdtemp(), "state.tar.gz")
+        real, nested = sync_state.pack, []
+        def pack(out, *a):
+            real(out, tree(), guard())
+            if not nested:
+                nested.append(1); sync_state.sync()      # a second run lands between pack and rename
+        ran = mock.Mock(return_value=mock.Mock(stdout="hl-ingest build abc\n"))
+        with mock.patch.object(sync_state, "CACHE", cache), mock.patch.object(sync_state, "pack", pack), \
+             mock.patch.object(sync_state.subprocess, "run", ran), mock.patch.object(sync_state.r2_cloud, "put", return_value=True):
+            self.assertEqual(sync_state.sync(), (cache, "oracle", "abc"))
+        self.assertEqual(sorted(os.listdir(os.path.dirname(cache))), ["state.tar.gz", "state.tar.gz.json"])
+
     def test_token_expiry_is_said_early(self):
         import datetime
         now = datetime.datetime(2026, 12, 29, tzinfo=datetime.timezone.utc)
