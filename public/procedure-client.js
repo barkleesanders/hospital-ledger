@@ -70,7 +70,10 @@
 				});
 			}
 		});
-		renderAppliedFilters();
+		// The server already rendered every row in the default order, so a plain
+		// URL has nothing to filter or move.
+		const { state, payer, sort } = appliedFilters;
+		if (state || payer || sort !== "median-first") renderAppliedFilters();
 		window.addEventListener("popstate", () => {
 			readUrlParams();
 			renderAppliedFilters();
