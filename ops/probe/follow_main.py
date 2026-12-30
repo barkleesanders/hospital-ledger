@@ -21,7 +21,8 @@ GATES = ("hl_admission.py", "hl_publish_gate.py", "hl_publish_gate_policy.json",
          "hl_source_identity.py", "hl_identity_denylist.json", "site_data_metrics.py",
          "validate_site_data.py", "hl_publish_run.py",
          # what publish_mini.py runs in the publish tree (sync_state.TREE_CODE)
-         "slim_parsed.py", "slim_kernel.py", "patch_index_from_prices.py", "build_site_data.py", "make_manifest.py",
+         "slim_parsed.py", "slim_kernel.py", "slim_large.py", "canonical_stream.py", "patch_index_from_prices.py",
+         "build_site_data.py", "make_manifest.py",
          # hospital submissions (run.sh submissions)
          "process_submissions.py", "mrf_parse.py", "hl_edge.py")
 TARGETS = {

@@ -30,8 +30,12 @@ DISK_RESERVE_BYTES = int(os.environ.get("HL_DISK_RESERVE_BYTES") or 8 * 1024 ** 
 # a stalled transfer is cut; a large one that keeps moving is not (a total time limit is a size limit)
 FETCH_LIMITS = ["--speed-limit", "10000", "--speed-time", "300", "-m", "7200"]
 FETCH_TIMEOUT = 7260
-# canonical_stats holds 6.7 bytes of RAM per raw byte (4.3 GB for the 637 MB of 340084); the slim step loads it whole too
-MAX_RAW_CANONICAL = 1_000_000_000   # above this: hold
+# json.load holds 5 to 7 bytes of RAM per raw byte (4.3 GB for the 637 MB of 340084). Above STREAM_ABOVE the
+# canonical is read item by item instead (canonical_stream.py here, slim_large.py in publish_mini.py).
+STREAM_ABOVE = 500_000_000
+# Above this: hold. The hourly runs keep 1 GB, so nothing larger than was ever published goes out unasked; a person
+# who names one CCN may raise it for that run. Never over 4 GB: publish_mini.py reads the size modulo 4 GiB.
+MAX_RAW_CANONICAL = min(int(os.environ.get("HL_MAX_RAW_CANONICAL") or 1_000_000_000), 4_000_000_000)
 MIN_ROW_RATIO = 0.7                 # new row count vs the live one; below = hold for review
 MIN_PRICED_DROP = 0.2               # allowed drop in the share of rows carrying any price
 SUMMARY_DERIVED = {"generated_at", "count_definitions", "standardized_price_index_hospitals",
@@ -179,11 +183,28 @@ def guarded(step, job, run):
         return {"skip": f"{step.__name__} error {type(e).__name__}: {e}"[:300]}
 
 
+def streamed_stats(path):
+    """canonical_stats for a file too large to load whole; same numbers."""
+    for d in (os.path.join(TREE, "scripts"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts")):
+        if os.path.exists(os.path.join(d, "canonical_stream.py")) and d not in sys.path: sys.path.append(d)
+    from canonical_stream import stream_items
+    head, rows, priced = {}, 0, 0
+    for i in stream_items(path, head):
+        rows += 1
+        priced += carries_price(i)
+    return {"source_updated": head.get("source_updated"), "rows": rows, "priced_share": priced / rows if rows else 0}
+
+
+def carries_price(i):
+    return bool(i.get("gross_charge") is not None or i.get("cash_discount") is not None
+                or i.get("payer_rates") or i.get("min_negotiated") is not None)
+
+
 def canonical_stats(path):
+    if raw_over(path, STREAM_ABOVE): return streamed_stats(path)
     with gzip.open(path, "rt") as f: d = json.load(f)
     items = d.get("items") or []
-    priced = sum(1 for i in items if i.get("gross_charge") is not None or i.get("cash_discount") is not None
-                 or i.get("payer_rates") or i.get("min_negotiated") is not None)
+    priced = sum(map(carries_price, items))
     return {"source_updated": d.get("source_updated"), "rows": len(items),
             "priced_share": priced / len(items) if items else 0}
 
@@ -204,7 +225,7 @@ def validate(job, run):
     """Canonical vs the live record. Returns {skip|hold: reason} or the numbers."""
     ccn = job["ccn"]
     path = os.path.join(run, "out", ccn + ".json.gz")
-    if raw_over(path, MAX_RAW_CANONICAL): return {"hold": "canonical over 1 GB raw"}
+    if raw_over(path, MAX_RAW_CANONICAL): return {"hold": f"canonical over {MAX_RAW_CANONICAL / 1e9:g} GB raw"}
     new = canonical_stats(path)
     if job.get("why") == "restore":
         # an unpublished CCN has no live record to compare with; one that HAS a record is not a restore

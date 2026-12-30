@@ -297,7 +297,7 @@ class SourceSize(unittest.TestCase):
             f.seek(-4, os.SEEK_END); f.write((7).to_bytes(4, "little"))
         self.assertTrue(mini_consume.raw_over(path, 1000))
         with mock.patch.object(mini_consume, "MAX_RAW_CANONICAL", 1000):
-            self.assertEqual(mini_consume.validate({"ccn": "000001", "why": "restore"}, run), {"hold": "canonical over 1 GB raw"})
+            self.assertEqual(mini_consume.validate({"ccn": "000001", "why": "restore"}, run), {"hold": "canonical over 1e-06 GB raw"})
 
 
 class DiffCheck(unittest.TestCase):

@@ -82,7 +82,12 @@ whole (`DEFERRED <ccn>: ...`), never cut and never recorded as a skip:
 | Host disk | a fetch stops before free space goes under 8 GiB, the floor `hl-ingest` itself refuses to build below | `mini_consume.fetch`, `fetch.py` |
 | Build work space (RAM-backed, 7 GiB) | 1.3 x source bytes + 1 GiB (measured peak 1.28 x) | `cloud_consume.fit_build` |
 | Daytona sandbox | a batch goes there only if every shard fits 4 GiB the same way; else it builds on Oracle | `cloud_consume.pick_lane` |
-| Raw canonical | 1 GB (`canonical_stats` and the slim step load it whole), counted from the stream; over it = hold | `mini_consume.validate` |
+| Raw canonical | 1 GB, counted from the stream; over it = hold. `HL_MAX_RAW_CANONICAL` raises it (at most 4 GB) for a run that names one CCN | `mini_consume.validate` |
+
+Above 500 MB raw a canonical is read item by item (`scripts/canonical_stream.py`): `mini_consume.canonical_stats`
+does it itself, and `publish_mini.py` runs `scripts/slim_large.py` instead of `slim_parsed.py`. That wrapper runs
+`slim_parsed.py` unchanged, because the `hl-slim` kernel refuses any other version of it.
+
 
 `MAX_BATCH_BYTES` (3 GB) bounds a batch of several files. One larger file runs alone when the host can take it;
 one the host cannot take is left out of selection, with a message, so it never blocks the others.

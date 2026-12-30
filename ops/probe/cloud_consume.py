@@ -149,7 +149,8 @@ def reparse(run, lane, aliases):
 def publish(run, bundle, mode):
     """run/{jobs.json,reparse.jsonl,prebuilt} -> report.json, via the unmodified consumer and publisher."""
     os.environ["HL_RUN_ID"] = os.path.basename(run)
-    box = Box("hl-publish-" + os.path.basename(run), env=("HL_PUBLISH_URL", "HL_PUBLISH_TOKEN", "HL_RUN_ID"))
+    box = Box("hl-publish-" + os.path.basename(run), env=("HL_PUBLISH_URL", "HL_PUBLISH_TOKEN", "HL_RUN_ID",
+                                                                   *[n for n in ("HL_MAX_RAW_CANONICAL",) if os.environ.get(n)]))
     try:
         box.put(HERE, "/Volumes/Share/app", ["publish_stage.py", "mini_consume.py", "r2_cloud.py", "restore_preflight.py", "reparse_gate.py"])
         home = "/Volumes/Share/home"

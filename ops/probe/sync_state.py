@@ -22,7 +22,7 @@ ROOTS = ("hl-fleet/publish_mini.py", "hl-fleet/adjudicated_holds.txt", "hl-fleet
          "hl-publish-tree/db/hospital_ledger.db", "hl-fleet/data/header_aliases.json")
 GUARD = ("hl_r2_guard.py", "hl_identity_denylist.json")
 GATE_CODE = ("hl_publish_gate.py", "hl_admission.py", "hl_publish_gate_policy.json", "hl_publish_run.py")
-TREE_CODE = ("slim_parsed.py", "slim_kernel.py", "patch_index_from_prices.py", "build_site_data.py", "make_manifest.py",
+TREE_CODE = ("slim_parsed.py", "slim_kernel.py", "slim_large.py", "canonical_stream.py", "patch_index_from_prices.py", "build_site_data.py", "make_manifest.py",
              "validate_site_data.py", "site_data_metrics.py")
 CODE = {**{n: "tools/hl-r2/" for n in GUARD}, **{n: "hl-fleet/gate/" for n in GATE_CODE},
         **{n: "hl-publish-tree/scripts/" for n in TREE_CODE}}
