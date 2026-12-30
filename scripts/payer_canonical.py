@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from functools import lru_cache
 
 
 # Strip common methodology prefixes that some MRFs prepend (e.g. CMS template).
@@ -318,6 +319,9 @@ def _slugify(text: str) -> str:
     return text or 'unknown'
 
 
+# Pure, and build_aggregates.py asks for the same few thousand names once per
+# rate cell, so the pattern scan runs once per distinct name.
+@lru_cache(maxsize=1 << 17)
 def canonicalize(raw_payer: str | None) -> tuple[str, str]:
     """Return (slug, display) for a raw payer string.
 
