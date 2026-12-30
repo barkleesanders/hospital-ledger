@@ -139,3 +139,19 @@ describe.each(["desktop", "mobile"])(
 		});
 	},
 );
+
+// Each row is in the page twice (card and table). Only the table copy of
+// data-payers is read, so the card must not carry one.
+describe("procedure page payload", () => {
+	const read = (f) => readFileSync(f, "utf8");
+	it("sends payer data once per hospital, without display names", () => {
+		const src = read("src/routes/procedure.tsx");
+		expect(src.match(/data-payers=\{rowPayers\(h\)\}/g)).toHaveLength(1);
+		expect(src).not.toContain("data-payers={JSON.stringify(h.payers");
+		expect(src).toContain("map(({ slug, rate }) => ({ slug, rate }))");
+		expect(read("public/procedure-client.js")).not.toContain('card.getAttribute("data-payers")');
+	});
+	it("lets the browser skip off-screen mobile cards", () => {
+		expect(read("src/components/Layout.tsx")).toContain("#results-mobile > a { content-visibility: auto;");
+	});
+});

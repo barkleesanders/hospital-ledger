@@ -332,6 +332,7 @@ export const Layout: FC<LayoutProps> = ({
   .fade-in { animation: fade .4s ease-out; }
   @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   details[open] summary svg { transform: rotate(180deg); }
+  #results-mobile > a { content-visibility: auto; contain-intrinsic-size: auto 98px; }
   summary { list-style: none; }
   summary::-webkit-details-marker { display: none; }
   .lift { transition: transform .15s ease, border-color .15s ease, background .15s ease; }

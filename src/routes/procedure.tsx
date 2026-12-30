@@ -135,7 +135,6 @@ function hospitalCards(data: ProcedureData) {
 			<a
 				href={`/hospital/${h.ccn}`}
 				class={`block rounded-lg border border-zinc-800 bg-zinc-900/40 p-3 hover:border-emerald-700/50 transition ${isLow || isHigh ? "opacity-70" : ""}`}
-				data-payers={JSON.stringify(h.payers ?? [])}
 			>
 				<div class="flex items-baseline justify-between gap-2 mb-2 min-w-0">
 					<div class="font-medium text-emerald-300 truncate text-sm">
@@ -157,6 +156,16 @@ function hospitalCards(data: ProcedureData) {
 			</a>
 		);
 	});
+}
+
+/**
+ * What procedure-client.js reads per row: the slug (insurer filter) and the rate
+ * (insurer sort). Display names are already in the filter's <option> list.
+ */
+function rowPayers(h: ProcedureData["hospitals"][number]): string {
+	return JSON.stringify(
+		(h.payers ?? []).map(({ slug, rate }) => ({ slug, rate })),
+	);
 }
 
 function hospitalRows(data: ProcedureData) {
@@ -197,7 +206,7 @@ function hospitalRows(data: ProcedureData) {
 		return (
 			<tr
 				class={`hover:bg-zinc-900/50 ${isLow || isHigh ? "opacity-70" : ""}`}
-				data-payers={JSON.stringify(h.payers ?? [])}
+				data-payers={rowPayers(h)}
 			>
 				<td class="px-3 py-2">
 					<a
