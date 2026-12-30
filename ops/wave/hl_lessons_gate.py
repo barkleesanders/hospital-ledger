@@ -25,10 +25,13 @@ exits 2 and the debt stays owed. HL_APPEND_DRY=1 publishes nothing.
 
 Lessons file format: one or more lines starting with "SKILL-LESSON:".
 A no-lessons run discharges with a single line
-"SKILL-LESSON: none -- <reason of at least a few words>".
+"SKILL-LESSON: none -- <reason of at least a few words>". A wave or deferred
+run that taught nothing must cite its own counts in that reason, and a
+test-fixture reason never discharges a run.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -111,11 +114,21 @@ def note_run(rec):
         rid = run_id_for(rec)
         d = _load_debt()
         if rid not in d["runs"]:
+            counts = {}
+            for key in ("checked", "resolved", "changed"):
+                if isinstance(rec.get(key), int):
+                    counts[key] = rec[key]
+            pub = rec.get("published_ccns")
+            if isinstance(pub, list):
+                counts["published"] = len(pub)
+            elif isinstance(rec.get("published"), int):
+                counts["published"] = rec["published"]
             d["runs"][rid] = {
                 "run_id": rid,
                 "ts": rec.get("ts"),
                 "wave": rec.get("wave"),
                 "ccns": rec.get("ccns") or rec.get("updated_ccns") or [],
+                "counts": counts,
                 "status": "owed",
             }
             _save_debt(d)
@@ -129,7 +142,11 @@ def open_debts():
     return [r for r in d["runs"].values() if r.get("status") == "owed"]
 
 
-def _read_lessons(path):
+_FIXTURE_NONE = re.compile(r"none\s*--\s*test[- ]fixture", re.IGNORECASE)
+_COUNT_KEYS = ("checked", "resolved", "changed", "published")
+
+
+def _read_lessons(path, entry=None):
     lines = []
     for raw in Path(path).read_text().splitlines():
         line = raw.strip()
@@ -137,14 +154,40 @@ def _read_lessons(path):
             lines.append(line)
     if not lines:
         raise ValueError("no SKILL-LESSON: lines in lessons file")
+    bodies = []
     for line in lines:
         body = line[len("SKILL-LESSON:"):].strip()
+        bodies.append(body)
+        if _FIXTURE_NONE.search(body):
+            raise ValueError(
+                "test-fixture 'none' lessons never discharge a real run: "
+                f"{line!r}")
         if body.lower().startswith("none") and len(body) < 16:
             raise ValueError(
                 "a 'none' lesson needs a real reason: "
                 "'SKILL-LESSON: none -- <why this run taught nothing>'")
         if len(body) < 8:
             raise ValueError(f"lesson too thin to be a lesson: {line!r}")
+    # A wave-/deferred- run whose only lessons begin
+    # "none" must cite that run's own counts in the reason.
+    if entry is not None:
+        rid = str(entry.get("run_id", ""))
+        if (rid.startswith(("wave-", "deferred-"))
+                and all(b.lower().startswith("none") for b in bodies)):
+            counts = entry.get("counts") or {}
+            reason = " ".join(bodies)
+            cited = any(
+                re.search(rf"\b{key}\b\D{{0,3}}{value}\b"
+                          rf"|\b{value}\b\D{{0,3}}{key}\b",
+                          reason, re.IGNORECASE)
+                for key, value in counts.items() if key in _COUNT_KEYS)
+            if not cited:
+                raise ValueError(
+                    f"{rid}: a 'none' discharge for a wave/deferred run "
+                    "must name the run's own counts (checked/resolved/"
+                    f"changed/published; record has {counts or 'none on file'})"
+                    " in the reason, e.g. 'SKILL-LESSON: none -- "
+                    "12 checked, 0 changed'")
     return lines
 
 
@@ -160,7 +203,7 @@ def discharge(run_id, lessons_file):
         raise KeyError(f"unknown run_id {run_id!r} (see: status)")
     if entry.get("status") == "discharged":
         return f"{run_id}: already discharged at {entry.get('discharged_at')}"
-    lessons = _read_lessons(lessons_file)
+    lessons = _read_lessons(lessons_file, entry)
     date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     block = (f"\n- {date}: Lessons for run {run_id} "
              f"(discharged via hl_lessons_gate).\n"

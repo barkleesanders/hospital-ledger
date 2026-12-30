@@ -134,5 +134,49 @@ p, calls, clean, status, d = cli("missing", wrapper=TMP / "no-such-wrapper.sh")
 check("missing wrapper exits 2 and writes nothing", p.returncode == 2
       and "APPEND-PUBLISH FAILED" in p.stderr and clean and status == "owed")
 
+# A "none" lesson must be about this run: fixture reasons are refused, and a
+# wave or deferred run cites the counts its own record carries.
+DEBT.write_text('{"runs": {}}')
+wave = g.note_run({"ts": "2026-10-27T04:00:00Z", "wave": 50, "checked": 12,
+                   "changed": 0, "published_ccns": ["1", "2"]})
+late = g.note_run({"ts": "2026-10-27T05:00:00Z", "wave": "deferred-4"})
+small = g.note_run({"ts": "2026-10-27T06:00:00Z", "wave": "chunk",
+                    "ccns": ["3"]})
+check("run ids are wave, deferred and chunk", wave.startswith("wave-")
+      and late.startswith("deferred-") and small.startswith("chunk"))
+check("record counts are stored in the debt", g._load_debt()["runs"][wave]
+      .get("counts") == {"checked": 12, "changed": 0, "published": 2})
+
+
+def refused(name, run, line, say):
+    f = TMP / "none.md"
+    f.write_text(f"SKILL-LESSON: {line}\n")
+    before = SKILL.read_bytes(), DEBT.read_bytes()
+    try:
+        g.discharge(run, f)
+        check(name, False)
+    except ValueError as e:
+        check(name, say in str(e)
+              and (SKILL.read_bytes(), DEBT.read_bytes()) == before)
+
+
+refused("test-fixture none is refused", small,
+        "none -- test fixture run, ignore", "test-fixture")
+refused("wave none without counts is refused", wave,
+        "none -- routine wave, nothing new to learn", "own counts")
+refused("wave none with another run's count is refused", wave,
+        "none -- 13 checked, routine wave", "own counts")
+refused("deferred none with no counts on file is refused", late,
+        "none -- 4 checked, routine pass", "none on file")
+cite = TMP / "cite.md"
+cite.write_text("SKILL-LESSON: none -- 12 checked, 0 changed, all known\n")
+check("wave none citing its counts discharges",
+      "discharged" in g.discharge(wave, cite))
+check("deferred run with a real lesson discharges",
+      "discharged" in g.discharge(late, good))
+cite.write_text("SKILL-LESSON: none -- one known hospital, same layout\n")
+check("chunk none needs no counts",
+      "discharged" in g.discharge(small, cite))
+
 print("FAILURES:", fails if fails else "none")
 sys.exit(1 if fails else 0)
