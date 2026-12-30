@@ -20,7 +20,8 @@
 	// `"observability": {"enabled": true}` silently reset the site Worker's
 	// traces.enabled to false in the 2026-11-11 wave — the explicit form is
 	// what makes the Wave A platform settings durable. Enforced by
-	// scripts/check-observability.mjs.
+	// scripts/check-observability.mjs. Traces have been off on purpose since
+	// the owner's decision of 2026-12-29.
 	"observability": {
 		"enabled": true,
 		"head_sampling_rate": 1,
@@ -31,9 +32,7 @@
 			"persist": true
 		},
 		"traces": {
-			"enabled": true,
-			"head_sampling_rate": 0.01,
-			"persist": true
+			"enabled": false
 		},
 		"issues": {
 			"enabled": true

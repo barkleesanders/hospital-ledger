@@ -14,12 +14,10 @@ import { readFileSync } from "node:fs";
 
 const failures = [];
 
-// Traces are off, or head-sampled at 1% or less (performance wave 2026-12-25);
-// an enabled block without an explicit rate would default to 100%.
-function sampledTraces(block) {
-	if (!/"enabled"\s*:\s*true/.test(block)) return true;
-	const rate = /"head_sampling_rate"\s*:\s*([0-9.]+)/.exec(block)?.[1];
-	return rate !== undefined && Number(rate) <= 0.01;
+// Traces are off, not sampled (owner decision 2026-12-29, which ended the
+// performance wave's 1% exception). The FIRST enabled value in the block governs.
+function tracesOff(block) {
+	return /"enabled"\s*:\s*(true|false)/.exec(block)?.[1] === "false";
 }
 
 const wrangler = readFileSync(
@@ -58,9 +56,9 @@ if (!obs) {
 	}
 	const tracesBlock =
 		/"traces"\s*:\s*\{([^}]*)\}/.exec(obs)?.[1] ?? "";
-	if (!sampledTraces(tracesBlock)) {
+	if (!tracesOff(tracesBlock)) {
 		failures.push(
-			"wrangler.jsonc: [observability.traces] may be enabled only with head_sampling_rate <= 0.01",
+			"wrangler.jsonc: [observability.traces] must exist with enabled = false",
 		);
 	}
 }
@@ -107,9 +105,9 @@ if (!fetchObs) {
 	}
 	const fetchTraces =
 		/"traces"\s*:\s*\{([^}]*)\}/.exec(fetchObs)?.[1] ?? "";
-	if (!sampledTraces(fetchTraces)) {
+	if (!tracesOff(fetchTraces)) {
 		failures.push(
-			"wrangler.fetch.jsonc: [observability.traces] may be enabled only with head_sampling_rate <= 0.01",
+			"wrangler.fetch.jsonc: [observability.traces] must exist with enabled = false",
 		);
 	}
 }
@@ -132,5 +130,5 @@ if (failures.length > 0) {
 	process.exit(1);
 }
 console.log(
-	"observability check passed: errors-only logs (persisted, invocation logs off), traces off or sampled <= 1%, wideEvent wired",
+	"observability check passed: errors-only logs (persisted, invocation logs off), traces off, wideEvent wired",
 );

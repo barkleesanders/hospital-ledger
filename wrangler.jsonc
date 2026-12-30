@@ -45,7 +45,8 @@
 	// Native observability (Wave B, 2026-11-11): explicit logs + traces, NOT
 	// the shorthand {"enabled": true} — the shorthand left traces to platform
 	// defaults and a post-Wave-A deploy silently reset traces.enabled to
-	// false live. This block is the durable source of truth.
+	// false live. This block is the durable source of truth. Traces have been
+	// off on purpose since the owner's decision of 2026-12-29.
 	"observability": {
 		"enabled": true,
 		"head_sampling_rate": 1,
@@ -56,9 +57,7 @@
 			"persist": true
 		},
 		"traces": {
-			"enabled": true,
-			"head_sampling_rate": 0.01,
-			"persist": true
+			"enabled": false
 		},
 		"issues": {
 			"enabled": true
