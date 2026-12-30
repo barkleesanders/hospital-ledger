@@ -10,7 +10,7 @@ this host or fanned out to Daytona, staged in R2, then validated and published b
 publish_stage.py (the Mini consumer and publisher code, R2 through the hl-publish Worker).
 Selection, skips and ack are consume.py's. An interrupted live publish is finished first.
 """
-import argparse, datetime, fcntl, json, os, subprocess, sys, tarfile, tempfile, time, urllib.request
+import argparse, datetime, fcntl, json, os, re, subprocess, sys, tarfile, tempfile, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -322,6 +322,8 @@ def main():
                     help="republish unpublished CCNs from verified replacement URLs (consume.restore_batch); at most 10 a run")
     ap.add_argument("--reparse", metavar="JOBS_JSON", help="re-run these live pages from their own source files (reparse_all.py)")
     a = ap.parse_args()
+    if os.environ.get("HL_MAX_RAW_CANONICAL") and not re.fullmatch(r"\w{6}", a.ccns or ""):
+        raise SystemExit("HL_MAX_RAW_CANONICAL lifts the size hold for one hospital: name it with --ccns")
     lock = open(os.path.join(S, "consume.lock"), "w")        # shared with consume.py: one consumer at a time
     try:
         if a.live: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)   # a dry run changes no consumer state

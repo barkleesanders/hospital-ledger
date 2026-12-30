@@ -24,12 +24,17 @@ PARSED = os.path.join(os.path.dirname(HERE), 'data', 'parsed')
 KEEP = 5   # slim_parsed.py publishes the five highest rate_dollar payers
 
 
+def shared_keys(row):
+    """json.load keeps one copy of each key for the whole file; item-by-item reading makes one per item."""
+    return {sys.intern(key): value for key, value in row.items()}
+
+
 class CutRates(list):
     """The rates that can be published; len() is the number the file states."""
 
     def __init__(self, rates):
-        super().__init__(sorted((p for p in rates if p.get('rate_dollar')),
-                                key=lambda p: p.get('rate_dollar', 0), reverse=True)[:KEEP])
+        best = sorted((p for p in rates if p.get('rate_dollar')), key=lambda p: p.get('rate_dollar', 0), reverse=True)
+        super().__init__(shared_keys(p) for p in best[:KEEP])
         self.total = len(rates)
 
     def __len__(self):
@@ -49,6 +54,7 @@ class Items:
         count = 0
         for item in stream_items(self.path, self.header):
             count += 1
+            item = shared_keys(item)
             if item.get('payer_rates'):
                 item['payer_rates'] = CutRates(item['payer_rates'])
             yield item
@@ -76,7 +82,7 @@ class Canonical(dict):
 
 
 def main():
-    if not os.environ.get('CCNS', '').strip():
+    if not os.environ.get('CCNS', '').replace(',', ' ').split():
         sys.exit('slim_large.py: set CCNS; a full run belongs to slim_parsed.py')
     os.environ['HL_SLIM_KERNEL'] = '0'   # the kernel holds whole files in memory
     load = json.load

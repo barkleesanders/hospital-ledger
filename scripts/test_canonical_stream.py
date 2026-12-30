@@ -141,8 +141,9 @@ class SameOutput(unittest.TestCase):
         self.assertNotIn('public/data/prices/000001.json', files)
 
     def test_a_full_run_is_refused(self):
-        done = subprocess.run([sys.executable, str(REPO / 'scripts/slim_large.py')], env=slim_env(''), capture_output=True)
-        self.assertNotEqual(done.returncode, 0)
+        for ccns in ('', ' , '):
+            done = subprocess.run([sys.executable, str(REPO / 'scripts/slim_large.py')], env=slim_env(ccns), capture_output=True)
+            self.assertIn(b'set CCNS', done.stderr)
 
 
 class Stats(unittest.TestCase):
@@ -156,6 +157,16 @@ class Stats(unittest.TestCase):
                     mock.patch.object(mini_consume.json, 'load', side_effect=AssertionError('loaded whole')):
                 self.assertEqual(mini_consume.canonical_stats(path), whole)
             self.assertEqual(whole['rows'], 401)
+
+
+class SizeHold(unittest.TestCase):
+    def test_the_override_needs_exactly_one_named_hospital(self):
+        import cloud_consume
+        for args in ([], ['--ccns', '100151,000001'], ['--reparse', 'jobs.json']):
+            with mock.patch.object(sys, 'argv', ['cloud_consume.py', *args]), \
+                    mock.patch.dict(os.environ, {'HL_MAX_RAW_CANONICAL': '4000000000'}), \
+                    self.assertRaisesRegex(SystemExit, 'one hospital'):
+                cloud_consume.main()
 
 
 class BoundedMemory(unittest.TestCase):
