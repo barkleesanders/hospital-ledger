@@ -62,6 +62,8 @@ def losses(old, new):
         groups.setdefault((key, str(i.get("code") or ""), i.get("s") or "", i.get("bc") or ""), []).append(i)
         services.setdefault(key or "code:" + str(i.get("code")), []).append(i)
     out = {}
+    stats = any(NOT_A_RATE.match(str(p.get("p") or "").split("|")[0].strip().lower())
+                for i in old.get("items") or [] for p in i.get("payers") or [] if "|" in str(p.get("p") or ""))
 
     def lost(kind, example, n=1):
         count, first = out.get(kind, (0, example))
@@ -89,11 +91,12 @@ def losses(old, new):
         rates = {(_text(p.get("p")), p.get("r")) for i in found for p in i.get("payers") or []}
         names = {p for p, _ in rates}
         floors = [min(p["r"] for p in i["payers"]) for i in found if len(i.get("payers") or []) >= TOP]
-        if any(headers for _, headers in read):
-            # the old count included columns that are not rates: require at least what the page really showed
-            fewer = max(len(rows) for rows, _ in read) - sum(i.get("pc") or 0 for i in found)
-        else:
-            fewer = sum(i.get("pc") or 0 for i in items) - sum(i.get("pc") or 0 for i in found)
+        had = sum(i.get("pc") or 0 for i in items)
+        if stats and any(headers for _, headers in read):
+            # that page counted statistics columns as rates, so its count is inflated by an unknown amount:
+            # require at least half of it, and what the row really showed
+            had = max((had + 1) // 2, max(len(rows) for rows, _ in read))
+        fewer = had - sum(i.get("pc") or 0 for i in found)
         if fewer > 0: lost("payer_rates", label, fewer)
         for rows, _ in read:
             for payer, rate, cut in rows:
@@ -103,7 +106,7 @@ def losses(old, new):
                 lost("payer_rate_values" if same else "payers", f"{label}: {payer} {rate}")
     # rows merged together must still carry every payer rate between them
     for items in services.values():
-        if any(header_payers(i)[1] for i in items): continue
+        if stats and any(header_payers(i)[1] for i in items): continue
         found = by_desc.get(_text(items[0].get("desc"))) or []
         fewer = sum(i.get("pc") or 0 for i in items) - sum(i.get("pc") or 0 for i in found)
         if found and fewer > 0 and "payer_rates" not in out: lost("payer_rates", str(items[0].get("desc"))[:40], fewer)

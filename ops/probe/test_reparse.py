@@ -54,6 +54,13 @@ class Losses(unittest.TestCase):
         self.assertEqual(g.losses(page(old), page(new)), {})
         self.assertIn("payers", g.losses(page(old), page(item(payers=(("UHC", 50), ("Other", 40))))))
 
+    def test_header_pages_keep_their_rate_count(self):
+        head = (("standard_charge|UHC|T|negotiate", 50),)
+        self.assertIn("payer_rates", g.losses(page(item(payers=head, pc=30)), page(item(payers=(("UHC", 50),), pc=5))))
+        stats = head + (("median_amount|UHC|T", 9),)
+        self.assertEqual(g.losses(page(item(payers=stats, pc=12)), page(item(payers=(("UHC", 50),), pc=11))), {})
+        self.assertIn("payer_rates", g.losses(page(item(payers=stats, pc=30)), page(item(payers=(("UHC", 50),), pc=5))))
+
     def test_changed_description_matches_by_code(self):
         self.assertEqual(g.losses(page(item("Caf\ufffd visit")), page(item("Cafe visit"))), {})
 
