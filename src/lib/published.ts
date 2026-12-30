@@ -74,6 +74,20 @@ type Aggregate = Record<string, unknown> & {
 	grade_distribution?: Record<string, number>;
 };
 
+/** The row lists of an aggregate, and every CCN they name. */
+function rowsOf(file: Aggregate): [[string, Row[]][], string[]] {
+	const lists = Array.isArray(file.hospitals)
+		? ([["hospitals", file.hospitals]] as [string, Row[]][])
+		: (Object.entries(file).filter(([, v]) => Array.isArray(v)) as [
+				string,
+				Row[],
+			][]);
+	const ccns = new Set<string>();
+	for (const [, rows] of lists)
+		for (const row of rows) if (row.ccn) ccns.add(row.ccn);
+	return [lists, [...ccns]];
+}
+
 /**
  * Removes unpublished hospitals' rows, in place, from a procedure, payer or
  * ranking file (`hospitals`) or the CPT index (code -> rows). Returns whether
@@ -84,17 +98,15 @@ export async function dropWithheld(
 	bucket: R2Bucket | undefined,
 	data: object,
 ): Promise<boolean> {
-	const file = data as Aggregate;
-	const lists = Array.isArray(file.hospitals)
-		? ([["hospitals", file.hospitals]] as [string, Row[]][])
-		: (Object.entries(file).filter(([, v]) => Array.isArray(v)) as [
-				string,
-				Row[],
-			][]);
-	const ccns = new Set<string>();
-	for (const [, rows] of lists)
-		for (const row of rows) if (row.ccn) ccns.add(row.ccn);
-	const hidden = await withheld(bucket, [...ccns]);
+	return dropRows(bucket, data as Aggregate, rowsOf(data as Aggregate));
+}
+
+async function dropRows(
+	bucket: R2Bucket | undefined,
+	file: Aggregate,
+	[lists, ccns]: ReturnType<typeof rowsOf>,
+): Promise<boolean> {
+	const hidden = await withheld(bucket, ccns);
 	if (!hidden.size) return false;
 	for (const [key, rows] of lists) {
 		file[key] = rows.filter((row) => {
@@ -111,6 +123,17 @@ export async function dropWithheld(
 }
 
 /**
+ * The CCNs a large aggregate names, per stored version (ETag), so a repeat read
+ * can ask `withheld` about them and stream the stored bytes without parsing:
+ * the CPT index is 10 MB (measured 2026-12-30). Only the ids are kept, for a
+ * few objects; a new ETag, or any withheld row, takes the parsing path.
+ */
+const NAMES_MIN_BYTES = 256 * 1024;
+const NAMES_MAX = 8;
+type Names = { etag: string; ccns: string[] };
+const names = new WeakMap<R2Bucket, Map<string, Names>>();
+
+/**
  * An aggregate object served from R2: the stored bytes, unless rows had to be
  * removed. `last-modified` is the upload time, which ops/probe/monitor.py reads
  * to alert when the aggregates fall behind the price files.
@@ -122,6 +145,22 @@ export async function aggregateResponse(
 ): Promise<Response | null> {
 	const obj = await getR2(bucket, key);
 	if (!obj) return null;
+	const headers: Record<string, string> = {
+		"content-type":
+			obj.httpMetadata?.contentType ?? "application/json; charset=utf-8",
+		"cache-control": "public, max-age=300",
+	};
+	if (obj.uploaded) headers["last-modified"] = obj.uploaded.toUTCString();
+	if (source) headers["x-hl-source"] = source;
+	const seen = bucket && names.get(bucket)?.get(key);
+	if (
+		seen &&
+		seen.etag === obj.etag &&
+		!(await withheld(bucket, seen.ccns)).size
+	) {
+		if (obj.httpEtag) headers.etag = obj.httpEtag;
+		return new Response(obj.body, { headers });
+	}
 	let body = await obj.text();
 	let changed = false;
 	let data: unknown;
@@ -131,17 +170,19 @@ export async function aggregateResponse(
 		/* served as stored, as before */
 	}
 	if (data && typeof data === "object") {
-		changed = await dropWithheld(bucket, data);
+		// Read the ids before the drop, which edits `data`: they are the stored file's.
+		const rows = rowsOf(data as Aggregate);
+		if (bucket && obj.size >= NAMES_MIN_BYTES) {
+			const kept = names.get(bucket) ?? new Map<string, Names>();
+			names.set(bucket, kept);
+			kept.delete(key);
+			kept.set(key, { etag: obj.etag, ccns: rows[1] });
+			if (kept.size > NAMES_MAX) kept.delete(kept.keys().next().value as string);
+		}
+		changed = await dropRows(bucket, data as Aggregate, rows);
 		if (changed) body = JSON.stringify(data);
 	}
-	const headers: Record<string, string> = {
-		"content-type":
-			obj.httpMetadata?.contentType ?? "application/json; charset=utf-8",
-		"cache-control": "public, max-age=300",
-	};
 	// The stored ETag names the stored bytes, not a filtered copy.
 	if (obj.httpEtag && !changed) headers.etag = obj.httpEtag;
-	if (obj.uploaded) headers["last-modified"] = obj.uploaded.toUTCString();
-	if (source) headers["x-hl-source"] = source;
 	return new Response(body, { headers });
 }

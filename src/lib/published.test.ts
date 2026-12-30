@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import app from "../index";
+import { aggregateResponse } from "./published";
 
 // A takedown removes a CCN from prices/index.json and leaves every R2 object in
 // place (nothing is ever deleted). The served pages must follow the index.
@@ -217,6 +218,56 @@ describe("aggregate age is visible to the monitor", () => {
 		for (const index of [indexOf(LISTED), indexOf(LISTED, DOWN)]) {
 			const res = await call(environment(index).env, path);
 			expect(res.headers.get("last-modified")).toBe(UPLOADED.toUTCString());
+		}
+	});
+});
+
+// A large aggregate is parsed once per stored version, then streamed; a takedown
+// after that first read must still be applied.
+describe("a large aggregate read again in the same isolate", () => {
+	const big = JSON.stringify({
+		hospitals: [row(LISTED), row(DOWN)],
+		total: 2,
+		pad: "x".repeat(300 * 1024),
+	});
+	const state = { index: indexOf(LISTED, DOWN), etag: "v1", stored: big };
+	const text = vi.fn(async () => state.stored);
+	const bucket = {
+		get: async (key: string) => {
+			const body = key === "prices/index.json" ? state.index : state.stored;
+			const etag = key === "prices/index.json" ? `i${body.length}` : state.etag;
+			return {
+				text: key === "prices/index.json" ? async () => body : text,
+				body: new Response(body).body,
+				size: body.length,
+				etag,
+				httpEtag: `"${etag}"`,
+			};
+		},
+	} as unknown as R2Bucket;
+	const read = async () => {
+		const res = await aggregateResponse(bucket, "indexes/cpt-index.json");
+		return { etag: res?.headers.get("etag"), body: await res?.text() };
+	};
+
+	it("streams the stored bytes, filters a takedown, and reads a new version", async () => {
+		vi.useFakeTimers();
+		try {
+			expect(await read()).toEqual({ etag: '"v1"', body: big });
+			expect(await read()).toEqual({ etag: '"v1"', body: big });
+			expect(text).toHaveBeenCalledTimes(1);
+			state.index = indexOf(LISTED);
+			vi.advanceTimersByTime(61_000);
+			const after = await read();
+			expect(after.etag).toBeNull();
+			expect(JSON.parse(after.body ?? "").hospitals).toEqual([row(LISTED)]);
+			state.index = indexOf(LISTED, DOWN);
+			state.stored = big.replace("MRI", "CT").replace('"total":2', '"total":9');
+			state.etag = "v2";
+			vi.advanceTimersByTime(61_000);
+			expect(await read()).toEqual({ etag: '"v2"', body: state.stored });
+		} finally {
+			vi.useRealTimers();
 		}
 	});
 });
