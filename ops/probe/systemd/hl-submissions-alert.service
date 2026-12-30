@@ -1,0 +1,5 @@
+[Unit]
+Description=Alert: the submissions processor failed
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash -c 'python3 -I %h/tools/fleet-alert/fleet_alert.py --source hl-submissions --kind failed --detail "[Hospital Ledger] the submissions processor failed on Oracle; see journalctl --user -u hl-submissions"'

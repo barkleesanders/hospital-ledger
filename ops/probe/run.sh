@@ -1,5 +1,5 @@
 #!/bin/bash
-# run.sh detect|monitor|identity|denied-live|consume — Oracle user timers hl-detect, hl-monitor, hl-identity, hl-denied-live, hl-consume.
+# run.sh detect|monitor|identity|denied-live|consume|submissions — Oracle user timers of the same names, hl- in front.
 set -u
 cd "$(dirname "$0")" || exit 1
 S="${HL_PROBE_STATE:-$HOME/.local/state/hl-probe}"; mkdir -p "$S"
@@ -27,6 +27,10 @@ denied-live)
   # Every 10 minutes: is a denied (CCN, source file) pair live? Alert, then live_takedown.py plan/apply.
   # Silent and rc 0 when none is. One at a time: a takedown can outlast the timer period.
   exec flock -n "$S/denied-live.lock" python3 denied_live_check.py "$S" ;;
+submissions)
+  # Every 15 minutes: hospital files uploaded at /submit -> report and CMS-template file. Never publishes.
+  # Silent and rc 0 when none is waiting. One at a time: a parse can outlast the timer period.
+  exec flock -n -E 0 "$S/submissions.lock" python3 process_submissions.py ;;
 identity)
   # Weekly: read every live page's own source header and judge it (identity_sweep.py). Never publishes.
   # The live index and registry are read through the site, the same objects the publisher writes.
@@ -42,5 +46,5 @@ consume)
   python3 cloud_consume.py --limit "${HL_CONSUME_LIMIT:-40}" --live; rc=$?
   [ $rc -eq 0 ] || { echo "$rc $(date -u +%FT%TZ)" > "$S/consume-failed"; python3 monitor.py "$S"; exit $rc; }
   rm -f "$S/consume-failed" ;;
-*) echo "usage: run.sh counts|detect|monitor|identity|denied-live|consume" >&2; exit 2 ;;
+*) echo "usage: run.sh counts|detect|monitor|identity|denied-live|consume|submissions" >&2; exit 2 ;;
 esac

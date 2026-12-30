@@ -5,7 +5,7 @@ Holds, CCN 150042, suffixed keys and recorded skips are excluded. detect.py --ac
 whose every CCN in the batch was verified live. Ledger: consume.jsonl, skips.json. The Mini driver that
 used to live here (`run.sh consume-mini`) was retired on 2026-12-29 (hl-mini-retire).
 """
-import datetime, fcntl, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import contextlib, datetime, fcntl, json, os, re, signal, subprocess, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,6 +23,18 @@ def load(name, default):
 def save(name, obj):
     with open(os.path.join(S, name + ".tmp"), "w") as f: json.dump(obj, f)
     os.replace(os.path.join(S, name + ".tmp"), os.path.join(S, name))
+
+
+@contextlib.contextmanager
+def publisher_idle(seconds, path=None):
+    """Hold the consumer lock: wait up to `seconds` for the running consumer, and keep new ones out meanwhile.
+    A blocking wait, not a poll: back-to-back batches leave the lock free for under a second."""
+    def late(*_): raise TimeoutError(f"the consumer still holds its lock after {seconds} s")
+    with open(path or os.path.join(S, "consume.lock"), "a") as f:
+        old = signal.signal(signal.SIGALRM, late); signal.alarm(seconds)
+        try: fcntl.flock(f, fcntl.LOCK_EX)
+        finally: signal.alarm(0); signal.signal(signal.SIGALRM, old)
+        yield
 
 
 def select(limit, only, holds, names, now, alone_max=MAX_BATCH_BYTES):

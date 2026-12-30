@@ -5,8 +5,8 @@ These cover the parts that must never regress silently: the identity
 gate's VERIFIED / MISMATCH / UNVERIFIABLE trichotomy (the mis-seed
 defense), the validation findings for a deliberately broken file, the
 normalized CMS-template builder (data out == data in, nothing
-invented), and the independent source-entry counter the completeness
-gate reconciles against.
+invented), and one submission end to end with a fake store: the report,
+a file put back for later, a failed parse, and a listing left to a person.
 """
 import importlib.util
 import json
@@ -140,15 +140,15 @@ class FindingsTests(unittest.TestCase):
              "payer_rates": [{"payer": "ACME", "plan": "PPO",
                               "rate_dollar": 90.0, "methodology": ""}]},
         ]
-        rules = {f["rule"] for f in ps.fleet_findings(header, items, "json", 5, "note")}
+        rules = {f["rule"] for f in ps.fleet_findings(header, items, "json", False)}
         for expected in ("version-not-current", "hospital-name-missing",
                          "hospital-address-missing", "license-missing",
                          "last-updated-future", "items-without-prices",
                          "completeness-mismatch", "methodology-missing"):
             self.assertIn(expected, rules)
-        findings = ps.fleet_findings(header, items, "json", 5, "note")
+        findings = ps.fleet_findings(header, items, "json", False)
         mismatch = next(f for f in findings if f["rule"] == "completeness-mismatch")
-        self.assertIn("5 entries", mismatch["message"])
+        self.assertIn("did not confirm", mismatch["message"])
 
     def test_clean_file_has_no_errors(self):
         header = {"version": "3.0.0", "hospital_name": "EXAMPLE GENERAL HOSPITAL",
@@ -160,7 +160,7 @@ class FindingsTests(unittest.TestCase):
                   "payer_rates": [{"payer": "ACME", "plan": "PPO",
                                    "rate_dollar": 90.0,
                                    "methodology": "fee schedule"}]}]
-        findings = ps.fleet_findings(header, items, "json", 1, "")
+        findings = ps.fleet_findings(header, items, "json", True)
         self.assertEqual([f for f in findings if f["severity"] == "error"], [])
 
 
@@ -230,61 +230,15 @@ class NormalizedTests(unittest.TestCase):
         self.assertEqual(doc["last_updated_on"], "2026-11-10")
 
 
-class SourceCountTests(unittest.TestCase):
-    def test_json_sci_count(self):
-        doc = {"standard_charge_information": [{}, {}, {}]}
-        data = json.dumps(doc).encode()
-        self.assertEqual(ps.count_source_entries("json", "x.json", data, mp), 3)
-
-    def test_csv_row_count(self):
-        text = ("description,code,code_type,setting\n"
-                "A,1,CPT,outpatient\nB,2,CPT,outpatient\n\nC,3,CPT,inpatient\n")
-        with tempfile.NamedTemporaryFile("wb", suffix=".csv", delete=False) as f:
-            f.write(text.encode())
-            path = f.name
-        try:
-            self.assertEqual(ps.count_source_entries("csv", path, None, mp), 3)
-        finally:
-            os.unlink(path)
-
-
-class VerdictTests(unittest.TestCase):
-    def test_verdict_row_carries_provenance_and_quoted_name(self):
-        with tempfile.TemporaryDirectory() as td:
-            vdir = os.path.join(td, "verdicts")
-            pdir = os.path.join(td, "pending")
-            old_v, old_p = ps.VERDICTS_DIR, ps.VERDICTS_PENDING_DIR
-            ps.VERDICTS_DIR, ps.VERDICTS_PENDING_DIR = vdir, pdir
-            try:
-                rec = {"id": "11111111-2222-3333-4444-555555555555",
-                       "ccn_claimed": "050075"}
-                fname = ps.write_verdict(rec, "state corroborated",
-                                         "example.org",
-                                         "EXAMPLE GENERAL HOSPITAL")
-            finally:
-                ps.VERDICTS_DIR, ps.VERDICTS_PENDING_DIR = old_v, old_p
-            with open(os.path.join(vdir, fname)) as f:
-                content = f.read()
-            self.assertIn("hospital-submitted", content)
-            self.assertIn("'EXAMPLE GENERAL HOSPITAL'", content)
-            self.assertIn("\tACCEPT\t", content)
-            self.assertTrue(os.path.exists(os.path.join(pdir, fname)))
-
-
 class ListingGateTests(unittest.TestCase):
     """The listing path must refuse, with a reason, at every gate short
     of a full pass — and must never touch the store on a refusal."""
 
     def setUp(self):
         self.db = registry_db()
-        self.tmp = tempfile.TemporaryDirectory()
-        self.old_store = ps.STORE_DIR
-        ps.STORE_DIR = self.tmp.name
 
     def tearDown(self):
-        ps.STORE_DIR = self.old_store
         self.db.close()
-        self.tmp.cleanup()
 
     def base_rec(self, **kw):
         rec = {"id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
@@ -296,13 +250,12 @@ class ListingGateTests(unittest.TestCase):
         rec.update(kw)
         return rec
 
-    def listing(self, rec, **kw):
-        args = dict(header={"hospital_name": "EXAMPLE GENERAL HOSPITAL"},
-                    items=[{"gross_charge": 1.0}], priced=1, source_count=1,
-                    db=self.db, pm=FakePublishHelpers,
-                    workdir=self.tmp.name, dry_run=True, mp=mp)
-        args.update(kw)
-        return ps.attempt_listing(rec, **args)
+    def listing(self, rec, priced=1, complete=True, listed=()):
+        return ps.attempt_listing(rec, priced, complete, self.db, set(listed).__contains__)
+
+    def test_full_pass_waits_for_a_person(self):
+        out = self.listing(self.base_rec())
+        self.assertEqual((out["status"], out["published_n"], out["verdict_batch"]), ("publish_deferred", None, ""))
 
     def test_refused_when_unverified(self):
         rec = self.base_rec(verify={"status": "pending", "domain": ""})
@@ -317,7 +270,7 @@ class ListingGateTests(unittest.TestCase):
         self.assertIn("MISMATCH", out["reason"])
 
     def test_refused_on_completeness_mismatch(self):
-        out = self.listing(self.base_rec(), source_count=99)
+        out = self.listing(self.base_rec(), complete=False)
         self.assertEqual(out["status"], "refused")
         self.assertIn("completeness", out["reason"])
 
@@ -329,10 +282,7 @@ class ListingGateTests(unittest.TestCase):
         self.assertIn("not the domain on file", out["reason"])
 
     def test_refused_when_already_listed(self):
-        import gzip
-        with gzip.open(os.path.join(self.tmp.name, "050075.json.gz"), "wt") as f:
-            f.write("{}")
-        out = self.listing(self.base_rec())
+        out = self.listing(self.base_rec(), listed=["050075"])
         self.assertEqual(out["status"], "refused")
         self.assertIn("already listed", out["reason"])
 
@@ -341,6 +291,116 @@ class ListingGateTests(unittest.TestCase):
         out = self.listing(rec)
         self.assertEqual(out["status"], "refused")
         self.assertIn("quarantined", out["reason"])
+
+
+class FakeStore:
+    def __init__(self, raw):
+        self.raw, self.objs, self.fresh = raw, {}, None
+
+    def download(self, key, path):
+        with open(path, "wb") as f:
+            f.write(self.raw)
+        import hashlib
+        return {"size": len(self.raw), "sha256": hashlib.sha256(self.raw).hexdigest()}
+
+    def put_json(self, key, obj):
+        self.objs[key] = json.loads(json.dumps(obj))
+
+    def put_file(self, key, path):
+        with open(path, "rb") as f:
+            self.objs[key] = f.read()
+
+    def get_json(self, key):
+        return self.fresh or self.objs.get(key)
+
+
+class ProcessTests(unittest.TestCase):
+    SID = "3e73ae11-ce86-4bd1-8539-f799d0d8ec7e"
+    DOC = json.dumps({"hospital_name": "Example General Hospital", "version": "3.0.0", "last_updated_on": "2026-11-01",
+                      "hospital_address": ["1 Main St, Springfield, CA 90210"],
+                      "standard_charge_information": [{"description": "X"}]}).encode()
+
+    def setUp(self):
+        self.home = tempfile.TemporaryDirectory()
+        os.makedirs(os.path.join(self.home.name, ".local/share/hl-cloud"))
+        db = os.path.join(self.home.name, "r.db")
+        src, out = registry_db(), sqlite3.connect(db)
+        src.commit()                    # a backup waits for ever on an open transaction
+        src.backup(out)
+        src.close(), out.close()
+        self.saved = (ps.REGISTRY_DB, ps.official_validator, os.environ.get("HOME"))
+        ps.REGISTRY_DB, ps.official_validator = db, lambda path, fmt: ("skipped: test", [])
+        os.environ["HOME"] = self.home.name
+        self.told = []
+
+    def tearDown(self):
+        ps.REGISTRY_DB, ps.official_validator, os.environ["HOME"] = self.saved
+        self.home.cleanup()
+
+    def run_one(self, parse=None, **kw):
+        import hashlib
+        rec = {"id": self.SID, "ccn_claimed": "050075", "hospital_name_claimed": "Example General Hospital",
+               "filename": "charges.json", "raw_key": f"submissions/{self.SID}/raw/charges.json", "status": "uploaded",
+               "size_bytes_declared": len(self.DOC), "opt_in_listing": True, "processing": None,
+               "verify": {"status": "verified", "domain": "example.org"}, **kw}
+        items = [{"description": "X", "code": "1", "code_type": "CPT", "gross_charge": 5.0}]
+        good = lambda path, rec, work: ("json", items, "2026-11-01", {}, {
+            "complete": True, "input_sha256": hashlib.sha256(self.DOC).hexdigest(), "source_rows": 1, "build_id": "b"})
+        store = FakeStore(self.DOC)
+        ps.process_one(store, rec, mp, set().__contains__, parse or good, lambda t, k="failed": self.told.append((k, t)))
+        self.assertEqual(os.listdir(os.path.join(self.home.name, ".local/share/hl-cloud")), [], "the work folder is removed")
+        return store, store.objs[ps.record_key(self.SID)]
+
+    def test_report_normalized_file_and_a_listing_left_to_a_person(self):
+        store, rec = self.run_one()
+        self.assertEqual((rec["status"], rec["listing"]["status"]), ("processed", "publish_deferred"))
+        self.assertEqual(rec["processing"]["identity_verdict"], "VERIFIED", rec["processing"]["identity_detail"])
+        self.assertIn("Listing: publish_deferred", store.objs[f"submissions/{self.SID}/report.md"].decode())
+        self.assertIn(rec["processing"]["normalized_key"], store.objs)
+        self.assertFalse([k for k in store.objs if not k.startswith(f"submissions/{self.SID}/")])
+        self.assertFalse([k for k in rec if k.startswith("_")])
+        self.assertEqual([k for k, _ in self.told], ["needs_person"])
+
+    def test_a_parse_of_other_bytes_is_not_complete(self):
+        parse = lambda *a: ("json", [{"gross_charge": 1.0}], None, {}, {"complete": True, "input_sha256": "other"})
+        _, rec = self.run_one(parse)
+        self.assertEqual(rec["listing"]["status"], "refused")
+        self.assertIn("completeness", rec["listing"]["reason"])
+
+    def test_a_file_this_host_cannot_take_goes_back(self):
+        for err in (ps.NotNow("too big"), TimeoutError("busy")):
+            def parse(*a, err=err): raise err
+            _, rec = self.run_one(parse)
+            self.assertEqual(rec["status"], "uploaded")
+            self.assertFalse(ps.claimable(rec), "not again on the next tick")
+            later = ps.dt.datetime.now(ps.dt.timezone.utc) + ps.dt.timedelta(hours=7)
+            self.assertTrue(ps.claimable(rec, later))
+        self.assertEqual(len(self.told), 2)
+
+    def test_a_failed_parse_is_told_without_internals(self):
+        def parse(*a): raise RuntimeError("/home/secret/path rc=1")
+        _, rec = self.run_one(parse)
+        self.assertEqual(rec["status"], "process_failed")
+        self.assertNotIn("secret", json.dumps(rec))
+        self.assertIn("secret", self.told[0][1])
+
+    def test_wrong_size_stops_before_the_parser(self):
+        def parse(*a): raise AssertionError("parsed")
+        _, rec = self.run_one(parse, size_bytes_declared=7)
+        self.assertEqual(rec["status"], "size_mismatch")
+
+    def test_claimable(self):
+        self.assertTrue(ps.claimable({"status": "uploaded", "processing": None}))
+        self.assertFalse(ps.claimable({"status": "uploading"}))
+        self.assertFalse(ps.claimable({"status": "processing", "processing": {"claimed_at": ps.utcnow()}}))
+        self.assertTrue(ps.claimable({"status": "processed", "listing": {"status": "awaiting_processing"},
+                                      "verify": {"status": "verified"}}))
+
+    def test_nothing_here_can_reach_the_mini(self):
+        with open(ps.__file__) as f:
+            text = f.read()
+        for word in ("hl-fleet/results", "publish_mini.py", "/Volumes/Share/hl-fleet", "hospital-ledger.env", "AWS_"):
+            self.assertNotIn(word, text)
 
 
 if __name__ == "__main__":

@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (HERE, os.path.join(HERE, "..", "..", "scripts")):
     if p not in sys.path:
         sys.path.append(p)
+import consume
 import hl_admission
 import hl_publish_gate
 import identity_sweep
@@ -46,6 +47,7 @@ MAX_DROP, MAX_RISE = 0.01, 0.05     # change in compliant, as a share of require
 MIN_ANSWERED = 0.85                 # URLs that got any HTTP status
 MIN_CURRENT_OK = 0.65               # live mrf_urls that served data (detector measured 0.78 on 2026-12-28)
 RUN_TTL_H = 48
+CONSUMER_WAIT_S = 3600              # one batch is about 10 min; the probe before it takes about 35 of the unit's 120
 SITE = "https://hospitalledger.com"
 MAX_BLANK_SOURCES = 0.20            # pages whose source cannot be read (24 of 5,609 have none, 2026-12-28)
 SOURCES_DEADLINE_S = 900            # measured 107 s for 5,392 pages; a hung site must not eat the 2 h unit
@@ -475,6 +477,15 @@ def publish(run, seeds, answers, denied, live, r2=r2_cloud, accept=None, judge=N
             r2.lock("release", owner)
 
 
+def publish_when_idle(inflight, go, wait=CONSUMER_WAIT_S, lock=None):
+    """Publish between consumer batches. A running batch keeps `inflight` too, so the file means an
+    interrupted publish only once the consumer's lock is ours (2026-12-30: 3 runs stopped beside a live batch)."""
+    with consume.publisher_idle(wait, lock):
+        if os.path.exists(inflight):
+            raise ValueError("an interrupted cloud publish is pending; hl-consume must finish it first")
+        return go()
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--state", default=os.path.expanduser("~/.local/state/hl-counts"))
@@ -493,8 +504,6 @@ def main(argv=None):
         deny = hl_r2_guard.load_denylist()
         denied = lambda ccn, url: ccn in deny and bool(
             hl_r2_guard._denied(deny, ccn, json.dumps({"source_url": url, "hospital_name": ""}).encode()))
-        if a.live and os.path.exists(a.inflight):
-            raise ValueError("an interrupted cloud publish is pending; hl-consume must finish it first")
         os.environ.setdefault("HL_PUBLISH_URL", "https://hl-publish.barkleesanders.workers.dev")
         with open(os.path.expanduser("~/.config/hl-cloud/token")) as f:
             os.environ.setdefault("HL_PUBLISH_TOKEN", f.read().strip())
@@ -507,7 +516,10 @@ def main(argv=None):
         urls = sorted({u for h in json.loads(live_reg) for u, _ in candidates(h, seeds, denied)})
         run = run_dir(a.state)
         answers = probe_all(urls, os.path.join(run, "probe.jsonl"), make_fetch(probe_token, a.worker))
-        publish(run, seeds, answers, denied, a.live, accept=a.accept_compliant)
+        if a.live:
+            publish_when_idle(a.inflight, lambda: publish(run, seeds, answers, denied, True, accept=a.accept_compliant))
+        else:
+            publish(run, seeds, answers, denied, False, accept=a.accept_compliant)
         if a.live:
             write(os.path.join(run, "complete"), stamp().encode())
         return 0

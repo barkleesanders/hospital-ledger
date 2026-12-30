@@ -19,12 +19,17 @@ TOKEN = os.path.expanduser("~/.config/hl-artifacts/hospital-ledger.token")
 REMOTE_URL = "https://370916317cb5ba9f1162c8e420fa86b4.artifacts.cloudflare.net/git/default/hospital-ledger.git"
 GATES = ("hl_admission.py", "hl_publish_gate.py", "hl_publish_gate_policy.json", "hl_r2_guard.py",
          "hl_source_identity.py", "hl_identity_denylist.json", "site_data_metrics.py",
-         "validate_site_data.py")
+         "validate_site_data.py", "hl_publish_run.py",
+         # what publish_mini.py runs in the publish tree (sync_state.TREE_CODE)
+         "slim_parsed.py", "slim_kernel.py", "patch_index_from_prices.py", "build_site_data.py", "make_manifest.py",
+         # hospital submissions (run.sh submissions)
+         "process_submissions.py", "mrf_parse.py", "hl_edge.py")
 TARGETS = {
     "app": {"dir": "~/tools/hl-discovery/app", "paths": ["requirements.txt", "ops/hl-edge", "scripts"],
             "need": ["ops/hl-edge/offvm.sh", "ops/hl-edge/vm-run.sh", "scripts/promote_discoveries.py"]},
     "probe": {"dir": "~/tools/hl-probe", "paths": ["ops/probe", "scripts"],
-              "need": ["run.sh", "universe.py", "cloud_consume.py", "follow_main.py", "hl_r2_guard.py", "hl_identity_denylist.json"]},
+              "need": ["run.sh", "universe.py", "cloud_consume.py", "follow_main.py", "hl_r2_guard.py", "hl_identity_denylist.json",
+                       "hl_publish_gate.py", "hl_admission.py", "build_site_data.py"]},
 }
 # $1 = deployed SHA, rest = paths. stdout: "<sha>\n" then the tar.gz (nothing after the SHA when current).
 SCRIPT = r'''

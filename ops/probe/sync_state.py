@@ -2,8 +2,9 @@
 """sync_state — the publisher's inputs (holds, gate, verdicts, registry DB, tree scripts, publish_mini.py).
 
 Source of record since 2026-12-29 (hl-mini-retire): this host, SOURCE (~/.local/share/hl-state), where
-holds and verdicts are edited. The R2 guard and deny list come from the deployed code (follows Artifacts
-main). Each sync packs them into one bundle and copies it to R2 (_pipeline/cloud/state.tar.gz), which is
+holds and verdicts are edited. Code comes from the deployed copy, which follows Artifacts main: the R2
+guard and deny list, the identity gate and its policy, and the scripts publish_mini.py runs (CODE). Copies
+of those under SOURCE are not read. Each sync packs them into one bundle and copies it to R2 (_pipeline/cloud/state.tar.gz), which is
 the restore copy (`sync_state.py --restore`), never a silent fallback. Anything missing = fail closed.
 Returns (local bundle path, source, this host's parser build id).
 """
@@ -17,12 +18,15 @@ SOURCE = os.environ.get("HL_STATE_SOURCE") or os.path.expanduser("~/.local/share
 INGEST = os.path.expanduser("~/.local/lib/hl-cloud/hl-ingest")
 CACHE = os.path.expanduser("~/.local/share/hl-cloud/state.tar.gz")
 KEY = "_pipeline/cloud/state.tar.gz"
-ROOTS = ("hl-fleet/publish_mini.py", "hl-fleet/adjudicated_holds.txt", "hl-fleet/gate", "hl-fleet/verdicts",
-         "hl-publish-tree/scripts", "hl-publish-tree/db/hospital_ledger.db", "hl-fleet/data/header_aliases.json")
+ROOTS = ("hl-fleet/publish_mini.py", "hl-fleet/adjudicated_holds.txt", "hl-fleet/verdicts",
+         "hl-publish-tree/db/hospital_ledger.db", "hl-fleet/data/header_aliases.json")
 GUARD = ("hl_r2_guard.py", "hl_identity_denylist.json")
-NEEDED = {"hl-fleet/publish_mini.py", "hl-fleet/data/header_aliases.json", "hl-fleet/adjudicated_holds.txt", "hl-fleet/gate/hl_publish_gate.py",
-          "hl-publish-tree/db/hospital_ledger.db", "hl-publish-tree/scripts/build_site_data.py",
-          "tools/hl-r2/hl_r2_guard.py", "tools/hl-r2/hl_identity_denylist.json"}
+GATE_CODE = ("hl_publish_gate.py", "hl_admission.py", "hl_publish_gate_policy.json", "hl_publish_run.py")
+TREE_CODE = ("slim_parsed.py", "slim_kernel.py", "patch_index_from_prices.py", "build_site_data.py", "make_manifest.py",
+             "validate_site_data.py", "site_data_metrics.py")
+CODE = {**{n: "tools/hl-r2/" for n in GUARD}, **{n: "hl-fleet/gate/" for n in GATE_CODE},
+        **{n: "hl-publish-tree/scripts/" for n in TREE_CODE}}
+NEEDED = {*(r for r in ROOTS if r != "hl-fleet/verdicts"), *(folder + n for n, folder in CODE.items())}
 
 
 def check(path):
@@ -39,19 +43,19 @@ def _keep(info):
     return None if ".bak" in name or name == "__pycache__" or name.startswith("._") else info
 
 
-def pack(out, source=None, guard_dir=None):
+def pack(out, source=None, code_dir=None):
     source = source or SOURCE
-    # in the deployed copy the guard sits beside this file; in a repo checkout it is in scripts/
-    if guard_dir is None:
-        guard_dir = HERE if os.path.exists(os.path.join(HERE, GUARD[0])) else os.path.join(HERE, "..", "..", "scripts")
+    # in the deployed copy the code sits beside this file; in a repo checkout it is in scripts/
+    if code_dir is None:
+        code_dir = HERE if os.path.exists(os.path.join(HERE, GUARD[0])) else os.path.join(HERE, "..", "..", "scripts")
     holds = os.path.join(source, "hl-fleet/adjudicated_holds.txt")
     if not os.path.isfile(holds) or not os.path.getsize(holds):
         raise SystemExit(f"no holds file under {source}; failing closed (restore: sync_state.py --restore)")
     with tarfile.open(out, "w:gz", dereference=True) as tf:
         for rel in ROOTS:
             tf.add(os.path.join(source, rel), arcname=rel, filter=_keep)
-        for name in GUARD:
-            tf.add(os.path.join(guard_dir, name), arcname="tools/hl-r2/" + name)
+        for name, folder in CODE.items():
+            tf.add(os.path.join(code_dir, name), arcname=folder + name)
     check(out)
 
 

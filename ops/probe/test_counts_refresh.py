@@ -275,4 +275,26 @@ assert c.publish(run, seeds, answers, never, False, r2, None, lambda r, url: "id
 got = json.load(open(os.path.join(run, "report.json")))
 assert got["swaps_refused"]["links"] == 1 == got["swaps_refused"]["hospitals"] and got["swaps_accepted"] == 0, got
 assert got["turned_dead"] == ["000001"]
+# beside a running consumer: its in-flight file is no error, the publish waits for its lock
+import subprocess, time
+d = tempfile.mkdtemp(); lock, inflight = os.path.join(d, "consume.lock"), os.path.join(d, "cloud_inflight.json")
+batch = subprocess.Popen(
+    [sys.executable, "-c", "import fcntl, os, sys, time\nf = open(sys.argv[1], 'w'); fcntl.flock(f, fcntl.LOCK_EX)\n"
+     "open(sys.argv[2], 'w').close(); print('locked', flush=True); time.sleep(1.5); os.remove(sys.argv[2])", lock, inflight],
+    stdout=subprocess.PIPE)
+batch.stdout.readline(); seen = []
+assert c.publish_when_idle(inflight, lambda: seen.append(batch.poll()) or 0, 30, lock) == 0 and len(seen) == 1
+batch.wait()
+# an in-flight file nobody is working on is an interrupted publish: nothing runs
+open(inflight, "w").close()
+try: c.publish_when_idle(inflight, lambda: seen.append("ran"), 5, lock); raise AssertionError("ran over an interrupted publish")
+except ValueError: pass
+os.remove(inflight)
+# a consumer that never ends: a stated failure, not a hang
+import fcntl
+with open(lock, "w") as held:
+    fcntl.flock(held, fcntl.LOCK_EX)
+    try: c.publish_when_idle(inflight, lambda: seen.append("ran"), 1, lock); raise AssertionError("ran beside the consumer")
+    except TimeoutError: pass
+assert len(seen) == 1
 print("ok")

@@ -1,0 +1,8 @@
+[Unit]
+Description=Every 15 minutes: hospital files uploaded at /submit
+[Timer]
+OnCalendar=*:7/15
+AccuracySec=30s
+Persistent=false
+[Install]
+WantedBy=timers.target

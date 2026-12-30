@@ -4,6 +4,8 @@ const LOCK = "_pipeline/publish.lock";
 const LIVE = /^(prices\/(index|[0-9]{6}|[0-9]{5}[A-Z])\.json|meta\/(manifest|summary|hospitals)\.json)$/;
 const CAS = /^(prices\/index\.json|meta\/manifest\.json)$/;
 const SIDE = /^_pipeline\/(store|staging|cloud)\/[A-Za-z0-9._\/-]+$/;
+// What the submissions processor writes back. Never the hospital's own upload (raw/).
+const SUBMISSION = /^submissions\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\/(submission\.json|report\.(json|md)|normalized\/[A-Za-z0-9._-]+)$/;
 const enc = new TextEncoder();
 async function authed(req, token) {
 	const given = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
@@ -13,7 +15,7 @@ async function authed(req, token) {
 	return !!token && d === 0;
 }
 const json = (o, status = 200) => Response.json(o, { status });
-const writable = (k) => (LIVE.test(k) || SIDE.test(k)) && !k.includes("..") && !k.includes("150042");
+const writable = (k) => (LIVE.test(k) || SIDE.test(k) || SUBMISSION.test(k)) && !k.includes("..") && !k.includes("150042");
 async function readLock(env) {
 	const o = await env.PARSED.get(LOCK);
 	if (!o) return { cur: null, etag: null };
@@ -59,6 +61,10 @@ export default {
 			const owner = url.searchParams.get("owner") || "";
 			if (!["status", "acquire", "refresh", "release"].includes(key) || (key !== "status" && !owner)) return json({ error: "bad lock request" }, 400);
 			return lock(env, key, owner, Math.min(Number(url.searchParams.get("ttl")) || 900, 7200));
+		}
+		if (route === "list" && key === "submissions" && req.method === "GET") {
+			const page = await env.PARSED.list({ prefix: "submissions/", delimiter: "/", cursor: url.searchParams.get("cursor") || undefined });
+			return json({ ids: page.delimitedPrefixes.map((p) => p.split("/")[1]), cursor: page.truncated ? page.cursor : null });
 		}
 		if (route === "o" && (req.method === "GET" || req.method === "HEAD")) {
 			const o = req.method === "GET" ? await env.PARSED.get(key) : await env.PARSED.head(key);

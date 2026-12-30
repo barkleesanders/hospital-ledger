@@ -10,6 +10,11 @@ const bucket = {
 		return o ? { etag: o.etag, size: o.body.length, body: o.body, json: async () => JSON.parse(o.body) } : null;
 	},
 	async head(k) { return this.get(k); },
+	async list({ prefix, delimiter, cursor }) {
+		const all = [...new Set([...objects.keys()].filter((k) => k.startsWith(prefix)).map((k) => prefix + k.slice(prefix.length).split(delimiter)[0] + delimiter))].sort();
+		const at = Number(cursor || 0);
+		return { delimitedPrefixes: all.slice(at, at + 1), truncated: at + 1 < all.length, cursor: String(at + 1) };
+	},
 	async put(k, body, opts = {}) {
 		const cur = objects.get(k), c = opts.onlyIf;
 		if (c?.etagMatches && cur?.etag !== c.etagMatches) return null;
@@ -44,4 +49,16 @@ assert.equal(await status("POST", "/mp/prices/index.json", { "x-lock-owner": "a"
 assert.equal(await status("DELETE", "/o/prices/010001.json"), 404);
 assert.equal(await status("POST", "/lock/release?owner=a"), 200);
 assert.equal(await status("POST", "/lock/acquire?owner=b"), 200);
+// submissions: the processor's own files only, never a raw upload, and listing never leaves the prefix
+const id = "3e73ae11-ce86-4bd1-8539-f799d0d8ec7e";
+for (const f of ["submission.json", "report.json", "report.md", "normalized/050075_x_standardcharges.json"])
+	assert.equal(await status("PUT", `/o/submissions/${id}/${f}`, {}, "{}"), 200, f);
+for (const k of [`submissions/${id}/raw/a.csv`, "submissions/x/submission.json", `submissions/${id}/normalized/a/b.json`, `submissions/${id}/normalized/150042_x.json`])
+	assert.equal(await status("PUT", `/o/${k}`, {}, "1"), 403, k);
+objects.set("submissions/9759073c-c530-4bd1-8539-f799d0d8ec7e/submission.json", { etag: "z", body: "{}" });
+const first = await (await call("GET", "/list/submissions")).json();
+assert.deepEqual(first, { ids: [id], cursor: "1" });
+assert.deepEqual(await (await call("GET", "/list/submissions?cursor=1")).json(), { ids: ["9759073c-c530-4bd1-8539-f799d0d8ec7e"], cursor: null });
+assert.equal(await status("GET", "/list/prices"), 404);
+assert.equal((await worker.fetch(new Request("https://w/list/submissions"), env)).status, 401);
 console.log("publish worker: ok");

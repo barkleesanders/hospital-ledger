@@ -1,0 +1,9 @@
+[Unit]
+Description=Hospital Ledger: process hospital files uploaded at /submit (report and CMS-template file; never publishes)
+OnFailure=hl-submissions-alert.service
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/tools/hl-probe/run.sh submissions
+TimeoutStartSec=3h
+MemoryMax=4G

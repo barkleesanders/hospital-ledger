@@ -29,9 +29,10 @@ Measured 2026-12-26: 5,408 URLs in ~100 s. The wave's full-download probe did
 
 `run.sh consume` (timer `hl-consume`, 05, 11, 17 and 23:00 PT) runs `cloud_consume.py` on Oracle:
 
-1. State bundle (holds, identity gate, verdicts, header aliases, registry DB, tree scripts,
-   `publish_mini.py`): packed from `~/.local/share/hl-state/` on Oracle, the source of record since
-   2026-12-29 (edit holds and verdicts there). The R2 guard and deny list come from the deployed code.
+1. State bundle. Data (holds, verdicts, header aliases, registry DB) and `publish_mini.py` are packed from
+   `~/.local/share/hl-state/` on Oracle, the source of record since 2026-12-29 (edit holds and verdicts
+   there). Code (R2 guard, deny list, identity gate and policy, the publish-tree scripts) is this repo's
+   main, from the deployed copy (`sync_state.CODE`): change it here, never under `hl-state`.
    A copy goes to R2; `sync_state.py --restore` rebuilds the folder from it. Anything missing = nothing runs.
 2. Fetch on Oracle (Daytona's network resets hospital hosts).
 3. Native `hl-ingest` build: in a container on Oracle, or 8 Daytona sandboxes above 1.5 GB.
@@ -44,7 +45,8 @@ Measured 2026-12-26: 5,408 URLs in ~100 s. The wave's full-download probe did
 R2 access is only through the `hl-publish` Worker (`publish_worker/`, bearer token
 `~/.config/hl-cloud/token` = Worker secret `PUBLISH_TOKEN`). It has no delete route, requires the
 publish lock for live keys and compare-and-swap for `prices/index.json` and `meta/manifest.json`.
-Deploy: `wrangler deploy -c ops/probe/publish_worker/wrangler.jsonc`.
+Workers Builds deploys it from main when `ops/probe/publish_worker/` changes. Outside the live keys and
+`_pipeline/` it writes only what the submissions job returns (`submissions/<id>/`, never `raw/`).
 
 Setup on a new host: `build_ingest.sh`, the token file, `sudo` docker, `~/tools/daytona-lane`.
 
@@ -53,6 +55,14 @@ take the R2 lock. The Mini is used only to fetch files that refuse the Worker an
 
 Held or skipped CCNs go to `skips.json` with the reason and are retried after 7 days or
 when the file's bytes change. Turn it off with `systemctl --user disable --now hl-consume.timer`.
+
+### Hospital submissions (`run.sh submissions`, 2026-12-30)
+
+Timer `hl-submissions`, every 15 minutes: `scripts/process_submissions.py` claims files uploaded at `/submit`,
+parses them with `hl-ingest` in a disposable container (while no consumer batch runs), and writes the report
+and CMS-template file back through `hl-publish`. It never publishes: a submission that passes every listing
+check is recorded `publish_deferred` and alerted for a person. A file over 1 GiB stays `uploaded`, is alerted,
+and is tried again after 6 hours. Units: `systemd/hl-submissions*`.
 
 ### Source size (2026-12-29)
 

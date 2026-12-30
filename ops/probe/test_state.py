@@ -10,7 +10,7 @@ import follow_main, monitor, sync_state
 def tree(holds="010001 held\n"):
     d = tempfile.mkdtemp()
     for rel in ("hl-fleet/publish_mini.py", "hl-fleet/gate/hl_publish_gate.py", "hl-fleet/verdicts/b1.tsv", "hl-fleet/data/header_aliases.json",
-                "hl-publish-tree/scripts/build_site_data.py", "hl-publish-tree/db/hospital_ledger.db", "hl-fleet/gate/x.py.bak-1"):
+                "hl-publish-tree/scripts/build_site_data.py", "hl-publish-tree/db/hospital_ledger.db", "hl-fleet/verdicts/x.tsv.bak-1"):
         p = os.path.join(d, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w") as f: f.write("x")
     with open(os.path.join(d, "hl-fleet/adjudicated_holds.txt"), "w") as f: f.write(holds)
@@ -19,7 +19,7 @@ def tree(holds="010001 held\n"):
 
 def guard(body="def load_denylist(): pass\n"):
     d = tempfile.mkdtemp()
-    for n, t in (("hl_r2_guard.py", body), ("hl_identity_denylist.json", "{}")):
+    for n, t in {**{n: "main" for n in sync_state.CODE}, "hl_r2_guard.py": body}.items():
         with open(os.path.join(d, n), "w") as f: f.write(t)
     return d
 
@@ -31,6 +31,20 @@ class State(unittest.TestCase):
         with tarfile.open(out) as tf: names = set(tf.getnames())
         self.assertLessEqual(sync_state.NEEDED, names)
         self.assertFalse([n for n in names if ".bak" in n])
+
+    def test_gate_and_tree_code_come_from_main_not_the_state_copy(self):
+        out, code = os.path.join(tempfile.mkdtemp(), "s.tar.gz"), guard()
+        sync_state.pack(out, tree(), code)                    # the state tree's own copies hold "x"
+        with tarfile.open(out) as tf:
+            for rel in ("hl-fleet/gate/hl_publish_gate.py", "hl-publish-tree/scripts/build_site_data.py"):
+                self.assertEqual(tf.extractfile(rel).read(), b"main", rel)
+        os.remove(os.path.join(code, "hl_admission.py"))
+        with self.assertRaises(FileNotFoundError): sync_state.pack(out, tree(), code)
+
+    def test_every_packed_code_file_is_deployed(self):
+        self.assertLessEqual(set(sync_state.CODE), set(follow_main.GATES))
+        scripts = os.path.join(HERE, "..", "..", "scripts")
+        if os.path.isdir(scripts): self.assertFalse([n for n in follow_main.GATES if not os.path.exists(os.path.join(scripts, n))])
 
     def test_fails_closed(self):
         out = os.path.join(tempfile.mkdtemp(), "s.tar.gz")
