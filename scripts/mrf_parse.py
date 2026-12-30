@@ -2199,8 +2199,21 @@ def sanitize_utf8_chunks(chunks):
         yield tail.encode('utf-8')
 
 
-# Bytes that are legal JSON whitespace OUTSIDE a string token.
-_JSON_WS = frozenset(b' \t\n\r')
+# A run of bytes that needs no rewrite: text outside strings plus whole strings
+# that hold no raw control byte. `re` scans it in C, so only a string that needs
+# escaping (or is cut by the chunk edge) is handled in Python.
+_JSON_CLEAN_RUN = re.compile(rb'[^"]*(?:"[^"\\\x00-\x1f]*(?:\\.[^"\\\x00-\x1f]*)*"[^"]*)*', re.DOTALL)
+# String content up to its closing quote, a lone trailing backslash, or the end.
+_JSON_STRING_BODY = re.compile(rb'[^"\\]*(?:\\.[^"\\]*)*', re.DOTALL)
+_JSON_CONTROL = re.compile(rb'[\x00-\x1f]')
+# A backslash pair (kept as is) or a raw control byte (group 1).
+_JSON_PAIR_OR_CONTROL = re.compile(rb'\\.|([\x00-\x1f])', re.DOTALL)
+# Chunks are scanned in pieces this size, which bounds the regex engine's memory.
+_JSON_SCAN_BYTES = 64 * 1024
+
+
+def _escape_control(match):
+    return match[0] if match[1] is None else b'\\u%04x' % match[1][0]
 
 
 def sanitize_json_control_chars(chunks):
@@ -2209,42 +2222,49 @@ def sanitize_json_control_chars(chunks):
     several hospital MRF exports embed raw TAB/CR/LF (and occasionally NUL) in
     description fields — strict parsers (and ijson) reject the whole file.
 
-    A single boolean tracks string state across the entire byte stream by
-    toggling on each unescaped double-quote. Control chars seen inside a string
-    are replaced with their \\uXXXX escape; outside a string they are left as-is
-    (structural whitespace). Operates on UTF-8 bytes already normalized by
-    sanitize_utf8_chunks, so multi-byte sequences are intact.
+    String state is tracked across the entire byte stream by toggling on each
+    unescaped double-quote. Control chars seen inside a string are replaced with
+    their \\uXXXX escape; outside a string they are left as-is (structural
+    whitespace). A byte that follows a backslash inside a string is passed
+    through. Operates on UTF-8 bytes already normalized by sanitize_utf8_chunks,
+    so multi-byte sequences are intact.
     """
     in_string = False
     escaped = False
     for chunk in chunks:
-        out = bytearray()
-        for b in chunk:
-            if in_string:
+        out = []
+        for start in range(0, len(chunk), _JSON_SCAN_BYTES):
+            piece = chunk[start:start + _JSON_SCAN_BYTES]
+            pos, size = 0, len(piece)
+            while pos < size:
+                if not in_string:
+                    end = _JSON_CLEAN_RUN.match(piece, pos).end()
+                    if end < size:  # an opening quote of a string to rewrite
+                        end += 1
+                        in_string = True
+                    out.append(piece[pos:end])
+                    pos = end
+                    continue
                 if escaped:
-                    out.append(b)
+                    out.append(piece[pos:pos + 1])
+                    pos += 1
                     escaped = False
                     continue
-                if b == 0x5C:  # backslash
-                    out.append(b)
-                    escaped = True
-                    continue
-                if b == 0x22:  # closing quote
-                    out.append(b)
-                    in_string = False
-                    continue
-                if b < 0x20:  # raw control char inside string -> escape
-                    out.extend(b'\\u%04x' % b)
-                    continue
-                out.append(b)
-            else:
-                if b == 0x22:  # opening quote
-                    out.append(b)
-                    in_string = True
-                    continue
-                out.append(b)
+                end = _JSON_STRING_BODY.match(piece, pos).end()
+                body = piece[pos:end]
+                if _JSON_CONTROL.search(body):
+                    body = _JSON_PAIR_OR_CONTROL.sub(_escape_control, body)
+                out.append(body)
+                pos = end
+                if pos < size:  # closing quote, or a backslash cut from its pair
+                    if piece[pos] == 0x22:
+                        in_string = False
+                    else:
+                        escaped = True
+                    out.append(piece[pos:pos + 1])
+                    pos += 1
         if out:
-            yield bytes(out)
+            yield b''.join(out)
 
 
 def stream_parse_large_json(url, max_items=200_000):
