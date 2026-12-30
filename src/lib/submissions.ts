@@ -124,6 +124,7 @@ export const submissionRecord = z.object({
 		.object({
 			claimed_at: z.string().nullable().default(null),
 			processor_version: z.string().default(""),
+			attempts: z.number().int().nonnegative().default(0),
 			sha256: z.string().default(""),
 			size_bytes_actual: z.number().int().nonnegative().default(0),
 			format_detected: z.string().default(""),

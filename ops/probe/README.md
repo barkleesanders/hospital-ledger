@@ -61,11 +61,15 @@ when the file's bytes change. Turn it off with `systemctl --user disable --now h
 Timer `hl-submissions`, every 15 minutes: `scripts/process_submissions.py` claims files uploaded at `/submit`,
 parses them with `hl-ingest` in a disposable container (while no consumer batch runs), and writes the report
 and CMS-template file back through `hl-publish`. It never publishes: a submission that passes every listing
-check is recorded `publish_deferred` and alerted for a person. A file over 1 GiB stays `uploaded`, is alerted,
-and is tried again after 6 hours. Units: `systemd/hl-submissions*`. A fault of this host (docker, R2, busy publisher) is
-retried, at most 4 runs; only a fault of the file ends as `process_failed`. Uploads are untrusted: the parser and
-the pinned CMS validator run in containers without a token, the validator also without a network. While a file is
-processed the job holds `consume.lock`, so an `hl-consume` tick can be skipped; its jobs stay queued for the next.
+check is recorded `publish_deferred` and alerted for a person. Units: `systemd/hl-submissions*`.
+
+- A fault of this host (docker, R2, memory) puts the file back; it is tried again after 6 hours, 4 runs in all.
+- A file that cannot be parsed, or is over the limits (1 GiB, 200 MB parsed), ends as `process_failed` and is
+  alerted once. `process_submissions.py --id <id>` runs such a file again.
+- Uploads are untrusted. The parser and the CMS validator (`cms-validator/package-lock.json`) run in containers
+  with a memory limit and without network or token.
+- While a file is processed the job holds `consume.lock`, so an `hl-consume` tick can be skipped. Its jobs stay
+  queued for the next one.
 
 ### Source size (2026-12-29)
 

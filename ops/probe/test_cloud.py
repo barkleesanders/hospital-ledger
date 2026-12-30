@@ -80,6 +80,9 @@ try:
     assert not os.path.exists(start["path"]), "the env file must be removed once the container has started"
     cloud_consume.Box("t2")                               # the build box gets no environment at all
     assert "--env-file" not in seen[-1]["argv"] and not any("preserve-env" in a for a in seen[-1]["argv"])
+    cloud_consume.Box("t2b", tmpfs=5, extra=("--network", "none"))
+    argv = seen[-1]["argv"]
+    assert argv.index("none") < argv.index(cloud_consume.IMAGE) and any("size=5," in a for a in argv), argv
     os.environ["HL_RUN_ID"] = "two\nlines"                # a value docker would split into two variables
     try: cloud_consume.Box("t3", env=("HL_RUN_ID",)); raise AssertionError("multi-line value accepted")
     except SystemExit: pass

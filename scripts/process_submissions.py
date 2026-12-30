@@ -40,10 +40,12 @@ import json
 import os
 import re
 import shutil
+import signal
 import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.parse
 import zipfile
 from collections import Counter
@@ -75,21 +77,22 @@ JSON_DOC_MAX = 100 * 1024**2            # above this the JSON header is read fro
 CONSUMER_WAIT_S = 3600
 # The official CMS validator loads the whole file in Node. Above this the report says it was skipped.
 OFFICIAL_VALIDATOR_MAX = 200 * 1024**2
-VALIDATOR = "@cmsgov/hpt-validator-cli"
-VALIDATOR_VERSION = "1.12.0"
+VALIDATOR = "@cmsgov/hpt-validator-cli"   # version and dependencies: ops/probe/cms-validator/package-lock.json
 VALIDATOR_IMAGE = "node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"  # node 24 LTS
+MAX_RUN_SECONDS = 900                   # no new file after this: one file takes at most ~2.5 h, the unit stops at 3 h
+PARSER_LIMITS = {"tmpfs": 4 * 1024**3, "extra": ("--network", "none", "--memory", "6g", "--memory-swap", "6g")}
 MAX_ATTEMPTS = 4                        # runs that died or hit a host fault before a person has to look
 STALE_CLAIM_SECONDS = 2 * 3600
 RETRY_SECONDS = 6 * 3600                # a file this host could not take is tried (and alerted) again after this
 ALERT_CMD = os.path.expanduser("~/tools/fleet-alert/fleet_alert.py")
 
 
-class NotNow(Exception):
-    """This host cannot take the file now; the record goes back to `uploaded` and is alerted."""
-
-
 class BadFile(Exception):
-    """The file itself cannot be processed: the only thing that ends a submission as failed."""
+    """The file itself cannot be processed. This and TooBig end a submission; any other error is this host's."""
+
+
+class TooBig(Exception):
+    """This host will never take the file: a person decides (`--id` runs it again after a limit is raised)."""
 
 
 KNOWN_CODE_TYPES = {
@@ -188,11 +191,16 @@ def alert(text, kind="failed"):
 
 
 def merge_verify(rec, fresh):
-    """The Worker owns `verify`. A verification that arrived after the listing was decided re-arms it."""
-    if (fresh.get("verify") or {}).get("status") != "verified" or rec["verify"].get("status") == "verified":
+    """The website owns `verify`: always keep its newest value. A verification, or a different verified
+    domain, that arrived after the listing was decided re-arms the listing."""
+    new, old = fresh.get("verify") or {}, rec.get("verify") or {}
+    if not new or new == old:
         return
-    rec["verify"] = fresh["verify"]
-    if (rec.get("listing") or {}).get("status") == "awaiting_verification":
+    rec["verify"] = new
+    decided = (rec.get("listing") or {}).get("status")
+    if new.get("status") == "verified" and (
+            decided == "awaiting_verification"
+            or decided in ("refused", "publish_deferred") and new.get("domain") != old.get("domain")):
         rec["listing"] = {**rec["listing"], "status": "awaiting_processing", "reason": ""}
     log("submission-verify-merged", id=rec["id"])
 
@@ -209,7 +217,7 @@ def native_parse(raw_path, rec, workdir):
         json.dump([{"ccn": ccn, "name": rec["hospital_name_claimed"],
                     "url": f"https://hospitalledger.com/submit/status/{rec['id']}/{rec['filename']}"}], f)
     app, inside = "/Volumes/Share/app", "/Volumes/Share/run"
-    box = cc.Box(WORK_PREFIX + rec["id"][:8])
+    box = cc.Box(WORK_PREFIX + rec["id"][:8], **PARSER_LIMITS)
     try:
         box.put(cc.HERE, app, ["reparse.py", "mini_consume.py", "normhash.py"])
         box.put(cc.LIB, app, ["hl-ingest"])
@@ -222,13 +230,15 @@ def native_parse(raw_path, rec, workdir):
         box.close()
     with open(os.path.join(run, "reparse.jsonl")) as f:
         res = json.loads(f.readline())
-    if "defer" in res:
-        raise NotNow(res["defer"])
     if "norm_sha" not in res:
-        raise BadFile("the file could not be parsed: " + str(res.get("skip") or res.get("hold")))
+        skip = str(res.get("skip") or "")
+        # A hold is an exception in reparse.py, a negative rc a killed parser (memory): not proof of a bad file.
+        if not skip or skip.startswith("build rc=-"):
+            raise RuntimeError("the parser did not finish: " + str(res.get("defer") or res.get("hold") or skip))
+        raise BadFile("the file could not be parsed: " + skip)
     path = os.path.join(run, "out", ccn + ".json.gz")
     if mini_consume.raw_over(path, MAX_CANONICAL_BYTES):
-        raise NotNow(f"the parsed file is over {MAX_CANONICAL_BYTES} bytes")
+        raise TooBig(f"the parsed file is over {MAX_CANONICAL_BYTES} bytes")
     with gzip.open(path, "rt") as f:
         d = json.load(f)
     with open(os.path.join(run, "out", ccn + ".rust-receipt.json")) as f:
@@ -579,15 +589,24 @@ def fleet_findings(header, items, fmt, complete):
 
 def validator_command(raw_path, fmt):
     """The pinned CMS validator in a container with no network, no token and nothing of this host but
-    the package and the file. The package is installed once, without its install scripts."""
-    root = os.path.join(os.path.expanduser(WORK_ROOT), "cms-validator-" + VALIDATOR_VERSION)
+    the package and the file. The package is installed once per lockfile, without install scripts."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    lock = next(p for p in (os.path.join(here, "cms-validator"), os.path.join(here, "..", "ops", "probe", "cms-validator"))
+                if os.path.isdir(p))        # flat deployed copy, or the repo
+    with open(os.path.join(lock, "package-lock.json"), "rb") as f:
+        version = hashlib.sha256(f.read()).hexdigest()[:12]
+    root = os.path.join(os.path.expanduser(WORK_ROOT), "cms-validator-" + version)
     main_js = f"node_modules/{VALIDATOR}/dist/index.js"
-    if not os.path.exists(os.path.join(root, main_js)):
-        env = {k: os.environ[k] for k in ("HOME", "PATH") if k in os.environ}
-        subprocess.run(["npm", "install", "--prefix", root, "--ignore-scripts", "--no-audit", "--no-fund",
-                        f"{VALIDATOR}@{VALIDATOR_VERSION}"], check=True, capture_output=True, timeout=300, env=env)
+    if not os.path.isdir(root):             # complete or absent: built aside, then renamed
+        with tempfile.TemporaryDirectory(prefix=WORK_PREFIX + "npm-", dir=os.path.dirname(root)) as tmp:
+            build = os.path.join(tmp, "v")
+            shutil.copytree(lock, build)
+            env = {k: os.environ[k] for k in ("HOME", "PATH") if k in os.environ}
+            subprocess.run(["npm", "ci", "--prefix", build, "--ignore-scripts", "--no-audit", "--no-fund"],
+                           check=True, capture_output=True, timeout=300, env=env)
+            os.rename(build, root)
     inside = "/in/file" + os.path.splitext(raw_path)[1]
-    cmd = ["sudo", "-n", "docker", "run", "--rm", "--network", "none", "--memory", "2g", "--pids-limit", "128",
+    cmd = ["sudo", "-n", "docker", "run", "--rm", "--name", WORK_PREFIX + "validator", "--network", "none", "--memory", "2g", "--pids-limit", "128",
            "--read-only", "--tmpfs", "/tmp", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
            "--user", str(os.getuid()), "-v", f"{root}:/v:ro",
            "-v", f"{os.path.abspath(raw_path)}:{inside}:ro", VALIDATOR_IMAGE, "timeout", "840", "node", "/v/" + main_js,
@@ -935,7 +954,7 @@ def finish(store, rec, p, raw_path, got, workdir, mp, listed, parse):
         "normalized_key": normalized_key,
         "normalized_filename": normalized_filename,
     })
-    rec["listing"], rec["status"] = listing, "processed"
+    rec["listing"], rec["status"], p["attempts"] = listing, "processed", 0
     store.put_record(rec)
     log("submission-processed", id=sid, format=fmt, items=len(items),
         priced=priced, identity=verdict, listing=listing["status"], findings=len(findings))
@@ -950,7 +969,7 @@ def process_one(store, rec, mp, listed, parse=native_parse, tell=alert, idle=Non
     if idle is None:
         import consume
         idle = consume.publisher_idle
-    sid, note = rec["id"], None
+    sid, note, waiting = rec["id"], None, False
     p = rec["processing"] = rec.get("processing") or {}
     p.update(claimed_at=utcnow(), processor_version=PROCESSOR_VERSION, attempts=(p.get("attempts") or 0) + 1)
     rec["status"] = "processing"
@@ -960,9 +979,9 @@ def process_one(store, rec, mp, listed, parse=native_parse, tell=alert, idle=Non
         if p["attempts"] > MAX_ATTEMPTS:
             raise BadFile(f"{MAX_ATTEMPTS} runs did not finish this file")
         if rec["size_bytes_declared"] > MAX_SOURCE_BYTES:
-            raise NotNow(f"the file is {rec['size_bytes_declared']} bytes, over the {MAX_SOURCE_BYTES} this host takes")
+            raise TooBig(f"the file is {rec['size_bytes_declared']} bytes, over the {MAX_SOURCE_BYTES} this host takes")
         if shutil.disk_usage(workdir).free < rec["size_bytes_declared"] * 4 + 8 * 1024**3:
-            raise NotNow("not enough free disk")
+            raise RuntimeError("not enough free disk")
         raw_path = os.path.join(workdir, "raw" + os.path.splitext(rec["filename"])[1])
         got = store.download(rec["raw_key"], raw_path)
         if got is None:
@@ -973,17 +992,21 @@ def process_one(store, rec, mp, listed, parse=native_parse, tell=alert, idle=Non
             store.put_record(rec)
             log("submission-size-mismatch", id=sid, declared=rec["size_bytes_declared"], actual=got["size"])
             return True
+        waiting = True
         with idle(CONSUMER_WAIT_S):
+            waiting = False
             note = finish(store, rec, p, raw_path, got, workdir, mp, listed, parse)
-    except BadFile as e:
+    except (BadFile, TooBig) as e:
         rec["status"] = "process_failed"
-        p["identity_detail"] = "processing failed: the file could not be processed; the Hospital Ledger team has been told"
+        p["identity_detail"] = ("processing failed: the file " + ("is too large for automatic processing"
+                                if isinstance(e, TooBig) else "could not be processed")
+                                + "; the Hospital Ledger team has been told")
         store.put_record(rec)
         log("submission-process-failed", id=sid, error=str(e)[:400])
         note = (f"submission {sid} failed to process: {str(e)[:200]}", "failed")
     except Exception as e:                  # this host or R2, not the file: `uploaded` again, claimed_at paces the retry
-        if isinstance(e, (NotNow, TimeoutError)):
-            p["attempts"] -= 1              # waiting is not a failed run
+        if waiting:
+            p["attempts"] -= 1              # the publisher was busy the whole time: not a failed run
         rec["status"] = "uploaded"
         log("submission-deferred", id=sid, why=f"{type(e).__name__}: {e}"[:400])
         store.put_record(rec)
@@ -1000,6 +1023,7 @@ def process_one(store, rec, mp, listed, parse=native_parse, tell=alert, idle=Non
 
 
 def claimable(rec, now=None):
+    """Whether the timer may take this record now."""
     status = rec.get("status")
     if status == "processed":
         # The submitter verified their site after processing ran (the Worker re-arms the listing).
@@ -1037,25 +1061,32 @@ def clear_leftovers():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--id", help="process exactly this submission id")
+    ap.add_argument("--id", help="process exactly this submission id (also one that ended as process_failed)")
     args = ap.parse_args()
     os.environ.setdefault("HL_PUBLISH_URL", "https://hl-publish.barkleesanders.workers.dev")
     if not os.environ.get("HL_PUBLISH_TOKEN"):
         with open(os.path.expanduser("~/.config/hl-cloud/token")) as f:
             os.environ["HL_PUBLISH_TOKEN"] = f.read().strip()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))     # so a stopped unit still removes its container
     lock = open(os.path.expanduser(LOCK), "a")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:                 # a parse can outlast the timer period
         return 0
-    store, claimed, told = Store(), 0, True
+    clear_leftovers()
+    store, claimed, told, began = Store(), 0, True, time.monotonic()
     for sid in [args.id] if args.id else store.ids():
         rec = store.get_json(record_key(sid))
         if rec is None:
             log("submission-record-missing", id=sid)
             continue
+        if args.id and rec.get("status") == "process_failed":     # a person asks for another try
+            rec["status"], rec["processing"] = "uploaded", None
         if not claimable(rec):
             continue
+        if time.monotonic() - began > MAX_RUN_SECONDS:
+            log("processor-stops-claiming", next=sid)             # the next tick goes on
+            break
         if rec.get("ccn_claimed") == QUARANTINED_CCN:
             rec["status"] = "process_failed"
             rec["processing"] = {**(rec.get("processing") or {}), "identity_detail":
@@ -1064,8 +1095,6 @@ def main():
             log("submission-quarantined", id=sid)
             continue
         import mrf_parse
-        if not claimed:
-            clear_leftovers()
         claimed += 1
         told = process_one(store, rec, mrf_parse, live_ccns().__contains__) and told
     log("processor-done", claimed=claimed)

@@ -1,0 +1,6 @@
+{
+  "name": "hl-cms-validator",
+  "private": true,
+  "description": "Pinned CMS validator for scripts/process_submissions.py. Installed with npm ci --ignore-scripts, run without network.",
+  "dependencies": { "@cmsgov/hpt-validator-cli": "1.12.0" }
+}

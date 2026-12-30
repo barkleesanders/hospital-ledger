@@ -362,18 +362,77 @@ class RecordWriteTests(unittest.TestCase):
             self.write([500], {"verify": {}})
 
 
+class MergeVerifyTests(unittest.TestCase):
+    def merged(self, old, new, listing):
+        rec = {"id": "x", "verify": old, "listing": {"status": listing, "reason": "r"}}
+        ps.merge_verify(rec, {"verify": new})
+        return rec["verify"], rec["listing"]["status"]
+
+    def test_the_websites_value_wins_and_a_new_domain_rearms(self):
+        a, b = {"status": "verified", "domain": "a.org"}, {"status": "verified", "domain": "b.org"}
+        no = {"status": "failed", "domain": "a.org"}
+        self.assertEqual(self.merged(a, b, "refused"), (b, "awaiting_processing"))
+        self.assertEqual(self.merged(a, dict(a, checked_at="t"), "refused")[1], "refused")
+        self.assertEqual(self.merged(no, a, "awaiting_verification"), (a, "awaiting_processing"))
+        self.assertEqual(self.merged(a, no, "publish_deferred"), (no, "publish_deferred"))
+        self.assertEqual(self.merged(a, {}, "refused"), (a, "refused"))
+
+
+class NativeParseTests(unittest.TestCase):
+    """What the parser container reports, and what that says about the file."""
+
+    def outcome(self, line):
+        import cloud_consume
+        seen = {}
+
+        class Box:
+            def __init__(self, name, **kw): seen.update(kw, name=name)
+            def put(self, *a): pass
+            def exec(self, *a, **kw): pass
+            def close(self): seen["closed"] = True
+            def get(self, inside, run, names):
+                with open(os.path.join(run, "reparse.jsonl"), "w") as f:
+                    f.write(json.dumps(line) + "\n")
+        with tempfile.TemporaryDirectory() as d:
+            raw = os.path.join(d, "raw")
+            open(raw, "w").close()
+            real, cloud_consume.Box = cloud_consume.Box, Box
+            try:
+                ps.native_parse(raw, {"id": "abcdefgh-1", "ccn_claimed": "050075", "hospital_name_claimed": "X",
+                                      "filename": "x.json"}, d)
+            except Exception as e:
+                return type(e), seen
+            finally:
+                cloud_consume.Box = real
+
+    def test_a_killed_parser_or_a_full_host_is_not_a_bad_file(self):
+        for line in ({"skip": "build rc=-9: "}, {"hold": "OSError: no space"}, {"defer": "host resources"}):
+            kind, seen = self.outcome(line)
+            self.assertIs(kind, RuntimeError, line)
+            self.assertTrue(seen["closed"])
+        self.assertIn("--memory", seen["extra"])
+        self.assertEqual(seen["extra"][seen["extra"].index("--network") + 1], "none")
+
+    def test_a_refused_file_is_a_bad_file(self):
+        self.assertIs(self.outcome({"skip": "build rc=1: not a price file"})[0], ps.BadFile)
+
+
 class ValidatorTests(unittest.TestCase):
     def test_runs_pinned_without_network_or_token(self):
         with tempfile.TemporaryDirectory() as home:
             saved, os.environ["HOME"] = os.environ.get("HOME"), home
-            js = os.path.join(home, ".local/share/hl-cloud", "cms-validator-" + ps.VALIDATOR_VERSION,
-                              "node_modules", ps.VALIDATOR, "dist")
-            os.makedirs(js)
-            open(os.path.join(js, "index.js"), "w").close()
+            os.makedirs(os.path.join(home, ".local/share/hl-cloud"))
+            npm = []
+            real, ps.subprocess.run = ps.subprocess.run, lambda cmd, **kw: npm.append((cmd, kw))
             try:
                 cmd = ps.validator_command("/w/raw.csv", "csv")
+                ps.validator_command("/w/raw.csv", "csv")
             finally:
-                os.environ["HOME"] = saved
+                os.environ["HOME"], ps.subprocess.run = saved, real
+        self.assertEqual(len(npm), 1, "installed once")
+        self.assertEqual(npm[0][0][:2], ["npm", "ci"])
+        self.assertIn("--ignore-scripts", npm[0][0])
+        self.assertEqual(set(npm[0][1]["env"]) - {"HOME", "PATH"}, set(), "no token in the install")
         self.assertEqual(cmd[cmd.index("--network") + 1], "none")
         self.assertIn("--memory", cmd)
         self.assertIn("@sha256:", ps.VALIDATOR_IMAGE)
@@ -405,7 +464,7 @@ class ProcessTests(unittest.TestCase):
         ps.REGISTRY_DB, ps.official_validator, os.environ["HOME"], ps.held_ccns = self.saved
         self.home.cleanup()
 
-    def run_one(self, parse=None, store=None, tell=None, **kw):
+    def run_one(self, parse=None, store=None, tell=None, idle=None, **kw):
         import hashlib
         rec = {"id": self.SID, "ccn_claimed": "050075", "hospital_name_claimed": "Example General Hospital",
                "filename": "charges.json", "raw_key": f"submissions/{self.SID}/raw/charges.json", "status": "uploaded",
@@ -419,7 +478,7 @@ class ProcessTests(unittest.TestCase):
             self.told.append((kind, text))
             return True
         self.ok = ps.process_one(store, rec, mp, set().__contains__, parse or good, tell or told,
-                                 lambda wait: contextlib.nullcontext())
+                                 idle or (lambda wait: contextlib.nullcontext()))
         self.assertEqual(os.listdir(os.path.join(self.home.name, ".local/share/hl-cloud")), [], "the work folder is removed")
         return store, store.objs[ps.record_key(self.SID)]
 
@@ -439,14 +498,21 @@ class ProcessTests(unittest.TestCase):
         self.assertEqual(rec["listing"]["status"], "refused")
         self.assertIn("completeness", rec["listing"]["reason"])
 
-    def test_a_file_this_host_cannot_take_goes_back(self):
-        for err in (ps.NotNow("too big"), TimeoutError("busy")):
-            def parse(*a, err=err): raise err
-            _, rec = self.run_one(parse)
-            self.assertEqual(rec["status"], "uploaded")
-            self.assertFalse(ps.claimable(rec), "not again on the next tick")
-            later = ps.dt.datetime.now(ps.dt.timezone.utc) + ps.dt.timedelta(hours=7)
-            self.assertTrue(ps.claimable(rec, later))
+    def test_a_file_this_host_could_not_finish_goes_back(self):
+        def parse(*a): raise TimeoutError("read timed out")
+        _, rec = self.run_one(parse)
+        self.assertEqual((rec["status"], rec["processing"]["attempts"]), ("uploaded", 1))
+        self.assertFalse(ps.claimable(rec), "not again on the next tick")
+        later = ps.dt.datetime.now(ps.dt.timezone.utc) + ps.dt.timedelta(hours=7)
+        self.assertTrue(ps.claimable(rec, later))
+
+    def test_a_file_too_large_is_told_once_and_not_retried(self):
+        def parse(*a): raise ps.TooBig("over")
+        for kw in ({"parse": parse}, {"size_bytes_declared": ps.MAX_SOURCE_BYTES + 1}):
+            _, rec = self.run_one(**kw)
+            self.assertEqual(rec["status"], "process_failed")
+            self.assertIn("too large", rec["processing"]["identity_detail"])
+            self.assertFalse(ps.claimable(rec, ps.dt.datetime.now(ps.dt.timezone.utc) + ps.dt.timedelta(days=9)))
         self.assertEqual(len(self.told), 2)
 
     def test_a_failed_parse_is_told_without_internals(self):
@@ -466,10 +532,14 @@ class ProcessTests(unittest.TestCase):
         _, rec = self.run_one(parse, processing=processing)
         self.assertEqual(rec["status"], "process_failed")
 
-    def test_waiting_for_the_host_is_not_an_attempt(self):
-        def parse(*a): raise TimeoutError("busy")
-        _, rec = self.run_one(parse, processing={"attempts": 1})
-        self.assertEqual(rec["processing"]["attempts"], 1)
+    def test_waiting_for_the_publisher_is_not_an_attempt(self):
+        def busy(wait): raise TimeoutError("busy")
+        _, rec = self.run_one(idle=busy, processing={"attempts": 1})
+        self.assertEqual((rec["status"], rec["processing"]["attempts"]), ("uploaded", 1))
+
+    def test_a_finished_file_starts_again_from_no_attempts(self):
+        _, rec = self.run_one(processing={"attempts": 3})
+        self.assertEqual((rec["status"], rec["processing"]["attempts"]), ("processed", 0))
 
     def test_a_truncated_download_is_a_host_fault(self):
         store = FakeStore(self.DOC)

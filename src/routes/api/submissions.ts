@@ -107,6 +107,38 @@ async function saveRecord(
 	});
 }
 
+/** Write only the verification, over the newest record: the fleet processor may
+ * have written its result while the hospital's site was being read. */
+async function saveVerification(
+	c: Context<SubmissionsEnv>,
+	id: string,
+	verify: SubmissionRecord["verify"],
+): Promise<boolean> {
+	const bucket = c.env.HL_MRF_PARSED;
+	for (let i = 0; bucket && i < 3; i++) {
+		const obj = await bucket.get(recordKey(id));
+		if (!obj) return false;
+		const rec = submissionRecord.parse(JSON.parse(await obj.text()));
+		rec.verify = verify;
+		if (
+			verify.status === "verified" &&
+			rec.listing?.status === "awaiting_verification"
+		) {
+			// Processing may already have run while the site was
+			// unverified. Re-arm the listing so the fleet processor
+			// picks it up on its next pass instead of stranding it.
+			rec.listing.status = "awaiting_processing";
+		}
+		rec.updated_at = new Date().toISOString();
+		const put = await bucket.put(recordKey(id), JSON.stringify(rec), {
+			httpMetadata: { contentType: "application/json" },
+			onlyIf: { etagMatches: obj.etag },
+		});
+		if (put) return true;
+	}
+	return false;
+}
+
 /** The raw API token travels in a header for writes, or the `token`
  * query parameter for the two browser downloads and the status poll. */
 async function authorized(
@@ -553,7 +585,8 @@ export async function verifySite(
 				lastDetail = `${path} could not be fetched (${String(e).slice(0, 120)})`;
 			}
 		}
-		rec.verify = {
+		const verify: SubmissionRecord["verify"] = {
+			...rec.verify,
 			status: matchedPath ? "verified" : "failed",
 			domain,
 			checked_at: new Date().toISOString(),
@@ -561,23 +594,19 @@ export async function verifySite(
 				? `token found at https://${domain}${matchedPath}`
 				: lastDetail,
 		};
-		if (matchedPath && rec.listing?.status === "awaiting_verification") {
-			// Processing may already have run while the site was
-			// unverified. Re-arm the listing so the fleet processor
-			// picks it up on its next pass instead of stranding it.
-			rec.listing.status = "awaiting_processing";
-		}
 		if (!rec.opt_in_listing && matchedPath) {
 			// Verification without the opt-in is recorded but lists nothing.
-			rec.verify.detail += " (submission did not opt in to listing)";
+			verify.detail += " (submission did not opt in to listing)";
 		}
-		await saveRecord(c, rec);
+		if (!(await saveVerification(c, rec.id, verify))) {
+			return fail(409, "the submission is being updated — try again");
+		}
 		console.log({
 			event: "submit-verify",
 			id: rec.id,
 			domain,
 			verified: Boolean(matchedPath),
 		});
-		return json({ id: rec.id, verify: rec.verify });
+		return json({ id: rec.id, verify });
 	});
 }

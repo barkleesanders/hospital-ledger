@@ -7,6 +7,8 @@ import { PART_SIZE_BYTES } from "../../lib/submissions";
  * per (key, uploadId), completion concatenates them in part order, and
  * head/get see only completed or directly-put objects.
  */
+const etagOf = (body: Uint8Array) => new TextDecoder().decode(body);
+
 function fakeBucket() {
 	const objects = new Map<string, { body: Uint8Array; contentType?: string }>();
 	const uploads = new Map<
@@ -21,6 +23,7 @@ function fakeBucket() {
 			return {
 				text: async () => new TextDecoder().decode(obj.body),
 				body: new Response(obj.body).body,
+				etag: etagOf(obj.body),
 				httpEtag: '"etag"',
 				httpMetadata: { contentType: obj.contentType ?? "application/json" },
 			};
@@ -32,8 +35,14 @@ function fakeBucket() {
 		async put(
 			key: string,
 			value: string | ArrayBuffer | Uint8Array,
-			opts?: { httpMetadata?: { contentType?: string } },
+			opts?: {
+				httpMetadata?: { contentType?: string };
+				onlyIf?: { etagMatches?: string };
+			},
 		) {
+			const now = objects.get(key);
+			const want = opts?.onlyIf?.etagMatches;
+			if (want && (!now || etagOf(now.body) !== want)) return null;
 			const bytes =
 				typeof value === "string"
 					? new TextEncoder().encode(value)
@@ -462,6 +471,49 @@ describe("verification edge cases", () => {
 		);
 		expect(resp.status).toBe(200);
 		const after = JSON.parse(new TextDecoder().decode(objects.get(key)?.body));
+		expect(after.verify.status).toBe("verified");
+		expect(after.listing.status).toBe("awaiting_processing");
+	});
+});
+
+describe("verification beside the fleet processor", () => {
+	it("keeps what the processor wrote while the hospital's site was read", async () => {
+		const { bucket, objects } = fakeBucket();
+		const env = { HL_MRF_PARSED: bucket };
+		const init = await initOk(env);
+		const key = `submissions/${init.id}/submission.json`;
+		vi.stubGlobal(
+			"fetch",
+			vi.fn(async (url: string) => {
+				const rec = JSON.parse(
+					new TextDecoder().decode(objects.get(key)?.body),
+				);
+				rec.status = "processed";
+				rec.processing = { attempts: 2, items_parsed: 7 };
+				rec.listing = { status: "awaiting_verification" };
+				objects.set(key, {
+					body: new TextEncoder().encode(JSON.stringify(rec)),
+				});
+				return respWithUrl(init.verify_token, 200, String(url));
+			}),
+		);
+		const resp = await app.request(
+			`/api/submissions/${init.id}/verify-site`,
+			{
+				method: "POST",
+				headers: {
+					"content-type": "application/json",
+					"x-submission-token": init.token,
+				},
+				body: JSON.stringify({ domain: "example.org" }),
+			},
+			env as never,
+		);
+		expect(resp.status).toBe(200);
+		const after = JSON.parse(new TextDecoder().decode(objects.get(key)?.body));
+		expect(after.status).toBe("processed");
+		expect(after.processing.items_parsed).toBe(7);
+		expect(after.processing.attempts).toBe(2);
 		expect(after.verify.status).toBe("verified");
 		expect(after.listing.status).toBe("awaiting_processing");
 	});

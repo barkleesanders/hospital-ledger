@@ -52,9 +52,9 @@ def env_file(names, environ=None):
 class Box:
     """A throwaway container whose /Volumes/Share is its own tmpfs (the parser requires a separate mount)."""
 
-    def __init__(self, name, env=()):
+    def __init__(self, name, env=(), tmpfs=TMPFS_BYTES, extra=()):
         self.name = name
-        cmd = DOCKER + ["run", "-d", "--rm", "--init", "--name", name, "--tmpfs", f"/Volumes/Share:rw,exec,size={TMPFS_BYTES},mode=1777"]
+        cmd = DOCKER + ["run", "-d", "--rm", "--init", "--name", name, "--tmpfs", f"/Volumes/Share:rw,exec,size={tmpfs},mode=1777", *extra]
         path = env_file(env) if env else None
         try:
             # Values travel in a 0600 file read by docker. Never `sudo --preserve-env=NAME`: sudo writes
