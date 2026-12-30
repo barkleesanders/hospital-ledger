@@ -188,7 +188,9 @@ def follow(target, root=None, state=None, fetch=fetch):
         except FileNotFoundError:
             record = {}
         have, manifest = record.get("sha"), record.get("files", {})
-        sha, tarball = fetch(have, spec["paths"])
+        # an update that adds names to GATES was installed by the copy that did not know them: read main again
+        known = record.get("gates") == list(GATES)
+        sha, tarball = fetch(have if known else None, spec["paths"])
         if not tarball:
             if sha != have:
                 raise RuntimeError("no tarball for a new main")
@@ -197,9 +199,9 @@ def follow(target, root=None, state=None, fetch=fetch):
         check(target, files, root, manifest, record.get("pending", {}))
         requirements(files, root)
         wanted = {r: digest(d) for r, (d, _) in files.items()}
-        save_record(state, {"sha": have, "files": manifest, "pending": wanted})
+        save_record(state, {"sha": have, "files": manifest, "pending": wanted, "gates": record.get("gates")})
         changed = install(files, root, manifest)
-        save_record(state, {"sha": sha, "files": wanted})
+        save_record(state, {"sha": sha, "files": wanted, "gates": list(GATES)})
         return True, f"follow-main {target}: installed {sha[:10]} ({changed} files changed)"
     except Exception as e:
         return False, (f"FOLLOW-MAIN FAILED ({target}): {type(e).__name__}: {e}"[:500]

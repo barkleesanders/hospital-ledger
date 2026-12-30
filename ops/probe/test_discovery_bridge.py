@@ -4,6 +4,7 @@ import gzip, io, json, os, sqlite3, sys, tarfile, tempfile, unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import unittest.mock
 import consume, discovery_bridge as B, follow_main as F
 
 U = "https://h.example/"
@@ -151,10 +152,12 @@ class Follow(unittest.TestCase):
         d = tempfile.mkdtemp()
         self.root, self.state = os.path.join(d, "app"), os.path.join(d, "state.json")
         os.makedirs(self.root)
-        self.files = {"run.sh": b"echo 1\n", "universe.py": b"x = 1\n", "cloud_consume.py": b"", "follow_main.py": b""}
+        self.files = {"run.sh": b"echo 1\n", "universe.py": b"x = 1\n", "cloud_consume.py": b"", "follow_main.py": b"",
+                      # gate and publish-tree code comes from scripts/ on main; required, so a main without it is refused
+                      **{n: b"" for n in ("hl_publish_gate.py", "hl_admission.py", "build_site_data.py")}}
 
     def go(self, sha, deny=2, fail=False, **change):
-        files = {"ops/probe/" + k: v for k, v in {**self.files, **change}.items()}
+        files = {os.path.normpath("ops/probe/" + k): v for k, v in {**self.files, **change}.items()}
         files.update({"scripts/hl_r2_guard.py": b"", "scripts/hl_identity_denylist.json": deny_doc(deny)})
 
         def fetch(have, paths):
@@ -175,6 +178,14 @@ class Follow(unittest.TestCase):
             self.assertEqual(self.read("universe.py"), b"x = 1\n")
         ok, line = self.go("c" * 40, **{"universe.py": b"x = 2\n"})
         self.assertTrue(ok, line); self.assertEqual(self.read("universe.py"), b"x = 2\n")
+
+    def test_a_file_newly_listed_is_installed_although_main_did_not_move(self):
+        with unittest.mock.patch.object(F, "GATES", tuple(n for n in F.GATES if n != "slim_parsed.py")):
+            self.go("a" * 40, **{"../../scripts/slim_parsed.py": b"x = 1\n"})
+        self.assertFalse(os.path.exists(os.path.join(self.root, "slim_parsed.py")))
+        ok, line = self.go("a" * 40, **{"../../scripts/slim_parsed.py": b"x = 1\n"})
+        self.assertTrue(ok, line); self.assertEqual(self.read("slim_parsed.py"), b"x = 1\n")
+        self.assertIn("current", self.go("a" * 40)[1])
 
     def test_interrupted_install_does_not_block_later_updates(self):
         self.go("a" * 40)
