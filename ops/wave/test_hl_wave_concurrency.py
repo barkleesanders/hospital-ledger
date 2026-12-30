@@ -18,6 +18,7 @@ import importlib.util
 import json
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -103,6 +104,52 @@ class VerifyIndexCompleteConcurrency(unittest.TestCase):
         self.post({**PRE_MAP, "030001": 25})
         ok, _ = self.verify()
         self.assertTrue(ok)
+
+
+class DetectDownloadsOverlap(unittest.TestCase):
+    """detect_changes must read bodies outside the state lock: two downloads
+    that each wait for the other to start only pass if both are in flight."""
+
+    def test_two_bodies_in_flight_and_changed_keeps_wave_order(self):
+        barrier = threading.Barrier(2)
+        serial = []
+
+        class Response:
+            status_code = 200
+            headers = {}
+
+            def __init__(self, url):
+                self.url = url
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def iter_bytes(self, chunk_size=None):
+                try:
+                    barrier.wait(timeout=5)
+                except threading.BrokenBarrierError:
+                    serial.append(self.url)
+                yield self.url.encode()
+
+        class Client:
+            def stream(self, method, url, headers=None):
+                return Response(url)
+
+        wave = [{"ccn": c, "name": c, "url": "https://example.invalid/" + c}
+                for c in ("020001", "010001")]
+        state = {"urls": {r["url"]: {"sha256": "old"} for r in wave}}
+        real_log, hw.log = hw.log, lambda *a: None
+        try:
+            changed, errors, resolved, _ = hw.detect_changes(
+                Client(), wave, state, set())
+        finally:
+            hw.log = real_log
+        self.assertEqual(serial, [])
+        self.assertEqual([c["ccn"] for c in changed], ["020001", "010001"])
+        self.assertEqual((errors, resolved), ([], 2))
 
 
 if __name__ == "__main__":

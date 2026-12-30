@@ -986,10 +986,25 @@ def detect_changes(client, wave, state, index_ccns, health=None):
         def handle(resp, via):
             """Process one response exactly as before; returns True if resolved."""
             nonlocal resolved, proxy_fallbacks
+            # The body is read before the lock is taken: a download inside it
+            # ran the workers one at a time.
+            body = hash_body(resp) if resp.status_code == 200 else None
             with state_lock:  # thread-safe state updates (2026-09-29)
-                return _handle_locked(resp, via)
+                return _handle_locked(resp, via, body)
 
-        def _handle_locked(resp, via):
+        def hash_body(resp):
+            """Stream and hash a 200 body: (digest, bytes), digest None when
+            the byte cap is passed mid-stream."""
+            h = hashlib.sha256()
+            nbytes = 0
+            for chunk in resp.iter_bytes(chunk_size=1 << 20):
+                nbytes += len(chunk)
+                if nbytes > MAX_BYTES:
+                    return None, nbytes
+                h.update(chunk)
+            return h.hexdigest(), nbytes
+
+        def _handle_locked(resp, via, body):
             nonlocal resolved, proxy_fallbacks
             sc = resp.status_code
             pfx = "VIA-PROXY " if via == "proxy" else ""
@@ -1024,21 +1039,12 @@ def detect_changes(client, wave, state, index_ccns, health=None):
                     errors.append({"ccn": r["ccn"], "class": "http", "url": url,
                                    "detail": f"status={sc} via={via}"})
                 return False
-            # 200: stream, hash incrementally, enforce the byte cap mid-stream.
-            h = hashlib.sha256()
-            nbytes = 0
-            too_large = False
-            for chunk in resp.iter_bytes(chunk_size=1 << 20):
-                nbytes += len(chunk)
-                if nbytes > MAX_BYTES:
-                    too_large = True
-                    break
-                h.update(chunk)
-            if too_large:
+            # 200: already streamed and hashed outside the lock (hash_body).
+            digest, nbytes = body
+            if digest is None:
                 errors.append({"ccn": r["ccn"], "class": "too_large",
                                "detail": f">{MAX_BYTES} bytes via={via}"})
                 return False
-            digest = h.hexdigest()
             # Transactional URL state (2026-10-01): "sha256" is the CONSUMED
             # hash -- bytes of the last successfully reparsed MRF -- and it
             # advances ONLY in reparse_changed on parse success, never here.
@@ -1177,6 +1183,10 @@ def detect_changes(client, wave, state, index_ccns, health=None):
 # PARALLEL EXECUTION: 3 workers for I/O-bound fetches (see executor below)
     with ThreadPoolExecutor(max_workers=3) as executor:
         list(executor.map(process_one, wave))
+    # Downloads finish in any order; reparse takes the first --max-reparse, so
+    # keep them in wave order.
+    order = {r["ccn"]: i for i, r in enumerate(wave)}
+    changed.sort(key=lambda c: order[c["ccn"]])
 
     if proxy_fallbacks:
         log(f"proxy fallbacks served: {proxy_fallbacks}")
