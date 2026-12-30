@@ -322,8 +322,9 @@ def main():
                     help="republish unpublished CCNs from verified replacement URLs (consume.restore_batch); at most 10 a run")
     ap.add_argument("--reparse", metavar="JOBS_JSON", help="re-run these live pages from their own source files (reparse_all.py)")
     a = ap.parse_args()
-    if os.environ.get("HL_MAX_RAW_CANONICAL") and not re.fullmatch(r"\w{6}", a.ccns or ""):
-        raise SystemExit("HL_MAX_RAW_CANONICAL lifts the size hold for one hospital: name it with --ccns")
+    raised = os.environ.pop("HL_MAX_RAW_CANONICAL", None)     # put back below, once the batch is that one hospital
+    if raised and (a.reparse or not re.fullmatch(r"\w{6}", a.ccns or "")):
+        raise SystemExit("HL_MAX_RAW_CANONICAL lifts the size hold for one hospital: name it with --ccns (not with --reparse)")
     lock = open(os.path.join(S, "consume.lock"), "w")        # shared with consume.py: one consumer at a time
     try:
         if a.live: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)   # a dry run changes no consumer state
@@ -363,6 +364,9 @@ def main():
     batch = consume.floor_replaced(batch, consume.load("state.json", {"urls": {}})["urls"])
     if not batch:
         print("nothing to consume"); return 0
+    if raised:
+        if [j["ccn"] for j in batch] != [a.ccns]: raise SystemExit(f"size hold not lifted: the batch is not just {a.ccns}")
+        os.environ["HL_MAX_RAW_CANONICAL"] = raised
     stamp = f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}"
     run = os.path.join(RUNS, stamp); os.makedirs(os.path.join(run, "src"))
     with open(os.path.join(run, "jobs.json"), "w") as f: json.dump(batch, f)

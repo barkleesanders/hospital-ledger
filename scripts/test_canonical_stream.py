@@ -162,7 +162,7 @@ class Stats(unittest.TestCase):
 class SizeHold(unittest.TestCase):
     def test_the_override_needs_exactly_one_named_hospital(self):
         import cloud_consume
-        for args in ([], ['--ccns', '100151,000001'], ['--reparse', 'jobs.json']):
+        for args in ([], ['--ccns', '100151,000001'], ['--reparse', 'jobs.json', '--ccns', '100151']):
             with mock.patch.object(sys, 'argv', ['cloud_consume.py', *args]), \
                     mock.patch.dict(os.environ, {'HL_MAX_RAW_CANONICAL': '4000000000'}), \
                     self.assertRaisesRegex(SystemExit, 'one hospital'):
