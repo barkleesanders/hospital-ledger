@@ -3744,6 +3744,15 @@
    "file_address": "322 West South Street, Union, SC 29379",
    "reason": "name-mismatch-address-contradicts",
    "decided": "2026-12-29 hl-finish-compliant-as2: header read through the Mini (name, SC address, NPI 1396129201); union.health cms-hpt.txt assigns Terre Haute its own file."
+  },
+  {
+   "ccn": "220070",
+   "source_url": "https://www.tuftsmedicine.org/sites/default/files/2026-03/042103590_lowellgeneralhospital_standardcharges.csv.zip",
+   "registry_name": "MELROSEWAKEFIELD HEALTHCARE (MELROSE, MA)",
+   "file_name": "Lowell General Hospital",
+   "file_address": "295 Varnum Avenue, Lowell, MA 01854 | 1 Hospital Drive, Lowell, MA 01852",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-30 hl-finish-compliant-as3: header read (found by parked-fix-hl-aiva as3, re-read from its saved bytes) names Lowell General Hospital and its Saints Campus with two Lowell addresses; registry hospital is 585 Lebanon Street, Melrose."
   }
  ]
 }
