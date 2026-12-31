@@ -83,7 +83,7 @@ whole (`DEFERRED <ccn>: ...`), never cut and never recorded as a skip:
 |---|---|---|
 | Host disk | a fetch stops before free space goes under 8 GiB, the floor `hl-ingest` itself refuses to build below | `mini_consume.fetch`, `fetch.py` |
 | Build work space (RAM-backed, 7 GiB) | 1.3 x source bytes + 1 GiB (measured peak 1.28 x) | `cloud_consume.fit_build` |
-| Daytona sandbox | 5 GiB, or for a larger shard the larger of the build work space and 2 x source bytes, plus 1 GiB | `daytona_reparse.disk_gib` |
+| Daytona sandbox | 5 GiB, or for a larger shard the larger of the build work space and 2 x source bytes, plus 1 GiB; Daytona allows 10 | `daytona_reparse.disk_gib` |
 | Raw canonical | 1 GB, counted from the stream; over it = hold. `HL_MAX_RAW_CANONICAL` raises it (at most 4 GB) for a run that names one CCN | `mini_consume.validate` |
 
 Above 500 MB raw a canonical is read item by item (`scripts/canonical_stream.py`): `mini_consume.canonical_stats`

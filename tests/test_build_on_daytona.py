@@ -4,6 +4,7 @@ built on it).
 
 main() runs for real over a stubbed fetch, sandbox fan-out and publisher: no network, docker or sandbox.
 """
+import io
 import json
 import os
 import subprocess
@@ -149,10 +150,15 @@ class Batch(unittest.TestCase):
 
     def test_two_failures_stop_the_batch_and_nothing_builds_on_oracle(self):
         with self.assertRaisesRegex(SystemExit, "nothing built, staged or published"):
-            self.run_batch({"000001": 10}, [lambda ccns: (1, [])] * 5)
+            self.run_batch({"000001": 10, "000002": 10}, [lambda ccns: (1, [])] * 5)
         self.assertEqual((len(self.fanouts), self.boxes, self.published), (2, [], []))
         self.staged.assert_not_called()
         self.assertFalse(self.runs_left("src"), "gigabytes of sources left behind")
+        # reparse_all.py counts a try (three make a page "failed") only for a run it can see
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "jobs.json.run")), "an outage would be held against the pages")
+        with self.assertRaises(SystemExit):
+            self.run_batch({"000001": 10}, [lambda ccns: (1, [])] * 5)
+        self.assertTrue(os.path.exists(os.path.join(self.tmp, "jobs.json.run")), "a page that always fails alone would be picked for ever")
 
     def test_only_the_missing_source_is_retried_then_deferred(self):
         self.run_batch({"000001": 10, "000002": 10}, [lambda ccns: (1, [built("000001")]), lambda ccns: (1, [])])
@@ -161,7 +167,7 @@ class Batch(unittest.TestCase):
         self.assertIn("two attempts", self.published[0]["000002"]["defer"])
 
     def test_a_build_that_ran_out_of_memory_gets_more_and_is_not_a_bad_file(self):
-        for line in ({"ccn": "000001", "skip": "build rc=-9: "}, {"ccn": "000001", "defer": "host resources (hl-ingest rc=75)"}):
+        for line in ({"ccn": "000001", "skip": "build rc=-9: "}, {"ccn": "000001", "skip": "build rc=137: HL_RESOURCE"}, {"ccn": "000001", "defer": "host resources (hl-ingest rc=75)"}):
             self.fanouts.clear(); self.published.clear()
             self.run_batch({"000001": 10}, [lambda ccns: (0, [line]), lambda ccns: (0, [line])])
             self.assertNotIn("--mem", self.fanouts[0][0])
@@ -192,13 +198,20 @@ class Container(unittest.TestCase):
 
 
 class Sandbox(unittest.TestCase):
-    def one(self, size, fail_on, **kw):
+    def one(self, size, fail_on, result=b"", **kw):
+        """one() over a stubbed dt: the call that mentions `fail_on` fails; `result` is what `dt get` writes."""
         calls = []
 
         def run(cmd, **k):
             calls.append(cmd[1:])
+            if cmd[1] == "get":
+                with open(cmd[3], "wb") as f:
+                    f.write(result)
             return subprocess.CompletedProcess(cmd, int(any(fail_on in str(x) for x in cmd[1:3])), stdout="", stderr="boom")
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(subprocess, "run", run):
+        extract = tarfile.TarFile.extractall                         # Python before 3.11.4 (the gate image) has no filter=
+        old = {} if hasattr(tarfile, "data_filter") else {"extractall": lambda tf, path, filter=None: extract(tf, path)}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(subprocess, "run", run), \
+                mock.patch.multiple(tarfile.TarFile, **(old or {"extractall": extract})):
             with open(os.path.join(d, "000001"), "wb") as f:
                 f.truncate(1000)
             t = daytona_reparse.one(0, [{"ccn": "000001", "total": size}], d, "app.tgz", False, d, **kw)
@@ -210,9 +223,13 @@ class Sandbox(unittest.TestCase):
         self.assertNotIn("--reason", small)
         big = self.one(3_442_779_351, "put")[0][0]
         self.assertGreaterEqual(int(big[big.index("--disk") + 1]) * 1024**3, 2 * 3_442_779_351 + 1024**3)
+        most = int((cloud_consume.TMPFS_BYTES - cloud_consume.WORK_FLOOR) / cloud_consume.WORK_FACTOR)     # fit_build's largest
+        self.assertEqual(daytona_reparse.disk_gib(most), 10)                    # Daytona refuses 11
+        self.assertLess(max(2 * most, cloud_consume.build_need(most)), 9.3 * 1024**3)    # free in a 10 GiB sandbox, measured
         self.assertTrue(big[big.index("--reason") + 1].startswith("disk: 3442779351 "))
         more = self.one(10, "put", mem=8)[0][0]
         self.assertTrue(more[more.index("--reason") + 1].startswith("oom-retry: "))
+        self.assertEqual((more[more.index("--disk") + 1], more[more.index("--mem") + 1]), ("10", "8"))
 
     def test_a_failed_shard_is_deleted_and_leaves_no_archive_or_half_result(self):
         for op in ("create", "app.tgz", "src.tar.gz", "exec", "out.tar"):
@@ -220,6 +237,29 @@ class Sandbox(unittest.TestCase):
             self.assertIn("boom", t["error"], op)
             self.assertEqual(calls[-1], ["delete"], op)
             self.assertEqual([n for n in left if n.endswith((".tar", ".gz", "out", "reparse.jsonl"))], [], op)
+
+    RESULT = {"reparse.jsonl": b'{"ccn": "000001"}\n', "out/000001.json.gz": os.urandom(40000)}
+
+    def result(self):
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w") as tf:
+            for name, data in self.RESULT.items():
+                info = tarfile.TarInfo(name)
+                info.size = len(data)
+                tf.addfile(info, io.BytesIO(data))
+        return buf.getvalue()
+
+    def test_a_cut_result_is_no_result(self):
+        self.assertEqual(self.one(10, "nothing", self.result())[2], ["dt.log", "jobs.json", "out", "reparse.jsonl"])
+        _, t, left = self.one(10, "nothing", self.result()[:20000])
+        self.assertIn("error", t)
+        self.assertEqual(left, ["dt.log", "jobs.json"])
+
+    def test_a_build_command_that_dies_keeps_the_files_it_finished(self):
+        calls, t, left = self.one(10, "HL_INGEST", self.result())
+        self.assertIn("error", t)                                    # the caller retries the rest
+        self.assertIn("reparse.jsonl", left)
+        self.assertEqual(calls[-1], ["delete"])
 
 
 if __name__ == "__main__":

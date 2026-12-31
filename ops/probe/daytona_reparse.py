@@ -16,6 +16,8 @@ GIB = 1024**3
 # CSV (1.28 x). The parser stops a build when its work disk has under 1 GiB free.
 WORK_FACTOR, WORK_FLOOR = 1.3, GIB
 DISK, MEM = 5, 4                  # dt's default sandbox (GiB); the image and tools take under 1 GiB of the disk
+MAX_DISK = 10                     # Daytona refuses more for one sandbox ("maximum allowed per sandbox", 2026-12-31)
+BUILD_S = 4500                    # one hung file ends at the parser's own 3600 s limit, before this
 QUOTA_WAIT = 600                  # seconds to queue when the Daytona quota is full
 SETUP = ("apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends curl ca-certificates procps >/dev/null && "
          "mkdir -p /app /data/run /dev/shm/vol && tar xzf /tmp/app.tgz -C /app && "
@@ -32,14 +34,17 @@ def build_need(size):
 
 def disk_gib(size):
     """Sandbox disk for a shard of `size` source bytes: the build, or the shipped tar beside the unpacked
-    sources (a ZIP source does not shrink), plus 1 GiB for the image and tools."""
-    return max(DISK, 1 + math.ceil(max(build_need(size), 2 * size) / GIB))
+    sources (a ZIP source does not shrink), plus 1 GiB for the image and tools. The largest source
+    cloud_consume.fit_build() lets through (4.6 GiB) fits MAX_DISK."""
+    return min(MAX_DISK, max(DISK, 1 + math.ceil(max(build_need(size), 2 * size) / GIB)))
 
 
 def shape(size, mem=MEM):
     """`dt create` arguments. dt wants a true reason for anything over its default."""
     disk, why = disk_gib(size), []
-    if mem > MEM: why.append("oom-retry: hl-ingest ran out of memory or disk in the default sandbox")
+    if mem > MEM:
+        disk = min(MAX_DISK, disk + DISK)
+        why.append("oom-retry: hl-ingest ran out of memory or disk in the first sandbox")
     elif disk > DISK: why.append(f"disk: {size} source bytes need {disk} GiB to unpack and build")
     return ["--disk", str(disk), "--mem", str(mem), *(["--reason", why[0]] if why else [])]
 
@@ -58,12 +63,12 @@ def one(i, jobs, run, app, validate, srcdir, mem=MEM):
     log = open(os.path.join(d, "dt.log"), "w")
 
     def dt(*a):
-        r = subprocess.run([DT, *a], env=env, capture_output=True, text=True, timeout=3700)
+        r = subprocess.run([DT, *a], env=env, capture_output=True, text=True, timeout=BUILD_S + 100)
         log.write(f"$ {a[:2]}\n{r.stdout[-20000:]}{r.stderr[-4000:]}\n"); log.flush()
         if r.returncode: raise RuntimeError(f"dt {a[0]} rc={r.returncode}: {(r.stderr or r.stdout)[-300:]}")
 
     size = sum(j.get("total") or 0 for j in jobs)
-    t = {"sandbox": i, "jobs": len(jobs), "bytes": size, "disk": disk_gib(size)}
+    t = {"sandbox": i, "jobs": len(jobs), "bytes": size, "shape": shape(size, mem)[:4]}
     tar = os.path.join(d, "src.tar.gz")
     try:
         t0 = time.time()
@@ -80,17 +85,20 @@ def one(i, jobs, run, app, validate, srcdir, mem=MEM):
             dt("put", tar, "/tmp/src.tar.gz"); dt("exec", "tar xzf /tmp/src.tar.gz -C /data/run && rm /tmp/src.tar.gz")
             os.remove(tar)
         t["setup_s"] = round(time.time() - t0, 1); t1 = time.time()
-        dt("exec", "cd /app && HL_INGEST=/app/wrap.sh python3 reparse.py /Volumes/Share/run --jobs 2"
-           + ("" if validate else " --no-validate"), "--timeout", "3600")
+        try:
+            dt("exec", "cd /app && HL_INGEST=/app/wrap.sh python3 reparse.py /Volumes/Share/run --jobs 2"
+               + ("" if validate else " --no-validate"), "--timeout", str(BUILD_S))
+        except Exception as e:                           # reparse.jsonl names each finished file: keep those
+            t["error"] = str(e)[:300]
+            dt("exec", "pkill -9 -f 'reparse[.]py'; pkill -9 hl-ingest; sleep 1; test -s /data/run/reparse.jsonl")
         t["run_s"] = round(time.time() - t1, 1)
-        dt("exec", "cd /data/run && tar cf /tmp/out.tar reparse.jsonl timing.json out")
+        dt("exec", "cd /data/run && tar cf /tmp/out.tar reparse.jsonl out")
         dt("get", "/tmp/out.tar", os.path.join(d, "out.tar"))
         with tarfile.open(os.path.join(d, "out.tar")) as tf: tf.extractall(d, filter="data")
         os.remove(os.path.join(d, "out.tar"))
     except Exception as e:
-        t["error"] = str(e)[:300]
-        for n in ("reparse.jsonl", "timing.json"):       # a half-unpacked result is no result
-            if os.path.exists(os.path.join(d, n)): os.remove(os.path.join(d, n))
+        t.setdefault("error", str(e)[:300])
+        if os.path.exists(os.path.join(d, "reparse.jsonl")): os.remove(os.path.join(d, "reparse.jsonl"))    # half unpacked: no result
         shutil.rmtree(os.path.join(d, "out"), ignore_errors=True)
     finally:
         for n in ("src.tar.gz", "out.tar"):
@@ -127,6 +135,7 @@ def main():
     shards = shard(jobs, a.sandboxes)
     with ThreadPoolExecutor(len(shards)) as ex:
         ts = list(ex.map(lambda x: one(x[0], x[1], run, app, not a.no_validate, a.src_dir, a.mem), enumerate(shards)))
+    os.remove(app)
     out = {"wall_s": round(time.time() - t0, 1), "sandboxes": ts}
     with open(os.path.join(run, "daytona.json"), "w") as f: json.dump(out, f, indent=1)
     print(json.dumps(out))

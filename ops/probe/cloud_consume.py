@@ -109,8 +109,12 @@ def pick_lane(asked, sizes):
 
 
 def out_of_room(line):
-    """The sandbox was too small for this build (killed, or refused for memory or disk): not the file's fault."""
-    return str(line.get("defer", "")).startswith("host resources") or bool(re.match(r"build rc=(-9|137)\b", str(line.get("skip", ""))))
+    """The sandbox was too small for this build (killed, aborted, or refused for memory or disk): not the file's fault."""
+    return str(line.get("defer", "")).startswith("host resources") or bool(re.match(r"build rc=(-\d+|134|137|143)\b", str(line.get("skip", ""))))
+
+
+class NoBuild(SystemExit):
+    """No sandbox gave any result: about Daytona, not about these files."""
 
 
 def build_on_daytona(run, out, aliases):
@@ -137,7 +141,7 @@ def build_on_daytona(run, out, aliases):
         print(f"Daytona attempt {attempt} (rc {rc}): no result for {len(todo)} source(s): {[j['ccn'] for j in todo]}", file=sys.stderr, flush=True)
     if not answered:
         sh(["rm", "-rf", src])
-        raise SystemExit(f"Daytona failed twice; nothing built, staged or published, and nothing was built here. The next batch tries again. Logs: {run}/daytona")
+        raise NoBuild(f"Daytona failed twice; nothing built, staged or published, and nothing was built here. The next batch tries again. Logs: {run}/daytona")
     for j in todo: lines[j["ccn"]] = {"ccn": j["ccn"], "defer": "no Daytona build after two attempts"}
     return list(lines.values())
 
@@ -413,7 +417,13 @@ def main():
     timing = {"fetch_s": fetched["fetch_s"], "bytes": fetched["bytes"], "lane": lane, "sandboxes": n, "state_from": source}
     t, cpu = time.time(), child_cpu()
     if ok:
-        reparse(run, lane, aliases)
+        try:
+            reparse(run, lane, aliases)
+        except NoBuild:
+            # Without the .run file reparse_all.py backs off and counts no try against these pages. A page
+            # that failed alone does count: it may be the cause, and must not be picked first for ever.
+            if a.reparse and len(ok) > 1: os.remove(a.reparse + ".run")
+            raise
     else:
         os.makedirs(os.path.join(run, "prebuilt"), exist_ok=True); open(os.path.join(run, "reparse.jsonl"), "w").close()
     timing["build_s"] = round(time.time() - t, 1)
