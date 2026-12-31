@@ -3753,6 +3753,33 @@
    "file_address": "295 Varnum Avenue, Lowell, MA 01854 | 1 Hospital Drive, Lowell, MA 01852",
    "reason": "name-mismatch-address-contradicts",
    "decided": "2026-12-30 hl-finish-compliant-as3: header read (found by parked-fix-hl-aiva as3, re-read from its saved bytes) names Lowell General Hospital and its Saints Campus with two Lowell addresses; registry hospital is 585 Lebanon Street, Melrose."
+  },
+  {
+   "ccn": "450135",
+   "source_url": "https://www.texasrehabhospital.com/docs/irftexasrehabilitationhospitaloffortworthlibraries/mar2026/270863232_texas-rehabilitation-hosptial-of-fort-worth--llc_standardcharges.csv.zip",
+   "registry_name": "TEXAS HEALTH HARRIS METHODIST FORT WORTH",
+   "file_name": "Texas Rehabilitation Hosptial of Fort Worth, LLC",
+   "file_address": "425 Alabama Ave Fort Worth TX 76104",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-31 hl-reparse-publisher-fix-20261230: header read from the source file; it names a separate rehabilitation hospital at 425 Alabama Ave; registry hospital is 1301 Pennsylvania Avenue, Fort Worth."
+  },
+  {
+   "ccn": "150084",
+   "source_url": "https://healthcare.ascension.org/-/media/project/ascension/healthcare/price-transparency-files/in-csv/364492612_st-vincent-heart-center-of-indiana-llc_standardcharges.zip",
+   "registry_name": "ASCENSION ST VINCENT HOSPITAL",
+   "file_name": "St. Vincent Heart Center of Indiana, LLC",
+   "file_address": "10580 N Meridian Street Carmel IN 46260",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-31 hl-reparse-publisher-fix-20261230: header read from the source file; it names the heart center in Carmel (CCN 150153); registry hospital is 2001 W 86th St, Indianapolis."
+  },
+  {
+   "ccn": "250172",
+   "source_url": "https://www.deltahealthsystem.org/documents/640586958_delta-regional-medical-center_standardcharges.csv",
+   "registry_name": "HIGHLAND HILLS MEDICAL CENTER",
+   "file_name": "Delta Health System",
+   "file_address": "1400 East Union Street, , Greenville, Mississippi 38704|300 S. Washington Ave., Greenville, Mississippi  38701",
+   "reason": "name-mismatch-address-contradicts",
+   "decided": "2026-12-31 hl-reparse-publisher-fix-20261230: header read from the source file; it names Delta Health System in Greenville (CCN 250082) with two Greenville addresses; registry hospital is 401 Getwell Drive, Senatobia."
   }
  ]
 }
