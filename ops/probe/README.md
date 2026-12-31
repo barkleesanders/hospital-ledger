@@ -35,7 +35,9 @@ Measured 2026-12-26: 5,408 URLs in ~100 s. The wave's full-download probe did
    main, from the deployed copy (`sync_state.CODE`): change it here, never under `hl-state`.
    A copy goes to R2; `sync_state.py --restore` rebuilds the folder from it. Anything missing = nothing runs.
 2. Fetch on Oracle (Daytona's network resets hospital hosts).
-3. Native `hl-ingest` build: in a container on Oracle, or 8 Daytona sandboxes above 1.5 GB.
+3. Native `hl-ingest` build: in Daytona sandboxes, one per 250 MB of sources, 1 to 8 (2026-12-31).
+   What has no result is tried once more in new sandboxes, then deferred; a batch with no result at all stops
+   before staging. Oracle builds only when a person passes `--lane oracle`. Its containers get at most 1 CPU.
    `build_ingest.sh` builds it from Artifacts `hl-ingest` main.
 4. Canonicals staged in R2 `_pipeline/staging/<run>/`.
 5. `publish_stage.py` in a container runs `mini_consume.py` and `publish_mini.py` unmodified:
@@ -81,7 +83,7 @@ whole (`DEFERRED <ccn>: ...`), never cut and never recorded as a skip:
 |---|---|---|
 | Host disk | a fetch stops before free space goes under 8 GiB, the floor `hl-ingest` itself refuses to build below | `mini_consume.fetch`, `fetch.py` |
 | Build work space (RAM-backed, 7 GiB) | 1.3 x source bytes + 1 GiB (measured peak 1.28 x) | `cloud_consume.fit_build` |
-| Daytona sandbox | a batch goes there only if every shard fits 4 GiB the same way; else it builds on Oracle | `cloud_consume.pick_lane` |
+| Daytona sandbox | 5 GiB, or for a larger shard the larger of the build work space and 2 x source bytes, plus 1 GiB | `daytona_reparse.disk_gib` |
 | Raw canonical | 1 GB, counted from the stream; over it = hold. `HL_MAX_RAW_CANONICAL` raises it (at most 4 GB) for a run that names one CCN | `mini_consume.validate` |
 
 Above 500 MB raw a canonical is read item by item (`scripts/canonical_stream.py`): `mini_consume.canonical_stats`

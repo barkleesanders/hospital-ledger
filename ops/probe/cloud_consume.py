@@ -5,12 +5,12 @@
 
 The consumer. Without --live nothing live is written.
 
-Sources are fetched here (Daytona cannot reach hospital hosts), built with the native parser on
-this host or fanned out to Daytona, staged in R2, then validated and published by
+Sources are fetched here (Daytona cannot reach hospital hosts), built with the native parser in
+Daytona sandboxes (on this host only with --lane oracle), staged in R2, then validated and published by
 publish_stage.py (the Mini consumer and publisher code, R2 through the hl-publish Worker).
 Selection, skips and ack are consume.py's. An interrupted live publish is finished first.
 """
-import argparse, datetime, fcntl, json, os, re, subprocess, sys, tarfile, tempfile, time, urllib.request
+import argparse, datetime, fcntl, json, math, os, re, resource, subprocess, sys, tarfile, tempfile, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -20,12 +20,11 @@ S = consume.S
 RUNS = os.path.expanduser("~/.local/share/hl-cloud/runs")
 IMAGE = "hlcloud:1"
 LIB = os.path.expanduser("~/.local/lib/hl-cloud")       # hl-ingest, hl-ingest.x86_64 (build_ingest.sh)
-FAN_OUT_BYTES = 15 * 10**8        # above this, Daytona's faster build repays shipping the sources
+SHARD_BYTES, MAX_SANDBOXES = 250 * 10**6, 8    # one Daytona sandbox per this many source bytes, at most 8
+# This host has 2 cores and is shared: no container may take more than one of them, and it yields to other services.
+CPU_LIMIT = ("--cpus", "1", "--cpu-shares", "256")
 TMPFS_BYTES = 7 * 1024**3         # the build container's /Volumes/Share (RAM-backed): sources and parser work
-# measured 2026-12-29, parser c2ac70dd9fe338fb: 4,405,297,152 bytes of tmpfs at the peak for a 3,442,779,351-byte
-# CSV (1.28 x). The parser stops a build when its work disk has under 1 GiB free.
-WORK_FACTOR, WORK_FLOOR = 1.3, 1024**3
-DAYTONA_FREE = 4 * 1024**3        # free in the default 5 GiB sandbox once the image and tools are in
+WORK_FACTOR, WORK_FLOOR, build_need = daytona_reparse.WORK_FACTOR, daytona_reparse.WORK_FLOOR, daytona_reparse.build_need
 DOCKER = ["sudo", "-n", "docker"]
 os.environ.setdefault("HL_PUBLISH_URL", "https://hl-publish.barkleesanders.workers.dev")
 
@@ -54,7 +53,7 @@ class Box:
 
     def __init__(self, name, env=(), tmpfs=TMPFS_BYTES, extra=()):
         self.name = name
-        cmd = DOCKER + ["run", "-d", "--rm", "--init", "--name", name, "--tmpfs", f"/Volumes/Share:rw,exec,size={tmpfs},mode=1777", *extra]
+        cmd = DOCKER + ["run", "-d", "--rm", "--init", *CPU_LIMIT, "--name", name, "--tmpfs", f"/Volumes/Share:rw,exec,size={tmpfs},mode=1777", *extra]
         path = env_file(env) if env else None
         try:
             # Values travel in a 0600 file read by docker. Never `sudo --preserve-env=NAME`: sudo writes
@@ -83,11 +82,6 @@ class Box:
         subprocess.run(DOCKER + ["rm", "-f", self.name], stdout=subprocess.DEVNULL)
 
 
-def build_need(size):
-    """Work-disk bytes a build of `size` source bytes needs."""
-    return int(size * WORK_FACTOR) + WORK_FLOOR
-
-
 def host_capacity(path=None):
     """The largest single source this host can fetch and build now."""
     free = mini_consume.disk_budget(os.path.join(path or os.path.expanduser("~"), "x"))
@@ -106,11 +100,46 @@ def fit_build(sizes):
     return keep, left
 
 
-def pick_lane(jobs, sizes):
-    """Daytona for a large batch, unless one of its sandboxes could not hold its share."""
-    if sum(sizes.values()) <= FAN_OUT_BYTES: return "oracle"
-    shards = daytona_reparse.shard([{**j, "total": sizes[j["ccn"]]} for j in jobs], 8)
-    return "daytona" if all(build_need(sum(j["total"] for j in s)) <= DAYTONA_FREE for s in shards) else "oracle"
+def pick_lane(asked, sizes):
+    """(lane, sandboxes) for {ccn: source bytes}. Every batch builds on Daytona unless --lane oracle asked
+    otherwise: fit_build() already left out any source too big to build, and daytona_reparse gives a large
+    one a larger disk. Small batches open one sandbox."""
+    if asked == "oracle": return "oracle", 0
+    return "daytona", max(1, min(MAX_SANDBOXES, len(sizes), math.ceil(sum(sizes.values()) / SHARD_BYTES)))
+
+
+def out_of_room(line):
+    """The sandbox was too small for this build (killed, or refused for memory or disk): not the file's fault."""
+    return str(line.get("defer", "")).startswith("host resources") or bool(re.match(r"build rc=(-9|137)\b", str(line.get("skip", ""))))
+
+
+def build_on_daytona(run, out, aliases):
+    """Build run/src in sandboxes; what has no result is tried once more, in new sandboxes (with more memory
+    when the first ran out). -> [reparse line]. A source that fails twice is deferred, and a batch with no
+    result at all stops the run before anything is staged. Never builds here."""
+    with open(os.path.join(run, "jobs.fetched.json")) as f: todo = json.load(f)
+    src, lines, answered = os.path.join(run, "src"), {}, False
+    for attempt in (1, 2):
+        work = os.path.join(run, "daytona", str(attempt)); os.makedirs(work)
+        with open(os.path.join(work, "jobs.json"), "w") as f: json.dump(todo, f)
+        n = pick_lane("daytona", {j["ccn"]: os.path.getsize(os.path.join(src, j["ccn"])) for j in todo})[1]
+        starved = any(out_of_room(r) for r in lines.values())
+        rc = subprocess.run(["nice", "-n", "10", sys.executable, os.path.join(HERE, "daytona_reparse.py"), work, "--sandboxes", str(n),
+                             "--src-dir", src, "--aliases", aliases, "--no-validate", *(["--mem", "8"] if starved else [])]).returncode
+        for d in sorted(os.listdir(work)):
+            path = os.path.join(work, d, "reparse.jsonl")
+            if not os.path.exists(path): continue
+            answered = True
+            with open(path) as f: lines.update((r["ccn"], r) for r in map(json.loads, f))
+            sh(["cp", "-a", os.path.join(work, d, "out") + "/.", out])
+        todo = [j for j in todo if j["ccn"] not in lines or out_of_room(lines[j["ccn"]])]
+        if not todo: break
+        print(f"Daytona attempt {attempt} (rc {rc}): no result for {len(todo)} source(s): {[j['ccn'] for j in todo]}", file=sys.stderr, flush=True)
+    if not answered:
+        sh(["rm", "-rf", src])
+        raise SystemExit(f"Daytona failed twice; nothing built, staged or published, and nothing was built here. The next batch tries again. Logs: {run}/daytona")
+    for j in todo: lines[j["ccn"]] = {"ccn": j["ccn"], "defer": "no Daytona build after two attempts"}
+    return list(lines.values())
 
 
 def reparse(run, lane, aliases):
@@ -118,17 +147,8 @@ def reparse(run, lane, aliases):
     out = os.path.join(run, "prebuilt")
     os.makedirs(out, exist_ok=True)
     if lane == "daytona":
-        work = os.path.join(run, "daytona"); os.makedirs(work, exist_ok=True)
-        sh(["cp", os.path.join(run, "jobs.fetched.json"), os.path.join(work, "jobs.json")])
-        sh([sys.executable, os.path.join(HERE, "daytona_reparse.py"), work, "--sandboxes", "8",
-            "--src-dir", os.path.join(run, "src"), "--aliases", aliases, "--no-validate"])
-        lines = []
-        for d in sorted(os.listdir(work)):
-            path = os.path.join(work, d, "reparse.jsonl")
-            if os.path.exists(path):
-                with open(path) as f: lines += f.readlines()
-                sh(["cp", "-a", os.path.join(work, d, "out") + "/.", out])
-        with open(os.path.join(run, "reparse.jsonl"), "w") as f: f.writelines(lines)
+        lines = build_on_daytona(run, out, aliases)
+        with open(os.path.join(run, "reparse.jsonl"), "w") as f: f.writelines(json.dumps(r) + "\n" for r in lines)
         return
     box = Box("hl-build-" + os.path.basename(run))
     try:
@@ -312,6 +332,11 @@ def reparse_jobs(path, holds, names, denied):
     return jobs, left
 
 
+def child_cpu():
+    u = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return u.ru_utime + u.ru_stime
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=20)
@@ -384,19 +409,15 @@ def main():
     for c, why in deferred.items(): print(f"DEFERRED {c}: {why}", file=sys.stderr, flush=True)
     ok = [j for j in batch if j["ccn"] in keep]
     with open(os.path.join(run, "jobs.fetched.json"), "w") as f: json.dump(ok, f)
-    lane = a.lane if a.lane != "auto" else pick_lane(ok, {c: sizes[c] for c in keep})
-    timing = {"fetch_s": fetched["fetch_s"], "bytes": fetched["bytes"], "lane": lane, "state_from": source}
-    t = time.time()
+    lane, n = pick_lane(a.lane, {c: sizes[c] for c in keep})
+    timing = {"fetch_s": fetched["fetch_s"], "bytes": fetched["bytes"], "lane": lane, "sandboxes": n, "state_from": source}
+    t, cpu = time.time(), child_cpu()
     if ok:
-        try:
-            reparse(run, lane, aliases)
-        except (subprocess.CalledProcessError, RuntimeError) as e:
-            if lane != "daytona": raise
-            print(f"Daytona lane failed ({e}); building here", flush=True)
-            timing["lane"] = "oracle (daytona failed)"; reparse(run, "oracle", aliases)
+        reparse(run, lane, aliases)
     else:
         os.makedirs(os.path.join(run, "prebuilt"), exist_ok=True); open(os.path.join(run, "reparse.jsonl"), "w").close()
     timing["build_s"] = round(time.time() - t, 1)
+    if lane == "daytona": timing["host_cpu_s"] = round(child_cpu() - cpu, 1)      # what the build still cost this host
     lines = {}
     with open(os.path.join(run, "reparse.jsonl")) as f:
         for r in map(json.loads, f): lines[r["ccn"]] = r

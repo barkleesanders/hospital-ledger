@@ -2,20 +2,46 @@
 """daytona_reparse RUN_DIR [--sandboxes N] — Daytona fan-out of reparse.py (x86_64 native parser).
 
 Shards RUN_DIR/jobs.json by declared size, one sandbox per shard, pulls canonicals,
-receipts and reparse lines back into RUN_DIR. Sandboxes are always deleted.
+receipts and reparse lines back into RUN_DIR. Sandboxes are always deleted. Exit 1 when any shard failed;
+what the other shards built is kept (cloud_consume.build_on_daytona retries the rest once).
 """
-import argparse, json, os, subprocess, sys, tarfile, time
+import argparse, json, math, os, shutil, subprocess, sys, tarfile, time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = os.path.expanduser("~/tools/daytona-lane/dt")
 LIB = os.path.expanduser("~/.local/lib/hl-cloud")
+GIB = 1024**3
+# measured 2026-12-29, parser c2ac70dd9fe338fb: 4,405,297,152 bytes of work disk at the peak for a 3,442,779,351-byte
+# CSV (1.28 x). The parser stops a build when its work disk has under 1 GiB free.
+WORK_FACTOR, WORK_FLOOR = 1.3, GIB
+DISK, MEM = 5, 4                  # dt's default sandbox (GiB); the image and tools take under 1 GiB of the disk
+QUOTA_WAIT = 600                  # seconds to queue when the Daytona quota is full
 SETUP = ("apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends curl ca-certificates procps >/dev/null && "
          "mkdir -p /app /data/run /dev/shm/vol && tar xzf /tmp/app.tgz -C /app && "
          "ln -s /data /dev/shm/vol/Share && ln -s /dev/shm/vol /Volumes")
 # the parser's 8 GiB internal floor is a Mac SSD rule; a 5 GiB sandbox sets it through the parser's own `run` command
 WRAP = ('#!/bin/sh\n[ "$1" = build ] || exec /app/hl-ingest.x86_64 "$@"\nshift\n'
         'exec /app/hl-ingest.x86_64 run --min-free-gib 1 -- /app/hl-ingest.x86_64 build-worker "$@"\n')
+
+
+def build_need(size):
+    """Work-disk bytes a build of `size` source bytes needs."""
+    return int(size * WORK_FACTOR) + WORK_FLOOR
+
+
+def disk_gib(size):
+    """Sandbox disk for a shard of `size` source bytes: the build, or the shipped tar beside the unpacked
+    sources (a ZIP source does not shrink), plus 1 GiB for the image and tools."""
+    return max(DISK, 1 + math.ceil(max(build_need(size), 2 * size) / GIB))
+
+
+def shape(size, mem=MEM):
+    """`dt create` arguments. dt wants a true reason for anything over its default."""
+    disk, why = disk_gib(size), []
+    if mem > MEM: why.append("oom-retry: hl-ingest ran out of memory or disk in the default sandbox")
+    elif disk > DISK: why.append(f"disk: {size} source bytes need {disk} GiB to unpack and build")
+    return ["--disk", str(disk), "--mem", str(mem), *(["--reason", why[0]] if why else [])]
 
 
 def shard(jobs, n):
@@ -26,7 +52,7 @@ def shard(jobs, n):
     return [b[1] for b in bins if b[1]]
 
 
-def one(i, jobs, run, app, validate, srcdir):
+def one(i, jobs, run, app, validate, srcdir, mem=MEM):
     d = os.path.join(run, f"sb{i}"); os.makedirs(d, exist_ok=True)
     env = dict(os.environ, DT_STATE_DIR=os.path.join(d, "dt"))
     log = open(os.path.join(d, "dt.log"), "w")
@@ -36,16 +62,18 @@ def one(i, jobs, run, app, validate, srcdir):
         log.write(f"$ {a[:2]}\n{r.stdout[-20000:]}{r.stderr[-4000:]}\n"); log.flush()
         if r.returncode: raise RuntimeError(f"dt {a[0]} rc={r.returncode}: {(r.stderr or r.stdout)[-300:]}")
 
-    t = {"sandbox": i, "jobs": len(jobs)}
+    size = sum(j.get("total") or 0 for j in jobs)
+    t = {"sandbox": i, "jobs": len(jobs), "bytes": size, "disk": disk_gib(size)}
+    tar = os.path.join(d, "src.tar.gz")
     try:
         t0 = time.time()
-        dt("create", "--lane", f"hl-reparse-{i}", "--image", "python:3.12-slim-bookworm")
+        dt("create", "--lane", f"hl-reparse-{i}", "--image", "python:3.12-slim-bookworm",
+           "--wait", str(QUOTA_WAIT), *shape(size, mem))
         dt("put", app, "/tmp/app.tgz"); dt("exec", SETUP)
         with open(os.path.join(d, "jobs.json"), "w") as f: json.dump(jobs, f)
         dt("put", os.path.join(d, "jobs.json"), "/data/run/jobs.json")
         if srcdir:                                       # sources fetched by this host, shipped in one tar
-            tar = os.path.join(d, "src.tar.gz")           # MRF text shrinks several-fold; the raw upload dominated
-            with tarfile.open(tar, "w:gz", compresslevel=1) as tf:
+            with tarfile.open(tar, "w:gz", compresslevel=1) as tf:    # MRF text shrinks several-fold; the raw upload dominated
                 for j in jobs:
                     p = os.path.join(srcdir, j["ccn"])
                     if os.path.exists(p): tf.add(p, "src/" + j["ccn"])
@@ -61,7 +89,12 @@ def one(i, jobs, run, app, validate, srcdir):
         os.remove(os.path.join(d, "out.tar"))
     except Exception as e:
         t["error"] = str(e)[:300]
+        for n in ("reparse.jsonl", "timing.json"):       # a half-unpacked result is no result
+            if os.path.exists(os.path.join(d, n)): os.remove(os.path.join(d, n))
+        shutil.rmtree(os.path.join(d, "out"), ignore_errors=True)
     finally:
+        for n in ("src.tar.gz", "out.tar"):
+            if os.path.exists(os.path.join(d, n)): os.remove(os.path.join(d, n))
         try: dt("delete")
         except Exception as e: t["delete_error"] = str(e)[:200]
     return t
@@ -73,9 +106,13 @@ def main():
     ap.add_argument("--no-validate", action="store_true")
     ap.add_argument("--aliases", required=True, help="header_aliases.json from the publisher state bundle")
     ap.add_argument("--src-dir", help="directory of already fetched sources named by CCN")
+    ap.add_argument("--mem", type=int, default=MEM, help="sandbox memory in GiB; over the default only to retry a build that ran out")
     a = ap.parse_args()
     run = os.path.abspath(a.run)
     with open(os.path.join(run, "jobs.json")) as f: jobs = json.load(f)
+    for j in jobs:                                       # the declared size is a guess; the fetched file is not
+        p = os.path.join(a.src_dir or "", j["ccn"])
+        if a.src_dir and os.path.exists(p): j["total"] = os.path.getsize(p)
     app = os.path.join(run, "app.tgz")
     wrap = os.path.join(run, "wrap.sh")
     with open(wrap, "w") as f: f.write(WRAP)
@@ -89,11 +126,11 @@ def main():
     t0 = time.time()
     shards = shard(jobs, a.sandboxes)
     with ThreadPoolExecutor(len(shards)) as ex:
-        ts = list(ex.map(lambda x: one(x[0], x[1], run, app, not a.no_validate, a.src_dir), enumerate(shards)))
+        ts = list(ex.map(lambda x: one(x[0], x[1], run, app, not a.no_validate, a.src_dir, a.mem), enumerate(shards)))
     out = {"wall_s": round(time.time() - t0, 1), "sandboxes": ts}
     with open(os.path.join(run, "daytona.json"), "w") as f: json.dump(out, f, indent=1)
     print(json.dumps(out))
-    if any("error" in t for t in ts): sys.exit(1)        # the caller then builds the whole batch locally
+    if any("error" in t for t in ts): sys.exit(1)        # the caller retries what has no result
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 """ops/probe/daytona_reparse.py: a failed sandbox shard must exit 1, not NameError.
 
 main() ends with sys.exit(1) when any shard reports an "error"; the caller then
-builds the whole batch locally. That line once ran without `sys` imported, so a
+retries what has no result, once, on Daytona. That line once ran without `sys` imported, so a
 failed shard raised NameError instead of the exit code the caller checks.
 
 These tests stub one() and subprocess.run, so no Daytona sandbox is created and
@@ -67,7 +67,7 @@ class DaytonaReparseExit(unittest.TestCase):
         self.calls = []
 
     def _stub_one(self, result):
-        def fake_one(i, jobs, run_dir, app, validate, srcdir):
+        def fake_one(i, jobs, run_dir, app, validate, srcdir, mem):
             self.calls.append(i)
             return dict({"sandbox": i, "jobs": len(jobs)}, **result)
         p = mock.patch.object(self.mod, "one", fake_one)
