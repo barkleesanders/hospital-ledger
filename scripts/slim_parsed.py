@@ -3,7 +3,7 @@
 
 For each parsed/<ccn>.json:
  - Keep only displayable items with a code (CPT/HCPCS/DRG/MS-DRG/REV/CDM)
- - Dedupe to (code, billing_class/setting) keys
+ - Drop rows that repeat another published row exactly
  - Truncate descriptions to 100 chars
  - Output to public/data/prices/<ccn>.json (compact)
 
@@ -11,7 +11,7 @@ Also builds:
  - public/data/prices/index.json — CCN -> {n_items, top_codes}
  - public/data/cpt-index.json    — CPT code -> [{ccn, gross, cash, payers_count}]
 """
-import json, os, sys, glob, re, gzip, subprocess, tempfile, atexit, io
+import hashlib, json, os, sys, glob, re, gzip, subprocess, tempfile, atexit, io
 from collections import defaultdict
 from site_data_metrics import price_index_metrics, refresh_summary_metrics, rows_by_ccn
 import shutil
@@ -188,35 +188,26 @@ def display_code_and_type(item):
     return code, code_type
 
 
-def row_key(code, item):
-    """One price row per (code, billing class, setting, local code).
-
-    `local_code` is set by the parser only when it took a CPT/HCPCS code from a
-    later CSV code column. The hospital's own code then keeps apart services that
-    share a CPT/HCPCS code. Rows without it group exactly as before.
-    """
+def service_key(code, item):
+    """The service a dated historical charge belongs to: it conflicts with another charge of the same service."""
     return (code, item.get('billing_class', ''), item.get('setting', ''), item.get('local_code') or '')
 
 
 def cpt_index_rows(rows):
-    """CPT-index rows for one hospital. Local-code rows add at most one entry per
-    (code, billing class, setting), so one hospital's supply lines cannot fill a
-    code's list; the row with the most payers stands for them."""
+    """CPT-index rows for one hospital: one per (code, billing class, setting), so a hospital that lists one
+    code for thousands of supplies cannot fill that code's list. The row with the most payers stands for them,
+    the first of equals; rows under a hospital's own local code count only when there is no other."""
     rows = [row for row in rows if row.get('type') in CPT_INDEX_TYPES]
     key = lambda row: (row.get('code'), row.get('bc'), row.get('s'))
     native = {key(row) for row in rows if 'lc' not in row}
-    out, chosen = [], {}
+    chosen = {}
     for row in rows:
-        if 'lc' not in row:
-            out.append(row)
-        elif key(row) in native:
+        k = key(row)
+        if 'lc' in row and k in native:
             continue
-        elif key(row) not in chosen:
-            chosen[key(row)] = len(out)
-            out.append(row)
-        elif row.get('pc', 0) > out[chosen[key(row)]].get('pc', 0):
-            out[chosen[key(row)]] = row
-    return out
+        if k not in chosen or row.get('pc', 0) > chosen[k].get('pc', 0):
+            chosen[k] = row
+    return list(chosen.values())
 
 requested_ccns = selected_ccns()
 keep_stale = env_bool('SLIM_KEEP_STALE', bool(requested_ccns))
@@ -357,11 +348,16 @@ for _file_index, path in enumerate(parsed_paths):
     except (json.JSONDecodeError, OSError, gzip.BadGzipFile):
         continue
     items = data.get('items', [])
-    # Filter + dedupe
-    seen = {}
+    # Every row a reader could tell apart is published. Two rows are one only when the whole published row is
+    # the same. Until 2026-12-31 one row was kept per (code, billing class, setting, local code): services
+    # sharing a code lost their prices.
+    seen = set()
+    kept = []
     skipped_missing_code = 0
     skipped_unpriced = 0
     skipped_type = 0
+    skipped_repeat = 0
+    first_gross = {}
     historical_keys = set()
     differing_gross = set()
     for it in items:
@@ -379,28 +375,11 @@ for _file_index, path in enumerate(parsed_paths):
         if code_type not in DISPLAY_TYPES:
             skipped_type += 1
             continue
-        key = row_key(code, it)
+        service = service_key(code, it)
         if it.get('gross_charge_source'):
-            historical_keys.add(key)
-        if key in seen:
-            if gross != seen[key].get('gross_charge'):
-                differing_gross.add(key)
-            # Keep the one with more payer info
-            if len(payer_rates) > len(seen[key].get('payer_rates') or []):
-                seen[key] = it
-            continue
-        seen[key] = it
-
-    # These sticky sets retain evidence even when payer-based selection drops
-    # the historical row. No per-row price-history allocation on large files.
-    historical_conflicts = historical_keys & differing_gross
-    slim = []
-    counts_by_type = defaultdict(int)
-    for it in seen.values():
-        code, code_type = display_code_and_type(it)
-        if row_key(code, it) in historical_conflicts:
-            continue
-        payer_rates = it.get('payer_rates') or []
+            historical_keys.add(service)
+        if first_gross.setdefault(service, gross) != gross:
+            differing_gross.add(service)
         # Compact payer rates: keep top 5 by rate_dollar
         payers = sorted(
             [p for p in payer_rates if p.get('rate_dollar')],
@@ -411,8 +390,8 @@ for _file_index, path in enumerate(parsed_paths):
             'code': code,
             'type': code_type,
             'desc': (it.get('description') or '')[:100],
-            'gross': it.get('gross_charge'),
-            'cash': it.get('cash_discount'),
+            'gross': gross,
+            'cash': cash,
             'min': it.get('min_negotiated'),
             'max': it.get('max_negotiated'),
             'pc': len(payer_rates),
@@ -427,8 +406,20 @@ for _file_index, path in enumerate(parsed_paths):
             rec['s'] = it['setting'][:3].lower()  # i/o
         if it.get('local_code'):
             rec['lc'] = str(it['local_code'])[:40]
-        slim.append(rec)
-        counts_by_type[code_type] += 1
+        same = hashlib.blake2b(json.dumps(rec).encode(), digest_size=16).digest()
+        if same in seen:
+            skipped_repeat += 1
+            continue
+        seen.add(same)
+        kept.append((service, rec))
+
+    # A service with a dated historical charge and another charge is not shown at all.
+    historical_conflicts = historical_keys & differing_gross
+    slim = [rec for service, rec in kept if service not in historical_conflicts]
+    counts_by_type = defaultdict(int)
+    for rec in slim:
+        counts_by_type[rec['type']] += 1
+    index_rows = {id(rec) for rec in cpt_index_rows(slim)}   # chosen in the order of the hospital's file
 
     # Sort by gross desc for "most expensive" view
     slim.sort(key=lambda x: -(x['gross'] or 0))
@@ -460,6 +451,7 @@ for _file_index, path in enumerate(parsed_paths):
                 'missing_code': skipped_missing_code,
                 'unpriced': skipped_unpriced,
                 'unsupported_type': skipped_type,
+                'repeated_row': skipped_repeat,
                 'conflicting_historical_gross': len(historical_conflicts),
             },
         },
@@ -526,7 +518,9 @@ for _file_index, path in enumerate(parsed_paths):
     # appending to an in-RAM dict (the 2026-06-07 OOM). The entry dict built here
     # is byte-for-byte the same one the old code accumulated; only WHERE it lives
     # changed. The index_from_prices path still uses the in-RAM cpt_index below.
-    for it in cpt_index_rows(slim):
+    for it in slim:
+        if id(it) not in index_rows:
+            continue
         payers_full = it.get('payers') or []
         payer_max = max((p.get('r') for p in payers_full if p.get('r') is not None), default=None)
         entry = {

@@ -47,8 +47,8 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 "$VERIFY_PYTHON" scripts/test_harvest_shared_tokens.py
 "$VERIFY_PYTHON" scripts/test_harvest_verify_stream.py
 "$VERIFY_PYTHON" scripts/test_source_updated.py
-# 100151 (2026-12-29): a 3.6 GB canonical needed 17 GB to json.load. Large ones are read item by item, with
-# slim_parsed.py unchanged so the hl-slim kernel keeps working for every other file.
+# 100151 (2026-12-29): a 3.6 GB canonical needed 17 GB to json.load. Large ones are read item by item, by
+# the same slim_parsed.py. (The hl-slim kernel, on the Mini only, refuses this version and Python does the work.)
 "$VERIFY_PYTHON" scripts/test_canonical_stream.py
 "$VERIFY_PYTHON" scripts/test_find_missing_blocklist.py
 "$VERIFY_PYTHON" scripts/test_hl_self_heal.py

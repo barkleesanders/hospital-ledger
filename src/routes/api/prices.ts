@@ -32,6 +32,7 @@ type RawItem = {
 	payer_rates?: unknown;
 	billing_class?: unknown;
 	setting?: unknown;
+	local_code?: unknown;
 };
 
 type SlimPayer = { p: string; r: number | null };
@@ -48,6 +49,7 @@ type SlimItem = {
 	payers?: SlimPayer[];
 	bc?: string;
 	s?: string;
+	lc?: string;
 };
 
 type SlimRecord = {
@@ -68,6 +70,7 @@ type SlimRecord = {
 			missing_code: number;
 			unpriced: number;
 			unsupported_type: number;
+			repeated_row: number;
 		};
 	};
 	items: SlimItem[];
@@ -112,10 +115,16 @@ function slimParsedRecord(parsed: unknown, ccn: string): SlimRecord | null {
 	const items: RawItem[] = Array.isArray(p?.items)
 		? (p.items as RawItem[])
 		: [];
-	const seen = new Map<string, RawItem>();
+	// Same rule as scripts/slim_parsed.py: rows are one only when the whole
+	// published row is the same.
+	const seen = new Set<string>();
+	const slim: SlimItem[] = [];
+	const countsByType: Record<string, number> = {};
+	let cptIndexed = 0;
 	let skippedMissingCode = 0;
 	let skippedUnpriced = 0;
 	let skippedType = 0;
+	let skippedRepeat = 0;
 
 	for (const item of items) {
 		const { code, codeType } = displayCodeAndType(item);
@@ -136,32 +145,6 @@ function slimParsedRecord(parsed: unknown, ccn: string): SlimRecord | null {
 			skippedType += 1;
 			continue;
 		}
-		const key = JSON.stringify([
-			code,
-			item?.billing_class ?? "",
-			item?.setting ?? "",
-			// Set only when the parser promoted a CPT/HCPCS code over the
-			// hospital's own; keeps services sharing that code apart.
-			(item as { local_code?: unknown })?.local_code ?? "",
-		]);
-		const prev = seen.get(key);
-		const prevPayerLen =
-			prev && Array.isArray(prev.payer_rates)
-				? (prev.payer_rates as unknown[]).length
-				: 0;
-		if (!prev || payerRates.length > prevPayerLen) {
-			seen.set(key, item);
-		}
-	}
-
-	const slim: SlimItem[] = [];
-	const countsByType: Record<string, number> = {};
-	let cptIndexed = 0;
-	for (const item of seen.values()) {
-		const { code, codeType } = displayCodeAndType(item);
-		const payerRates = Array.isArray(item?.payer_rates)
-			? (item.payer_rates as PayerRate[])
-			: [];
 		const payers: SlimPayer[] = payerRates
 			.filter((payer) => numeric(payer?.rate_dollar) !== null)
 			.sort(
@@ -178,8 +161,8 @@ function slimParsedRecord(parsed: unknown, ccn: string): SlimRecord | null {
 			code,
 			type: codeType,
 			desc: String(item?.description ?? "").slice(0, 100),
-			gross: numeric(item?.gross_charge),
-			cash: numeric(item?.cash_discount),
+			gross,
+			cash,
 			min: numeric(item?.min_negotiated),
 			max: numeric(item?.max_negotiated),
 			pc: payerRates.length,
@@ -187,7 +170,14 @@ function slimParsedRecord(parsed: unknown, ccn: string): SlimRecord | null {
 		if (payers.length) rec.payers = payers;
 		if (item?.billing_class) rec.bc = String(item.billing_class).slice(0, 16);
 		if (item?.setting) rec.s = String(item.setting).slice(0, 3).toLowerCase();
+		if (item?.local_code) rec.lc = String(item.local_code).slice(0, 40);
 
+		const same = JSON.stringify(rec);
+		if (seen.has(same)) {
+			skippedRepeat += 1;
+			continue;
+		}
+		seen.add(same);
 		slim.push(rec);
 		countsByType[codeType] = (countsByType[codeType] ?? 0) + 1;
 		if (CPT_INDEX_TYPES.has(codeType)) cptIndexed += 1;
@@ -214,6 +204,7 @@ function slimParsedRecord(parsed: unknown, ccn: string): SlimRecord | null {
 				missing_code: skippedMissingCode,
 				unpriced: skippedUnpriced,
 				unsupported_type: skippedType,
+				repeated_row: skippedRepeat,
 			},
 		},
 		items: slim,

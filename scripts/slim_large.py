@@ -2,13 +2,11 @@
 
     CCNS=100151 python3 scripts/slim_large.py        (publish_mini.py calls it for large files)
 
-slim_parsed.py must stay byte-identical: the hl-slim kernel refuses any other version of it and every run
-would fall back to Python. So this runs that very file and changes only what json.load returns for a parsed
+The rules live in slim_parsed.py only. This runs that very file and changes only what json.load returns for a parsed
 canonical: a record whose items are read from disk as slim_parsed.py loops over them.
 
 Each item's payer_rates is cut to the rates slim_parsed.py can publish (its top five) while still reporting
-the full count, because the de-duplication map keeps one item per published row and the full lists are most
-of the file. scripts/test_canonical_stream.py fails if slim_parsed.py starts reading more than that.
+the full count, because the full lists are most of the file. scripts/test_canonical_stream.py fails if slim_parsed.py starts reading more than that.
 """
 import json
 import os
