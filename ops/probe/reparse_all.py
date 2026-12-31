@@ -168,19 +168,20 @@ def read_report(run):
 def settle_batch(jobs_path, batch, done):
     """Record a dispatched batch from its run's report. A run that died without one counts as a try for each
     CCN. False when the batch did not finish."""
-    try:
-        with open(jobs_path + ".run") as f: run = f.read().strip()
-    except FileNotFoundError:
-        return False
+    run = path_in(jobs_path + ".run")
+    if not run: return False
     rep = read_report(run)
     status = str(rep.get("status", "no report (the run died)"))
     published = set(rep.get("published") or [])
     finished = bool(published) or status in ("every candidate held", "nothing to publish")
     for c in batch:
+        if done.get(c, {}).get("run") == run: continue                    # recorded before a kill
         state, why = classify(rep.get("ccns", {}).get(c, {}), published, c)
         if not finished and state in ("published", "retry"): state, why = "retry", "batch did not finish: " + status[:200]
         record(c, state, why, done, run=run)
-    for d in ("src", "daytona") + (("prebuilt",) if finished else ()):    # published canonicals are in R2
+    # A consumer that ended between the publish and its last step still needs its pages: recover() stores them.
+    stored = (consume.load("cloud_inflight.json", None) or {}).get("run") != run
+    for d in ("src", "daytona") + (("prebuilt",) if finished and stored else ()):
         shutil.rmtree(os.path.join(run, d), ignore_errors=True)
     return finished
 
@@ -319,11 +320,11 @@ def finish_slot(slot, done, left, t, rc):
 
 def unbuilt_slot(slot, done, count=False):
     """Settle a batch whose preparation gave no build. Each page loses a try, so one that breaks its batch is
-    tried alone next; not when no sandbox answered, unless `count`."""
+    tried alone next; not when no sandbox answered, unless `count`. rc 0 without a build: the consumer took none."""
     jobs, rc = slot["jobs"], slot["proc"].returncode if slot["proc"] else 0
     left = {c: w for c, w in read_left(jobs).items() if c in slot["ccns"]}
     rest = [c for c in slot["ccns"] if c not in left]
-    if count or (os.path.exists(jobs + ".preparing") and not os.path.exists(jobs + ".nobuild")):
+    if count or rc == 0 or (os.path.exists(jobs + ".preparing") and not os.path.exists(jobs + ".nobuild")):
         for c in rest: record(c, "retry", f"batch did not finish: nothing built (rc {rc})", done)
     finish_slot(slot, done, left, time.time(), rc)
     discard(slot)

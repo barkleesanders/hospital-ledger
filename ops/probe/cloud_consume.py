@@ -425,6 +425,12 @@ def new_run():
 STALE, MAX_AGE_S = 3, 48 * 3600         # exit code of a refused build; a source may have changed after two days
 
 
+def note(path, text):
+    """Written whole or not at all: reparse_all.py reads it after a kill."""
+    with open(path + ".tmp", "w") as f: f.write(text)
+    os.replace(path + ".tmp", path)
+
+
 class StaleBuild(Exception):
     """This build may not be published: build it again."""
 
@@ -447,7 +453,10 @@ def take_prepared(run, wanted, alias_bytes, build_id):
     a hold, a denied pair or a takedown since the build counts). StaleBuild for a run that was published
     before, is old, or was built with other inputs or code."""
     if os.path.exists(os.path.join(run, "report.json")): raise StaleBuild("this run has a result already")
-    with open(os.path.join(run, "prepared.json")) as f: p = json.load(f)
+    try:
+        with open(os.path.join(run, "prepared.json")) as f: p = json.load(f)
+        p["batch"], p["timing"]["lane"], p["at"] + 0, p["made_with"]
+    except (OSError, ValueError, KeyError, TypeError) as e: raise StaleBuild(f"prepared.json cannot be used ({type(e).__name__})")
     if p["made_with"] != made_with(build_id, alias_bytes): raise StaleBuild("built with another parser, alias file or page code")
     if time.time() - p["at"] > MAX_AGE_S: raise StaleBuild("built more than two days ago")
     now = {j["ccn"]: j for j in wanted}
@@ -530,13 +539,12 @@ def main():
         if not batch:
             print("nothing to consume"); return 0
         lane = timing["lane"]
-        with open(a.reparse + ".run", "w") as f: f.write(run)
+        note(a.reparse + ".run", run)
     else:
         run = new_run()
         with open(os.path.join(run, "jobs.json"), "w") as f: json.dump(batch, f)
         started = a.reparse and a.reparse + (".preparing" if a.prepare else ".run")
-        if started:
-            with open(started, "w") as f: f.write(run)
+        if started: note(started, run)
         made = made_with(build_id, alias_bytes)                  # read before the build: a deploy during it counts
         aliases = os.path.join(run, "header_aliases.json")       # this run's own copy: another run may be building
         with open(aliases, "wb") as f: f.write(alias_bytes)
@@ -550,10 +558,7 @@ def main():
         lane = timing["lane"]
         timing["prepare_s"] = round(time.time() - t0, 1)
         if a.prepare:
-            path = os.path.join(run, "prepared.json")
-            with open(path + ".tmp", "w") as f:
-                json.dump({"batch": batch, "timing": timing, "at": time.time(), "made_with": made}, f)
-            os.replace(path + ".tmp", path)
+            note(os.path.join(run, "prepared.json"), json.dumps({"batch": batch, "timing": timing, "at": time.time(), "made_with": made}))
             print(f"prepared {run}: {len(batch)} page(s), {timing['prepare_s']}s", flush=True)
             return 0
     if a.live: consume.save("cloud_inflight.json", {"run": run, "batch": batch})

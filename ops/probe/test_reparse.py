@@ -138,6 +138,9 @@ class Jobs(unittest.TestCase):
 
 
 class Driver(unittest.TestCase):
+    def setUp(self): self.runs, reparse_all.RUNS = reparse_all.RUNS, tempfile.mkdtemp()
+    def tearDown(self): reparse_all.RUNS = self.runs
+
     def test_batches_are_bounded_resume_and_retry_alone(self):
         plan = {c: {"url": c, "total": n} for c, n in (("a", 10), ("b", 20), ("c", 100), ("d", 30))}
         self.assertEqual(reparse_all.next_batch(plan, {}, 40, 60), ["a", "b", "d"])
@@ -149,7 +152,7 @@ class Driver(unittest.TestCase):
         self.assertEqual(reparse_all.next_batch(plan, done, 40, 60), [])
 
     def test_report_of_a_run_becomes_the_checkpoint(self):
-        run, jobs = tempfile.mkdtemp(), os.path.join(tempfile.mkdtemp(), "j.json")
+        run, jobs = tempfile.mkdtemp(dir=reparse_all.RUNS), os.path.join(tempfile.mkdtemp(), "j.json")
         with open(jobs + ".run", "w") as f: f.write(run)
         with open(os.path.join(run, "report.json"), "w") as f:
             json.dump({"status": "published and verified live", "published": ["1"],
@@ -160,7 +163,7 @@ class Driver(unittest.TestCase):
                          {"1": "published", "2": "held", "3": "retry", "4": "unchanged", "5": "retry"})
 
     def test_a_dead_run_counts_a_try_and_a_later_recovery_is_seen(self):
-        run, jobs = tempfile.mkdtemp(), os.path.join(tempfile.mkdtemp(), "j.json")
+        run, jobs = tempfile.mkdtemp(dir=reparse_all.RUNS), os.path.join(tempfile.mkdtemp(), "j.json")
         with open(jobs + ".run", "w") as f: f.write(run)
         self.assertFalse(reparse_all.settle_batch(jobs, ["9"], {"9": {"tries": 2}}))
         self.assertEqual(reparse_all.checkpoint()["9"]["state"], "failed")
@@ -192,7 +195,7 @@ class Pipeline(unittest.TestCase):
         reparse_all.quiet_seconds, reparse_all.room_for = lambda now: 0, lambda *a: True
         self.sleep, reparse_all.time.sleep = reparse_all.time.sleep, lambda s: self.naps.append(s)
         self.naps, self.log, self.locked, self.left, self.broken = [], [], 0, {}, set()
-        self.silent, self.refuse = set(), []
+        self.silent, self.empty, self.refuse = set(), set(), []
         reparse_all.consumer = self.consumer
         reparse_all.write("plan.json", {f"{i:06d}": {"url": f"https://x.test/{i}", "total": 10 ** 9} for i in range(12)})
 
@@ -204,6 +207,7 @@ class Pipeline(unittest.TestCase):
         with open(jobs) as f: ccns = [j["ccn"] for j in json.load(f)]
 
         def prepare():
+            if set(ccns) <= self.empty: self.log.append(("nothing", tuple(ccns))); return 0
             run = tempfile.mkdtemp(dir=reparse_all.RUNS)
             with open(jobs + ".preparing", "w") as f: f.write(run)
             if self.broken & set(ccns): self.log.append(("failed", tuple(ccns))); return 1
@@ -220,7 +224,7 @@ class Pipeline(unittest.TestCase):
             left = {c: w for c, w in self.left.items() if c in ccns}
             with open(jobs + ".left", "w") as f: json.dump(left, f)
             with open(jobs + ".run", "w") as f: f.write(mode[1])
-            out = [c for c in ccns if c not in left]
+            out = [c for c in ccns if c not in left and c not in self.empty]         # a mixed batch goes on without them
             with open(os.path.join(mode[1], "report.json"), "w") as f: json.dump({"status": "ok", "published": out, "ccns": {c: {} for c in out}}, f)
             self.log.append(("published", tuple(ccns))); return 0
         return FakeProc(prepare if mode == ("--prepare",) else publish)
@@ -334,6 +338,40 @@ class Pipeline(unittest.TestCase):
         finally: reparse_all.os.remove = remove
         self.assertTrue(seen); self.assertNotIn(jobs, seen[0])
 
+    def published(self, ccns):
+        """A batch the consumer published; prebuilt/ is there and inflight.json names it."""
+        jobs = self.built(ccns); run = reparse_all.path_in(jobs + ".preparing")
+        os.makedirs(os.path.join(run, "prebuilt"))
+        self.consumer(jobs, 40, "auto", "--prepared", run, "--live").wait()
+        reparse_all.write("inflight.json", {"jobs": jobs, "ccns": ccns})
+        return jobs, run
+
+    def test_pages_stay_until_the_consumer_has_stored_them(self):
+        for pending in (True, False):
+            jobs, run = self.published(["000000"])
+            old, reparse_all.consume.load = reparse_all.consume.load, lambda name, default: {"run": run} if pending else default
+            try: self.assertTrue(reparse_all.settle_batch(jobs, ["000000"], {}))
+            finally: reparse_all.consume.load = old
+            self.assertEqual(os.path.isdir(os.path.join(run, "prebuilt")), pending)
+
+    def test_a_batch_the_consumer_takes_nothing_from_ends(self):
+        self.empty = {"000003"}
+        self.assertEqual(reparse_all.run(40, "auto"), 0)
+        self.assertEqual(reparse_all.checkpoint()["000003"]["state"], "failed")
+
+    def test_an_empty_run_file_deletes_nothing(self):
+        here, cwd = tempfile.mkdtemp(), os.getcwd()
+        os.makedirs(os.path.join(here, "src")); jobs = os.path.join(reparse_all.D, "8.json"); open(jobs + ".run", "w").close()
+        os.chdir(here)
+        try: self.assertFalse(reparse_all.settle_batch(jobs, ["000000"], {}))
+        finally: os.chdir(cwd)
+        self.assertTrue(os.path.isdir(os.path.join(here, "src")))
+
+    def test_a_kill_while_recording_counts_one_try(self):
+        jobs, run = self.published(["000000"]); os.remove(os.path.join(run, "report.json"))
+        for _ in range(2): reparse_all.settle_batch(jobs, ["000000"], reparse_all.checkpoint())
+        self.assertEqual(reparse_all.checkpoint()["000000"]["tries"], 1)
+
     def test_stop_lets_a_build_under_way_finish_for_the_next_start(self):
         started = []
         def consumer(jobs, limit, lane, *mode):
@@ -378,6 +416,11 @@ class Prepared(unittest.TestCase):
             try:
                 with self.assertRaises(cloud_consume.StaleBuild): cloud_consume.take_prepared(run, wanted, alias, "B")
             finally: setattr(cloud_consume, name, old)
+        with open(os.path.join(run, "prepared.json")) as f: good = f.read()
+        for bad in ("", "[]", "{}", json.dumps({**json.loads(good), "at": None})):
+            with open(os.path.join(run, "prepared.json"), "w") as f: f.write(bad)
+            with self.assertRaises(cloud_consume.StaleBuild): cloud_consume.take_prepared(run, wanted, alias, "B")
+        with open(os.path.join(run, "prepared.json"), "w") as f: f.write(good)
         open(os.path.join(run, "report.json"), "w").close()                          # published before
         with self.assertRaises(cloud_consume.StaleBuild): cloud_consume.take_prepared(run, wanted, alias, "B")
 
