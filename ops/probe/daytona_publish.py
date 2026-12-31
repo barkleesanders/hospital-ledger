@@ -24,7 +24,7 @@ APP = ("publish_stage.py", "mini_consume.py", "r2_cloud.py", "restore_preflight.
 CHECK_S = 3 * 3600
 STAGE = r"""set -e
 H=/data/home; mkdir -p $H /data/run /data/app /dev/shm/vol; ln -sfn /data /dev/shm/vol/Share; ln -sfn /dev/shm/vol /Volumes
-tar xzf /tmp/in.tgz -C /data && rm /tmp/in.tgz; tar xzf /data/bundle.tgz -C $H
+tar xf /tmp/in.tar -C /data && rm /tmp/in.tar; tar xzf /data/bundle.tgz -C $H
 mkdir -p $H/.local/bin $H/hl-fleet/results $H/tools/hl-r2 $H/hl-publish-tree/data/parsed $H/hl-publish-tree/public/data/prices /data/run/src /data/run/out
 cp /data/app/hl-ingest $H/.local/bin/hl-ingest; cp /data/app/r2_cloud.py $H/tools/hl-r2/r2_put.py
 : > $H/hl-publish-tree/data/_payer_raw.jsonl; : > $H/hl-publish-tree/data/_compliance_per_hospital.jsonl; : > $H/hospital-ledger.env
@@ -93,7 +93,7 @@ def check(run, bundle, mode, work, mem=daytona_reparse.MEM):
     """Run publish_stage.py on a sandbox. Leaves work/{rc,publish.log,overlay/,run/report.json}. Raises when it did not finish."""
     env = dict(os.environ, DT_STATE_DIR=os.path.join(work, "dt"))
     env.pop("HL_PUBLISH_TOKEN", None)                    # nothing started here for the sandbox can pass it on
-    t, tgz = {"mem": mem}, os.path.join(work, "in.tgz")
+    t, tar = {"mem": mem}, os.path.join(work, "in.tar")
 
     def dt(*a):
         r = subprocess.run([daytona_reparse.DT, *a], env=env, capture_output=True, text=True, timeout=CHECK_S + 100)
@@ -102,7 +102,7 @@ def check(run, bundle, mode, work, mem=daytona_reparse.MEM):
 
     prebuilt = os.path.join(run, "prebuilt")
     size = sum(os.path.getsize(os.path.join(d, n)) for top in (prebuilt, os.path.join(run, "pages"), os.path.join(work, "snap")) for d, _, ns in os.walk(top) for n in ns)
-    with tarfile.open(tgz, "w:gz", compresslevel=1) as tf:
+    with tarfile.open(tar, "w") as tf:      # pages and canonicals are gzipped already: packing them again took minutes here
         for n in APP: tf.add(os.path.join(HERE, n), "app/" + n)
         tf.add(os.path.join(LIB, "hl-ingest.x86_64"), "app/hl-ingest")
         tf.add(bundle, "bundle.tgz"); tf.add(os.path.join(work, "snap"), "snap")
@@ -115,7 +115,7 @@ def check(run, bundle, mode, work, mem=daytona_reparse.MEM):
            *daytona_reparse.shape(4 * size, mem))        # canonical copies, pages, out dirs and the reply
         stage = os.path.join(work, "stage.sh")
         with open(stage, "w") as f: f.write(STAGE)
-        dt("put", tgz, "/tmp/in.tgz"); dt("put", stage, "/tmp/stage.sh")
+        dt("put", tar, "/tmp/in.tar"); dt("put", stage, "/tmp/stage.sh")
         t["setup_s"] = round(time.time() - t0, 1); t1 = time.time()
         dt("exec", f"MODE='{mode}' HL_RUN_ID='{os.path.basename(run)}' HL_MAX_RAW_CANONICAL='{os.environ.get('HL_MAX_RAW_CANONICAL', '')}' bash /tmp/stage.sh",
            "--timeout", str(CHECK_S))
@@ -123,7 +123,7 @@ def check(run, bundle, mode, work, mem=daytona_reparse.MEM):
         dt("get", "/tmp/out.tgz", os.path.join(work, "out.tgz"))
         with tarfile.open(os.path.join(work, "out.tgz")) as tf: tf.extractall(work, filter="data")
     finally:
-        for n in ("in.tgz", "out.tgz"):
+        for n in ("in.tar", "out.tgz"):
             if os.path.exists(os.path.join(work, n)): os.remove(os.path.join(work, n))
         try: dt("delete")
         except Exception as e: t["delete_error"] = str(e)[:200]

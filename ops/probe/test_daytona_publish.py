@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Daytona check never holds the token and uploads nothing; the upload from here is exactly the checked files, guarded."""
-import contextlib, gzip, hashlib, http.client, io, json, os, sys, tempfile, threading, types, unittest, urllib.error, urllib.request
+import contextlib, gzip, hashlib, http.client, io, json, os, sys, tarfile, tempfile, threading, types, unittest, urllib.error, urllib.request
 from unittest import mock
 
 os.environ.setdefault("HL_PROBE_STATE", tempfile.mkdtemp())
@@ -241,6 +241,9 @@ class Publish(unittest.TestCase):
         def fake(cmd, env=None, **kw):
             calls.append((cmd, env))
             if cmd[1] == "exec": raise RuntimeError("stop here")
+            if cmd[1] == "put" and len(calls) == 2:      # pages are gzipped already: a second gzip took 161 s of a 392 s publish
+                with tarfile.open(cmd[2], "r:") as tf: self.assertIn("bundle.tgz", tf.getnames())
+                self.assertIn(f"tar xf {cmd[3]} ", D.STAGE)
             for a in cmd:
                 if os.path.isfile(str(a)) and a != D.daytona_reparse.DT:
                     with open(a, "rb") as f: b = f.read()
