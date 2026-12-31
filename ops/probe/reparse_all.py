@@ -4,9 +4,11 @@
 State in ~/.local/state/hl-reparse/: plan.json {ccn: {url, source_updated, total}} read from each live
 record; done.jsonl, one line per finished CCN (the checkpoint; the last line for a CCN wins).
 
-`run` feeds batches to `cloud_consume.py --reparse FILE --live`, so fetch, build, gates, lock and publisher
-are the consumer's own. The consumer lock is held by one batch at a time and no batch starts close to an
-hl-consume tick. Stop it with `touch ~/.local/state/hl-reparse/STOP`; start again to continue.
+`run` feeds batches to `cloud_consume.py --reparse FILE`, so fetch, build, gates, lock and publisher are the
+consumer's own. Up to PREPARING batches are fetched and built ahead (--prepare: no lock, nothing live) while one
+publishes (--prepared RUN --live). Publishing stays one batch at a time under the consumer lock, and none starts
+close to an hl-consume tick. Stop it with `touch ~/.local/state/hl-reparse/STOP`; start again to continue: batches
+already built are kept, half-built ones are done again.
 """
 import collections, datetime, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -21,9 +23,16 @@ NEVER = {"150042", "050616"}                # quarantine; owner keeps 050616 unp
 UNKNOWN_BYTES = 5 * 10**8                   # batch budget for a source the detector never sized
 TICKS_UTC, QUIET_MIN = (1, 7, 13, 19), 30   # hl-consume (05/11/17/23 PT)
 MAX_TRIES = 3
+# Measured 2026-12-31, 58 batches of about 3 GB: fetch, build and copy took a median 273 s, checks and publishing
+# 180 s. Two at a time keep the one publisher busy. READY bounds the built batches that wait on this disk.
+PREPARING, READY = 2, 2
+RUNS = os.path.expanduser("~/.local/share/hl-cloud/runs")
 # reasons that are about this run or this host, not about the file: tried again, up to MAX_TRIES
 TRANSIENT = ("rollback copy", "reparse gate could not judge", "unreadable after", "fetch error", "fetch host error",
-             "validation error", "deny list unreadable", "guard would refuse: guard could not")
+             "validation error", "deny list unreadable", "guard would refuse: guard could not",
+             "moved: ", "live link unreadable")
+# a page that failed for one of these cannot have broken its batch: such pages are tried again together
+TOGETHER = ("unreadable after", "moved: ", "live link unreadable")
 
 
 def read(name, default):
@@ -103,19 +112,21 @@ def plan():
     return missing
 
 
-def next_batch(planned, done, limit, max_bytes):
-    """Smallest sources first. Pages sharing a file stay together. A CCN deferred or errored is retried,
-    alone once it has been deferred, up to MAX_TRIES."""
+def next_batch(planned, done, limit, max_bytes, busy=()):
+    """Smallest sources first, first tries before retries. Pages sharing a file stay together. A CCN deferred
+    or errored is retried up to MAX_TRIES: alone, unless its reason is one that cannot break a batch (TOGETHER).
+    `busy` pages are in a batch already."""
     todo = []
     for c, v in planned.items():
         r = done.get(c)
-        if r and not (r["state"] == "retry" and r.get("tries", 0) < MAX_TRIES): continue
-        todo.append((bool(r), v.get("total") or UNKNOWN_BYTES, v.get("url") or "", c))
-    batch, size = [], 0
-    for retried, n, url, c in sorted(todo):
-        if batch and (retried or size + n > max_bytes or len(batch) >= limit): break
-        batch.append(c); size += n
-        if retried: break
+        if c in busy or r and not (r["state"] == "retry" and r.get("tries", 0) < MAX_TRIES): continue
+        rank = 0 if not r else 1 if str(r.get("why", "")).startswith(TOGETHER) else 2
+        todo.append((rank, v.get("total") or UNKNOWN_BYTES, v.get("url") or "", c))
+    batch, size, kind = [], 0, None
+    for rank, n, url, c in sorted(todo):
+        if batch and (rank != kind or size + n > max_bytes or len(batch) >= limit): break
+        batch.append(c); size += n; kind = rank
+        if rank == 2: break
     return batch
 
 
@@ -173,6 +184,74 @@ def settle_batch(jobs_path, batch, done):
     return finished
 
 
+def follow_moves(left):
+    """A page another run moved to a different file is re-run from the file it shows now."""
+    moved = {c: w[len("moved: "):] for c, w in left.items() if w.startswith("moved: ")}
+    if not moved: return
+    planned = read("plan.json", {})
+    for c, url in moved.items():
+        if c in planned: planned[c] = {**planned[c], "url": url, "total": None}
+    write("plan.json", planned)
+
+
+def path_in(name):
+    """The run directory a consumer wrote to `name`, only when it is one of ours."""
+    try:
+        with open(name) as f: run = os.path.realpath(f.read().strip())
+    except FileNotFoundError:
+        return None
+    return run if os.path.dirname(run) == os.path.realpath(RUNS) else None
+
+
+def discard(slot):
+    """Remove what a failed or half-done preparation left on this disk. It published nothing."""
+    run = path_in(slot["jobs"] + ".preparing")
+    if run and not os.path.exists(os.path.join(run, "report.json")): shutil.rmtree(run, ignore_errors=True)
+
+
+def ready(slot):
+    run = path_in(slot["jobs"] + ".preparing")
+    return run if run and os.path.exists(os.path.join(run, "prepared.json")) else None
+
+
+def save_slots(slots):
+    write("preparing.json", [{"jobs": s["jobs"], "ccns": s["ccns"]} for s in slots])
+
+
+def start(ccns, planned, limit, lane):
+    """Begin fetching and building a batch beside whatever is publishing."""
+    os.makedirs(os.path.join(D, "batches"), exist_ok=True)
+    n = int(time.time())
+    while os.path.exists(os.path.join(D, "batches", f"{n}.json")): n += 1
+    jobs = os.path.join(D, "batches", f"{n}.json")
+    with open(jobs, "w") as f:
+        json.dump([{"ccn": c, "url": planned[c]["url"], "total": planned[c].get("total") or 0} for c in ccns], f)
+    slot = {"jobs": jobs, "ccns": ccns}
+    slot["proc"] = consumer(jobs, limit, lane, "--prepare")
+    return slot
+
+
+def consumer(jobs, limit, lane, *mode):
+    return subprocess.Popen([sys.executable, os.path.join(HERE, "cloud_consume.py"), "--reparse", jobs,
+                             "--limit", str(limit), "--lane", lane, *mode])
+
+
+def room_for(ccns, planned, slots):
+    """A second preparation starts only when the sources of all of them fit on this disk beside the reserve."""
+    working = [s for s in slots if s.get("proc") and s["proc"].poll() is None]
+    if not working: return True
+    size = lambda cs: sum(planned.get(c, {}).get("total") or UNKNOWN_BYTES for c in cs)
+    from mini_consume import disk_budget             # sources, and the packed copy sent to Daytona
+    return 1.5 * (size(ccns) + sum(size(s["ccns"]) for s in working)) <= disk_budget(os.path.join(os.path.dirname(RUNS), "x"))
+
+
+def read_left(jobs):
+    try:
+        with open(jobs + ".left") as f: return json.load(f)
+    except FileNotFoundError:
+        return {}
+
+
 def reconcile():
     """A publish the consumer finished later (recover()) is recorded as published."""
     for c, r in checkpoint().items():
@@ -181,52 +260,78 @@ def reconcile():
 
 
 def run(limit, lane):
-    bad = 0
-    while not os.path.exists(os.path.join(D, "STOP")):
-        reconcile()
-        planned, done = read("plan.json", {}), checkpoint()
-        inflight = read("inflight.json", None)
-        if inflight:       # a killed driver: the consumer may have finished (or recovered) the batch
-            settle_batch(inflight["jobs"], inflight["ccns"], done)
-            os.remove(os.path.join(D, "inflight.json")); continue
-        ccns = next_batch(planned, done, limit, consume.MAX_BATCH_BYTES)
-        if not ccns:
-            print("reparse: every planned page has a result", flush=True); return 0
-        wait = quiet_seconds(datetime.datetime.now(datetime.timezone.utc))
-        if wait:
-            print(f"reparse: leaving room for hl-consume, waiting {wait}s", flush=True); time.sleep(wait); continue
-        jobs = os.path.join(D, "batches", f"{int(time.time())}.json")
-        os.makedirs(os.path.dirname(jobs), exist_ok=True)
-        with open(jobs, "w") as f:
-            json.dump([{"ccn": c, "url": planned[c]["url"], "total": planned[c].get("total") or 0} for c in ccns], f)
-        write("inflight.json", {"jobs": jobs, "ccns": ccns})
-        t = time.time()
-        rc = subprocess.run([sys.executable, os.path.join(HERE, "cloud_consume.py"), "--reparse", jobs,
-                             "--limit", str(limit), "--lane", lane, "--live"]).returncode
-        left = []
-        try:
-            with open(jobs + ".left") as f: left = json.load(f).items()
-        except FileNotFoundError:
-            pass
-        for c, why in left: record(c, *classify({"hold": why}, (), c), done)
-        ran = os.path.exists(jobs + ".run")
-        left = list(left)
-        ok = settle_batch(jobs, [c for c in ccns if c not in dict(left)], done) if ran else False
-        os.remove(os.path.join(D, "inflight.json"))
-        states = collections.Counter(r["state"] for c, r in checkpoint().items() if c in ccns)
-        print(f"reparse: batch of {len(ccns)} rc={rc} {round(time.time() - t)}s {dict(states)}; "
-              f"{len(checkpoint())}/{len(planned)} recorded", flush=True)
-        if ok or (not ran and len(left) == len(ccns) and not any(w.startswith("deny list") for _, w in left)):
-            bad = 0
-        elif not ran and rc == 0:
-            print("reparse: the consumer did not start a run (lock held); waiting", flush=True); time.sleep(240)
-        else:
+    bad, slots = 0, []
+    for old in read("preparing.json", []):       # built before a restart: still good; half built: done again
+        if ready(old): slots.append({**old, "proc": None})
+        else: discard(old)
+    save_slots(slots)
+    try:
+        while not os.path.exists(os.path.join(D, "STOP")):
+            reconcile()
+            planned, done = read("plan.json", {}), checkpoint()
+            inflight = read("inflight.json", None)
+            if inflight:       # a killed driver: the consumer may have finished (or recovered) the batch
+                if os.path.exists(inflight["jobs"] + ".run"):          # without it nothing began: the built batch is still good
+                    settle_batch(inflight["jobs"], inflight["ccns"], done)
+                    slots = [s for s in slots if s["jobs"] != inflight["jobs"]]; save_slots(slots)
+                os.remove(os.path.join(D, "inflight.json")); continue
+            working = [s for s in slots if s["proc"] and s["proc"].poll() is None]
+            if len(working) < PREPARING and len(slots) < PREPARING + READY:
+                busy = {c for s in slots for c in s["ccns"]}
+                ccns = next_batch(planned, done, limit, consume.MAX_BATCH_BYTES, busy)
+                if ccns and room_for(ccns, planned, slots):
+                    slots.append(start(ccns, planned, limit, lane)); save_slots(slots); continue
+                if not ccns and not slots:
+                    print("reparse: every planned page has a result", flush=True); return 0
+            slot = next((s for s in slots if not s["proc"] or s["proc"].poll() is not None), None)
+            if not slot: time.sleep(5); continue
+            outcome = publish_slot(slot, limit, lane, done)
+            if outcome == "waiting": continue
+            slots.remove(slot); save_slots(slots)
+            if outcome == "ok": bad = 0; continue
             bad += 1
             if bad >= 8:
                 print("reparse: 8 batches in a row failed; stopping", file=sys.stderr); return 1
             time.sleep(min(1800, 120 * bad))
-    print("reparse: STOP file present", flush=True)
-    return 0
+        print("reparse: STOP file present", flush=True)
+        return 0
+    finally:                                     # built batches stay for the next start
+        for s in slots:
+            if s["proc"] and s["proc"].poll() is None: s["proc"].terminate(); s["proc"].wait(); discard(s)
+
+
+def publish_slot(slot, limit, lane, done):
+    """Publish a batch whose preparation ended. "ok", "bad", or "waiting" when it could not start yet."""
+    jobs, ccns, built = slot["jobs"], slot["ccns"], ready(slot)
+    t, rc = time.time(), slot["proc"].returncode if slot["proc"] else 0
+    if built:
+        wait = quiet_seconds(datetime.datetime.now(datetime.timezone.utc))
+        if wait:
+            print(f"reparse: leaving room for hl-consume, waiting {wait}s", flush=True); time.sleep(wait); return "waiting"
+        slot.setdefault("left", read_left(jobs))          # left out when it was prepared; the publish step writes its own list
+        if os.path.exists(jobs + ".left"): os.remove(jobs + ".left")
+        write("inflight.json", {"jobs": jobs, "ccns": ccns})
+        rc = consumer(jobs, limit, lane, "--prepared", built, "--live").wait()
+        ran = os.path.exists(jobs + ".run")
+        if not ran and rc == 0 and not os.path.exists(jobs + ".left"):
+            os.remove(os.path.join(D, "inflight.json"))
+            print("reparse: the consumer did not start a run (lock held); waiting", flush=True); time.sleep(60); return "waiting"
+    else:
+        ran = False
+    left = {c: w for c, w in {**slot.get("left", {}), **read_left(jobs)}.items() if c in ccns}
+    for c, why in left.items(): record(c, *classify({"hold": why}, (), c), done)
+    follow_moves(left)
+    rest = [c for c in ccns if c not in left]
+    ok = settle_batch(jobs, rest, done) if ran else not rest
+    if not ran and rest and len(rest) == 1:      # a page whose own preparation fails must not be picked for ever
+        record(rest[0], "retry", f"batch did not finish: nothing built (rc {rc})", done)
+    if built and not ran: shutil.rmtree(built, ignore_errors=True)
+    if not built: discard(slot)
+    if os.path.exists(os.path.join(D, "inflight.json")): os.remove(os.path.join(D, "inflight.json"))
+    states = collections.Counter(r["state"] for c, r in checkpoint().items() if c in ccns)
+    print(f"reparse: batch of {len(ccns)} rc={rc} {round(time.time() - t)}s {dict(states)}; "
+          f"{len(checkpoint())}/{len(read('plan.json', {}))} recorded", flush=True)
+    return "bad" if not ok or any(w.startswith("deny list") for w in left.values()) else "ok"
 
 
 def reason(why):

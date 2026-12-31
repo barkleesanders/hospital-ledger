@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Re-run of live pages: nothing lost, older never accepted, rollback saved first, checkpoint resumes."""
-import datetime, json, os, sys, tempfile, unittest
+import hashlib, datetime, json, os, sys, tempfile, unittest
 os.environ.setdefault("HL_PROBE_STATE", tempfile.mkdtemp())
 os.environ["HL_REPARSE_STATE"] = tempfile.mkdtemp()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -173,6 +173,142 @@ class Driver(unittest.TestCase):
         at = lambda h, m: datetime.datetime(2026, 12, 30, h, m, tzinfo=datetime.timezone.utc)
         self.assertGreater(reparse_all.quiet_seconds(at(0, 50)), 600)
         self.assertEqual(reparse_all.quiet_seconds(at(3, 0)), 0)
+
+
+class FakeProc:
+    def __init__(self, act): self.act, self.returncode = act, None
+    def poll(self):
+        if self.returncode is None: self.returncode = self.act()
+        return self.returncode
+    wait = poll
+    def terminate(self): self.returncode = -15
+
+
+class Pipeline(unittest.TestCase):
+    """reparse_all.run() with a stand-in for cloud_consume.py that follows its file protocol."""
+    def setUp(self):
+        self.saved = {k: getattr(reparse_all, k) for k in ("D", "RUNS", "consumer", "quiet_seconds", "room_for")}
+        reparse_all.D, reparse_all.RUNS = tempfile.mkdtemp(), tempfile.mkdtemp()
+        reparse_all.quiet_seconds, reparse_all.room_for = lambda now: 0, lambda *a: True
+        self.sleep, reparse_all.time.sleep = reparse_all.time.sleep, lambda s: self.naps.append(s)
+        self.naps, self.log, self.locked, self.left, self.fail = [], [], 0, {}, set()
+        reparse_all.consumer = self.consumer
+        reparse_all.write("plan.json", {f"{i:06d}": {"url": f"https://x.test/{i}", "total": 10 ** 9} for i in range(12)})
+
+    def tearDown(self):
+        reparse_all.time.sleep = self.sleep
+        for k, v in self.saved.items(): setattr(reparse_all, k, v)
+
+    def consumer(self, jobs, limit, lane, *mode):
+        with open(jobs) as f: ccns = [j["ccn"] for j in json.load(f)]
+
+        def prepare():
+            if self.fail & set(ccns): return 1
+            run = tempfile.mkdtemp(dir=reparse_all.RUNS)
+            with open(jobs + ".preparing", "w") as f: f.write(run)
+            with open(os.path.join(run, "prepared.json"), "w") as f: json.dump({}, f)
+            self.log.append(("prepared", tuple(ccns))); return 0
+
+        def publish():
+            if self.locked: self.locked -= 1; return 0
+            self.assertIn("--live", mode)
+            left = {c: w for c, w in self.left.items() if c in ccns}
+            with open(jobs + ".left", "w") as f: json.dump(left, f)
+            with open(jobs + ".run", "w") as f: f.write(mode[1])
+            out = [c for c in ccns if c not in left]
+            with open(os.path.join(mode[1], "report.json"), "w") as f: json.dump({"status": "ok", "published": out, "ccns": {c: {} for c in out}}, f)
+            self.log.append(("published", tuple(ccns))); return 0
+        return FakeProc(prepare if mode == ("--prepare",) else publish)
+
+    def test_every_page_is_published_once_and_batches_are_built_ahead(self):
+        self.assertEqual(reparse_all.run(40, "auto"), 0)
+        out = [c for kind, ccns in self.log if kind == "published" for c in ccns]
+        self.assertEqual(sorted(out), sorted(reparse_all.read("plan.json", {})))
+        kinds = [k for k, _ in self.log]
+        self.assertEqual(kinds[:2], ["prepared", "prepared"])                        # the second is built before the first publishes
+        for i, (kind, ccns) in enumerate(self.log):
+            if kind == "published": self.assertIn(("prepared", ccns), self.log[:i])
+        self.assertEqual({r["state"] for r in reparse_all.checkpoint().values()}, {"published"})
+
+    def test_a_held_lock_keeps_the_built_batch_and_records_nothing(self):
+        self.locked, self.left = 2, {"000000": "moved: https://x.test/new"}
+        self.assertEqual(reparse_all.run(40, "auto"), 0)
+        self.assertEqual(self.naps.count(60), 2)
+        self.assertEqual(sum(1 for k, c in self.log if k == "prepared" and "000001" in c), 1)
+
+    def test_a_moved_page_is_run_again_from_its_new_file(self):
+        self.left = {"000000": "moved: https://x.test/new"}
+        reparse_all.publish_slot({"jobs": self.built(["000000", "000001"]), "ccns": ["000000", "000001"], "proc": None}, 40, "auto", {})
+        self.assertEqual(reparse_all.read("plan.json", {})["000000"]["url"], "https://x.test/new")
+        done = reparse_all.checkpoint()
+        self.assertEqual((done["000000"]["state"], done["000001"]["state"]), ("retry", "published"))
+
+    def built(self, ccns):
+        jobs = os.path.join(reparse_all.D, "1.json")
+        with open(jobs, "w") as f: json.dump([{"ccn": c} for c in ccns], f)
+        self.consumer(jobs, 40, "auto", "--prepare").wait()
+        return jobs
+
+    def test_a_restart_keeps_a_built_batch_and_drops_a_half_built_one(self):
+        jobs, half = self.built(["000000"]), tempfile.mkdtemp(dir=reparse_all.RUNS)
+        with open(jobs + "2.preparing", "w") as f: f.write(half)
+        reparse_all.write("preparing.json", [{"jobs": jobs, "ccns": ["000000"]}, {"jobs": jobs + "2", "ccns": ["000001"]}])
+        reparse_all.write("inflight.json", {"jobs": jobs, "ccns": ["000000"]})      # killed before the consumer began
+        self.log.clear()
+        self.assertEqual(reparse_all.run(40, "auto"), 0)
+        self.assertFalse(os.path.exists(half))
+        self.assertEqual(sum("000000" in c for k, c in self.log), 1)                 # published, not built again
+        self.assertEqual(sum("000001" in c for k, c in self.log), 2)
+
+    def test_discard_never_leaves_the_runs_folder(self):
+        outside, jobs = tempfile.mkdtemp(), os.path.join(reparse_all.D, "9.json")
+        with open(jobs + ".preparing", "w") as f: f.write(outside)
+        reparse_all.discard({"jobs": jobs})
+        self.assertTrue(os.path.isdir(outside))
+
+    def test_a_failing_batch_stops_the_run_and_a_lone_page_is_counted(self):
+        self.fail = set(reparse_all.read("plan.json", {}))
+        self.assertEqual(reparse_all.run(40, "auto"), 1)
+        self.assertEqual(reparse_all.checkpoint(), {})
+        reparse_all.publish_slot(reparse_all.start(["000003"], reparse_all.read("plan.json", {}), 40, "auto"), 40, "auto", {})
+        self.assertEqual(reparse_all.checkpoint()["000003"]["state"], "retry")
+
+
+class Prepared(unittest.TestCase):
+    def test_unreadable_pages_are_retried_together_and_busy_pages_never_picked(self):
+        plan = {c: {"url": c, "total": 10} for c in "abcd"}
+        done = {"a": {"state": "retry", "tries": 1, "why": "unreadable after 3 methods: x"},
+                "b": {"state": "retry", "tries": 1, "why": "unreadable after 3 methods: y"},
+                "c": {"state": "retry", "tries": 1, "why": "batch did not finish: z"}}
+        self.assertEqual(reparse_all.next_batch(plan, done, 40, 60), ["d"])
+        self.assertEqual(reparse_all.next_batch(plan, done, 40, 60, {"d"}), ["a", "b"])
+        self.assertEqual(reparse_all.next_batch(plan, done, 40, 60, set("abd")), ["c"])
+
+    def test_a_page_moved_to_another_file_is_not_put_back(self):
+        jobs = [{"ccn": c, "url": f"https://x.test/{c}"} for c in "123"]
+        keep, left = cloud_consume.not_moved(jobs, {"1": "https://x.test/1", "2": "https://x.test/other"})
+        self.assertEqual([j["ccn"] for j in keep], ["1"])
+        self.assertEqual(left, {"2": "moved: https://x.test/other", "3": "live link unreadable"})
+
+    def test_a_prepared_run_is_checked_again_before_it_publishes(self):
+        run, alias = tempfile.mkdtemp(), b"{}"
+        batch = [{"ccn": c, "url": f"https://x.test/{c}", "name": c, "why": "reparse"} for c in "123"]
+        with open(os.path.join(run, "prepared.json"), "w") as f:
+            json.dump({"batch": batch, "timing": {"lane": "daytona"}, "build_id": "B", "aliases_sha256": hashlib.sha256(alias).hexdigest()}, f)
+        wanted = [{**batch[0], "floor": "2026-01-01"}, {**batch[1], "url": "https://x.test/new"}]     # 3 is held or denied now
+        got, _ = cloud_consume.take_prepared(run, wanted, alias, "B")
+        self.assertEqual([(j["ccn"], j["floor"]) for j in got], [("1", "2026-01-01")])
+        with open(os.path.join(run, "jobs.json")) as f: self.assertEqual(json.load(f), got)
+        for a, b in ((alias, "C"), (b"{1}", "B")):
+            with self.assertRaises(SystemExit): cloud_consume.take_prepared(run, wanted, a, b)
+
+    def test_prepare_never_goes_with_live(self):
+        for args in (["--prepare"], ["--reparse", "x", "--prepare", "--live"], ["--prepared", "r"]):
+            argv, sys.argv = sys.argv, ["cloud_consume.py", *args]
+            try:
+                with self.assertRaises(SystemExit) as e: cloud_consume.main()
+                self.assertIn("--prepare", str(e.exception))
+            finally: sys.argv = argv
 
 
 if __name__ == "__main__":

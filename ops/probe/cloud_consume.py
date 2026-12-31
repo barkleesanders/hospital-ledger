@@ -11,7 +11,9 @@ publish_stage.py (the Mini consumer and publisher code) in another sandbox, and 
 hl-publish Worker (daytona_publish.py). --lane oracle and --restore still run publish_stage.py in a container here.
 Selection, skips and ack are consume.py's. An interrupted live publish is finished first.
 """
-import argparse, datetime, fcntl, json, math, os, re, resource, subprocess, sys, tarfile, tempfile, time, urllib.request
+import argparse, datetime, fcntl, hashlib, json, math, os, re, resource, subprocess, sys, tarfile, tempfile, time, urllib.request
+
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -343,6 +345,99 @@ def reparse_jobs(path, holds, names, denied):
     return jobs, left
 
 
+def live_urls(batch):
+    """{ccn: source_url} the live pages show now, for the pages that could be read."""
+    def one(j):
+        req = urllib.request.Request(f"https://hospitalledger.com/api/prices/{j['ccn']}?cb={time.time_ns()}", headers={"User-Agent": "hl-consume/1"})
+        for i in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r: head = r.read(4096)     # the header fields precede `items`
+                m = re.search(rb'"source_url"\s*:\s*("(?:[^"\\]|\\.)*")', head)
+                return j["ccn"], json.loads(m.group(1)) if m else None
+            except (OSError, ValueError):
+                time.sleep(2 * (i + 1))
+        return j["ccn"], None
+    with ThreadPoolExecutor(8) as ex: return {c: u for c, u in ex.map(one, batch) if u}
+
+
+def not_moved(batch, shown):
+    """(jobs, {ccn: why left out}): a page another run has since moved to a different file is not put back.
+    A page whose link could not be read is left out as well."""
+    keep, left = [], {}
+    for j in batch:
+        url = shown.get(j["ccn"])
+        if url is None: left[j["ccn"]] = "live link unreadable"
+        elif url != j["url"]: left[j["ccn"]] = "moved: " + url
+        else: keep.append(j)
+    return keep, left
+
+
+def build_batch(run, batch, asked, aliases, build_id, source, on_nobuild=lambda ok: None):
+    """Fetch and build `batch` into run/{jobs.json,reparse.jsonl,prebuilt} and copy that to R2 staging. Reads and
+    writes nothing live. -> timing"""
+    r = sh([sys.executable, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True)
+    fetched = json.loads(r.stdout.strip().splitlines()[-1])
+    deferred = dict(fetched.get("deferred") or {})
+    sizes = {j["ccn"]: os.path.getsize(os.path.join(run, "src", j["ccn"])) for j in batch
+             if j["ccn"] not in fetched["failed"] and j["ccn"] not in deferred}
+    keep, too_big = fit_build(sizes)
+    deferred.update(too_big)
+    for c in too_big: os.remove(os.path.join(run, "src", c))
+    for c, why in deferred.items(): print(f"DEFERRED {c}: {why}", file=sys.stderr, flush=True)
+    ok = [j for j in batch if j["ccn"] in keep]
+    with open(os.path.join(run, "jobs.fetched.json"), "w") as f: json.dump(ok, f)
+    lane, n = pick_lane(asked, {c: sizes[c] for c in keep})
+    timing = {"fetch_s": fetched["fetch_s"], "bytes": fetched["bytes"], "lane": lane, "sandboxes": n, "state_from": source}
+    t, cpu = time.time(), child_cpu()
+    if ok:
+        try:
+            reparse(run, lane, aliases)
+        except NoBuild:
+            on_nobuild(ok)
+            raise
+    else:
+        os.makedirs(os.path.join(run, "prebuilt"), exist_ok=True); open(os.path.join(run, "reparse.jsonl"), "w").close()
+    timing["build_s"] = round(time.time() - t, 1)
+    if lane == "daytona": timing["host_cpu_s"] = round(child_cpu() - cpu, 1)      # what the build still cost this host
+    lines = {}
+    with open(os.path.join(run, "reparse.jsonl")) as f:
+        for r in map(json.loads, f): lines[r["ccn"]] = r
+    for c, why in fetched["failed"].items(): lines[c] = {"ccn": c, "skip": why}
+    for c, why in deferred.items(): lines[c] = {"ccn": c, "defer": why}
+    other = sorted({r["build_id"] for r in lines.values() if r.get("build_id") not in (None, build_id)})
+    if other: raise SystemExit(f"a lane built with parser {other}, not {build_id}; nothing staged or published")
+    with open(os.path.join(run, "reparse.jsonl"), "w") as f: f.writelines(json.dumps(r) + "\n" for r in lines.values())
+    sh(["rm", "-rf", os.path.join(run, "src"), os.path.join(run, "daytona"),
+        *([os.path.join(run, "pages")] if publisher(lane, batch) is publish else [])])          # the container builds its own
+    t = time.time(); stage(run, f"_pipeline/staging/{os.path.basename(run)}"); timing["stage_s"] = round(time.time() - t, 1)
+    return timing
+
+
+def new_run():
+    while True:                                          # two preparations may start in the same second
+        run = os.path.join(RUNS, f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}")
+        try: os.makedirs(run)
+        except FileExistsError: time.sleep(1); continue
+        os.makedirs(os.path.join(run, "src"))
+        return run
+
+
+def aliases_sha(run):
+    with open(os.path.join(run, "header_aliases.json"), "rb") as f: return hashlib.sha256(f.read()).hexdigest()
+
+
+def take_prepared(run, wanted, alias_bytes, build_id):
+    """(batch, timing) of a run made by --prepare, cut down to the pages in `wanted` (chosen again just now, so
+    a hold, a denied pair or a takedown since the build counts). Refuses a run built with other inputs."""
+    with open(os.path.join(run, "prepared.json")) as f: p = json.load(f)
+    if p["build_id"] != build_id or p["aliases_sha256"] != hashlib.sha256(alias_bytes).hexdigest():
+        raise SystemExit("prepared with another parser build or alias file; prepare it again")
+    now = {j["ccn"]: j for j in wanted}
+    batch = [{**now[j["ccn"]], "name": j["name"]} for j in p["batch"] if j["ccn"] in now and now[j["ccn"]]["url"] == j["url"]]
+    with open(os.path.join(run, "jobs.json"), "w") as f: json.dump(batch, f)
+    return batch, p["timing"]
+
+
 def child_cpu():
     u = resource.getrusage(resource.RUSAGE_CHILDREN)
     return u.ru_utime + u.ru_stime
@@ -357,7 +452,12 @@ def main():
     ap.add_argument("--restore", metavar="SOURCED_JSON",
                     help="republish unpublished CCNs from verified replacement URLs (consume.restore_batch); at most 10 a run")
     ap.add_argument("--reparse", metavar="JOBS_JSON", help="re-run these live pages from their own source files (reparse_all.py)")
+    ap.add_argument("--prepare", action="store_true", help="with --reparse: fetch and build only, and leave the run for --prepared. "
+                    "Takes no lock and touches nothing live, so it can go on while another batch publishes")
+    ap.add_argument("--prepared", metavar="RUN_DIR", help="with --reparse: publish a run made by --prepare")
     a = ap.parse_args()
+    if (a.prepare or a.prepared) and not a.reparse: raise SystemExit("--prepare and --prepared go with --reparse")
+    if a.prepare and (a.live or a.prepared): raise SystemExit("--prepare only builds: not with --live or --prepared")
     raised = os.environ.pop("HL_MAX_RAW_CANONICAL", None)     # put back below, once the batch is that one hospital
     if raised and (a.reparse or not re.fullmatch(r"\w{6}", a.ccns or "")):
         raise SystemExit("HL_MAX_RAW_CANONICAL lifts the size hold for one hospital: name it with --ccns (not with --reparse)")
@@ -371,8 +471,6 @@ def main():
     with tarfile.open(bundle) as tf:
         text = tf.extractfile("hl-fleet/adjudicated_holds.txt").read().decode()
         alias_bytes = tf.extractfile("hl-fleet/data/header_aliases.json").read()
-    aliases = os.path.join(os.path.dirname(bundle), "header_aliases.json")
-    with open(aliases, "wb") as f: f.write(alias_bytes)
     ours = subprocess.run([os.path.join(LIB, "hl-ingest"), "--version"], capture_output=True, text=True, check=True).stdout.split()[-1]
     if ours != build_id:
         raise SystemExit(f"parser build {ours} differs from the state bundle's {build_id}; run build_ingest.sh (failing closed)")
@@ -386,6 +484,8 @@ def main():
     capacity = host_capacity()
     if a.reparse:
         batch, left = reparse_jobs(a.reparse, holds, names, denied_pairs())
+        batch, moved = not_moved(batch, live_urls(batch))
+        left.update(moved)
         for c, why in sorted(left.items()): print(f"reparse: {c} left out: {why}", flush=True)
         with open(a.reparse + ".left", "w") as f: json.dump(left, f)
     elif a.restore:
@@ -403,49 +503,37 @@ def main():
     if raised:
         if [j["ccn"] for j in batch] != [a.ccns]: raise SystemExit(f"size hold not lifted: the batch is not just {a.ccns}")
         os.environ["HL_MAX_RAW_CANONICAL"] = raised
-    stamp = f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}"
-    run = os.path.join(RUNS, stamp); os.makedirs(os.path.join(run, "src"))
-    with open(os.path.join(run, "jobs.json"), "w") as f: json.dump(batch, f)
-    if a.reparse:
-        with open(a.reparse + ".run", "w") as f: f.write(run)
     t0 = time.time()
-    r = sh([sys.executable, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True)
-    fetched = json.loads(r.stdout.strip().splitlines()[-1])
-    deferred = dict(fetched.get("deferred") or {})
-    sizes = {j["ccn"]: os.path.getsize(os.path.join(run, "src", j["ccn"])) for j in batch
-             if j["ccn"] not in fetched["failed"] and j["ccn"] not in deferred}
-    keep, too_big = fit_build(sizes)
-    deferred.update(too_big)
-    for c in too_big: os.remove(os.path.join(run, "src", c))
-    for c, why in deferred.items(): print(f"DEFERRED {c}: {why}", file=sys.stderr, flush=True)
-    ok = [j for j in batch if j["ccn"] in keep]
-    with open(os.path.join(run, "jobs.fetched.json"), "w") as f: json.dump(ok, f)
-    lane, n = pick_lane(a.lane, {c: sizes[c] for c in keep})
-    timing = {"fetch_s": fetched["fetch_s"], "bytes": fetched["bytes"], "lane": lane, "sandboxes": n, "state_from": source}
-    t, cpu = time.time(), child_cpu()
-    if ok:
-        try:
-            reparse(run, lane, aliases)
-        except NoBuild:
+    if a.prepared:
+        run = os.path.abspath(a.prepared)
+        batch, timing = take_prepared(run, batch, alias_bytes, build_id)
+        if not batch:
+            print("nothing to consume"); return 0
+        lane = timing["lane"]
+        with open(a.reparse + ".run", "w") as f: f.write(run)
+    else:
+        run = new_run()
+        with open(os.path.join(run, "jobs.json"), "w") as f: json.dump(batch, f)
+        started = a.reparse and a.reparse + (".preparing" if a.prepare else ".run")
+        if started:
+            with open(started, "w") as f: f.write(run)
+        aliases = os.path.join(run, "header_aliases.json")       # this run's own copy: another run may be building
+        with open(aliases, "wb") as f: f.write(alias_bytes)
+
+        def nobuild(ok):
             # Without the .run file reparse_all.py backs off and counts no try against these pages. A page
             # that failed alone does count: it may be the cause, and must not be picked first for ever.
-            if a.reparse and len(ok) > 1: os.remove(a.reparse + ".run")
-            raise
-    else:
-        os.makedirs(os.path.join(run, "prebuilt"), exist_ok=True); open(os.path.join(run, "reparse.jsonl"), "w").close()
-    timing["build_s"] = round(time.time() - t, 1)
-    if lane == "daytona": timing["host_cpu_s"] = round(child_cpu() - cpu, 1)      # what the build still cost this host
-    lines = {}
-    with open(os.path.join(run, "reparse.jsonl")) as f:
-        for r in map(json.loads, f): lines[r["ccn"]] = r
-    for c, why in fetched["failed"].items(): lines[c] = {"ccn": c, "skip": why}
-    for c, why in deferred.items(): lines[c] = {"ccn": c, "defer": why}
-    other = sorted({r["build_id"] for r in lines.values() if r.get("build_id") not in (None, build_id)})
-    if other: raise SystemExit(f"a lane built with parser {other}, not {build_id}; nothing staged or published")
-    with open(os.path.join(run, "reparse.jsonl"), "w") as f: f.writelines(json.dumps(r) + "\n" for r in lines.values())
-    sh(["rm", "-rf", os.path.join(run, "src"), os.path.join(run, "daytona"),
-        *([os.path.join(run, "pages")] if publisher(lane, batch) is publish else [])])          # the container builds its own
-    t = time.time(); stage(run, f"_pipeline/staging/{stamp}"); timing["stage_s"] = round(time.time() - t, 1)
+            if started and len(ok) > 1: os.remove(started)
+        timing = build_batch(run, batch, a.lane, aliases, build_id, source, nobuild)
+        lane = timing["lane"]
+        timing["prepare_s"] = round(time.time() - t0, 1)
+        if a.prepare:
+            path = os.path.join(run, "prepared.json")
+            with open(path + ".tmp", "w") as f:
+                json.dump({"batch": batch, "timing": timing, "build_id": build_id, "aliases_sha256": aliases_sha(run)}, f)
+            os.replace(path + ".tmp", path)
+            print(f"prepared {run}: {len(batch)} page(s), {timing['prepare_s']}s", flush=True)
+            return 0
     if a.live: consume.save("cloud_inflight.json", {"run": run, "batch": batch})
     t = time.time(); rc = publisher(lane, batch)(run, bundle, "--live" if a.live else ""); timing["publish_s"] = round(time.time() - t, 1)
     timing["total_s"] = round(time.time() - t0, 1)
@@ -455,7 +543,7 @@ def main():
     rep = settle(run, batch, a.live)
     rep.update(rc=rc, run_dir=run, cloud=timing, at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))
     if a.live and not unfinished: os.remove(os.path.join(S, "cloud_inflight.json"))
-    r2_cloud.put(os.path.join(run, "report.json"), f"_pipeline/staging/{stamp}/report.json")
+    r2_cloud.put(os.path.join(run, "report.json"), f"_pipeline/staging/{os.path.basename(run)}/report.json")
     with open(os.path.join(S, "consume.jsonl"), "a") as f: f.write(json.dumps(rep) + "\n")
     print(json.dumps(rep, indent=1))
     return rc
