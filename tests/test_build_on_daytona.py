@@ -45,10 +45,11 @@ class Batch(unittest.TestCase):
                 tf.add(path, "hl-fleet/" + ("data/" if name.endswith("json") else "") + name)
         self.fanouts, self.boxes, self.published = [], [], []
 
-    def run_batch(self, sizes, attempts=(), lane="auto"):
+    def run_batch(self, sizes, attempts=(), lane="auto", mode=()):
         """attempts[k](ccns) -> (rc, [lines]) of the k-th Daytona fan-out; the default builds everything."""
         jobs = os.path.join(self.tmp, "jobs.json")
-        self.runs = tempfile.mkdtemp(dir=self.tmp)                   # run directories are named by the second
+        if "--prepared" not in mode:
+            self.runs = tempfile.mkdtemp(dir=self.tmp)               # run directories are named by the second
         with open(jobs, "w") as f:
             json.dump([], f)
         batch = [{"ccn": c, "name": c, "url": "https://x.test/" + c, "why": "reparse", "total": 0, "head_sha": "r"} for c in sizes]
@@ -100,11 +101,12 @@ class Batch(unittest.TestCase):
         index.__enter__.return_value.read.return_value = b'{"hospitals": []}'
         self.staged = mock.Mock()
         with mock.patch.dict(os.environ, {"HOME": self.tmp}), \
-                mock.patch.object(sys, "argv", ["cloud_consume.py", "--reparse", jobs, "--lane", lane]), \
+                mock.patch.object(sys, "argv", ["cloud_consume.py", "--reparse", jobs, "--lane", lane, *mode]), \
                 mock.patch.object(cloud_consume, "RUNS", self.runs), \
                 mock.patch.object(cloud_consume.sync_state, "sync", lambda: (self.bundle, "test", "b1")), \
                 mock.patch.object(cloud_consume.urllib.request, "urlopen", lambda *a, **k: index), \
                 mock.patch.object(cloud_consume, "reparse_jobs", lambda *a: (batch, {})), \
+                mock.patch.object(cloud_consume, "live_urls", lambda b: {j["ccn"]: j["url"] for j in b}), \
                 mock.patch.object(cloud_consume.consume, "floor_replaced", lambda b, urls: b), \
                 mock.patch.object(cloud_consume, "stage", self.staged), \
                 mock.patch.object(cloud_consume, "publish", publish), \
@@ -114,6 +116,8 @@ class Batch(unittest.TestCase):
                 mock.patch.object(subprocess, "run", run), \
                 mock.patch("sys.stdout"), mock.patch("sys.stderr"):
             cloud_consume.main()
+        if "--prepare" in mode:
+            return None
         with open(os.path.join(cloud_consume.S, "consume.jsonl")) as f:
             return json.loads(f.readlines()[-1])["cloud"]
 
@@ -124,6 +128,21 @@ class Batch(unittest.TestCase):
     def runs_left(self, *parts):
         run, = os.listdir(self.runs)
         return os.path.exists(os.path.join(self.runs, run, *parts))
+
+    def test_a_batch_built_ahead_is_published_later_without_a_second_build(self):
+        with mock.patch.object(cloud_consume.fcntl, "flock", side_effect=AssertionError("--prepare took the consumer lock")):
+            self.run_batch({"000001": 10, "000002": 10}, mode=("--prepare",))
+        self.assertEqual((len(self.fanouts), self.published), (1, []))
+        with open(os.path.join(self.tmp, "jobs.json.preparing")) as f:
+            run = f.read()
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "jobs.json.run")))
+        cloud = self.run_batch({"000001": 10}, mode=("--prepared", run))          # 000002 may no longer be published
+        self.assertEqual(len(self.fanouts), 1)
+        self.assertEqual(cloud["lane"], "daytona")
+        with open(os.path.join(run, "jobs.json")) as f:
+            self.assertEqual([j["ccn"] for j in json.load(f)], ["000001"])
+        with open(os.path.join(self.tmp, "jobs.json.run")) as f:
+            self.assertEqual(f.read(), run)
 
     # -- lane and sandbox count
     def test_the_ordinary_batch_builds_on_daytona(self):
