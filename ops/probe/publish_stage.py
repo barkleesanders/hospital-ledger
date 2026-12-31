@@ -49,6 +49,10 @@ def upload_recorded(run, *args):
 
 
 mc.fetch, mc.build, mc.upload = fetch, build, upload_recorded
+if os.environ.get("HL_SITE_URL"):                        # daytona_publish.py: a snapshot of the live files, on this machine only
+    if not os.environ["HL_SITE_URL"].startswith("http://127.0.0.1:"): sys.exit("HL_SITE_URL is only for the local snapshot")
+    mc.SITE = os.environ["HL_SITE_URL"]
+    mc.os.path.ismount = lambda p: os.path.isdir(p)      # the sandbox's /Volumes/Share is its own disk
 # Restores only: the guard is asked per CCN before the upload. A CCN it would refuse is held and dropped
 # (one refusal no longer fails the batch); a stored denied pair is exempted by name (restore_preflight.py).
 mc.diff_check = restore_preflight.wrap(mc.diff_check, os.path.join(os.path.expanduser("~"), "tools", "hl-r2"), r2_cloud.guard_fetch, os.environ, mc.log)

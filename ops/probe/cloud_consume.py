@@ -6,15 +6,16 @@
 The consumer. Without --live nothing live is written.
 
 Sources are fetched here (Daytona cannot reach hospital hosts), built with the native parser in
-Daytona sandboxes (on this host only with --lane oracle), staged in R2, then validated and published by
-publish_stage.py (the Mini consumer and publisher code, R2 through the hl-publish Worker).
+Daytona sandboxes (on this host only with --lane oracle), staged in R2, then validated and turned into pages by
+publish_stage.py (the Mini consumer and publisher code) in another sandbox, and uploaded from here through the
+hl-publish Worker (daytona_publish.py). --lane oracle and --restore still run publish_stage.py in a container here.
 Selection, skips and ack are consume.py's. An interrupted live publish is finished first.
 """
 import argparse, datetime, fcntl, json, math, os, re, resource, subprocess, sys, tarfile, tempfile, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import consume, daytona_reparse, mini_consume, r2_cloud, sync_state
+import consume, daytona_publish, daytona_reparse, mini_consume, r2_cloud, sync_state
 
 S = consume.S
 RUNS = os.path.expanduser("~/.local/share/hl-cloud/runs")
@@ -136,6 +137,7 @@ def build_on_daytona(run, out, aliases):
             answered = True
             with open(path) as f: lines.update((r["ccn"], r) for r in map(json.loads, f))
             sh(["cp", "-a", os.path.join(work, d, "out") + "/.", out])
+            if os.path.isdir(os.path.join(work, d, "pages")): sh(["cp", "-a", os.path.join(work, d, "pages"), run])
         todo = [j for j in todo if j["ccn"] not in lines or out_of_room(lines[j["ccn"]])]
         if not todo: break
         print(f"Daytona attempt {attempt} (rc {rc}): no result for {len(todo)} source(s): {[j['ccn'] for j in todo]}", file=sys.stderr, flush=True)
@@ -207,6 +209,11 @@ def publish(run, bundle, mode):
         box.close()
 
 
+def publisher(lane, batch):
+    """Where a batch is validated and its pages built. A restore needs guard exemptions set beside the upload: container."""
+    return publish if lane == "oracle" or any(j.get("why") == "restore" for j in batch) else daytona_publish.publish
+
+
 def stage(run, prefix):
     out = os.path.join(run, "prebuilt")
     for name in sorted(os.listdir(out)):
@@ -269,7 +276,7 @@ def finished(run):
     return bool(rep.get("published")) or not str(rep.get("status", "")).startswith(("LIVE PUBLISH", "uploaded", "resume"))
 
 
-def recover(bundle):
+def recover(bundle, lane="daytona"):
     """Finish the last live run if it was interrupted after its upload began."""
     last = consume.load("cloud_inflight.json", None)
     if not last: return
@@ -278,7 +285,7 @@ def recover(bundle):
         print(f"resuming interrupted publish: {run}", flush=True)
         for name in ("report.json",):
             if os.path.exists(os.path.join(run, name)): os.remove(os.path.join(run, name))
-        publish(run, bundle, "--resume")
+        publisher(lane, last["batch"])(run, bundle, "--resume")
         if not finished(run): raise SystemExit(f"publish still unfinished, no new batch until it is: {run}")
     if os.path.exists(os.path.join(run, "report.json")):
         print(json.dumps(settle(run, last["batch"], True)))
@@ -369,7 +376,7 @@ def main():
     ours = subprocess.run([os.path.join(LIB, "hl-ingest"), "--version"], capture_output=True, text=True, check=True).stdout.split()[-1]
     if ours != build_id:
         raise SystemExit(f"parser build {ours} differs from the state bundle's {build_id}; run build_ingest.sh (failing closed)")
-    if a.live: recover(bundle)
+    if a.live: recover(bundle, a.lane)
     holds = {l.split()[0] for l in text.splitlines() if l.strip() and not l.startswith("#")}
     if not holds: raise SystemExit("empty holds file; failing closed")
     req = urllib.request.Request("https://hospitalledger.com/data/prices/index.json", headers={"User-Agent": "hl-consume/1"})
@@ -436,10 +443,11 @@ def main():
     other = sorted({r["build_id"] for r in lines.values() if r.get("build_id") not in (None, build_id)})
     if other: raise SystemExit(f"a lane built with parser {other}, not {build_id}; nothing staged or published")
     with open(os.path.join(run, "reparse.jsonl"), "w") as f: f.writelines(json.dumps(r) + "\n" for r in lines.values())
-    sh(["rm", "-rf", os.path.join(run, "src"), os.path.join(run, "daytona")])
+    sh(["rm", "-rf", os.path.join(run, "src"), os.path.join(run, "daytona"),
+        *([os.path.join(run, "pages")] if publisher(lane, batch) is publish else [])])          # the container builds its own
     t = time.time(); stage(run, f"_pipeline/staging/{stamp}"); timing["stage_s"] = round(time.time() - t, 1)
     if a.live: consume.save("cloud_inflight.json", {"run": run, "batch": batch})
-    t = time.time(); rc = publish(run, bundle, "--live" if a.live else ""); timing["publish_s"] = round(time.time() - t, 1)
+    t = time.time(); rc = publisher(lane, batch)(run, bundle, "--live" if a.live else ""); timing["publish_s"] = round(time.time() - t, 1)
     timing["total_s"] = round(time.time() - t0, 1)
     if not os.path.exists(os.path.join(run, "report.json")):
         raise SystemExit(f"no report (rc={rc}); see {run}/publish.log")

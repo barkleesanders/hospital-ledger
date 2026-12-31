@@ -157,6 +157,8 @@ def check(pairs, fetch, env):
     row_drop = allow("HL_R2_ALLOW_ROW_DROP") | takedown
     older_source = allow("HL_R2_ALLOW_OLDER_SOURCE") | takedown
 
+    head = getattr(fetch, "head", fetch)    # only the header fields are judged; a caller may read just those bytes
+
     def live(key):
         if key not in cache:
             cache[key] = fetch(key)
@@ -182,7 +184,7 @@ def check(pairs, fetch, env):
                     c = row.get("ccn")
                     if c in deny and (row.get("n") or 0) > 0:
                         pk = f"prices/{c}.json"         # read, judged and dropped: never cached
-                        hit = _denied(deny, c, batch[pk] if pk in batch else fetch(pk)[0])
+                        hit = _denied(deny, c, batch[pk] if pk in batch else head(pk)[0])
                         if hit:
                             problems.append("identity: index would list " + _deny_text(hit))
 

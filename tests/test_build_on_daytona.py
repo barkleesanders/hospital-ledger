@@ -108,6 +108,7 @@ class Batch(unittest.TestCase):
                 mock.patch.object(cloud_consume.consume, "floor_replaced", lambda b, urls: b), \
                 mock.patch.object(cloud_consume, "stage", self.staged), \
                 mock.patch.object(cloud_consume, "publish", publish), \
+                mock.patch.object(cloud_consume.daytona_publish, "publish", publish), \
                 mock.patch.object(cloud_consume, "Box", Box), \
                 mock.patch.object(cloud_consume.r2_cloud, "put", lambda *a: True), \
                 mock.patch.object(subprocess, "run", run), \

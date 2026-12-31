@@ -40,7 +40,7 @@ class DaytonaReparseExit(unittest.TestCase):
 
         here = os.path.join(self.tmp, "here")
         os.mkdir(here)
-        for n in ("reparse.py", "mini_consume.py", "normhash.py"):
+        for n in ("reparse.py", "mini_consume.py", "normhash.py", "preslim.py", *self.mod.SLIM):
             with open(os.path.join(here, n), "w") as f:
                 f.write("# stub\n")
         lib = os.path.join(self.tmp, "lib")

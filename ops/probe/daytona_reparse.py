@@ -15,6 +15,7 @@ GIB = 1024**3
 # measured 2026-12-29, parser c2ac70dd9fe338fb: 4,405,297,152 bytes of work disk at the peak for a 3,442,779,351-byte
 # CSV (1.28 x). The parser stops a build when its work disk has under 1 GiB free.
 WORK_FACTOR, WORK_FLOOR = 1.3, GIB
+SLIM = ("slim_parsed.py", "slim_kernel.py", "canonical_stream.py", "site_data_metrics.py")    # what preslim.py runs
 DISK, MEM = 5, 4                  # dt's default sandbox (GiB); the image and tools take under 1 GiB of the disk
 MAX_DISK = 10                     # Daytona refuses more for one sandbox ("maximum allowed per sandbox", 2026-12-31)
 BUILD_S = 4500                    # one hung file ends at the parser's own 3600 s limit, before this
@@ -25,6 +26,12 @@ SETUP = ("apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-r
 # the parser's 8 GiB internal floor is a Mac SSD rule; a 5 GiB sandbox sets it through the parser's own `run` command
 WRAP = ('#!/bin/sh\n[ "$1" = build ] || exec /app/hl-ingest.x86_64 "$@"\nshift\n'
         'exec /app/hl-ingest.x86_64 run --min-free-gib 1 -- /app/hl-ingest.x86_64 build-worker "$@"\n')
+
+
+def script(name):
+    """A gate or publisher script: beside this file in the deployed copy, in scripts/ in a checkout."""
+    here = os.path.join(HERE, name)
+    return here if os.path.exists(here) else os.path.join(HERE, "..", "..", "scripts", name)
 
 
 def build_need(size):
@@ -91,15 +98,19 @@ def one(i, jobs, run, app, validate, srcdir, mem=MEM):
         except Exception as e:                           # reparse.jsonl names each finished file: keep those
             t["error"] = str(e)[:300]
             dt("exec", "pkill -9 -f 'reparse[.]py'; pkill -9 hl-ingest; sleep 1; test -s /data/run/reparse.jsonl")
-        t["run_s"] = round(time.time() - t1, 1)
-        dt("exec", "cd /data/run && tar cf /tmp/out.tar reparse.jsonl out")
+        t["run_s"] = round(time.time() - t1, 1); t1 = time.time()
+        if "error" not in t:                             # optional: the check sandbox builds any page missing here
+            try: dt("exec", "cd /app && python3 preslim.py /data/run /app/scripts", "--timeout", "1800")
+            except Exception as e: t["pages_error"] = str(e)[:200]
+            t["pages_s"] = round(time.time() - t1, 1)
+        dt("exec", "cd /data/run && mkdir -p pages && tar cf /tmp/out.tar reparse.jsonl out pages")
         dt("get", "/tmp/out.tar", os.path.join(d, "out.tar"))
         with tarfile.open(os.path.join(d, "out.tar")) as tf: tf.extractall(d, filter="data")
         os.remove(os.path.join(d, "out.tar"))
     except Exception as e:
         t.setdefault("error", str(e)[:300])
         if os.path.exists(os.path.join(d, "reparse.jsonl")): os.remove(os.path.join(d, "reparse.jsonl"))    # half unpacked: no result
-        shutil.rmtree(os.path.join(d, "out"), ignore_errors=True)
+        for n in ("out", "pages"): shutil.rmtree(os.path.join(d, n), ignore_errors=True)
     finally:
         for n in ("src.tar.gz", "out.tar"):
             if os.path.exists(os.path.join(d, n)): os.remove(os.path.join(d, n))
@@ -126,8 +137,9 @@ def main():
     with open(wrap, "w") as f: f.write(WRAP)
     os.chmod(wrap, 0o755)
     with tarfile.open(app, "w:gz") as tf:
-        for n in ("reparse.py", "mini_consume.py", "normhash.py"):
+        for n in ("reparse.py", "mini_consume.py", "normhash.py", "preslim.py"):
             tf.add(os.path.join(HERE, n), n)
+        for n in SLIM: tf.add(script(n), "scripts/" + n)
         tf.add(a.aliases, "header_aliases.json")
         tf.add(os.path.join(LIB, "hl-ingest.x86_64"), "hl-ingest.x86_64")
         tf.add(wrap, "wrap.sh")
