@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""reparse_all plan|run|report — re-run every live priced page from its own source file, resumably.
+"""reparse_all plan|run|report|requeue FILE WHY — re-run every live priced page from its own source file, resumably.
 
 State in ~/.local/state/hl-reparse/: plan.json {ccn: {url, source_updated, total}} read from each live
 record; done.jsonl, one line per finished CCN (the checkpoint; the last line for a CCN wins).
@@ -9,6 +9,9 @@ consumer's own. Up to PREPARING batches are fetched and built ahead (--prepare: 
 publishes (--prepared RUN --live). Publishing stays one batch at a time under the consumer lock, and none starts
 close to an hl-consume tick. Stop it with `touch ~/.local/state/hl-reparse/STOP`; start again to continue: batches
 already built are kept, half-built ones are done again.
+
+`requeue` runs pages again after a fix: FILE lists CCNs, WHY says which fix. It only adds lines to done.jsonl, so it
+is safe beside a running driver; a page in a batch at that moment is named and must be queued later.
 """
 import collections, datetime, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -33,7 +36,7 @@ TRANSIENT = ("rollback copy", "reparse gate could not judge", "unreadable after"
              "validation error", "deny list unreadable", "guard would refuse: guard could not",
              "moved: ", "live link unreadable")
 # a page that failed for one of these cannot have broken its batch: such pages are tried again together
-TOGETHER = ("unreadable after", "moved: ", "live link unreadable", "left out by the consumer")
+TOGETHER = ("unreadable after", "moved: ", "live link unreadable", "left out by the consumer", "queued again: ")
 
 
 def read(name, default):
@@ -311,7 +314,8 @@ def run(limit, lane):
 
 
 def finish_slot(slot, done, left, t, rc):
-    for c, why in left.items(): record(c, *classify({"hold": why}, (), c), done)
+    run = path_in(slot["jobs"] + ".run")         # named, so that a restart does not record these pages twice
+    for c, why in left.items(): record(c, *classify({"hold": why}, (), c), done, **({"run": run} if run else {}))
     follow_moves(left)
     states = collections.Counter(r["state"] for c, r in checkpoint().items() if c in slot["ccns"])
     print(f"reparse: batch of {len(slot['ccns'])} rc={rc} {round(time.time() - t)}s {dict(states)}; "
@@ -377,11 +381,28 @@ def report():
                       "states": dict(states), "reasons": dict(reasons.most_common(30))}, indent=1))
 
 
+def requeue(path, why):
+    """Queue the CCNs listed in `path` again, with all their tries. (queued, left out)"""
+    with open(path) as f: want = list(dict.fromkeys(f.read().split()))
+    planned, busy = read("plan.json", {}), {c for s in read("preparing.json", []) for c in s["ccns"]}
+    busy |= set((read("inflight.json", None) or {}).get("ccns", ()))
+    out = {c: "never published" if c in NEVER else "not in the plan" if c not in planned else "in a batch now"
+           for c in want if c in NEVER or c not in planned or c in busy}
+    queued = [c for c in want if c not in out]
+    for c in queued: mark(c, "retry", "queued again: " + why, tries=0)
+    return queued, out
+
+
 def main(argv):
     os.makedirs(D, exist_ok=True)
     cmd = argv[0] if argv else ""
     if cmd == "plan": return 1 if plan() else 0
     if cmd == "report": report(); return 0
+    if cmd == "requeue" and len(argv) == 3:
+        queued, out = requeue(*argv[1:])
+        print(f"queued again: {len(queued)}; left out: {len(out)}")
+        for c, reason in out.items(): print(c, reason)
+        return 0
     if cmd == "run":
         limit = int(argv[argv.index("--limit") + 1]) if "--limit" in argv else 40
         lane = argv[argv.index("--lane") + 1] if "--lane" in argv else "auto"

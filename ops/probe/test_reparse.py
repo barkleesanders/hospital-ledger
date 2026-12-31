@@ -372,6 +372,30 @@ class Pipeline(unittest.TestCase):
         for _ in range(2): reparse_all.settle_batch(jobs, ["000000"], reparse_all.checkpoint())
         self.assertEqual(reparse_all.checkpoint()["000000"]["tries"], 1)
 
+    def test_a_kill_after_a_left_out_page_was_recorded_keeps_its_record(self):
+        jobs, run = self.published(["000000", "000001"]); done = {}
+        slot = {"jobs": jobs, "ccns": ["000000", "000001"]}
+        reparse_all.settle_batch(jobs, ["000001"], done)
+        reparse_all.finish_slot(slot, done, {"000000": "on the holds list"}, 0, 0)
+        before = reparse_all.checkpoint()
+        reparse_all.settle_batch(jobs, slot["ccns"], reparse_all.checkpoint())       # the restart settles the whole batch
+        self.assertEqual(reparse_all.checkpoint(), before)
+        self.assertEqual(before["000000"]["state"], "held")
+
+    def test_requeued_pages_run_again_together_with_all_their_tries(self):
+        self.assertEqual(reparse_all.run(40, "auto"), 0)
+        reparse_all.mark("000002", "failed", "x", tries=3)
+        reparse_all.write("preparing.json", [{"jobs": "j", "ccns": ["000004"]}])
+        with open(os.path.join(reparse_all.D, "again.txt"), "w") as f: f.write("000001\n000002 000001 000004 150042 999999\n")
+        queued, out = reparse_all.requeue(os.path.join(reparse_all.D, "again.txt"), "parser fix")
+        self.assertEqual(queued, ["000001", "000002"])
+        self.assertEqual(set(out), {"000004", "150042", "999999"})
+        done = reparse_all.checkpoint()
+        self.assertEqual(reparse_all.next_batch(reparse_all.read("plan.json", {}), done, 40, 10 ** 12), ["000001", "000002"])
+        self.log.clear(); reparse_all.write("preparing.json", [])
+        self.assertEqual(reparse_all.run(40, "auto"), 0)
+        self.assertEqual([c for k, c in self.log if k == "published"], [("000001", "000002")])
+
     def test_stop_lets_a_build_under_way_finish_for_the_next_start(self):
         started = []
         def consumer(jobs, limit, lane, *mode):
