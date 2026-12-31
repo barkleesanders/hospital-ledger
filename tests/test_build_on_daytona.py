@@ -218,7 +218,7 @@ class Container(unittest.TestCase):
 
 
 class Sandbox(unittest.TestCase):
-    def one(self, size, fail_on, result=b"", **kw):
+    def one(self, size, fail_on, result=b"", sources=(("000001", 1000),), **kw):
         """one() over a stubbed dt: the call that mentions `fail_on` fails; `result` is what `dt get` writes."""
         calls = []
 
@@ -227,14 +227,15 @@ class Sandbox(unittest.TestCase):
             if cmd[1] == "get":
                 with open(cmd[3], "wb") as f:
                     f.write(result)
-            return subprocess.CompletedProcess(cmd, int(any(fail_on in str(x) for x in cmd[1:3])), stdout="", stderr="boom")
+            return subprocess.CompletedProcess(cmd, int(any(fail_on in str(x) for x in cmd[1:4])), stdout="", stderr="boom")
         extract = tarfile.TarFile.extractall                         # Python before 3.11.4 (the gate image) has no filter=
         old = {} if hasattr(tarfile, "data_filter") else {"extractall": lambda tf, path, filter=None: extract(tf, path)}
         with tempfile.TemporaryDirectory() as d, mock.patch.object(subprocess, "run", run), \
                 mock.patch.multiple(tarfile.TarFile, **(old or {"extractall": extract})):
-            with open(os.path.join(d, "000001"), "wb") as f:
-                f.truncate(1000)
-            t = daytona_reparse.one(0, [{"ccn": "000001", "total": size}], d, "app.tgz", False, d, **kw)
+            for ccn, n in sources:
+                with open(os.path.join(d, ccn), "wb") as f:
+                    f.truncate(n)
+            t = daytona_reparse.one(0, [{"ccn": c, "total": size} for c, _ in sources], d, "app.tgz", False, d, **kw)
             return calls, t, sorted(os.listdir(os.path.join(d, "sb0")))
 
     def test_disk_grows_with_the_shard_and_the_default_needs_no_reason(self):
@@ -257,6 +258,24 @@ class Sandbox(unittest.TestCase):
             self.assertIn("boom", t["error"], op)
             self.assertEqual(calls[-1], ["delete"], op)
             self.assertEqual([n for n in left if n.endswith((".tar", ".gz", "out", "reparse.jsonl"))], [], op)
+
+    def test_every_source_is_sent_once_and_a_large_one_is_never_packed(self):
+        added, add = [], tarfile.TarFile.add
+        large, small = daytona_reparse.LARGE, daytona_reparse.LARGE - 1
+        with mock.patch.object(tarfile.TarFile, "add", lambda tf, p, arcname=None, **k: (added.append(arcname), add(tf, p, arcname, **k))[1]):
+            calls, t, left = self.one(10, "HL_INGEST", sources=(("000001", small), ("000002", large), ("000003", 5), ("000004", 2 * large)))
+        self.assertEqual(added, ["src/000001", "src/000003"])
+        sent = [c[2] for c in calls if c[0] == "put" and c[2].startswith("/data/run/src/")]
+        self.assertEqual(sent, ["/data/run/src/000002", "/data/run/src/000004"])
+        unpack = next(i for i, c in enumerate(calls) if "src.tar.gz -C" in str(c))
+        self.assertLess(unpack, next(i for i, c in enumerate(calls) if c[-1] == sent[0]))      # the folder exists first
+        self.assertEqual([n for n in left if n.endswith((".tar", ".gz"))], [])
+
+    def test_a_large_source_that_cannot_be_sent_fails_the_shard(self):
+        calls, t, _ = self.one(10, "/data/run/src/000002", sources=(("000002", daytona_reparse.LARGE),))
+        self.assertIn("boom", t["error"])
+        self.assertFalse(any("HL_INGEST" in str(c) for c in calls))                            # nothing is built from half a set
+        self.assertEqual(calls[-1], ["delete"])
 
     RESULT = {"reparse.jsonl": b'{"ccn": "000001"}\n', "out/000001.json.gz": os.urandom(40000)}
 

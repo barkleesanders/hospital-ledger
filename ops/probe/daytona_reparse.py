@@ -16,6 +16,7 @@ GIB = 1024**3
 # CSV (1.28 x). The parser stops a build when its work disk has under 1 GiB free.
 WORK_FACTOR, WORK_FLOOR = 1.3, GIB
 SLIM = ("slim_parsed.py", "slim_kernel.py", "canonical_stream.py", "site_data_metrics.py")    # what preslim.py runs
+LARGE = 8 * 10**6                 # bytes; see split()
 DISK, MEM = 5, 4                  # dt's default sandbox (GiB); the image and tools take under 1 GiB of the disk
 MAX_DISK = 10                     # Daytona refuses more for one sandbox ("maximum allowed per sandbox", 2026-12-31)
 BUILD_S = 4500                    # one hung file ends at the parser's own 3600 s limit, before this
@@ -64,6 +65,13 @@ def shard(jobs, n):
     return [b[1] for b in bins if b[1]]
 
 
+def split(jobs, srcdir):
+    """(large, small) fetched sources. A large one is sent as it is: gzip of 1 GB held this two-core host for six
+    minutes, the network moves it in under one. Small ones share one archive, as every transfer costs about a second."""
+    sizes = {j["ccn"]: os.path.getsize(p) for j in jobs for p in [os.path.join(srcdir, j["ccn"])] if os.path.exists(p)}
+    return [c for c, n in sizes.items() if n >= LARGE], [c for c, n in sizes.items() if n < LARGE]
+
+
 def one(i, jobs, run, app, validate, srcdir, mem=MEM):
     d = os.path.join(run, f"sb{i}"); os.makedirs(d, exist_ok=True)
     env = dict(os.environ, DT_STATE_DIR=os.path.join(d, "dt"))
@@ -84,13 +92,13 @@ def one(i, jobs, run, app, validate, srcdir, mem=MEM):
         dt("put", app, "/tmp/app.tgz"); dt("exec", SETUP)
         with open(os.path.join(d, "jobs.json"), "w") as f: json.dump(jobs, f)
         dt("put", os.path.join(d, "jobs.json"), "/data/run/jobs.json")
-        if srcdir:                                       # sources fetched by this host, shipped in one tar
-            with tarfile.open(tar, "w:gz", compresslevel=1) as tf:    # MRF text shrinks several-fold; the raw upload dominated
-                for j in jobs:
-                    p = os.path.join(srcdir, j["ccn"])
-                    if os.path.exists(p): tf.add(p, "src/" + j["ccn"])
-            dt("put", tar, "/tmp/src.tar.gz"); dt("exec", "tar xzf /tmp/src.tar.gz -C /data/run && rm /tmp/src.tar.gz")
+        if srcdir:                                       # sources fetched by this host
+            large, small = split(jobs, srcdir)
+            with tarfile.open(tar, "w:gz", compresslevel=1) as tf:
+                for c in small: tf.add(os.path.join(srcdir, c), "src/" + c)
+            dt("put", tar, "/tmp/src.tar.gz"); dt("exec", "mkdir -p /data/run/src && tar xzf /tmp/src.tar.gz -C /data/run && rm /tmp/src.tar.gz")
             os.remove(tar)
+            for c in large: dt("put", os.path.join(srcdir, c), "/data/run/src/" + c)
         t["setup_s"] = round(time.time() - t0, 1); t1 = time.time()
         try:
             dt("exec", "cd /app && HL_INGEST=/app/wrap.sh python3 reparse.py /Volumes/Share/run --jobs 2"
