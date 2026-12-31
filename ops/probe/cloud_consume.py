@@ -422,16 +422,34 @@ def new_run():
         return run
 
 
-def aliases_sha(run):
-    with open(os.path.join(run, "header_aliases.json"), "rb") as f: return hashlib.sha256(f.read()).hexdigest()
+STALE, MAX_AGE_S = 3, 48 * 3600         # exit code of a refused build; a source may have changed after two days
+
+
+class StaleBuild(Exception):
+    """This build may not be published: build it again."""
+
+
+def build_code():
+    """One hash over the code that builds pages: a build made before a fix is not published after it."""
+    h = hashlib.sha256()
+    for path in [daytona_reparse.script(n) for n in daytona_reparse.SLIM] + \
+                [os.path.join(HERE, n) for n in ("reparse.py", "normhash.py", "preslim.py", "mini_consume.py", "daytona_reparse.py")]:
+        with open(path, "rb") as f: h.update(hashlib.sha256(f.read()).digest())
+    return h.hexdigest()
+
+
+def made_with(build_id, alias_bytes):
+    return {"build_id": build_id, "aliases_sha256": hashlib.sha256(alias_bytes).hexdigest(), "code": build_code()}
 
 
 def take_prepared(run, wanted, alias_bytes, build_id):
     """(batch, timing) of a run made by --prepare, cut down to the pages in `wanted` (chosen again just now, so
-    a hold, a denied pair or a takedown since the build counts). Refuses a run built with other inputs."""
+    a hold, a denied pair or a takedown since the build counts). StaleBuild for a run that was published
+    before, is old, or was built with other inputs or code."""
+    if os.path.exists(os.path.join(run, "report.json")): raise StaleBuild("this run has a result already")
     with open(os.path.join(run, "prepared.json")) as f: p = json.load(f)
-    if p["build_id"] != build_id or p["aliases_sha256"] != hashlib.sha256(alias_bytes).hexdigest():
-        raise SystemExit("prepared with another parser build or alias file; prepare it again")
+    if p["made_with"] != made_with(build_id, alias_bytes): raise StaleBuild("built with another parser, alias file or page code")
+    if time.time() - p["at"] > MAX_AGE_S: raise StaleBuild("built more than two days ago")
     now = {j["ccn"]: j for j in wanted}
     batch = [{**now[j["ccn"]], "name": j["name"]} for j in p["batch"] if j["ccn"] in now and now[j["ccn"]]["url"] == j["url"]]
     with open(os.path.join(run, "jobs.json"), "w") as f: json.dump(batch, f)
@@ -506,7 +524,9 @@ def main():
     t0 = time.time()
     if a.prepared:
         run = os.path.abspath(a.prepared)
-        batch, timing = take_prepared(run, batch, alias_bytes, build_id)
+        try: batch, timing = take_prepared(run, batch, alias_bytes, build_id)
+        except StaleBuild as e:
+            print(f"{run}: {e}; prepare it again", file=sys.stderr, flush=True); return STALE
         if not batch:
             print("nothing to consume"); return 0
         lane = timing["lane"]
@@ -517,20 +537,22 @@ def main():
         started = a.reparse and a.reparse + (".preparing" if a.prepare else ".run")
         if started:
             with open(started, "w") as f: f.write(run)
+        made = made_with(build_id, alias_bytes)                  # read before the build: a deploy during it counts
         aliases = os.path.join(run, "header_aliases.json")       # this run's own copy: another run may be building
         with open(aliases, "wb") as f: f.write(alias_bytes)
 
         def nobuild(ok):
             # Without the .run file reparse_all.py backs off and counts no try against these pages. A page
             # that failed alone does count: it may be the cause, and must not be picked first for ever.
-            if started and len(ok) > 1: os.remove(started)
+            if a.prepare and len(ok) > 1: open(a.reparse + ".nobuild", "w").close()     # .preparing still names the folder to remove
+            elif started and len(ok) > 1: os.remove(started)
         timing = build_batch(run, batch, a.lane, aliases, build_id, source, nobuild)
         lane = timing["lane"]
         timing["prepare_s"] = round(time.time() - t0, 1)
         if a.prepare:
             path = os.path.join(run, "prepared.json")
             with open(path + ".tmp", "w") as f:
-                json.dump({"batch": batch, "timing": timing, "build_id": build_id, "aliases_sha256": aliases_sha(run)}, f)
+                json.dump({"batch": batch, "timing": timing, "at": time.time(), "made_with": made}, f)
             os.replace(path + ".tmp", path)
             print(f"prepared {run}: {len(batch)} page(s), {timing['prepare_s']}s", flush=True)
             return 0
