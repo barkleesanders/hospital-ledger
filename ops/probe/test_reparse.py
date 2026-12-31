@@ -61,6 +61,18 @@ class Losses(unittest.TestCase):
         self.assertEqual(g.losses(page(item(payers=stats, pc=12)), page(item(payers=(("UHC", 50),), pc=11))), {})
         self.assertIn("payer_rates", g.losses(page(item(payers=stats, pc=30)), page(item(payers=(("UHC", 50),), pc=5))))
 
+    def test_pieces_of_file_tags_are_not_services(self):
+        def piece(text="<Descr>Human Papillomavirus vaccine types 6", **more):    # live on 330047 until 2026-12-31
+            none = dict.fromkeys(("gross", "cash", "min", "max"))
+            return {**item(text, text, ((text[:40], 11.0),)), **none, **more}
+        self.assertEqual(g.losses(page(piece()), page(item())), {})
+        self.assertIn("services", g.losses(page(piece(), item("MRI", "70551")), page(item())))
+        kept = [piece(gross=5.0), piece(cash=5.0), piece(min=5.0), piece(max=5.0), piece(pc=2), piece(code="86658"),
+                piece(desc="Polio titer"), piece(payers=[{"p": "Aetna", "r": 11.0}]), piece(payers=[])]
+        kept += [piece(t) for t in ("<b>MRI knee</b>", "<NEW> Patient visit", "<one hour observation", "<50% TOTAL PT")]
+        for row in kept:
+            self.assertIn("services", g.losses(page(row), page(item())), row)
+
     def test_changed_description_matches_by_code(self):
         self.assertEqual(g.losses(page(item("Caf\ufffd visit")), page(item("Cafe visit"))), {})
 

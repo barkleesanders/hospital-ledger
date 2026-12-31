@@ -33,6 +33,14 @@ def _codes(item):
     return {str(c) for c in (item.get("code"), item.get("lc")) if c}
 
 
+def is_tag_piece(item):
+    """An older parser read an XML file as CSV and published pieces of it as services, with a digit from the
+    text as the only "rate": {"code": "<Descr>polio ab(type 1", "payers": [{"p": "<Descr>polio ab(type 1", ...}]}."""
+    code, payers = str(item.get("code") or ""), item.get("payers") or []
+    return (code.startswith("<Descr>") and code == item.get("desc") and all(item.get(f) is None for f in PRICES)
+            and item.get("pc") == 1 and [p.get("p") for p in payers] == [code[:NAME_CUT]])
+
+
 def header_payers(item):
     """(rows without statistics columns and with real insurer names, True when the page used column headers)."""
     rows, headers = [], False
@@ -52,18 +60,19 @@ def losses(old, new):
     """{kind: (count, example)} of what `new` (a price file) no longer shows that `old` showed.
     Old rows are compared per (description, code, setting, billing class): a price on a sibling row never
     stands in for one this row lost."""
+    old_items = [i for i in old.get("items") or [] if not is_tag_piece(i)]
     by_desc, by_code = {}, {}
     for i in new.get("items") or []:
         if _text(i.get("desc")): by_desc.setdefault(_text(i["desc"]), []).append(i)
         for c in _codes(i): by_code.setdefault(c, []).append(i)
     groups, services = {}, {}
-    for i in old.get("items") or []:
+    for i in old_items:
         key = _text(i.get("desc"))
         groups.setdefault((key, str(i.get("code") or ""), i.get("s") or "", i.get("bc") or ""), []).append(i)
         services.setdefault(key or "code:" + str(i.get("code")), []).append(i)
     out = {}
     stats = any(NOT_A_RATE.match(str(p.get("p") or "").split("|")[0].strip().lower())
-                for i in old.get("items") or [] for p in i.get("payers") or [] if "|" in str(p.get("p") or ""))
+                for i in old_items for p in i.get("payers") or [] if "|" in str(p.get("p") or ""))
 
     def lost(kind, example, n=1):
         count, first = out.get(kind, (0, example))
