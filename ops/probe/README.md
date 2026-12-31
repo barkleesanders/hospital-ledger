@@ -38,7 +38,8 @@ Measured 2026-12-26: 5,408 URLs in ~100 s. The wave's full-download probe did
 3. Native `hl-ingest` build: in Daytona sandboxes, one per 250 MB of sources, 1 to 8 (2026-12-31).
    What has no result is tried once more in new sandboxes, then deferred; a batch with no result at all stops
    before staging. Oracle builds only when a person passes `--lane oracle`. Its containers get at most 1 CPU.
-   `build_ingest.sh` builds it from Artifacts `hl-ingest` main.
+   `build_ingest.sh` builds it from Artifacts `hl-ingest` main: both processor types in one Daytona sandbox,
+   installed only when both report the same build id. Nothing compiles on Oracle.
 4. Canonicals staged in R2 `_pipeline/staging/<run>/`.
 5. `publish_stage.py` in a container runs `mini_consume.py` and `publish_mini.py` unmodified:
    the same validation, identity gate, dry run, diff against live, byte-verify and read-back.

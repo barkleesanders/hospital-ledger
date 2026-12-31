@@ -57,6 +57,7 @@ TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
 "$VERIFY_PYTHON" ops/probe/test_monitor.py
 "$VERIFY_PYTHON" ops/probe/test_consume.py
 "$VERIFY_PYTHON" ops/probe/test_cloud.py
+"$VERIFY_PYTHON" ops/probe/test_build_ingest.py
 "$VERIFY_PYTHON" ops/probe/test_daytona_publish.py
 # Re-run of live pages (2026-12-29): a loss is held, an older file never passes, the old page is saved first.
 "$VERIFY_PYTHON" ops/probe/test_reparse.py
