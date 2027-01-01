@@ -776,6 +776,43 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(sum(k == "published" for k, _ in self.log), 1)
         self.assertEqual(sorted(r["state"] for r in reparse_all.checkpoint().values()), ["published"] * 3)
 
+    def test_a_start_that_fails_costs_no_page_a_try(self):
+        reparse_all.write("plan.json", {f"{i:06d}": {"url": f"https://x.test/{i}", "total": 10 ** 9} for i in range(40)})
+        self.slow_publish(6, build=3); good, failed, reparse_all.READY = reparse_all.consumer, [], 9
+        def consumer(jobs, limit, lane, *mode):
+            if mode == ("--prepare",) and not failed and any(k == "publishing" for k, _ in self.log):
+                failed.append(jobs); raise OSError(11, "Resource temporarily unavailable")
+            return good(jobs, limit, lane, *mode)
+        reparse_all.consumer = consumer
+        self.assertEqual(reparse_all.run(40, "auto"), 0)
+        self.assertEqual(len(failed), 1)
+        self.assertEqual({(r["state"], r["tries"]) for r in reparse_all.checkpoint().values()}, {("published", 1)})
+
+    def test_pages_of_a_cut_off_publish_are_built_again_when_no_other_batch_is_left(self):
+        """Nothing else would finish it, so the run must not end with "every planned page has a result"."""
+        reparse_all.write("plan.json", {"000000": {"url": "https://x.test/0", "total": 10 ** 9}})
+        jobs, run = self.published(["000000"]); os.remove(os.path.join(run, "report.json"))
+        load = reparse_all.consume.load
+        reparse_all.consume.load = lambda name, default: {"run": run, "batch": [{"ccn": "000000"}]} if name == "cloud_inflight.json" else default
+        try: self.assertEqual(reparse_all.run(40, "auto"), 0)
+        finally: reparse_all.consume.load = load
+        self.assertEqual(reparse_all.checkpoint()["000000"]["state"], "published")
+
+    def test_never_more_than_two_preparations_and_none_without_room(self):
+        reparse_all.write("plan.json", {f"{i:06d}": {"url": f"https://x.test/{i}", "total": 10 ** 9} for i in range(40)})
+        self.slow_publish(6, build=3); under_way, most, asked, good, reparse_all.READY = [], [], [], reparse_all.consumer, 9
+        def consumer(jobs, limit, lane, *mode):
+            p = good(jobs, limit, lane, *mode)
+            if mode == ("--prepare",):
+                self.assertTrue(asked and asked[-1])                                 # only after the disk said yes
+                under_way.append(p); most.append(sum(q.returncode is None for q in under_way))
+            return p
+        reparse_all.consumer = consumer
+        reparse_all.room_for = lambda *a: asked.append(len(asked) % 3 != 1) or asked[-1]
+        self.assertEqual(reparse_all.run(40, "auto"), 0)
+        self.assertEqual(max(most), reparse_all.PREPARING)
+        self.assertIn(False, asked)
+
     def test_no_room_on_the_disk_means_waiting_not_a_busy_loop(self):
         reparse_all.room_for = lambda ccns, planned, slots: not slots
         self.slow_publish(3)

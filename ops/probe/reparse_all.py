@@ -282,8 +282,12 @@ def run(limit, lane):
         if slots: busy |= {j["ccn"] for j in (consume.load("cloud_inflight.json", None) or {}).get("batch", ())}
         ccns = next_batch(planned, checkpoint(), limit, consume.MAX_BATCH_BYTES, busy)
         if not ccns or not room_for(ccns, planned, slots): return False
-        slots.append(new_slot(ccns, planned)); save_slots(slots)                  # on disk before the build begins
-        slots[-1]["proc"] = consumer(slots[-1]["jobs"], limit, lane, "--prepare")
+        slots.append(new_slot(ccns, planned))
+        try:
+            save_slots(slots)                                                     # on disk before the build begins
+            slots[-1]["proc"] = consumer(slots[-1]["jobs"], limit, lane, "--prepare")
+        except BaseException:
+            slots.pop(); raise                                                    # nothing began: no try is counted
         return True
 
     try:
