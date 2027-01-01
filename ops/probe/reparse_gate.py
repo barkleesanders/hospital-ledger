@@ -7,6 +7,7 @@ with the file the publisher would upload:
 
   same content          held "unchanged" (nothing to upload)
   anything lost         held "loss: ..." (the live page stays as it is)
+  far more rows         held "grown: ..." (large pages only)
   nothing lost          the old object is saved to R2 first (rollback), then the CCN goes on
 
 A service is its description (by code when the description no longer exists). "Lost" means: the service is
@@ -26,6 +27,9 @@ WHY = "reparse"
 ROLLBACK = "_pipeline/cloud/reparse/rollback"
 PRICES = ("gross", "cash", "min", "max")
 TOP = 5
+# Measured 2027-01-01 on the first part of 221 files: 7 grew more than 3 times in rows, two of them 18 and 21 times.
+# Small pages are let through: a reader can still use them.
+GROWN_ROWS, GROWN_BYTES = 3, 20 * 10**6
 # Older parser builds listed a wide CSV's column HEADERS as insurer names ("standard_charge|UHC|...") and read
 # statistics columns as rates. Those are read for what they are before comparing.
 NOT_A_RATE = re.compile(r"^(median_amount|estimated_amount|count|additional_\w+|\d+(st|nd|rd|th)_percentile)$")
@@ -273,13 +277,21 @@ def same_file(old, new):
     return bool(now) and (was == now or (not was and str(now) <= str(old.get("fetched_at") or "")[:10]))
 
 
+def grown(old, new, size):
+    """Hold reason for a large page with several times the rows of the live one: a file that repeats each payer's own
+    rate as minimum and maximum gives every payer a row of its own (150169: 27 MB to about 325 MB, 2027-01-01)."""
+    was, now = len(old.get("items") or []), len(new.get("items") or [])
+    if size > GROWN_BYTES and now > GROWN_ROWS * was: return f"grown: {was} to {now} rows, {size // 10**6} MB; look at how the file states its prices"
+    return None
+
+
 def judge(ccn, old_bytes, new_bytes, build=None, checked=None):
     """Hold reason, or None when the new file may replace the old one. `checked`: the source_check result."""
     if old_bytes is None: return "loss: no published object to compare with"
     old, new = json.loads(old_bytes), json.loads(new_bytes)
     if unchanged(old, new): return "unchanged: the new parse gives the same page"
     found = losses(old, new, build, (checked or {}).get("ok") is True and same_file(old, new))
-    if not found: return None
+    if not found: return grown(old, new, len(new_bytes))
     newer = str(new.get("source_updated") or "") > str(old.get("source_updated") or "") and old.get("source_updated")
     return ("loss (the file is newer than the page): " if newer else "loss: ") + describe(found)
 

@@ -318,6 +318,14 @@ class LargeServices(unittest.TestCase):
         other = row(s="out", payers=[{"p": "UHC", "r": 9.0}])                 # the rate is in the build, but under another setting
         self.assertEqual(loss([row(s="inp")], [other], lambda: [row(s="out")]), {"setting", "payers"})
 
+    def test_a_large_page_with_several_times_the_rows_is_held(self):
+        page = lambda n, k=1: json.dumps({"source_updated": "2026-01-01", "items": [r for r in self.rows(n) for _ in range(k)]}).encode()
+        with unittest.mock.patch.object(g, "GROWN_BYTES", len(page(10)) * 2):
+            self.assertRegex(g.judge("000001", page(10), page(10, 4)), "^grown: 10 to 40 rows")
+            self.assertIsNone(g.judge("000001", page(10), page(10, 3)))
+            self.assertRegex(g.judge("000001", page(10), page(9, 9)), "^loss")
+        self.assertIsNone(g.judge("000001", page(10), page(10, 4)))                          # small: let through
+
 
 class SourceCheck(unittest.TestCase):
     HEAD = "description,code|1,code|1|type,code|2,code|2|type,billing_class,setting,standard_charge|gross,standard_charge|discounted_cash,payer_name,plan_name,standard_charge|negotiated_dollar,standard_charge|min,standard_charge|max,median_amount\n"
