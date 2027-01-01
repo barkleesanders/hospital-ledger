@@ -151,11 +151,11 @@ PYEOF
 mutate drop-orphan-r2 '/scripts\/test_r2_put_get\.py/d' "ORPHANED TEST: scripts/test_r2_put_get.py"
 mutate drop-orphan-lessons '/ops\/wave\/test_lessons_gate\.py/d' "ORPHANED TEST: ops/wave/test_lessons_gate.py"
 mutate drop-orphan-concurrency '/test_hl_wave_concurrency\.py/d' "ORPHANED TEST: ops/wave/test_hl_wave_concurrency.py"
-mutate drop-csp '/^"\$VERIFY_PYTHON" scripts\/csp_audit\.py$/d' "csp_audit.py"
-mutate drop-observability '/^npm run lint:observability$/d' "lint:observability"
+mutate drop-csp '/^(step )?"\$VERIFY_PYTHON" scripts\/csp_audit\.py$/d' "csp_audit.py"
+mutate drop-observability '/^(step )?npm run lint:observability$/d' "lint:observability"
 mutate drop-fingerprint-after '/^TREE_AFTER=/d' "after-battery tracked-tree fingerprint"
 mutate drop-self-check '/scripts\/check_gate_coverage\.py/d' "check_gate_coverage.py"
-mutate swallow-test 's#^("\$VERIFY_PYTHON" scripts/test_hl_edge\.py)$#\1 || true#' "swallows failure"
+mutate swallow-test 's#^((step )?"\$VERIFY_PYTHON" scripts/test_hl_edge\.py)$#\1 || true#' "swallows failure"
 mutate split-predeploy '' "SPLIT BATTERY" \
   'd["scripts"]["predeploy"] = "python3 scripts/predeploy_audit.py && python3 scripts/csp_audit.py && npm run build"'
 

@@ -84,6 +84,21 @@ class AuditCase(unittest.TestCase):
     def test_good_tree_is_clean(self):
         self.assertEqual(self.problems(), [])
 
+    def queued(self, end):
+        lines = GOOD_VERIFY.replace("python3 scripts/test_extra.py", "step python3 scripts/test_extra.py")
+        return lines.replace("npm audit", end + "npm audit")
+
+    def test_a_queued_step_counts_when_the_queue_is_run(self):
+        self.assertEqual(self.problems(verify=self.queued("run_steps\n")), [])
+
+    def test_a_queue_that_is_not_run_or_whose_failure_is_ignored_covers_nothing(self):
+        for end in ("", "run_steps || true\n", "# run_steps\n"):
+            p = self.problems(verify=self.queued(end))
+            self.assertProblem(p, "QUEUED, NEVER RUN")
+            self.assertProblem(p, "ORPHANED TEST: scripts/test_extra.py")
+        late = self.queued("run_steps\n") + "step python3 scripts/test_late.py\n"
+        self.assertProblem(self.problems(verify=late, extra={"scripts/test_late.py": ""}), "ORPHANED TEST: scripts/test_late.py")
+
     def test_orphan_python_test_is_named(self):
         p = self.problems(extra={"scripts/test_orphan.py": ""})
         self.assertProblem(p, "ORPHANED TEST: scripts/test_orphan.py")

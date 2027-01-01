@@ -38,7 +38,7 @@ class Fake(unittest.TestCase):
         self.known = known
         with open(os.path.join(snap, "index.json"), "w") as f: json.dump(known, f)
         srv = snapshot_site.serve(snap, self.over, 0); self.url = f"http://127.0.0.1:{srv.server_port}"
-        threading.Thread(target=srv.serve_forever, daemon=True).start(); self.addCleanup(srv.server_close); self.addCleanup(srv.shutdown)
+        threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start(); self.addCleanup(srv.server_close); self.addCleanup(srv.shutdown)
         for p in (mock.patch.dict(os.environ, HL_PUBLISH_URL=self.url, HL_PUBLISH_TOKEN="secret-token", PYTHONPATH=SCRIPTS),
                   mock.patch.object(D.mc, "SITE", self.url), mock.patch.object(D.time, "sleep"), mock.patch.object(r2_cloud.time, "sleep")):
             p.start(); self.addCleanup(p.stop)
@@ -77,7 +77,7 @@ class Snapshot(Fake):
         e = dict(self.known[PRICE], head=True)
         with open(os.path.join(self.d, "live", "index.json"), "w") as f: json.dump({PRICE: e}, f)
         srv = snapshot_site.serve(os.path.join(self.d, "live"), self.over, 0); self.addCleanup(srv.server_close)
-        threading.Thread(target=srv.serve_forever, daemon=True).start(); self.addCleanup(srv.shutdown)
+        threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start(); self.addCleanup(srv.shutdown)
         self.url = f"http://127.0.0.1:{srv.server_port}"
         self.assertEqual(self.get(f"/api/prices/{C}")[0], 500); self.assertEqual(self.get(f"/o/{PRICE}")[0], 200)
 

@@ -27,6 +27,7 @@ WHAT IT CHECKS (exit 0 clean / 1 violations / 2 could not measure)
      - a file whose path is an EXECUTED command argument in verify.sh
        (`python3 <path>`, `node --test <path>`; `py_compile`, `cmp`, `shasum`, `cat`... do not count);
      - or it is listed in MANUAL below with a reason.
+   A `step <command>` line counts only when a plain `run_steps` line comes after it.
    A verify line that swallows failure (`|| true`) does not count, and verify.sh must
    `set -e`. A vitest config that matches zero files does not count (an empty check is not a pass).
 2. MANUAL allowlist entries must exist and must NOT already be covered (no stale exemptions).
@@ -198,8 +199,20 @@ class Battery:
         self.vitest_configs: set[str] = set()
         self.npm_scripts_run: set[str] = set()
         self.swallowed: list[str] = []
+        # `step <command>` only queues a check (scripts/verify_steps.sh). It runs, and counts as
+        # coverage, when a plain `run_steps` line follows it.
+        self.never_run: list[str] = []
+        waiting: list[str] = []
         for line in verify_commands(self.verify_text):
-            self._ingest(line, depth=0)
+            if re.match(r"\s*step\s", line):
+                waiting.append(re.sub(r"^\s*step\s+", "", line))
+            elif line.strip() == "run_steps":
+                for queued in waiting:
+                    self._ingest(queued, depth=0)
+                waiting = []
+            else:
+                self._ingest(line, depth=0)
+        self.never_run = waiting
 
     def _ingest(self, line: str, depth: int) -> None:
         if depth > 6:
@@ -321,6 +334,9 @@ def audit(root: Path, manual: dict[str, str] | None = None) -> list[str]:
         problems.append("scripts/verify.sh has no `set -e`: a failing test would not stop the battery")
     for swallowed in battery.swallowed:
         problems.append(f"verify.sh line swallows failure (`||`/`; true`) and is not counted: {swallowed}")
+
+    for line in battery.never_run:
+        problems.append(f"QUEUED, NEVER RUN: no plain `run_steps` line follows `step {line}` in verify.sh")
 
     for rel in tests:
         how = battery.covering(rel)

@@ -98,7 +98,7 @@ class H(http.server.BaseHTTPRequestHandler):
         self.wfile.write(b"a,")
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
-threading.Thread(target=srv.serve_forever, daemon=True).start()
+threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
 os.environ["no_proxy"] = "127.0.0.1"
 for path, want in (("/moved", "ok"), ("/moved-dead", "gone"), ("/blocked", "unknown"), ("/slow-down", "unknown")):
     got = c.verdict(c.probe.one(f"http://127.0.0.1:{srv.server_port}{path}"))
@@ -152,7 +152,7 @@ class F(http.server.BaseHTTPRequestHandler):
         self.wfile.write(body or b"")
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), F)
-threading.Thread(target=srv.serve_forever, daemon=True).start()
+threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
 base_url = f"http://127.0.0.1:{srv.server_port}"
 d = tempfile.mkdtemp()
 def bundle(name, holds=b"999999 held\n"):
@@ -276,14 +276,21 @@ got = json.load(open(os.path.join(run, "report.json")))
 assert got["swaps_refused"]["links"] == 1 == got["swaps_refused"]["hospitals"] and got["swaps_accepted"] == 0, got
 assert got["turned_dead"] == ["000001"]
 # beside a running consumer: its in-flight file is no error, the publish waits for its lock
-import subprocess, time
+import subprocess
 d = tempfile.mkdtemp(); lock, inflight = os.path.join(d, "consume.lock"), os.path.join(d, "cloud_inflight.json")
 batch = subprocess.Popen(
     [sys.executable, "-c", "import fcntl, os, sys, time\nf = open(sys.argv[1], 'w'); fcntl.flock(f, fcntl.LOCK_EX)\n"
-     "open(sys.argv[2], 'w').close(); print('locked', flush=True); time.sleep(1.5); os.remove(sys.argv[2])", lock, inflight],
-    stdout=subprocess.PIPE)
+     "open(sys.argv[2], 'w').close(); print('locked', flush=True); sys.stdin.read(1); os.remove(sys.argv[2])", lock, inflight],
+    stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 batch.stdout.readline(); seen = []
-assert c.publish_when_idle(inflight, lambda: seen.append(batch.poll()) or 0, 30, lock) == 0 and len(seen) == 1
+real_flock = c.consume.fcntl.flock
+def flock(f, op):
+    assert os.path.exists(inflight) and not seen, "published beside the batch"
+    batch.stdin.write(b"x"); batch.stdin.flush()      # the batch ends only now that the publish waits for it
+    return real_flock(f, op)
+c.consume.fcntl.flock = flock
+try: assert c.publish_when_idle(inflight, lambda: seen.append(batch.poll()) or 0, 30, lock) == 0 and len(seen) == 1
+finally: c.consume.fcntl.flock = real_flock
 batch.wait()
 # an in-flight file nobody is working on is an interrupted publish: nothing runs
 open(inflight, "w").close()
