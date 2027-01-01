@@ -418,6 +418,24 @@ class NativeParseTests(unittest.TestCase):
         self.assertIs(self.outcome({"skip": "build rc=1: not a price file"})[0], ps.BadFile)
 
 
+class ShippedFilesTests(unittest.TestCase):
+    def test_the_build_container_gets_every_module_reparse_imports(self):
+        # source_check.py was imported but not shipped (2027-01-01): every submission would have failed at the build
+        probe = os.path.join(REPO, "ops", "probe")
+        need, todo = set(), ["reparse.py"]
+        while todo:
+            name = todo.pop()
+            if name in need: continue
+            need.add(name)
+            with open(os.path.join(probe, name)) as f: names = re.findall(r"(?m)^(?:import|from) ([\w, ]+)", f.read())
+            mods = {m.split()[0] + ".py" for line in names for m in line.split(" import ")[0].split(",")}
+            todo += [m for m in mods if os.path.exists(os.path.join(probe, m))]
+        with open(os.path.join(REPO, "scripts", "process_submissions.py")) as f: body = f.read()
+        shipped = set(re.findall(r'"([\w.]+)"', re.search(r"box\.put\(cc\.HERE, app, \[(.*?)\]\)", body).group(1)))
+        self.assertGreaterEqual(need, {"reparse.py", "source_check.py", "normhash.py"})
+        self.assertEqual(need - shipped, set())
+
+
 class ValidatorTests(unittest.TestCase):
     def test_runs_pinned_without_network_or_token(self):
         with tempfile.TemporaryDirectory() as home:
