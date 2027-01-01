@@ -110,12 +110,6 @@ def _label(item, field):
     return str(item.get(field) or "").lower()
 
 
-def same_label(rows, setting, billing):
-    for field, want in (("s", setting), ("bc", billing)):
-        if want and any(n.get(field) for n in rows): rows = [n for n in rows if _label(n, field) in (want, "")]
-    return rows
-
-
 def indexed(rows):
     """({description: rows}, {code: rows}, {(description, code): rows}): one description can stand on 54,065 rows
     (060011), so a row is never compared with all others of its description."""
@@ -127,21 +121,57 @@ def indexed(rows):
     return by_desc, by_code, by_both
 
 
-def of_line(rows, items):
-    """Without the rows of another charge number, when the old rows name theirs."""
-    lines = {str(i.get("lc") or "") for i in items}
-    return rows if "" in lines else [n for n in rows if str(n.get("lc") or "") in lines | {""}]
+class Rates:
+    """The payer rates of some rows, looked up instead of searched for: 6,225 rows of one service (180138) each
+    asked for every rate. Kept per charge number, so that rows of another one can be left out."""
+
+    def __init__(self, rows):
+        self.lines, self.every, self.merged = {}, {}, {}
+        for n in rows:
+            line = self.lines.setdefault(str(n.get("lc") or ""), {})
+            for p in n.get("payers") or []:
+                for t in (line, self.every): t.setdefault(_text(p.get("p")), collections.Counter())[p.get("r")] += 1
+
+    def tables(self, lines):
+        """The {payer: {rate: times}} of these charge numbers. When the old rows name none, all rows count."""
+        if "" in lines: return [self.every]
+        if lines not in self.merged:
+            tables = [self.lines[c] for c in lines | {""} if c in self.lines]
+            if len(tables) > 2:                          # 6,225 charge numbers of one service: added up once, not per rate
+                total = {}
+                for t in tables:
+                    for name, rates in t.items(): total.setdefault(name, collections.Counter()).update(rates)
+                tables = [total]
+            self.merged[lines] = tables
+        return self.merged[lines]
+
+    def times(self, lines, payer, rate, cut):
+        """How often the rows hold this payer rate; -1 when the payer is there with other rates only. `lines`: the
+        charge numbers of the old rows (a frozenset); rows of another charge number do not count."""
+        want, n, known = _text(payer), 0, False
+        for names in self.tables(lines):
+            for name in [x for x in names if x.startswith(want)] if cut else [want] if want in names else []:
+                known = True; n += names[name][rate]
+        return n or (-1 if known else 0)
 
 
-def times(rows, payer, rate, cut):
-    """How often `rows` hold this payer rate; -1 when the payer is there with other rates only."""
-    want, n, known = _text(payer), 0, False
-    for i in rows:
-        for p in i.get("payers") or []:
-            name = _text(p.get("p"))
-            if name == want or (cut and name.startswith(want)):
-                known = True; n += p.get("r") == rate
-    return n or (-1 if known else 0)
+class Rows:
+    """`rows` narrowed to a setting and billing class, with what is asked of them more than once."""
+
+    def __init__(self, rows, setting="", billing="", keep=False):
+        self.missing = []                                # labels no row has; with `keep` they do not narrow
+        for f, want, name in (("s", setting, "setting"), ("bc", billing, "billing_class")):
+            if want and any(n.get(f) for n in rows):
+                kept = [n for n in rows if _label(n, f) in (want, "")]
+                if not kept: self.missing.append((name, want))
+                rows = kept or (rows if keep else kept)
+        self.rows, self.count, self._rates = rows, sum(n.get("pc") or 0 for n in rows), None
+        self.prices = {f: {round(float(n[f]), 2) for n in rows if n.get(f) is not None} for f in PRICES}
+
+    @property
+    def rates(self):
+        if self._rates is None: self._rates = Rates(self.rows)
+        return self._rates
 
 
 def losses(old, new, build=None, proven=False):
@@ -164,7 +194,13 @@ def losses(old, new, build=None, proven=False):
         key = _text(i.get("desc"))
         groups.setdefault((key, str(i.get("code") or ""), _label(i, "s"), _label(i, "bc")), []).append(i)
         services.setdefault(key or "code:" + str(i.get("code")), []).append(i)
-    out, unseen = {}, []
+    out, unseen, views = {}, [], {}
+
+    def view(rows, *how):
+        """Rows(...) once for each list of rows: the lists live in the indexes, as long as this call."""
+        key = (id(rows), *how)
+        if key not in views: views[key] = (Rows(rows, *how), rows)
+        return views[key][0]
 
     def lost(kind, example, n=1):
         count, first = out.get(kind, (0, example))
@@ -180,19 +216,16 @@ def losses(old, new, build=None, proven=False):
             found = by_both.get((key, code), []) if key in by_desc else found
             if not found:
                 lost("codes", label); continue
-        for field, want, name in (("s", setting, "setting"), ("bc", billing, "billing_class")):
-            if want and any(n.get(field) for n in found):
-                kept = [n for n in found if _label(n, field) in (want, "")]
-                if not kept: lost(name, f"{label}: {want}")
-                found = kept or found
+        found = view(found, setting, billing, True)
+        for name, want in found.missing: lost(name, f"{label}: {want}")
         for f in PRICES:
-            gone = {round(float(i[f]), 2) for i in items if i.get(f) is not None} - \
-                   {round(float(i[f]), 2) for i in found if i.get(f) is not None}
+            gone = {round(float(i[f]), 2) for i in items if i.get(f) is not None} - found.prices[f]
             if gone: lost(f, f"{label}: {sorted(gone)[0]}", len(gone))
-        fewer = sum(rate_count(i) for i in items) - sum(i.get("pc") or 0 for i in found)
+        fewer = sum(rate_count(i) for i in items) - found.count
         if fewer > 0 and not proven: lost("payer_rates", label, fewer)
+        lines = frozenset(str(i.get("lc") or "") for i in items)
         for rate in {r for i in items for r in header_payers(i)[0]}:
-            if times(of_line(found, items), *rate) < 1: unseen.append((key, code if coded else None, setting, billing, items, label, rate))
+            if found.rates.times(lines, *rate) < 1: unseen.append((key, code if coded else None, setting, billing, items, label, rate, lines))
     # rows merged together must still carry every payer rate between them
     for items in services.values():
         found = by_desc.get(_text(items[0].get("desc"))) or []
@@ -206,13 +239,13 @@ def losses(old, new, build=None, proven=False):
     needed = collections.Counter()
     for (key, code, setting, billing), items in groups.items():      # how often the old page showed a rate
         if key in descs: needed.update((key, code, _text(p), r) for i in items for p, r, _ in header_payers(i)[0])
-    for key, code, setting, billing, items, label, (payer, rate, cut) in unseen:
-        rows = full_desc.get(key) if key in full_desc else full_code.get(items[0].get("code"), [])
-        if code is not None and key in full_desc: rows = full_both.get((key, code), [])
-        rows = of_line(rows, items)
-        n = times(same_label(rows, setting, billing), payer, rate, cut)
+    none = []
+    for key, code, setting, billing, items, label, (payer, rate, cut), lines in unseen:
+        rows = full_desc.get(key) if key in full_desc else full_code.get(items[0].get("code"), none)
+        if code is not None and key in full_desc: rows = full_both.get((key, code), none)
+        n = view(rows, setting, billing).rates.times(lines, payer, rate, cut)
         # another label's rate counts only when the file says so, and as often as the old page showed it
-        if n < 1 and proven and times(rows, payer, rate, cut) >= needed[key, str(items[0].get("code") or ""), _text(payer), rate]: continue
+        if n < 1 and proven and view(rows).rates.times(lines, payer, rate, cut) >= needed[key, str(items[0].get("code") or ""), _text(payer), rate]: continue
         if n < 1: lost("payer_rate_values" if n else "payers", f"{label}: {payer} {rate}")
     return out
 

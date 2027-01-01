@@ -30,6 +30,13 @@ def number(v):
     return round(n, 2) if n == n and abs(n) != float("inf") else None
 
 
+def amount(v):
+    """number(), but a cell with digits that is not a number ("USD 12", "12 - 15") may state a price: no ok then."""
+    n = number(v)
+    if n is None and isinstance(v, str) and re.search(r"\d", v): raise ValueError(f"a price it cannot read: {v[:40]}")
+    return n
+
+
 def opened(path):
     """(binary handle, unpacked size)"""
     with open(path, "rb") as f: head = f.read(4)
@@ -56,7 +63,7 @@ def rows(path):
         yield from json_rows(json.load(f)); return
     if size > MAX_CSV: raise ValueError("CSV over the size limit")
     csv.field_size_limit(10**9)
-    h, seen = None, 0
+    h, seen, short, usual = None, 0, False, 0
     for row in csv.reader(f):
         if h is None:
             seen += 1
@@ -64,7 +71,13 @@ def rows(path):
             if "description" in names and "standard_charge|gross" in names: h = names; at = columns(h)
             elif seen > 10: raise ValueError("no CMS heading row")
             continue
+        if not any(row): continue
+        if at["description"] < len(row) and heading(row[at["description"]]) == "description": raise ValueError("a second heading row")
+        # a quote that is never closed takes the next rows into one cell
+        if any("\n" in c and c.count(",") >= len(h) - 1 for c in row): raise ValueError("rows inside a quoted cell")
+        short, usual = len(row) < usual, max(usual, len(row))
         yield csv_row(row, at)
+    if short: raise ValueError("the last row is cut off")
     if h is None: raise ValueError("no CMS heading row")
 
 
@@ -75,6 +88,10 @@ def columns(h):
     at["codes"] = [(i, h.index(n + "|type") if n + "|type" in h else len(h)) for i, n in enumerate(h) if re.fullmatch(r"code\|\d+", n)]
     if not at["codes"]: raise ValueError("no code column")
     if len(set(h)) != len([c for c in h if c]) + ("" in h): raise ValueError("two columns share a heading")
+    known = {*(n for _, n in PRICES), *(f"standard_charge|negotiated_{x}" for x in ("dollar", "percentage", "algorithm")), "standard_charge|methodology"}
+    for n in h:                                       # a column of payer rates under a heading it does not know
+        wide = n.count("|") == 3 and re.fullmatch(r"standard_charge\|.*\|(negotiated_(dollar|percentage|algorithm)|methodology)", n)
+        if n not in known and not wide and (re.match(r"standard_?charges?\|", n) or re.search(r"negotiated.*dollar", n)): raise ValueError(f"a heading it does not know: {n[:60]}")
     if "payer_name" not in at:
         at["wide"] = [(i, n.split("|")[1]) for i, n in enumerate(h) if n.count("|") == 3 and n.startswith("standard_charge|") and n.endswith("|negotiated_dollar")]
         if not at["wide"]: raise ValueError("no payer columns")
@@ -87,12 +104,23 @@ def revenue(kind): return text(kind) in ("rc", "rev")
 
 def csv_row(row, at):
     get = lambda k: row[at[k]].strip() if k in at and at[k] < len(row) else ""
-    if "wide" in at: rates = [(p, number(row[i])) for i, p in at["wide"] if i < len(row)]
-    else: rates = [(get("payer_name"), number(get("standard_charge|negotiated_dollar")))]
+    if "wide" in at: rates = [(p, amount(row[i])) for i, p in at["wide"] if i < len(row)]
+    else: rates = [(get("payer_name"), amount(get("standard_charge|negotiated_dollar")))]
     return {"desc": get("description"), "s": get("setting"), "bc": get("billing"),
             "codes": [row[i] for i, _ in at["codes"] if i < len(row) and row[i].strip()],
             "revenue": [row[i] for i, t in at["codes"] if i < len(row) and revenue(row[t] if t < len(row) else "")],
-            "prices": {f: number(get(n)) for f, n in PRICES}, "rates": rates}
+            "prices": {f: amount(get(n)) for f, n in PRICES}, "rates": rates}
+
+
+CHARGE = {"setting", "billing_class", "gross_charge", "discounted_cash", "minimum", "maximum", "payers_information", "additional_generic_notes", "modifier_code", "modifiers"}
+PAYER = {"payer_name", "plan_name", "standard_charge_dollar", "standard_charge_percentage", "standard_charge_algorithm", "estimated_amount", "methodology",
+         "additional_payer_notes", "median_amount", "10th_percentile", "90th_percentile", "count"}
+
+
+def unknown(d, names):
+    """A key outside the template that may hold prices."""
+    for k, v in d.items():
+        if k not in names and (isinstance(v, (list, dict)) and v or number(v)): raise ValueError(f"a key it does not know: {k[:60]}")
 
 
 def json_rows(d):
@@ -102,10 +130,12 @@ def json_rows(d):
         codes = [c.get("code") for c in e.get("code_information") or [] if c.get("code")]
         rc = [c.get("code") for c in e.get("code_information") or [] if c.get("code") and revenue(c.get("type"))]
         for s in e.get("standard_charges") or []:
+            unknown(s, CHARGE)
+            for p in s.get("payers_information") or []: unknown(p, PAYER)
             yield {"desc": e.get("description"), "s": s.get("setting"), "bc": s.get("billing_class"), "codes": codes, "revenue": rc,
-                   "prices": {"gross": number(s.get("gross_charge")), "cash": number(s.get("discounted_cash")),
-                              "min": number(s.get("minimum")), "max": number(s.get("maximum"))},
-                   "rates": [(p.get("payer_name"), number(p.get("standard_charge_dollar"))) for p in s.get("payers_information") or []]}
+                   "prices": {"gross": amount(s.get("gross_charge")), "cash": amount(s.get("discounted_cash")),
+                              "min": amount(s.get("minimum")), "max": amount(s.get("maximum"))},
+                   "rates": [(p.get("payer_name"), amount(p.get("standard_charge_dollar"))) for p in s.get("payers_information") or []]}
 
 
 def canonical_rows(path):
@@ -166,6 +196,7 @@ def check(source, canonical):
     want, stated, count, placed = {}, set(), 0, {}
     for r in rows(source):
         count += 1; k = service(r)
+        if any(n and n > 0 and not str(p or "").strip() for p, n in r["rates"]): return {"ok": False, "why": f"a rate without a payer name for {str(r['desc'])[:60]}"}
         codes = tuple(dict.fromkeys(h64(code(c)) for c in r["codes"]))
         if any(n for _, n in r["rates"]):
             if (k, codes) not in placed: placed[k, codes] = place(codes, {h64(code(c)) for c in r["revenue"]},

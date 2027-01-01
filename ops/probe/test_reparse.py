@@ -286,6 +286,30 @@ class Gate(unittest.TestCase):
         self.assertIn("rollback", self.run_gate(old, new, put_ok=False)[0]["000001"])
 
 
+class LargeServices(unittest.TestCase):
+    """6,225 rows of one service (180138) kept the check busy for hours: every rate was searched for in every row."""
+    def rows(self, n, lc=True):
+        return [{"code": "C1713", "desc": "ANCHOR/SCREW", "gross": 100.0 + k, "pc": 5, "s": "out", "payers": [{"p": f"Payer {j}", "r": 50.0 + k + j / 10} for j in range(5)],
+                 **({"lc": f"C{k}"} if lc else {})} for k in range(n)]
+
+    def test_work_grows_with_the_rows_not_their_square(self):
+        def calls(n, lc):
+            old, new, seen, text = self.rows(n, lc), self.rows(n), [0], g._text
+            def counted(s): seen[0] += 1; return text(s)
+            with unittest.mock.patch.object(g, "_text", counted): self.assertEqual(g.losses({"items": old}, {"items": new}), {})
+            return seen[0]
+        for lc in (True, False): self.assertLess(calls(400, lc), 4.4 * calls(100, lc))
+
+    def test_charge_numbers_are_added_up_once(self):
+        old, new = self.rows(300), self.rows(300); rates, made = g.Rates.tables, []
+        with unittest.mock.patch.object(g.Rates, "tables", lambda s, lines: made.append(rates(s, lines)) or made[-1]): g.losses({"items": old}, {"items": new})
+        self.assertEqual({len(t) for t in made}, {1}); self.assertEqual(len({id(t) for t in made}), 1)
+
+    def test_one_lost_rate_among_many_rows_is_found(self):
+        new = self.rows(300); new[150]["payers"] = new[150]["payers"][:4]; new[150]["pc"] = 5
+        self.assertEqual(set(g.losses({"items": self.rows(300)}, {"items": new})), {"payer_rate_values"})
+
+
 class SourceCheck(unittest.TestCase):
     HEAD = "description,code|1,code|1|type,code|2,code|2|type,billing_class,setting,standard_charge|gross,standard_charge|discounted_cash,payer_name,plan_name,standard_charge|negotiated_dollar,standard_charge|min,standard_charge|max,median_amount\n"
     ROWS = ("X-ray,71046,CPT,900,CDM,facility,inpatient,100,80,Aetna,PPO,50,40,60,7\nX-ray,71046,CPT,900,CDM,facility,inpatient,100,80,UHC,HMO,40,40,60,\n"
@@ -380,6 +404,29 @@ class SourceCheck(unittest.TestCase):
                      self.HEAD.replace("median_amount", "standard_charge|gross") + self.ROWS):
             r = self.check(self.items(), text); self.assertIs(r["ok"], False, text[:40]); self.assertTrue(r["why"])
         self.assertIs(source_check.safe("/none", "/none")["ok"], False)
+
+    def test_a_price_it_skips_is_never_ok(self):
+        """The build lacks a rate of the file. Nothing the reader passes over may make that look equal (review of 6a7e865, finding A)."""
+        lacks = self.items(); lacks[0]["payer_rates"].pop(); rows = self.ROWS
+        uhc = "X-ray,71046,CPT,900,CDM,facility,inpatient,100,80,UHC,HMO,40,40,60,\n"; self.assertIn(uhc, rows)
+        put = lambda cell, payer="UHC": self.HEAD + rows.replace(uhc, uhc.replace("UHC,HMO,40", f"{payer},HMO,{cell}"))
+        self.assertTrue(self.check(lacks, put(""))["ok"]); self.assertTrue(self.check(lacks, put("N/A"))["ok"])
+        for cell in ("12.50 per day", "USD 12", "12*", "12 - 15", "€12", "1 200.50", "~12", "(12.50)"): self.assertIn("cannot read", self.check(lacks, put(cell))["why"], cell)
+        self.assertIn("without a payer", self.check(lacks, put("40", ""))["why"])
+        other = "description,setting,payer_name,code|1\nX-ray,inpatient,UHC,71046\n"
+        moved = rows.replace(uhc, "")
+        for text, why in ((self.HEAD + moved + other, "second heading"), (self.HEAD + rows.replace(uhc, '"' + uhc), "cut off|quoted|fits|cannot|states"),
+                          (self.HEAD + moved + uhc[:60], "cut off"), (self.HEAD.replace("median_amount", "standard_charge|uhc|hmo|negotiated_dollars") + rows, "does not know")):
+            r = self.check(lacks, text); self.assertIs(r["ok"], False, why); self.assertRegex(r["why"], why)
+        quoted = self.HEAD + moved + '"X-ray,71046,CPT,900,CDM,facility,inpatient,100,80,UHC,HMO,40,40,60,\n' + moved + '",,,,,,,,,,,,,,\n'
+        self.assertIn("quoted", self.check(lacks, quoted)["why"])
+        payer = lambda **k: {"payer_name": "Aetna", "plan_name": "PPO", "standard_charge_dollar": 50, **k}
+        doc = lambda payers, **k: json.dumps({"standard_charge_information": [{"description": "X-ray", "code_information": [{"code": "71046", "type": "CPT"}, {"code": "900", "type": "CDM"}],
+            "standard_charges": [{"setting": "inpatient", "billing_class": "facility", "gross_charge": 100, "discounted_cash": 80, "minimum": 40, "maximum": 60, "payers_information": payers, **k}]}]})
+        one = lacks[:1]; self.assertTrue(self.check(one, doc([payer()]))["ok"])
+        for text in (doc([payer(), {"payer_name": "UHC", "negotiated_dollar": 40}]), doc([payer(), payer(payer_name="UHC", standard_charge_dollar="$40 per unit")]),
+                     doc([payer(), payer(payer_name=None, standard_charge_dollar=40)]), doc([payer()], payer_information=[payer(payer_name="UHC")])):
+            self.assertIs(self.check(one, text)["ok"], False, text[-200:])
 
     def test_wide_and_json_files(self):
         items = self.items()[:1]
