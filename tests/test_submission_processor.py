@@ -459,6 +459,11 @@ class ProcessTests(unittest.TestCase):
         ps.REGISTRY_DB, ps.official_validator = db, lambda path, fmt: ("skipped: test", [])
         os.environ["HOME"] = self.home.name
         self.told = []
+        # The guard wants 8 GiB free. Say how much there is, so a small test machine gives the same answer.
+        self.free = 10**12
+        real = ps.shutil.disk_usage
+        self.addCleanup(setattr, ps.shutil, "disk_usage", real)
+        ps.shutil.disk_usage = lambda path: real(path)._replace(free=self.free)
 
     def tearDown(self):
         ps.REGISTRY_DB, ps.official_validator, os.environ["HOME"], ps.held_ccns = self.saved
@@ -531,6 +536,13 @@ class ProcessTests(unittest.TestCase):
             self.assertEqual((rec["status"], processing["attempts"]), ("uploaded", n))
         _, rec = self.run_one(parse, processing=processing)
         self.assertEqual(rec["status"], "process_failed")
+
+    def test_a_nearly_full_disk_puts_the_file_back_before_the_download(self):
+        store = FakeStore(self.DOC)
+        store.download = lambda *a: self.fail("downloaded onto a full disk")
+        self.free = 8 * 1024**3
+        _, rec = self.run_one(store=store)
+        self.assertEqual((rec["status"], rec["processing"]["attempts"]), ("uploaded", 1))
 
     def test_waiting_for_the_publisher_is_not_an_attempt(self):
         def busy(wait): raise TimeoutError("busy")
