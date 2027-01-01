@@ -1,0 +1,20 @@
+{
+  "hard_limit_seconds": 60,
+  "slow_threshold": 10,
+  "test_command": "npm run test:faq && npm run test:fetch-proxy && npm run test:submissions && npm run test:site-data && npm run test:harness",
+  "test_commands": [
+    "npm run test:faq",
+    "npm run test:fetch-proxy",
+    "npm run test:submissions",
+    "npm run test:site-data",
+    "npm run test:harness"
+  ],
+  "build_command": "npm run build",
+  "typecheck_command": "npm run typecheck",
+  "nightly_globs": [
+    "test/e2e/**",
+    "tests/e2e/**",
+    "**/*e2e*",
+    "**/*slow*"
+  ]
+}
