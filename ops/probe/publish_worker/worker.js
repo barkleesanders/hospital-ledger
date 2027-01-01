@@ -1,9 +1,9 @@
 // hl-publish: the cloud publisher's only path to the hl-mrf-parsed bucket. Bearer-gated.
-// No delete route. Live keys (prices/, meta/) need the publish lock; index and manifest are compare-and-swap.
+// No delete route. Live keys (prices/, meta/) and the totals need the publish lock; index and manifest are compare-and-swap.
 const LOCK = "_pipeline/publish.lock";
 const LIVE = /^(prices\/(index|[0-9]{6}|[0-9]{5}[A-Z])\.json|meta\/(manifest|summary|hospitals)\.json)$/;
-// Totals rebuilt from the live price files. Same lock as live keys, so a rebuild never overlaps a publish.
-const TOTALS = /^(aggregates\/((cpt-detail|payer)\/[A-Za-z0-9][A-Za-z0-9._-]*|compliance-ranking|payers-index)\.json|indexes\/cpt-index\.json)$/;
+// Totals rebuilt from the live price files. Written under the same lock as the live keys.
+const TOTALS = /^(aggregates\/(cpt-detail\/[A-Z0-9][A-Z0-9-]{1,9}|payer\/[a-z0-9][a-z0-9-]*|compliance-ranking|payers-index)\.json|indexes\/cpt-index\.json)$/;
 const CAS = /^(prices\/index\.json|meta\/manifest\.json)$/;
 const SIDE = /^_pipeline\/(store|staging|cloud)\/[A-Za-z0-9._\/-]+$/;
 // What the submissions processor writes back. Never the hospital's own upload (raw/).

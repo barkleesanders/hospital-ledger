@@ -47,3 +47,7 @@ export function compactNumber(n: number): string {
 	if (!Number.isFinite(n)) return "—";
 	return n.toLocaleString("en-US");
 }
+
+/** Hospitals behind a list of price rows: one hospital can have several rows for a code. */
+export const countHospitals = (rows: { ccn: string }[]): number =>
+	new Set(rows.map((r) => r.ccn)).size;

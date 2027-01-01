@@ -55,7 +55,7 @@ for (const k of ["aggregates/cpt-detail/70551.json", "aggregates/payer/bcbs.json
 	assert.equal(await status("PUT", `/o/${k}`, { "x-lock-owner": "a" }, "{}"), 409, `${k} not the holder`);
 	assert.equal(await status("PUT", `/o/${k}`, { "x-lock-owner": "b" }, "{}"), 200, k);
 }
-for (const k of ["aggregates/x.json", "aggregates/payer/a/b.json", "aggregates/payer/..%2f..%2fprices%2findex.json", "aggregates/cpt-detail/.json", "aggregates/payer/a.html", "indexes/other.json", "indexes/cpt-index.json.bak"])
+for (const k of ["aggregates/x.json", "aggregates/payer/a/b.json", "aggregates/payer/..%2f..%2fprices%2findex.json", "aggregates/cpt-detail/.json", "aggregates/cpt-detail/not_a_code.json", "aggregates/payer/a.bak.json", "aggregates/payer/a.html", "indexes/other.json", "indexes/cpt-index.json.bak"])
 	assert.equal(await status("PUT", `/o/${k}`, { "x-lock-owner": "b" }, "1"), 403, k);
 // submissions: the processor's own files only, never a raw upload, and listing never leaves the prefix
 const id = "3e73ae11-ce86-4bd1-8539-f799d0d8ec7e";

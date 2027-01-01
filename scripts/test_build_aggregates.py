@@ -20,10 +20,14 @@ class ProcedureCount(unittest.TestCase):
             b.HOSPITALS_JSON.write_text("[]")
             rows = [{"ccn": "010001", "cash": 900}, {"ccn": "010001", "cash": 1100}, {"ccn": "010005", "cash": 1000}]
             b.CPT_DETAIL_RAW.write_text(json.dumps({"code": "70551", "entries": rows}) + "\n")
+            plans = [{"ccn": "010001", "raw_payer": f"Aetna {n}", "n_items": 1, "median": m} for n, m in (("PPO", 100), ("HMO", 900), ("POS", 10))]
+            b.PAYER_RAW.write_text("".join(json.dumps(p) + "\n" for p in plans))
             b.main()
             out = json.loads((b.OUT_CPT_DETAIL_DIR / "70551.json").read_text())
+            payer = json.loads((b.OUT_PAYER_DIR / "aetna.json").read_text())
         self.assertEqual(out["stats"]["hospital_count"], 2)
         self.assertEqual(len(out["hospitals"]), 3)
+        self.assertEqual(payer["hospitals"][0]["median_rate"], 100, "the middle of the plans' rates, whatever their order")
 
 
 if __name__ == "__main__":

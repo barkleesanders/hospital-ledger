@@ -218,6 +218,7 @@ def main():
         bucket = payer_acc[slug]
         hospitals_for_payer = []
         for ccn, stats in bucket['hospitals'].items():
+            stats['rates'].sort()
             meta = hospitals_meta.get(ccn, {})
             hospitals_for_payer.append({
                 'ccn': ccn,

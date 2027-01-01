@@ -315,7 +315,9 @@
 		// Update status text
 		const status = $("status");
 		if (status) {
-			status.textContent = `${filtered.length.toLocaleString()} hospitals reporting`;
+			// a hospital can have more than one price row
+			const n = new Set(filtered.map((h) => h.ccn)).size;
+			status.textContent = `${n.toLocaleString()} hospitals reporting`;
 		}
 
 		// Hide all, then show filtered

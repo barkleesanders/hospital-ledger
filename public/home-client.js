@@ -347,16 +347,19 @@
         </tr>`;
 			})
 			.join("");
+		// a hospital can have more than one price row
+		const hospitals = new Set((rows || []).map((row) => row.ccn)).size;
+		const hidden = hospitals - new Set(shown.map((row) => row.ccn)).size;
 		const more =
-			(rows || []).length > shown.length
-				? `<div class="px-3 py-2 text-xs text-zinc-500">+ ${((rows || []).length - shown.length).toLocaleString()} more hospital${(rows || []).length - shown.length === 1 ? "" : "s"} for this code.</div>`
+			hidden > 0
+				? `<div class="px-3 py-2 text-xs text-zinc-500">+ ${hidden.toLocaleString()} more hospital${hidden === 1 ? "" : "s"} for this code.</div>`
 				: "";
 		return `
       <div class="rounded-md border border-zinc-800 bg-zinc-950/40 overflow-hidden mb-3">
         <div class="px-3 py-2 flex items-center justify-between gap-3 bg-zinc-900/80">
           <div>
             <div class="mono text-emerald-300">${safeCode}</div>
-            <div class="text-xs text-zinc-500">${(rows || []).length.toLocaleString()} hospital${(rows || []).length === 1 ? "" : "s"} with standardized prices</div>
+            <div class="text-xs text-zinc-500">${hospitals.toLocaleString()} hospital${hospitals === 1 ? "" : "s"} with standardized prices</div>
           </div>
         </div>
         <div class="overflow-x-auto">

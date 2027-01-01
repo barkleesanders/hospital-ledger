@@ -5,7 +5,7 @@
   r2_cloud.py --get-file <key> <dest>  |  --get-sha256 <key>  |  --etag <key>
   r2_cloud.py --lock-acquire|--lock-refresh|--lock-release <owner> [--ttl N]
 
-Env: HL_PUBLISH_URL, HL_PUBLISH_TOKEN; for live keys HL_LOCK_OWNER and HL_CAS_FILE
+Env: HL_PUBLISH_URL, HL_PUBLISH_TOKEN; for live keys and totals HL_LOCK_OWNER and HL_CAS_FILE
 (JSON {key: etag} read when the publish base was synced). Never deletes.
 """
 import hashlib, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request

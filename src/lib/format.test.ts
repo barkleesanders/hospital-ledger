@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fmtMoney } from "./format";
+import { countHospitals, fmtMoney } from "./format";
 
 /** The formatting before the formatters were shared. */
 const before = (num: number) =>
@@ -58,4 +58,8 @@ describe("fmtMoney", () => {
 		expect(locale).not.toHaveBeenCalled();
 		expect(intl).not.toHaveBeenCalled();
 	});
+});
+
+it("counts a hospital with two price rows once", () => {
+	expect(countHospitals([{ ccn: "010001" }, { ccn: "010001" }, { ccn: "010005" }])).toBe(2);
 });

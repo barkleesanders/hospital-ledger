@@ -26,7 +26,7 @@ import {
 	graphJsonLd,
 } from "../lib/seo";
 import { loadSummary } from "../lib/site-data";
-import { escapeHtml, fmtMoney, titleCase } from "../lib/format";
+import { countHospitals, escapeHtml, fmtMoney, titleCase } from "../lib/format";
 
 const VALID_CODE = /^[A-Z0-9][A-Z0-9-]{1,9}$/i;
 
@@ -403,14 +403,14 @@ function procedurePage(data: ProcedureData, url: string, refreshedAt: string) {
 							Price distribution
 						</h2>
 						<div class="label-eyebrow">
-							{data.hospitals
-								.filter(
+							{countHospitals(
+								data.hospitals.filter(
 									(h) =>
 										h.quality === "normal" &&
 										h.cash !== null &&
 										(h.cash as number) > 0,
-								)
-								.length.toLocaleString("en-US")}{" "}
+								),
+							).toLocaleString("en-US")}{" "}
 							hospitals · log-scale x-axis
 						</div>
 					</div>
@@ -504,7 +504,8 @@ function procedurePage(data: ProcedureData, url: string, refreshedAt: string) {
 
 				<section>
 					<div id="status" class="text-sm text-zinc-400 mb-2">
-						{data.hospitals.length.toLocaleString("en-US")} hospitals reporting
+						{countHospitals(data.hospitals).toLocaleString("en-US")} hospitals
+						reporting
 					</div>
 					{/* Mobile: card-stacked list (visible 0-767px) */}
 					<div class="md:hidden space-y-2" id="results-mobile">
