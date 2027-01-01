@@ -761,6 +761,21 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(self.count("prepared", "000000"), 0)
         self.assertEqual({r["state"] for r in reparse_all.checkpoint().values()}, {"published"})
 
+    def test_a_fault_while_a_batch_publishes_never_leaves_the_publish_step(self):
+        """A full disk at the start of a build: the publish step under way ends and is recorded, then the run stops."""
+        reparse_all.write("plan.json", {f"{i:06d}": {"url": f"https://x.test/{i}", "total": 10 ** 9} for i in range(40)})
+        real, self.looks, reparse_all.READY = reparse_all.new_slot, 0, 9             # places stay free
+        def during(n):
+            self.looks = n
+            reparse_all.new_slot = lambda *a: (_ for _ in ()).throw(OSError(28, "No space left on device"))
+        self.slow_publish(6, during, build=3)
+        try:
+            with self.assertRaises(OSError): reparse_all.run(40, "auto")
+        finally: reparse_all.new_slot = real
+        self.assertEqual(self.looks, 7)                                              # looked at until it ended
+        self.assertEqual(sum(k == "published" for k, _ in self.log), 1)
+        self.assertEqual(sorted(r["state"] for r in reparse_all.checkpoint().values()), ["published"] * 3)
+
     def test_no_room_on_the_disk_means_waiting_not_a_busy_loop(self):
         reparse_all.room_for = lambda ccns, planned, slots: not slots
         self.slow_publish(3)

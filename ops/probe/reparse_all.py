@@ -362,7 +362,11 @@ def publish_slot(slot, limit, lane, done, meanwhile=lambda: False):
     t = time.time()
     proc = consumer(jobs, limit, lane, "--prepared", build, "--live")
     while proc.poll() is None:
-        if not meanwhile(): time.sleep(POLL_S)
+        try: began = meanwhile()
+        except Exception as e:                   # never leave a publish step behind; run() meets the same fault after it
+            print(f"reparse: no new batch during this publish step: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+            began, meanwhile = False, lambda: False
+        if not began: time.sleep(POLL_S)
     rc = proc.returncode
     ran, inflight = os.path.exists(jobs + ".run"), os.path.join(D, "inflight.json")
     if not ran and (rc or not os.path.exists(jobs + ".left")):

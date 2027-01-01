@@ -22,6 +22,8 @@ PRICE = re.compile(r"prices/([0-9]{6}|[0-9]{5}[A-Z])\.json")
 SIDE = re.compile(r"_pipeline/(staging|cloud)/[A-Za-z0-9._/-]+")
 APP = ("publish_stage.py", "mini_consume.py", "r2_cloud.py", "restore_preflight.py", "reparse_gate.py", "snapshot_site.py")
 CHECK_S = 3 * 3600
+# 2027-01-01: three batches ran out of 4 GiB in the loss check, one of them at a canonical of 766 MB. Such a batch starts with more.
+MORE_MEM, LARGE_RAW = 8, mc.STREAM_ABOVE
 STAGE = r"""set -e
 H=/data/home; mkdir -p $H /data/run /data/app /dev/shm/vol; ln -sfn /data /dev/shm/vol/Share; ln -sfn /dev/shm/vol /Volumes
 tar xf /tmp/in.tar -C /data && rm /tmp/in.tar; tar xzf /data/bundle.tgz -C $H
@@ -89,6 +91,16 @@ def snapshot(dest, ccns):
     return known
 
 
+def largest_raw(run):
+    """Unpacked bytes of the largest canonical, from the gzip trailers (a size over 4 GiB reads too small: then the
+    second attempt helps, as before)."""
+    top, out = 0, os.path.join(run, "prebuilt")
+    for n in os.listdir(out) if os.path.isdir(out) else ():
+        if n.endswith(".json.gz") and os.path.getsize(os.path.join(out, n)) >= 18:
+            with open(os.path.join(out, n), "rb") as f: f.seek(-4, 2); top = max(top, int.from_bytes(f.read(4), "little"))
+    return top
+
+
 def check(run, bundle, mode, work, mem=daytona_reparse.MEM):
     """Run publish_stage.py on a sandbox. Leaves work/{rc,publish.log,overlay/,run/report.json}. Raises when it did not finish."""
     env = dict(os.environ, DT_STATE_DIR=os.path.join(work, "dt"))
@@ -110,9 +122,12 @@ def check(run, bundle, mode, work, mem=daytona_reparse.MEM):
             tf.add(os.path.join(run, n), "run/" + n)
         if os.path.isdir(os.path.join(run, "pages")): tf.add(os.path.join(run, "pages"), "pages")
     t0 = time.time()
+    shape = daytona_reparse.shape(4 * size, mem)         # canonical copies, pages, out dirs and the reply
+    if mem > daytona_reparse.MEM and largest_raw(run) > LARGE_RAW:       # not a retry: say what needs it
+        shape[shape.index("--reason") + 1] = f"build: pages and loss check of a canonical of {largest_raw(run)} bytes"
     try:
         dt("create", "--lane", "hl-publish-check", "--image", "python:3.13-slim-bookworm", "--wait", str(daytona_reparse.QUOTA_WAIT),
-           *daytona_reparse.shape(4 * size, mem))        # canonical copies, pages, out dirs and the reply
+           *shape)
         stage = os.path.join(work, "stage.sh")
         with open(stage, "w") as f: f.write(STAGE)
         dt("put", tar, "/tmp/in.tar"); dt("put", stage, "/tmp/stage.sh")
@@ -216,7 +231,7 @@ def publish(run, bundle, mode):
 
 def _publish(run, bundle, mode):
     with open(os.path.join(run, "jobs.json")) as f: ccns = [j["ccn"] for j in json.load(f)]
-    timing, mem, rep = {}, daytona_reparse.MEM, None
+    timing, mem, rep = {}, MORE_MEM if largest_raw(run) > LARGE_RAW else daytona_reparse.MEM, None
     with open(os.path.join(run, "publish.log"), "a") as log:
         for attempt in (1, 2):
             work = os.path.join(run, "publish", str(attempt)); shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
@@ -235,7 +250,7 @@ def _publish(run, bundle, mode):
             # "LIVE PUBLISH FAILED" in a sandbox is a step that broke there: nothing left it, so trying again is safe
             if rep and not (rc and (short or why.startswith("LIVE PUBLISH FAILED"))): break
             print(f"Daytona check attempt {attempt}: {why}{' (out of memory or disk)' if short else ''}", file=sys.stderr, flush=True)
-            if short: mem = 8
+            if short: mem = MORE_MEM
         if rep is None:
             print("the check did not finish in two sandboxes; nothing uploaded", file=sys.stderr, flush=True)
             return 1                                     # no report.json: the caller stops and the next run tries again

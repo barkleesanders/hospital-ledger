@@ -201,6 +201,24 @@ class Publish(unittest.TestCase):
         self.go(self.result(1, {"published": [], "status": "publisher dry run failed rc=3"}, "slim chunk rc=-9: "))
         self.assertEqual(self.mems, [daytona_reparse.MEM, 8])
 
+    def test_a_batch_with_a_large_canonical_starts_in_the_larger_sandbox(self):
+        import gzip
+        path = os.path.join(self.run_, "prebuilt", "000001.json.gz"); os.makedirs(os.path.dirname(path), exist_ok=True)
+        held = {"published": [], "status": "every candidate held"}
+        for size, want, reason in ((2000, 8, "build: "), (1000, daytona_reparse.MEM, None)):
+            with gzip.open(path, "wb") as f: f.write(b"x" * size)
+            with mock.patch.object(D, "LARGE_RAW", 1000):
+                self.assertEqual(D.largest_raw(self.run_), size)
+                self.go(self.result(0, held)); self.assertEqual(self.mems, [want])
+                calls = []
+                def dt(cmd, **kw): calls.append(cmd); raise RuntimeError("stop")
+                for n in ("reparse.jsonl", "jobs.json"): open(os.path.join(self.run_, n), "a").close()
+                work = tempfile.mkdtemp(); os.makedirs(os.path.join(work, "snap"))
+                with mock.patch.object(D.subprocess, "run", side_effect=dt), mock.patch.object(D.tarfile, "open"), self.assertRaises(RuntimeError):
+                    D.check(self.run_, "bundle", "", work, want)
+                given = [c for c in calls if "create" in c][0]
+                self.assertEqual(given[given.index("--reason") + 1].startswith("build: ") if "--reason" in given else None, True if reason else None)
+
     def test_every_way_of_running_out_gets_the_larger_sandbox(self):
         failed = {"published": [], "status": "LIVE PUBLISH FAILED rc=1"}
         for args, want in (((137, None), 8), ((1, failed, "FATAL: r2_put upload failed: ", 1), 8), ((1, failed), daytona_reparse.MEM)):
