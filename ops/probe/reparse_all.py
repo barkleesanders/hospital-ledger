@@ -276,6 +276,10 @@ def run(limit, lane):
         working = [s for s in slots if s["proc"] and s["proc"].poll() is None]
         if len(working) >= PREPARING or len(slots) >= PREPARING + READY or os.path.exists(os.path.join(D, "STOP")): return False
         planned, busy = read("plan.json", {}), {c for s in slots for c in s["ccns"]}
+        # A publish that a kill cut off is finished by the next publish step (the consumer's recover()). Its pages are
+        # not built again meanwhile. With no batch left to publish they are, as then nothing would finish it.
+        reconcile()
+        if slots: busy |= {j["ccn"] for j in (consume.load("cloud_inflight.json", None) or {}).get("batch", ())}
         ccns = next_batch(planned, checkpoint(), limit, consume.MAX_BATCH_BYTES, busy)
         if not ccns or not room_for(ccns, planned, slots): return False
         slots.append(new_slot(ccns, planned)); save_slots(slots)                  # on disk before the build begins

@@ -733,6 +733,34 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(kinds.count("published"), 1)                                # the one under way ends and is recorded
         self.assertFalse(os.path.exists(os.path.join(reparse_all.D, "inflight.json")))
 
+    def test_pages_of_a_cut_off_publish_are_not_built_again_while_another_batch_can_finish_it(self):
+        """A kill after the upload began: the consumer's recover() finishes that run in the next publish step."""
+        reparse_all.write("plan.json", {c: {"url": f"https://x.test/{c}", "total": 10 ** 9} for c in ("000000", "000001")})
+        jobs, run = self.published(["000000"]); os.remove(os.path.join(run, "report.json"))     # inflight.json names it
+        pending, quick, load = [True], self.consumer, reparse_all.consume.load
+        def consumer(jobs, limit, lane, *mode):
+            p, act = quick(jobs, limit, lane, *mode), None
+            if "--live" in mode:
+                act = p.act
+                def recover():
+                    if pending:
+                        with open(os.path.join(run, "report.json"), "w") as f: json.dump({"status": "ok", "published": ["000000"], "ccns": {}}, f)
+                        pending.clear(); return None                                 # its own batch takes longer
+                    return act()
+                p.act = recover
+            return p
+        reparse_all.consumer = consumer
+        reparse_all.consume.load = lambda name, default: {"run": run, "batch": [{"ccn": "000000"}]} if pending and name == "cloud_inflight.json" else default
+        other = os.path.join(reparse_all.D, "2.json")
+        with open(other, "w") as f: json.dump([{"ccn": "000001"}], f)
+        quick(other, 40, "auto", "--prepare").wait()
+        reparse_all.write("preparing.json", [{"jobs": other, "ccns": ["000001"]}])
+        self.log.clear()
+        try: self.assertEqual(reparse_all.run(40, "auto"), 0)
+        finally: reparse_all.consume.load = load
+        self.assertEqual(self.count("prepared", "000000"), 0)
+        self.assertEqual({r["state"] for r in reparse_all.checkpoint().values()}, {"published"})
+
     def test_no_room_on_the_disk_means_waiting_not_a_busy_loop(self):
         reparse_all.room_for = lambda ccns, planned, slots: not slots
         self.slow_publish(3)
