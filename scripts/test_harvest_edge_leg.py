@@ -22,7 +22,7 @@ class Proxy(ThreadingHTTPServer):
         self.lock = threading.Lock()
         self.connections = self.requests = 0
         super().__init__(("127.0.0.1", 0), Handler)
-        threading.Thread(target=self.serve_forever, daemon=True).start()
+        threading.Thread(target=self.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
 
     def handle_error(self, request, client_address):
         pass  # the client hanging up on an aborted run is expected

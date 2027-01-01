@@ -129,7 +129,7 @@ def main():
     # A second gate run inside TIME_WAIT must be able to bind the fixed port again.
     socketserver.TCPServer.allow_reuse_address = True
     srv = socketserver.TCPServer(("127.0.0.1", PORT), Handler)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
 
     tmp = tempfile.mkdtemp(prefix="selfheal-test-")
     db = os.path.join(tmp, "test.db")

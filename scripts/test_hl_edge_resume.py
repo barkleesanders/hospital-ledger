@@ -208,7 +208,7 @@ def serve(status, headers, seen):
             pass
 
     s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
-    threading.Thread(target=s.serve_forever, daemon=True).start()
+    threading.Thread(target=s.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
     return s
 
 
@@ -272,7 +272,7 @@ class Install(unittest.TestCase):
         (bin_ / "find").write_text("#!/bin/sh\nsleep 30\n")
         (bin_ / "find").chmod(0o755)
         env = dict(os.environ, HOME=str(t), HL_ROOT=str(root), HL_ENV=str(t / "env"),
-                   HL_CENSUS_TIMEOUT_S="1", PATH=f"{bin_}:{os.environ['PATH']}")
+                   HL_CENSUS_TIMEOUT_S="0.2", PATH=f"{bin_}:{os.environ['PATH']}")
         r = subprocess.run(["bash", str(pkg / "ops" / "hl-edge" / "install.sh")],
                            env=env, capture_output=True, text=True, timeout=25)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -376,11 +376,17 @@ class Command(FakeTree):
         os.killpg(first.pid, signal.SIGKILL)
         first.communicate()
         second = self.command()
-        time.sleep(1)
+        self.addCleanup(second.stdout.close)
+        seen = []
+        for line in second.stdout:      # until the rerun says that it follows the first run
+            seen.append(line)
+            if "already in progress" in line:
+                break
         # Release the stand-in step: end its sleep the way a slow step would end.
         hang.unlink()
         os.kill(int((self.root / "hanging.cms_hpt_expand.py").read_text()), signal.SIGTERM)
-        out = second.communicate(timeout=120)[0]
+        out = "".join(seen) + second.stdout.read()
+        second.wait(timeout=120)
         self.assertIn("already in progress", out)
         self.assertIn("RESULT: STOPPED at harvest-expand", out)
         third = self.command()

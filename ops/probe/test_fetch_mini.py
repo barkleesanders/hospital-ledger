@@ -3,6 +3,24 @@
 import json, os, subprocess, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# fetch.py as a command, with the 3 s wait between two tries recorded in RUN/waits instead of slept.
+FETCH = """
+import os, runpy, sys, time
+real, waits = time.sleep, os.path.join(sys.argv[2], "waits")
+def sleep(s):
+    if s < 1: return real(s)
+    with open(waits, "a") as f: f.write(f"{s}\\n")
+time.sleep = sleep
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
+
+def fetch(run, **env):
+    r = subprocess.run([sys.executable, "-c", FETCH, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True,
+                       env={**os.environ, **env}, timeout=120)
+    path = os.path.join(run, "waits")
+    return r, open(path).read().split() if os.path.exists(path) else []
 
 
 class MiniLeg(unittest.TestCase):
@@ -16,17 +34,16 @@ class MiniLeg(unittest.TestCase):
             run = os.path.join(t, "run"); os.makedirs(run)
             with open(os.path.join(run, "jobs.json"), "w") as f:
                 json.dump([{"ccn": "110008", "url": "https://assets.example.org/a.json"}], f)
-            r = subprocess.run([sys.executable, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True,
-                               env={**os.environ, "PATH": t + os.pathsep + os.environ["PATH"], "HL_DISK_RESERVE_BYTES": "1"}, timeout=120)
+            r, waits = fetch(run, PATH=t + os.pathsep + os.environ["PATH"], HL_DISK_RESERVE_BYTES="1")
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertEqual(json.loads(r.stdout.splitlines()[-1])["ok"], 1, r.stdout)
+            self.assertEqual(waits, ["3"] * 3, "a refused host gets a pause before each next try")
 
     def test_a_source_that_does_not_fit_is_deferred_not_skipped(self):
         with tempfile.TemporaryDirectory() as run:
             with open(os.path.join(run, "jobs.json"), "w") as f:
                 json.dump([{"ccn": "110008", "url": "https://assets.example.org/a.json"}], f)
-            r = subprocess.run([sys.executable, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True,
-                               env={**os.environ, "HL_DISK_RESERVE_BYTES": str(10**18)}, timeout=60)
+            r, _ = fetch(run, HL_DISK_RESERVE_BYTES=str(10**18))
             self.assertEqual(r.returncode, 0, r.stderr)
             out = json.loads(r.stdout.splitlines()[-1])
             self.assertEqual((out["ok"], out["failed"], list(out["deferred"])), (0, {}, ["110008"]), out)
@@ -46,9 +63,7 @@ class MiniLeg(unittest.TestCase):
                     json.dump({"110008": {"url": "https://h.example.org/a.json", "bytes": size}}, f)
                 with open(os.path.join(run, "jobs.json"), "w") as f:
                     json.dump([{"ccn": "110008", "url": url}], f)
-                r = subprocess.run([sys.executable, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True,
-                                   env={**os.environ, "PATH": t + os.pathsep + os.environ["PATH"], "HL_DISK_RESERVE_BYTES": "1",
-                                        "HL_PREFETCHED": t}, timeout=120)
+                r, _ = fetch(run, PATH=t + os.pathsep + os.environ["PATH"], HL_DISK_RESERVE_BYTES="1", HL_PREFETCHED=t)
                 self.assertEqual(r.returncode, 0, r.stderr)
                 self.assertEqual(json.loads(r.stdout.splitlines()[-1])["ok"], ok, r.stdout)
 

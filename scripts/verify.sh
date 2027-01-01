@@ -10,88 +10,91 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 VERIFY_PYTHON="${HOSPITAL_LEDGER_TEST_PYTHON:-python3}"
+# `step` queues a check; `run_steps` below runs them side by side, slowest first. Serial, the same list took
+# 117 s on 4 processors (2027-01-01). Plain lines still run one after the other.
+source scripts/verify_steps.sh
 # Fingerprint tracked files now; compared again at the end of the battery.
 TREE_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh)"
 TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
-"$VERIFY_PYTHON" scripts/check_gate_coverage.py
+step "$VERIFY_PYTHON" scripts/check_gate_coverage.py
 # Identity admission (INVENTORY M2): no similarity matching in identity paths, no raw
 # ACCEPT verdict outside hl_admission. tests/test_admission.py (unittest discover below)
 # holds the frozen known-wrong pairs.
-"$VERIFY_PYTHON" scripts/check_identity_invariants.py
+step "$VERIFY_PYTHON" scripts/check_identity_invariants.py
 # Prose -> enforcement (docs-audit pilot 2026-12-11): R2 no-delete, predeploy copy-truth,
 # Claim shape/anchoring, doc-router integrity. These were AGENTS.md/CLAUDE.md sentences.
-"$VERIFY_PYTHON" scripts/check_doc_invariants.py
-"$VERIFY_PYTHON" -m unittest discover -s tests -p 'test_*.py' -v
-"$VERIFY_PYTHON" ops/wave/test_hl_wave_fixes.py
-"$VERIFY_PYTHON" ops/wave/test_hl_wave_chunk.py
-"$VERIFY_PYTHON" ops/wave/test_hl_wave_concurrency.py
-"$VERIFY_PYTHON" ops/wave/test_hl_wave_holds.py
-"$VERIFY_PYTHON" ops/wave/test_hl_wave_reparse.py
-"$VERIFY_PYTHON" ops/wave/test_lessons_gate.py
-"$VERIFY_PYTHON" ops/wave/test_gate_hook_integration.py
-"$VERIFY_PYTHON" ops/wave/test_hl_wave_status.py
-"$VERIFY_PYTHON" ops/wave/test_hl_wave_watchdog.py
-"$VERIFY_PYTHON" scripts/test_mrf_parse_charge_history.py
+step "$VERIFY_PYTHON" scripts/check_doc_invariants.py
+step "$VERIFY_PYTHON" -m unittest discover -s tests -p 'test_*.py' -v
+step "$VERIFY_PYTHON" ops/wave/test_hl_wave_fixes.py
+step "$VERIFY_PYTHON" ops/wave/test_hl_wave_chunk.py
+step "$VERIFY_PYTHON" ops/wave/test_hl_wave_concurrency.py
+step "$VERIFY_PYTHON" ops/wave/test_hl_wave_holds.py
+step "$VERIFY_PYTHON" ops/wave/test_hl_wave_reparse.py
+step "$VERIFY_PYTHON" ops/wave/test_lessons_gate.py
+step "$VERIFY_PYTHON" ops/wave/test_gate_hook_integration.py
+step "$VERIFY_PYTHON" ops/wave/test_hl_wave_status.py
+step "$VERIFY_PYTHON" ops/wave/test_hl_wave_watchdog.py
+step "$VERIFY_PYTHON" scripts/test_mrf_parse_charge_history.py
 # Regression tests that shipped with past fixes but ran in no gate until G0:
 # web-asset guard (8a45aaa, CCN 150042), parser layouts (c302ab1), short-body
 # resume (e25340d / 3169846), edge fetch, source-updated, self-heal.
-"$VERIFY_PYTHON" scripts/test_mrf_parse_guard.py
-"$VERIFY_PYTHON" scripts/test_mrf_parse_decompile.py
-"$VERIFY_PYTHON" scripts/test_r2_put_get.py
-"$VERIFY_PYTHON" scripts/test_build_aggregates.py
-"$VERIFY_PYTHON" scripts/test_hl_r2_guard.py
-"$VERIFY_PYTHON" scripts/test_hl_edge.py
-"$VERIFY_PYTHON" scripts/test_harvest_edge_guard.py
-"$VERIFY_PYTHON" scripts/test_harvest_edge_leg.py
-"$VERIFY_PYTHON" scripts/test_hl_edge_resume.py
-"$VERIFY_PYTHON" scripts/test_hl_offvm.py
-"$VERIFY_PYTHON" scripts/test_harvest_shared_tokens.py
-"$VERIFY_PYTHON" scripts/test_harvest_verify_stream.py
-"$VERIFY_PYTHON" scripts/test_source_updated.py
+step "$VERIFY_PYTHON" scripts/test_mrf_parse_guard.py
+step "$VERIFY_PYTHON" scripts/test_mrf_parse_decompile.py
+step "$VERIFY_PYTHON" scripts/test_r2_put_get.py
+step "$VERIFY_PYTHON" scripts/test_build_aggregates.py
+step "$VERIFY_PYTHON" scripts/test_hl_r2_guard.py
+step "$VERIFY_PYTHON" scripts/test_hl_edge.py
+step "$VERIFY_PYTHON" scripts/test_harvest_edge_guard.py
+step "$VERIFY_PYTHON" scripts/test_harvest_edge_leg.py
+step "$VERIFY_PYTHON" scripts/test_hl_edge_resume.py
+step "$VERIFY_PYTHON" scripts/test_hl_offvm.py
+step "$VERIFY_PYTHON" scripts/test_harvest_shared_tokens.py
+step "$VERIFY_PYTHON" scripts/test_harvest_verify_stream.py
+step "$VERIFY_PYTHON" scripts/test_source_updated.py
 # 100151 (2026-12-29): a 3.6 GB canonical needed 17 GB to json.load. Large ones are read item by item, by
 # the same slim_parsed.py. (The hl-slim kernel, on the Mini only, refuses this version and Python does the work.)
-"$VERIFY_PYTHON" scripts/test_canonical_stream.py
-"$VERIFY_PYTHON" scripts/test_find_missing_blocklist.py
-"$VERIFY_PYTHON" scripts/test_hl_self_heal.py
-"$VERIFY_PYTHON" ops/probe/test_state.py
-"$VERIFY_PYTHON" ops/probe/test_detect.py
-"$VERIFY_PYTHON" ops/probe/test_monitor.py
-"$VERIFY_PYTHON" ops/probe/test_consume.py
-"$VERIFY_PYTHON" ops/probe/test_cloud.py
-"$VERIFY_PYTHON" ops/probe/test_build_ingest.py
-"$VERIFY_PYTHON" ops/probe/test_daytona_publish.py
+step "$VERIFY_PYTHON" scripts/test_canonical_stream.py
+step "$VERIFY_PYTHON" scripts/test_find_missing_blocklist.py
+step "$VERIFY_PYTHON" scripts/test_hl_self_heal.py
+step "$VERIFY_PYTHON" ops/probe/test_state.py
+step "$VERIFY_PYTHON" ops/probe/test_detect.py
+step "$VERIFY_PYTHON" ops/probe/test_monitor.py
+step "$VERIFY_PYTHON" ops/probe/test_consume.py
+step "$VERIFY_PYTHON" ops/probe/test_cloud.py
+step "$VERIFY_PYTHON" ops/probe/test_build_ingest.py
+step "$VERIFY_PYTHON" ops/probe/test_daytona_publish.py
 # Re-run of live pages (2026-12-29): a loss is held, an older file never passes, the old page is saved first.
-"$VERIFY_PYTHON" ops/probe/test_reparse.py
-"$VERIFY_PYTHON" ops/probe/test_fetch_mini.py
+step "$VERIFY_PYTHON" ops/probe/test_reparse.py
+step "$VERIFY_PYTHON" ops/probe/test_fetch_mini.py
 # Discovery intake and follow-main (2026-12-29): promotions reach the universe without replacing a URL,
 # unreadable data fails closed; a deployed copy follows main or keeps the last good one.
-"$VERIFY_PYTHON" ops/probe/test_discovery_bridge.py
+step "$VERIFY_PYTHON" ops/probe/test_discovery_bridge.py
 # Restore preflight (2026-12-28): the guard is asked per CCN before the upload; only a stored denied pair,
 # not listed, gate-passed and with 500 rows or more is exempted from the row/date comparison.
-"$VERIFY_PYTHON" ops/probe/test_restore_preflight.py
+step "$VERIFY_PYTHON" ops/probe/test_restore_preflight.py
 # Identity (070028, 2026-12-27): a planted wrong-hospital file is classed wrong and refused by the
 # live-write guard; the hospital's own file passes. The guard half is scripts/test_hl_r2_guard.py.
-"$VERIFY_PYTHON" ops/probe/test_identity.py
+step "$VERIFY_PYTHON" ops/probe/test_identity.py
 # A denied pair listed again by a publisher without the guard: alerted, taken down; unreadable = alert only.
-"$VERIFY_PYTHON" ops/probe/test_denied_live.py
-node ops/probe/test_publish_worker.mjs
+step "$VERIFY_PYTHON" ops/probe/test_denied_live.py
+step node ops/probe/test_publish_worker.mjs
 # Weekly counts rebuild off the VM: unjudged files keep their record, holds, resume, manifest last.
-"$VERIFY_PYTHON" ops/probe/test_counts_refresh.py
+step "$VERIFY_PYTHON" ops/probe/test_counts_refresh.py
 # Was predeploy-only: red on pristine HEAD for weeks before anyone deployed (d930135).
-"$VERIFY_PYTHON" scripts/csp_audit.py
-npm run lint:observability
-"$VERIFY_PYTHON" -m py_compile scripts/tune_ingest_workers.py scripts/ingest_capacity.py \
+step "$VERIFY_PYTHON" scripts/csp_audit.py
+step npm run lint:observability
+step "$VERIFY_PYTHON" -m py_compile scripts/tune_ingest_workers.py scripts/ingest_capacity.py \
   scripts/coverage_closeout.py scripts/full_standardize.py scripts/batch_ingest.py scripts/retry_failed_ingest.py
-shasum -a 256 ops/wave/vm_wave.py pipeline/vm_wave.py
-cmp ops/wave/vm_wave.py pipeline/vm_wave.py
-npm run typecheck
-npm run test:site-data
-npm run test:faq
-npm run test:fetch-proxy
-npm run test:submissions
-node --test tests/client-ux.test.js
-npm run build
-npm run build:faq-island
+step shasum -a 256 ops/wave/vm_wave.py pipeline/vm_wave.py
+step cmp ops/wave/vm_wave.py pipeline/vm_wave.py
+step npm run typecheck
+step npm run test:faq
+step npm run test:fetch-proxy
+step npm run test:submissions
+step node --test tests/client-ux.test.js
+# build = test:site-data, build:faq-island, vite build, then the browser harness on the built Worker.
+step npm run build
+run_steps
 # Dependency audit gate (replaces the bare `npm audit --audit-level=low`).
 #
 # Tolerated advisory — exactly one, named, with reason:
@@ -108,7 +111,7 @@ npm run build:faq-island
 # strictness --audit-level=low enforced. The gate fails closed when the
 # audit report cannot be produced or parsed.
 AUDIT_JSON="$(mktemp)"
-trap 'rm -f "$AUDIT_JSON"' EXIT
+trap 'rm -f "$AUDIT_JSON" "$STEP_QUEUE"' EXIT
 npm audit --json > "$AUDIT_JSON" || true
 "$VERIFY_PYTHON" - "$AUDIT_JSON" <<'PYEOF'
 import json, sys
