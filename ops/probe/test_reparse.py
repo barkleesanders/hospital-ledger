@@ -644,7 +644,7 @@ class FakeProc:
 class Pipeline(unittest.TestCase):
     """reparse_all.run() with a stand-in for cloud_consume.py that follows its file protocol."""
     def setUp(self):
-        self.saved = {k: getattr(reparse_all, k) for k in ("D", "RUNS", "consumer", "quiet_seconds", "room_for")}
+        self.saved = {k: getattr(reparse_all, k) for k in ("D", "RUNS", "READY", "consumer", "quiet_seconds", "room_for")}
         reparse_all.D, reparse_all.RUNS = tempfile.mkdtemp(), tempfile.mkdtemp()
         reparse_all.quiet_seconds, reparse_all.room_for = lambda now: 0, lambda *a: True
         self.sleep, reparse_all.time.sleep = reparse_all.time.sleep, lambda s: self.naps.append(s)
@@ -692,6 +692,53 @@ class Pipeline(unittest.TestCase):
         for i, (kind, ccns) in enumerate(self.log):
             if kind == "published": self.assertIn(("prepared", ccns), self.log[:i])
         self.assertEqual({r["state"] for r in reparse_all.checkpoint().values()}, {"published"})
+
+    def slow_publish(self, polls, during=lambda n: None, build=0):
+        """Publishing takes `polls` looks and a build `build`; `during(n)` runs at each look at a publish step."""
+        quick = self.consumer
+        def consumer(jobs, limit, lane, *mode):
+            p = quick(jobs, limit, lane, *mode)
+            n, act, prepare = [0], p.act, mode == ("--prepare",)
+            def slow():
+                n[0] += 1
+                if not prepare: during(n[0])
+                if n[0] > (build if prepare else polls): return act()
+                if not prepare: self.log.append(("publishing", ()))
+            p.act = slow
+            return p
+        reparse_all.consumer = consumer
+
+    def test_batches_are_prepared_while_one_publishes(self):
+        slots = []
+        reparse_all.write("plan.json", {f"{i:06d}": {"url": f"https://x.test/{i}", "total": 10 ** 9} for i in range(40)})
+        self.slow_publish(6, lambda n: slots.append(len(reparse_all.read("preparing.json", []))), build=3)
+        self.assertEqual(reparse_all.run(40, "auto"), 0)
+        kinds = [k for k, _ in self.log]
+        during = [k for i, k in enumerate(kinds) if k == "prepared" and kinds[i - 1] == "publishing"]
+        self.assertTrue(during)                                                      # built between two looks at a running publish step
+        self.assertEqual(max(slots), reparse_all.PREPARING + reparse_all.READY)       # never more, the one that publishes included
+        out = [c for kind, ccns in self.log if kind == "published" for c in ccns]
+        self.assertEqual(sorted(out), sorted(reparse_all.read("plan.json", {})))      # each page once
+        self.assertEqual(sum(k == "prepared" for k in kinds), sum(k == "published" for k in kinds))
+
+    def test_nothing_new_begins_after_stop_while_one_publishes(self):
+        reparse_all.write("plan.json", {f"{i:06d}": {"url": f"https://x.test/{i}", "total": 10 ** 9} for i in range(40)})
+        begun, reparse_all.READY = [], 9                                              # places stay free
+        batches = lambda: sum(n.endswith(".json") for n in os.listdir(os.path.join(reparse_all.D, "batches")))
+        def stop(n): open(os.path.join(reparse_all.D, "STOP"), "w").close(); begun.append(batches())
+        self.slow_publish(6, stop, build=3)
+        self.assertEqual(reparse_all.run(40, "auto"), 0)
+        kinds = [k for k, _ in self.log]
+        self.assertEqual(batches(), begun[0])
+        self.assertEqual(kinds.count("published"), 1)                                # the one under way ends and is recorded
+        self.assertFalse(os.path.exists(os.path.join(reparse_all.D, "inflight.json")))
+
+    def test_no_room_on_the_disk_means_waiting_not_a_busy_loop(self):
+        reparse_all.room_for = lambda ccns, planned, slots: not slots
+        self.slow_publish(3)
+        self.assertEqual(reparse_all.run(40, "auto"), 0)
+        self.assertEqual({r["state"] for r in reparse_all.checkpoint().values()}, {"published"})
+        self.assertEqual(self.naps.count(reparse_all.POLL_S), 3 * sum(k == "published" for k, _ in self.log))
 
     def test_a_held_lock_keeps_the_built_batch_and_records_nothing(self):
         self.locked, self.left = 2, {"000000": "moved: https://x.test/new"}

@@ -29,6 +29,7 @@ MAX_TRIES = 3
 # Measured 2026-12-31, 58 batches of about 3 GB: fetch, build and copy took a median 273 s, checks and publishing
 # 180 s. Two at a time keep the one publisher busy. READY bounds the built batches that wait on this disk.
 PREPARING, READY = 2, 2
+POLL_S = 10                                 # between looks at a running publish step
 STALE = 3                                   # cloud_consume.STALE
 RUNS = os.path.expanduser("~/.local/share/hl-cloud/runs")
 # reasons that are about this run or this host, not about the file: tried again, up to MAX_TRIES
@@ -269,30 +270,37 @@ def run(limit, lane):
         if ready(old): slots.append({**old, "proc": None})
         else: discard(old)
     save_slots(slots)
+
+    def start_more():
+        """Begin one preparation if there is a free place and room for it. True when one began."""
+        working = [s for s in slots if s["proc"] and s["proc"].poll() is None]
+        if len(working) >= PREPARING or len(slots) >= PREPARING + READY or os.path.exists(os.path.join(D, "STOP")): return False
+        planned, busy = read("plan.json", {}), {c for s in slots for c in s["ccns"]}
+        ccns = next_batch(planned, checkpoint(), limit, consume.MAX_BATCH_BYTES, busy)
+        if not ccns or not room_for(ccns, planned, slots): return False
+        slots.append(new_slot(ccns, planned)); save_slots(slots)                  # on disk before the build begins
+        slots[-1]["proc"] = consumer(slots[-1]["jobs"], limit, lane, "--prepare")
+        return True
+
     try:
         while not os.path.exists(os.path.join(D, "STOP")):
             reconcile()
-            planned, done = read("plan.json", {}), checkpoint()
+            done = checkpoint()
             inflight = read("inflight.json", None)
             if inflight:       # a killed driver: the consumer may have finished (or recovered) the batch
                 if os.path.exists(inflight["jobs"] + ".run"):          # without it nothing began: the built batch is still good
                     settle_batch(inflight["jobs"], inflight["ccns"], done)
                     slots = [s for s in slots if s["jobs"] != inflight["jobs"]]; save_slots(slots)
                 os.remove(os.path.join(D, "inflight.json")); continue
-            working = [s for s in slots if s["proc"] and s["proc"].poll() is None]
-            if len(working) < PREPARING and len(slots) < PREPARING + READY:
-                busy = {c for s in slots for c in s["ccns"]}
-                ccns = next_batch(planned, done, limit, consume.MAX_BATCH_BYTES, busy)
-                if ccns and room_for(ccns, planned, slots):
-                    slots.append(new_slot(ccns, planned)); save_slots(slots)      # on disk before the build begins
-                    slots[-1]["proc"] = consumer(slots[-1]["jobs"], limit, lane, "--prepare"); continue
-                if not ccns and not slots:
-                    print("reparse: every planned page has a result", flush=True); return 0
+            if start_more(): continue
+            if not slots:
+                if os.path.exists(os.path.join(D, "STOP")): continue
+                print("reparse: every planned page has a result", flush=True); return 0
             slot = next((s for s in slots if not s["proc"] or s["proc"].poll() is not None), None)
             if not slot: time.sleep(5); continue
             if ready(slot):
                 if not slot.get("counted"): built += 1; slot["counted"] = True
-                outcome = publish_slot(slot, limit, lane, done)
+                outcome = publish_slot(slot, limit, lane, done, start_more)
             else:
                 # no sandbox answered: not held against the pages while nothing else builds either
                 key = tuple(slot["ccns"])
@@ -335,9 +343,11 @@ def unbuilt_slot(slot, done, count=False):
     return "bad" if rest or any(w.startswith("deny list") for w in left.values()) else "ok"
 
 
-def publish_slot(slot, limit, lane, done):
+def publish_slot(slot, limit, lane, done, meanwhile=lambda: False):
     """Publish a built batch. "ok"; "bad"; "stale": it must be built again; "waiting": it could not start yet;
-    "again": the publish step failed before it took the build, which is kept and held against no page."""
+    "again": the publish step failed before it took the build, which is kept and held against no page.
+    `meanwhile` begins the next preparation, if one may begin: the checks run in a sandbox for minutes, and this host
+    did nothing in that time (2027-01-01: two batches took about 950 s, of which 600 s were such waits)."""
     jobs, ccns, build = slot["jobs"], slot["ccns"], ready(slot)
     wait = quiet_seconds(datetime.datetime.now(datetime.timezone.utc))
     if wait:
@@ -346,7 +356,10 @@ def publish_slot(slot, limit, lane, done):
     if os.path.exists(jobs + ".left"): os.remove(jobs + ".left")
     write("inflight.json", {"jobs": jobs, "ccns": ccns})
     t = time.time()
-    rc = consumer(jobs, limit, lane, "--prepared", build, "--live").wait()
+    proc = consumer(jobs, limit, lane, "--prepared", build, "--live")
+    while proc.poll() is None:
+        if not meanwhile(): time.sleep(POLL_S)
+    rc = proc.returncode
     ran, inflight = os.path.exists(jobs + ".run"), os.path.join(D, "inflight.json")
     if not ran and (rc or not os.path.exists(jobs + ".left")):
         os.remove(inflight)
