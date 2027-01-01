@@ -20,14 +20,14 @@ def row(code, local=None, gross=10, payers=0, **extra):
     return item
 
 
-def slim(items):
+def slim(items, **head):
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         (root / 'scripts').mkdir()
         for name in ('slim_parsed.py', 'slim_kernel.py', 'site_data_metrics.py'):
             shutil.copy2(REPO / 'scripts' / name, root / 'scripts' / name)
         (root / 'data/parsed').mkdir(parents=True)
-        (root / 'data/parsed/000001.json').write_text(json.dumps({'hospital_name': 'Fixture', 'items': items}))
+        (root / 'data/parsed/000001.json').write_text(json.dumps({'hospital_name': 'Fixture', **head, 'items': items}))
         env = {k: v for k, v in os.environ.items() if k not in {'CCNS', 'CCNS_FILE'} and not k.startswith('SLIM_')}
         run = subprocess.run([sys.executable, str(root / 'scripts/slim_parsed.py')], cwd=root, capture_output=True,
                              text=True, timeout=60, env={**env, 'SLIM_NO_GZIP': '1', 'HL_SLIM_KERNEL': '0'})
@@ -71,6 +71,58 @@ class LocalCodeRows(unittest.TestCase):
         prices, index = slim([row('99213', gross=100), row('99213', 'PX-9', 300, 4)])
         self.assertEqual(len(prices['items']), 2)
         self.assertEqual(len(index['99213']), 1)
+
+
+class OnlyMinimumOrMaximum(unittest.TestCase):
+    """230195: a payer row that states a percentage has its own minimum and maximum and no dollar price."""
+    BARE = {'gross_charge': None, 'payer_rates': []}
+
+    def shown(self, items, **head):
+        prices, index = slim(items, **{'one_row_per_payer': True, **head})
+        counts = prices['counts']
+        self.assertEqual(counts['raw'], counts['display'] + sum(counts['skipped'].values()))
+        return sorted(((i['desc'], i['gross'], i['min'], i['max'], i['pc']) for i in prices['items']), key=str), counts['skipped'], index
+
+    def test_shown_beside_a_priced_row_of_the_same_service_in_any_order(self):
+        rows = [row('10035', description='Biopsy', gross=None, payers=2, min_negotiated=126, max_negotiated=253),
+                row('10035', description='Biopsy', **self.BARE, min_negotiated=252.82, max_negotiated=252.82)]
+        for items in (rows, rows[::-1]):
+            got, skipped, index = self.shown(items)
+            self.assertEqual(got, [('Biopsy', None, 126, 253, 2), ('Biopsy', None, 252.82, 252.82, 0)])
+            self.assertEqual(skipped['unpriced'], 0)
+            self.assertEqual([(e['pc'], e['max']) for e in index['10035']], [(2, 253)])
+            # 180016, code 0018U: a file with one row per service, where 50.0 is a percentage
+            got, skipped, _ = self.shown(items, one_row_per_payer=None)
+            self.assertEqual((len(got), skipped['unpriced']), (1, 1))
+
+    def test_never_stands_for_its_code_before_a_priced_row(self):
+        _, _, index = self.shown([row('10035', description='Biopsy', **self.BARE, max_negotiated=9),
+                                  row('10035', description='Biopsy', gross=None, cash_discount=40)])
+        self.assertEqual([e.get('cash') for e in index['10035']], [40])
+
+    def test_a_hospitals_own_code_type_is_no_obstacle(self):
+        got, _, _ = self.shown([row('A1', description='Kit', code_type='LOCAL'),
+                                row('A1', description='Kit', code_type='LOCAL', **self.BARE, max_negotiated=9)])
+        self.assertEqual(len(got), 2)
+
+    def test_not_shown_and_counted_without_a_priced_row_of_that_service(self):
+        # 180016 writes percentages in these fields, in rows of their own: 85.0 must not become $85
+        bare = {**self.BARE, 'min_negotiated': 85.0, 'max_negotiated': 85.0}
+        got, skipped, _ = self.shown([
+            row('99213', description='Visit'), row('99214', description='Visit', **bare),
+            row('99213', description='Other', **bare), row('99213', description='Visit', **{**bare, 'setting': 'inpatient'}),
+            row('99213', 'PX-1', description='Visit', **bare), row('', description='Unknown', **bare),
+            row('99213', description='Visit', gross=None)])
+        self.assertEqual([g[0] for g in got], ['Visit'])
+        self.assertEqual((skipped['unpriced'], skipped['missing_code']), (5, 1))
+
+    def test_a_row_without_a_list_price_does_not_hide_a_dated_one(self):
+        dated = {'header': 'STD CHARGE 01/01/26', 'effective_date': '2026-01-01', 'column_1based': 4}
+        got, skipped, _ = self.shown([row('A1', description='Kit', gross=100, gross_charge_source=dated),
+                                      row('A1', description='Kit', gross=None, payers=1),
+                                      row('A1', description='Kit', **self.BARE, min_negotiated=5)])
+        self.assertEqual(len(got), 3)
+        self.assertEqual(skipped['conflicting_historical_gross'], 0)
 
 
 if __name__ == '__main__':

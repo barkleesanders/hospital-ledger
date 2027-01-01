@@ -182,10 +182,19 @@ def display_code_and_type(item):
     if (
         code
         and code_type not in DISPLAY_TYPES
-        and (gross is not None or cash is not None or payer_rates)
+        and (gross is not None or cash is not None or payer_rates or only_min_max(item))
     ):
         code_type = 'CDM'
     return code, code_type
+
+
+def only_min_max(item):
+    """A row with a minimum or maximum and no list price, cash price or payer rate (230195: 7,698 payer rows
+    that state a percentage). It is shown only beside a priced row of the same service and description, and
+    only from a file with one row per payer, where the parser split it off that service. Other files hold
+    percentages in such rows (180016: "50.0", and 300,209 for a test of a few thousand dollars)."""
+    return (item.get('gross_charge') is None and item.get('cash_discount') is None and not item.get('payer_rates')
+            and (item.get('min_negotiated') is not None or item.get('max_negotiated') is not None))
 
 
 def service_key(code, item):
@@ -360,16 +369,18 @@ for _file_index, path in enumerate(parsed_paths):
     first_gross = {}
     historical_keys = set()
     differing_gross = set()
+    priced_services = set()
     for it in items:
         code, code_type = display_code_and_type(it)
         if not code:
             skipped_missing_code += 1
             continue
-        # Need at least gross OR cash to be useful
+        # A row needs a list price, a cash price or a payer rate, or a priced row of its service beside it
         gross = it.get('gross_charge')
         cash = it.get('cash_discount')
         payer_rates = it.get('payer_rates') or []
-        if gross is None and cash is None and not payer_rates:
+        bounds_only = only_min_max(it)
+        if gross is None and cash is None and not payer_rates and not bounds_only:
             skipped_unpriced += 1
             continue
         if code_type not in DISPLAY_TYPES:
@@ -378,7 +389,8 @@ for _file_index, path in enumerate(parsed_paths):
         service = service_key(code, it)
         if it.get('gross_charge_source'):
             historical_keys.add(service)
-        if first_gross.setdefault(service, gross) != gross:
+        # A row without a list price is not another charge.
+        if gross is not None and first_gross.setdefault(service, gross) != gross:
             differing_gross.add(service)
         # Compact payer rates: keep top 5 by rate_dollar
         payers = sorted(
@@ -411,11 +423,25 @@ for _file_index, path in enumerate(parsed_paths):
             skipped_repeat += 1
             continue
         seen.add(same)
-        kept.append((service, rec))
+        described = (service, code_type, it.get('description') or '')
+        if not bounds_only:
+            priced_services.add(described)
+        kept.append((service, rec, described if bounds_only else None))
 
     # A service with a dated historical charge and another charge is not shown at all.
     historical_conflicts = historical_keys & differing_gross
-    slim = [rec for service, rec in kept if service not in historical_conflicts]
+    # Rows with only a minimum or maximum come last, so none stands for its code in the CPT index before a priced row.
+    slim, bounds = [], []
+    for service, rec, described in kept:
+        if service in historical_conflicts:
+            continue
+        if described is None:
+            slim.append(rec)
+        elif described in priced_services and data.get('one_row_per_payer'):
+            bounds.append(rec)
+        else:
+            skipped_unpriced += 1
+    slim += bounds
     counts_by_type = defaultdict(int)
     for rec in slim:
         counts_by_type[rec['type']] += 1
