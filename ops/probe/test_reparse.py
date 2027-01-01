@@ -4,6 +4,7 @@ import datetime, gzip, hashlib, io, json, os, sys, tempfile, time, unittest, uni
 os.environ.setdefault("HL_PROBE_STATE", tempfile.mkdtemp())
 os.environ["HL_REPARSE_STATE"] = tempfile.mkdtemp()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import random
 import cloud_consume, mini_consume, reparse, reparse_all, reparse_gate as g, source_check
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
 import hl_r2_guard as guard
@@ -380,6 +381,24 @@ class SourceCheck(unittest.TestCase):
             self.assertEqual(self.check(items, text), {"ok": True, "rows": n, "rates": n})
             self.assertEqual((len(seen), max(seen)), (n, 1))
             self.assertFalse(self.check(items[1:] + [{**items[0], "code": "9"}], text)["ok"])
+
+    def test_one_code_with_many_charge_numbers_is_placed_by_charge_number(self):
+        """050239: 25,245 charge numbers under one code. And near() never changes what place() decides."""
+        n, seen, place = 300, [], source_check.place
+        line = lambda c: f"ANCHOR,C1713,HCPCS,{c},CDM,facility,outpatient,100,80,Aetna,PPO,50,40,60,\n"
+        items = [{**self.items()[1], "description": "ANCHOR", "code": "C1713", "local_code": str(c)} for c in range(10000, 10000 + n)]
+        with unittest.mock.patch.object(source_check, "place", lambda codes, rc, entries: seen.append(len(entries)) or place(codes, rc, entries)):
+            self.assertEqual(self.check(items, self.HEAD + "".join(line(c) for c in range(10000, 10000 + n))), {"ok": True, "rows": n, "rates": n})
+        self.assertEqual((len(seen), max(seen)), (n, 1))
+        r = random.Random(7)
+        for _ in range(4000):
+            entries = {}
+            for _ in range(r.randint(1, 7)):
+                e = frozenset(r.sample(range(6), r.randint(0, 2)))
+                for c in e or (None,): entries.setdefault((1, c), set()).add(e)
+            codes = tuple(r.sample(range(6), r.randint(0, 4))); rc = set(r.sample(range(6), 1))
+            every = set().union(*(entries.get((1, c), ()) for c in (*codes, None)))
+            if every: self.assertEqual(place(codes, rc, source_check.near(1, codes, entries)), place(codes, rc, every), (codes, rc, every))
 
     def test_a_price_under_another_code_is_refused_without_any_rate(self):
         text = self.HEAD + "X-ray,71046,CPT,900,CDM,facility,inpatient,100,80,,,,40,60,\n"

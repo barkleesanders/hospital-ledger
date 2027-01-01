@@ -10,7 +10,7 @@ column per payer, JSON) and compares, for each service (description, setting, bi
 reparse_gate.py trusts a build's rate counts over an old page's only when this says ok. Anything this reader
 does not understand, or a file over its size limits, is "not ok" with a reason, never an ok.
 """
-import csv, hashlib, io, json, os, re, resource, subprocess, sys, zipfile
+import csv, hashlib, io, itertools, json, os, re, resource, subprocess, sys, zipfile
 
 PRICES = (("gross", "standard_charge|gross"), ("cash", "standard_charge|discounted_cash"),
           ("min", "standard_charge|min"), ("max", "standard_charge|max"))
@@ -169,6 +169,13 @@ def place(codes, rc, entries):
     return best[0] if len(best) == 1 else None
 
 
+def near(k, codes, entries):
+    """The entries place() has to compare. One that holds no code the row lacks beats every other, and an entry has
+    at most two codes, so those are looked up: 25,245 charge numbers of one service (050239) are not all compared."""
+    inside = [e for n in range(3) for e in map(frozenset, itertools.combinations(codes, n)) if e in entries.get((k, next(iter(e), None)), ())]
+    return inside or set().union(*(entries.get((k, c), ()) for c in (*codes, None)))
+
+
 def misplaced(placed):
     """True when a row went to an entry with a charge number that the file gives to another row of that service.
     (A charge number the file has outside its code columns is unknown to this reader and is no difference.)"""
@@ -199,8 +206,7 @@ def check(source, canonical):
         if any(n and n > 0 and not str(p or "").strip() for p, n in r["rates"]): return {"ok": False, "why": f"a rate without a payer name for {str(r['desc'])[:60]}"}
         codes = tuple(dict.fromkeys(h64(code(c)) for c in r["codes"]))
         if any(n for _, n in r["rates"]):
-            if (k, codes) not in placed: placed[k, codes] = place(codes, {h64(code(c)) for c in r["revenue"]},
-                                                                                     set().union(*(entries.get((k, c), ()) for c in (*codes, None))))
+            if (k, codes) not in placed: placed[k, codes] = place(codes, {h64(code(c)) for c in r["revenue"]}, near(k, codes, entries))
             if placed[k, codes] is None: return {"ok": False, "why": f"no single entry of the build fits the codes of {str(r['desc'])[:60]}"}
             rate_sums((k, placed[k, codes]), r, want)
         for f, n in r["prices"].items():
