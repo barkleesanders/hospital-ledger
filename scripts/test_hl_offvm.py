@@ -3,6 +3,8 @@
 Real runner, database builder, grant step and sink; stand-in harvest scripts and R2."""
 import json, os, pathlib, shutil, signal, sqlite3, subprocess, sys, tarfile, tempfile, time, unittest
 
+from test_hl_edge_resume import own_processes_only
+
 SCRIPTS = pathlib.Path(__file__).resolve().parent
 OPS = SCRIPTS.parent / "ops" / "hl-edge"
 STEP = r'''
@@ -47,7 +49,7 @@ class OffVm(unittest.TestCase):
                       "    sys.exit(1) if not os.path.exists(src) else shutil.copy(src, sys.argv[3])\n"
                       "else:\n    shutil.copy(sys.argv[1], os.path.join(d, os.path.basename(sys.argv[2])))\n")
         (t / "env").write_text("HL_FETCH_TOKEN=x\n")
-        self.env = dict(os.environ, HOME=str(t), HL_OFFVM_STATE=str(t / "state"),
+        self.env = dict(os.environ, HOME=str(t), PATH=own_processes_only(t), HL_OFFVM_STATE=str(t / "state"),
                         HL_OFFVM_ENV=str(t / "env"), HL_STATE_BUNDLE=str(t / "state.tar.gz"),
                         HL_R2_CLOUD=str(r2), R2_DIR=str(t / "r2"), HL_PUBLISH_TOKEN="x")
 

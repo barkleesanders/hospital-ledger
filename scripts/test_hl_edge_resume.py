@@ -47,6 +47,22 @@ if os.path.exists(flag("hang")):
 '''
 
 
+def own_processes_only(tree):
+    """A PATH whose pgrep sees only the processes of this test's own tree. vm-run.sh asks the whole
+    machine, which is right for a real run and wrong beside another test that runs the same stand-ins."""
+    bin_ = tree / "bin"
+    bin_.mkdir()
+    (bin_ / "pgrep").write_text(f"""#!/bin/sh
+rc=1
+for p in $({shutil.which("pgrep")} "$@"); do
+  case "$(readlink /proc/$p/cwd)" in {tree.resolve()}/*) echo $p; rc=0 ;; esac
+done
+exit $rc
+""")
+    (bin_ / "pgrep").chmod(0o755)
+    return f"{bin_}:{os.environ['PATH']}"
+
+
 class FakeTree(unittest.TestCase):
     def setUp(self):
         t = pathlib.Path(tempfile.mkdtemp())
@@ -67,7 +83,7 @@ class FakeTree(unittest.TestCase):
         mini = t / "mini"
         mini.write_text("#!/bin/sh\ncat >/dev/null\n")
         mini.chmod(0o755)
-        self.env = dict(os.environ, HOME=str(t), HL_ROOT=str(self.root),
+        self.env = dict(os.environ, HOME=str(t), HL_ROOT=str(self.root), PATH=own_processes_only(t),
                         HL_GOAL_HIDDEN=str(self.hid), HL_MINI_SSH=str(mini),
                         HL_STATE_DIR=str(self.state), HL_STEP_RETRY_WAIT_S="0")
 
@@ -190,6 +206,20 @@ class Resume(FakeTree):
         finally:
             os.killpg(p.pid, signal.SIGKILL)
             p.communicate()
+
+    @unittest.skipUnless(os.path.isdir("/proc/self"), "needs Linux /proc")
+    def test_a_step_left_running_without_the_lock_stops_a_new_run(self):
+        left = subprocess.Popen([sys.executable, "-c", "import time; print('up', flush=True); time.sleep(600)",
+                                 "scripts/cms_hpt_expand.py"], cwd=self.root, stdout=subprocess.PIPE)
+        try:
+            left.stdout.readline()
+            rc, out = self.run_to_end()
+            self.assertEqual(rc, 1, out)
+            self.assertIn("is already running; nothing changed", out)
+        finally:
+            left.kill()
+            left.communicate()
+        self.assertEqual(self.run_to_end()[0], 0)
 
 
 def serve(status, headers, seen):

@@ -23,7 +23,7 @@ class RunSteps(unittest.TestCase):
     def run_queue(self, body, **env):
         script = f'set -euo pipefail\nVERIFY_PYTHON={sys.executable}\nsource scripts/verify_steps.sh\n{body}\necho reached-the-end\n'
         return subprocess.run(["bash", "-c", script], cwd=REPO, capture_output=True, text=True, timeout=60,
-                              env={**os.environ, "VERIFY_JOBS": "2", "T": str(self.dir), **env})
+                              env={**os.environ, "VERIFY_JOBS": "2", "VERIFY_RECORD": "", "T": str(self.dir), **env})
 
     def test_all_steps_run_and_pass(self):
         r = self.run_queue('for i in 1 2 3 4 5; do step touch "$T/$i with space"; done\nrun_steps')
