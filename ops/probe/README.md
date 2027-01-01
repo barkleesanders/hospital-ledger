@@ -209,5 +209,8 @@ reads each live record's `source_url`; `reparse_all.py run` feeds batches to
 For these jobs only, a file with the same date as the live page may publish (an older one is held), and
 `reparse_gate.py` holds any page that would lose a service, a price or payer rates, skips pages that would
 not change, and saves the old object to R2 `_pipeline/cloud/reparse/rollback/<run>/<ccn>.json` first.
+A rate that left the top five is looked for in the whole build. `source_check.py` runs beside the parser and
+compares the build with the hospital's file (field `source_check` in `reparse.jsonl`); only its ok lets the gate
+put aside the setting labels and rate counts of an older build. Without it the page is held.
 Stop: `touch ~/.local/state/hl-reparse/STOP`. Counts: `reparse_all.py report`.
 

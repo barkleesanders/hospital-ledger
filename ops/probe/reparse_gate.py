@@ -10,10 +10,17 @@ with the file the publisher would upload:
   nothing lost          the old object is saved to R2 first (rollback), then the CCN goes on
 
 A service is its description (by code when the description no longer exists). "Lost" means: the service is
-gone, a list/cash/min/max price it showed is gone, it has fewer payer rates, or a payer it showed is gone
-without five higher rates having displaced it (the page shows the top five).
+gone, a list/cash/min/max price it showed is gone, it has fewer payer rates, or a payer rate it showed is not in
+the new build. The page shows only the top five rates, so a rate that is not on the page is looked for in the
+build itself (every rate), under the same code, setting and billing class.
+
+Older builds put the rates of several settings or billing classes on one row under the first one's label, and
+counted statistics columns as rates. Two pages cannot tell that from a real loss. The file can: source_check.py
+compares the new build with the hospital's own file. Only when it says that the build has every rate and price
+of the file, and the file has the date of the old page's file, are the old counts and labels put aside. Every
+rate the old page showed must still be in the build for that service. In every other case the page is held.
 """
-import json, os, re, tempfile
+import collections, json, os, re, sys, tempfile
 
 WHY = "reparse"
 ROLLBACK = "_pipeline/cloud/reparse/rollback"
@@ -56,23 +63,108 @@ def header_payers(item):
     return rows, headers
 
 
-def losses(old, new):
+def is_statistic(payer):
+    parts = str(payer.get("p") or "").split("|")
+    return len(parts) > 1 and bool(NOT_A_RATE.match(parts[0].strip().lower()))
+
+
+def only_statistics(item):
+    """A row whose every counted "rate" is shown and is a statistics column, and that states no price."""
+    payers = item.get("payers") or []
+    return (bool(payers) and (item.get("pc") or 0) <= len(payers) and all(item.get(f) is None for f in PRICES)
+            and all(map(is_statistic, payers)))
+
+
+def price_as_code(item):
+    """A row whose code and list price are the same digits ("90_91" at 9091.0) and that states nothing else."""
+    code, gross = str(item.get("code") or ""), item.get("gross")
+    if gross is None or item.get("pc") or item.get("payers") or any(item.get(f) is not None for f in PRICES[1:]): return False
+    same = {f"{gross:.2f}".replace(".", "")} | ({f"{gross:.0f}"} if gross == int(gross) else set())
+    return bool(re.fullmatch(r"\d[\d_.,]*", code)) and re.sub(r"\D", "", code) in same
+
+
+def no_code(item):
+    """slim_parsed puts the description (48 characters) where a row has no code. Digits only may be a code."""
+    code = str(item.get("code") or "")
+    return bool(re.search(r"[^\W\d_]", code)) and code == str(item.get("desc") or "")[:48]
+
+
+def rate_count(item):
+    """Payer rates of an old row. A page that used column headers counted statistics too. A row that shows all
+    of its rates tells how many were statistics; for a longer one only the file can tell, so its count stands."""
+    rows, headers = header_payers(item)
+    return len(rows) if headers and (item.get("pc") or 0) <= len(item.get("payers") or []) else item.get("pc") or 0
+
+
+def build_rows(items):
+    """The rows of a build (canonical items) as the page names them, with every payer rate."""
+    for i in items:
+        desc = str(i.get("description") or "")
+        yield {"desc": desc[:100], "code": str(i.get("code") or "").strip() or desc.strip()[:48], "lc": str(i.get("local_code") or "")[:40],
+               "s": str(i.get("setting") or "")[:3].lower(), "bc": str(i.get("billing_class") or "")[:16],
+               "payers": [{"p": str(p.get("payer") or "")[:NAME_CUT], "r": p.get("rate_dollar")} for p in i.get("payer_rates") or []]}
+
+
+def _label(item, field):
+    """Setting or billing class. Files and builds differ in capitals only ("Facility", "facility", 281365)."""
+    return str(item.get(field) or "").lower()
+
+
+def same_label(rows, setting, billing):
+    for field, want in (("s", setting), ("bc", billing)):
+        if want and any(n.get(field) for n in rows): rows = [n for n in rows if _label(n, field) in (want, "")]
+    return rows
+
+
+def indexed(rows):
+    """({description: rows}, {code: rows}, {(description, code): rows}): one description can stand on 54,065 rows
+    (060011), so a row is never compared with all others of its description."""
+    by_desc, by_code, by_both = {}, {}, {}
+    for n in rows:
+        d = _text(n.get("desc"))
+        if d: by_desc.setdefault(d, []).append(n)
+        for c in _codes(n): by_code.setdefault(c, []).append(n); by_both.setdefault((d, c), []).append(n)
+    return by_desc, by_code, by_both
+
+
+def of_line(rows, items):
+    """Without the rows of another charge number, when the old rows name theirs."""
+    lines = {str(i.get("lc") or "") for i in items}
+    return rows if "" in lines else [n for n in rows if str(n.get("lc") or "") in lines | {""}]
+
+
+def times(rows, payer, rate, cut):
+    """How often `rows` hold this payer rate; -1 when the payer is there with other rates only."""
+    want, n, known = _text(payer), 0, False
+    for i in rows:
+        for p in i.get("payers") or []:
+            name = _text(p.get("p"))
+            if name == want or (cut and name.startswith(want)):
+                known = True; n += p.get("r") == rate
+    return n or (-1 if known else 0)
+
+
+def losses(old, new, build=None, proven=False):
     """{kind: (count, example)} of what `new` (a price file) no longer shows that `old` showed.
     Old rows are compared per (description, code, setting, billing class): a price on a sibling row never
-    stands in for one this row lost."""
-    old_items = [i for i in old.get("items") or [] if not is_tag_piece(i)]
-    by_desc, by_code = {}, {}
-    for i in new.get("items") or []:
-        if _text(i.get("desc")): by_desc.setdefault(_text(i["desc"]), []).append(i)
-        for c in _codes(i): by_code.setdefault(c, []).append(i)
+    stands in for one this row lost. `build()` gives the rows of the new build (build_rows); without it the
+    page's own rows are all there is. `proven`: the build has every rate of the file the old page was made from."""
+    new_items = new.get("items") or []
+    by_desc, by_code, by_both = indexed(new_items)
+    listed = {(_text(i.get("desc")), i.get("gross")) for i in new_items}
+
+    def mislabelled(i):
+        """Rows that never were a price of their own, and whose service is still on the page."""
+        still = by_desc.get(_text(i.get("desc"))) or []
+        return is_tag_piece(i) or (still and only_statistics(i)) or (still and price_as_code(i) and (_text(i.get("desc")), i["gross"]) in listed)
+
     groups, services = {}, {}
-    for i in old_items:
+    for i in old.get("items") or []:
+        if mislabelled(i): continue
         key = _text(i.get("desc"))
-        groups.setdefault((key, str(i.get("code") or ""), i.get("s") or "", i.get("bc") or ""), []).append(i)
+        groups.setdefault((key, str(i.get("code") or ""), _label(i, "s"), _label(i, "bc")), []).append(i)
         services.setdefault(key or "code:" + str(i.get("code")), []).append(i)
-    out = {}
-    stats = any(NOT_A_RATE.match(str(p.get("p") or "").split("|")[0].strip().lower())
-                for i in old_items for p in i.get("payers") or [] if "|" in str(p.get("p") or ""))
+    out, unseen = {}, []
 
     def lost(kind, example, n=1):
         count, first = out.get(kind, (0, example))
@@ -83,42 +175,45 @@ def losses(old, new):
         found = by_desc.get(key) or by_code.get(code) or []
         if not found:
             lost("services", label); continue
-        if code:
-            found = [n for n in found if code in _codes(n)]
+        coded = bool(code) and not all(map(no_code, items))
+        if coded:
+            found = by_both.get((key, code), []) if key in by_desc else found
             if not found:
                 lost("codes", label); continue
         for field, want, name in (("s", setting, "setting"), ("bc", billing, "billing_class")):
             if want and any(n.get(field) for n in found):
-                kept = [n for n in found if (n.get(field) or "") in (want, "")]
+                kept = [n for n in found if _label(n, field) in (want, "")]
                 if not kept: lost(name, f"{label}: {want}")
                 found = kept or found
         for f in PRICES:
             gone = {round(float(i[f]), 2) for i in items if i.get(f) is not None} - \
                    {round(float(i[f]), 2) for i in found if i.get(f) is not None}
             if gone: lost(f, f"{label}: {sorted(gone)[0]}", len(gone))
-        read = [header_payers(i) for i in items]
-        rates = {(_text(p.get("p")), p.get("r")) for i in found for p in i.get("payers") or []}
-        names = {p for p, _ in rates}
-        floors = [min(p["r"] for p in i["payers"]) for i in found if len(i.get("payers") or []) >= TOP]
-        had = sum(i.get("pc") or 0 for i in items)
-        if stats and any(headers for _, headers in read):
-            # that page counted statistics columns as rates, so its count is inflated by an unknown amount:
-            # require at least half of it, and what the row really showed
-            had = max((had + 1) // 2, max(len(rows) for rows, _ in read))
-        fewer = had - sum(i.get("pc") or 0 for i in found)
-        if fewer > 0: lost("payer_rates", label, fewer)
-        for rows, _ in read:
-            for payer, rate, cut in rows:
-                want = _text(payer)
-                same = {n for n in names if n == want or (cut and n.startswith(want))}
-                if any((n, rate) in rates for n in same) or any(f >= (rate or 0) for f in floors): continue
-                lost("payer_rate_values" if same else "payers", f"{label}: {payer} {rate}")
+        fewer = sum(rate_count(i) for i in items) - sum(i.get("pc") or 0 for i in found)
+        if fewer > 0 and not proven: lost("payer_rates", label, fewer)
+        for rate in {r for i in items for r in header_payers(i)[0]}:
+            if times(of_line(found, items), *rate) < 1: unseen.append((key, code if coded else None, setting, billing, items, label, rate))
     # rows merged together must still carry every payer rate between them
     for items in services.values():
-        if stats and any(header_payers(i)[1] for i in items): continue
         found = by_desc.get(_text(items[0].get("desc"))) or []
-        fewer = sum(i.get("pc") or 0 for i in items) - sum(i.get("pc") or 0 for i in found)
-        if found and fewer > 0 and "payer_rates" not in out: lost("payer_rates", str(items[0].get("desc"))[:40], fewer)
+        fewer = sum(rate_count(i) for i in items) - sum(i.get("pc") or 0 for i in found)
+        if found and fewer > 0 and not proven and "payer_rates" not in out: lost("payer_rates", str(items[0].get("desc"))[:40], fewer)
+    if not unseen: return out
+
+    # rates that are not among the five shown: look in the whole build
+    descs, codes = {u[0] for u in unseen}, {u[4][0].get("code") for u in unseen}
+    full_desc, full_code, full_both = indexed(n for n in (build() if build else new_items) if _text(n.get("desc")) in descs or _codes(n) & codes)
+    needed = collections.Counter()
+    for (key, code, setting, billing), items in groups.items():      # how often the old page showed a rate
+        if key in descs: needed.update((key, code, _text(p), r) for i in items for p, r, _ in header_payers(i)[0])
+    for key, code, setting, billing, items, label, (payer, rate, cut) in unseen:
+        rows = full_desc.get(key) if key in full_desc else full_code.get(items[0].get("code"), [])
+        if code is not None and key in full_desc: rows = full_both.get((key, code), [])
+        rows = of_line(rows, items)
+        n = times(same_label(rows, setting, billing), payer, rate, cut)
+        # another label's rate counts only when the file says so, and as often as the old page showed it
+        if n < 1 and proven and times(rows, payer, rate, cut) >= needed[key, str(items[0].get("code") or ""), _text(payer), rate]: continue
+        if n < 1: lost("payer_rate_values" if n else "payers", f"{label}: {payer} {rate}")
     return out
 
 
@@ -139,22 +234,44 @@ def reparse_ccns(run):
     return {j["ccn"] for j in jobs if j.get("why") == WHY}
 
 
-def judge(ccn, old_bytes, new_bytes):
-    """Hold reason, or None when the new file may replace the old one."""
+def same_file(old, new):
+    """The new page comes from the file the old page came from, as far as the dates tell."""
+    was, now = old.get("source_updated"), new.get("source_updated")
+    return bool(now) and (was == now or (not was and str(now) <= str(old.get("fetched_at") or "")[:10]))
+
+
+def judge(ccn, old_bytes, new_bytes, build=None, checked=None):
+    """Hold reason, or None when the new file may replace the old one. `checked`: the source_check result."""
     if old_bytes is None: return "loss: no published object to compare with"
     old, new = json.loads(old_bytes), json.loads(new_bytes)
     if unchanged(old, new): return "unchanged: the new parse gives the same page"
-    found = losses(old, new)
+    found = losses(old, new, build, (checked or {}).get("ok") is True and same_file(old, new))
     if not found: return None
     newer = str(new.get("source_updated") or "") > str(old.get("source_updated") or "") and old.get("source_updated")
     return ("loss (the file is newer than the page): " if newer else "loss: ") + describe(found)
+
+
+def read_build(path):
+    """build_rows of a canonical, one item at a time (some are larger than memory)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    for d in (os.path.expanduser("~/hl-publish-tree/scripts"), os.path.join(here, "..", "..", "scripts")):
+        if os.path.exists(os.path.join(d, "canonical_stream.py")) and d not in sys.path: sys.path.append(d)
+    from canonical_stream import stream_items
+    return build_rows(stream_items(path, {}))
+
+
+def source_checks(run):
+    try:
+        with open(os.path.join(run, "reparse.jsonl")) as f: return {r["ccn"]: r.get("source_check") for r in map(json.loads, f)}
+    except FileNotFoundError:
+        return {}
 
 
 def wrap(diff_check, run, run_id, fetch, put, guard, log=print):
     """mini_consume.diff_check plus the loss gate. `fetch(key)` -> (bytes|None, etag); `put(local, key)` -> bool;
     `guard` is hl_r2_guard: a page it would refuse at upload is held here, so it cannot fail a whole batch
     after the pending record is written."""
-    ccns_of_run = reparse_ccns(run)
+    ccns_of_run, proofs = reparse_ccns(run), source_checks(run)
 
     def save(ccn, name, body):
         with tempfile.NamedTemporaryFile(suffix=".json") as f:
@@ -169,7 +286,7 @@ def wrap(diff_check, run, run_id, fetch, put, guard, log=print):
             try:
                 old = fetch(f"prices/{c}.json")[0]
                 with open(os.path.join(outdir, "prices", c + ".json"), "rb") as f: new = f.read()
-                why = judge(c, old, new)
+                why = judge(c, old, new, lambda: read_build(os.path.join(run, "out", c + ".json.gz")), proofs.get(c))
                 if not why:
                     said, _ = guard.check([(os.path.join(outdir, "prices", c + ".json"), f"prices/{c}.json")],
                                           lambda key, body=old: (body, None), {})

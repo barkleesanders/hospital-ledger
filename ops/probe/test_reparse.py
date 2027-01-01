@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Re-run of live pages: nothing lost, older never accepted, rollback saved first, checkpoint resumes."""
-import datetime, hashlib, json, os, sys, tempfile, time, unittest
+import datetime, gzip, hashlib, io, json, os, sys, tempfile, time, unittest, unittest.mock
 os.environ.setdefault("HL_PROBE_STATE", tempfile.mkdtemp())
 os.environ["HL_REPARSE_STATE"] = tempfile.mkdtemp()
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cloud_consume, mini_consume, reparse_all, reparse_gate as g
+import cloud_consume, mini_consume, reparse, reparse_all, reparse_gate as g, source_check
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
 import hl_r2_guard as guard
 
@@ -35,8 +35,12 @@ class Losses(unittest.TestCase):
     def test_split_by_setting_and_displaced_top_five_are_not_losses(self):
         split = page(item(payers=(("A", 50),), s="inp"), item(payers=(("B", 40),), s="out"))
         self.assertEqual(g.losses(page(item()), split), {})
-        higher = item(payers=tuple((f"H{i}", 90 + i) for i in range(5)), pc=7)
-        self.assertEqual(g.losses(page(item()), page(higher)), {})
+        top = tuple((f"H{i}", 90 + i) for i in range(5))
+        build = lambda *low: lambda: [item(payers=top + low)]
+        self.assertEqual(g.losses(page(item()), page(item(payers=top, pc=7)), build(("A", 50), ("B", 40))), {})
+        # five higher rates do not excuse a payer that is not in the build, or is there with another rate
+        self.assertIn("payers", g.losses(page(item()), page(item(payers=top, pc=7)), build(("A", 50), ("C", 40))))
+        self.assertIn("payer_rate_values", g.losses(page(item()), page(item(payers=top, pc=7)), build(("A", 50), ("B", 41))))
 
     def test_a_sibling_row_never_stands_in(self):
         both = page(item(s="inp"), item(code="999"))
@@ -58,8 +62,165 @@ class Losses(unittest.TestCase):
         head = (("standard_charge|UHC|T|negotiate", 50),)
         self.assertIn("payer_rates", g.losses(page(item(payers=head, pc=30)), page(item(payers=(("UHC", 50),), pc=5))))
         stats = head + (("median_amount|UHC|T", 9),)
-        self.assertEqual(g.losses(page(item(payers=stats, pc=12)), page(item(payers=(("UHC", 50),), pc=11))), {})
+        # how many of the 12 were statistics cannot be told from the page: held, unless the file was checked
+        self.assertIn("payer_rates", g.losses(page(item(payers=stats, pc=12)), page(item(payers=(("UHC", 50),), pc=11))))
+        self.assertEqual(g.losses(page(item(payers=stats, pc=12)), page(item(payers=(("UHC", 50),), pc=11)), proven=True), {})
         self.assertIn("payer_rates", g.losses(page(item(payers=stats, pc=30)), page(item(payers=(("UHC", 50),), pc=5))))
+
+    def test_statistics_counted_as_rates_are_not_lost_rates(self):
+        head, median = ("standard_charge|UHC|T|negotiate", 50), ("median_amount|UHC|T", 9)
+        now = page(item(payers=(("UHC", 50),)))
+        self.assertEqual(g.losses(page(item(payers=(head, median))), now), {})
+        self.assertIn("payer_rates", g.losses(page(item(payers=(head, ("standard_charge|UHC|U|negotiate", 50), median))), now))
+        four = tuple((f"{n}|UHC|T", 9) for n in ("median_amount", "10th_percentile", "90th_percentile", "count"))
+        self.assertEqual(g.losses(page(item(payers=(head,) + four)), now), {})
+        # a long row's count stands, with or without a statistics column somewhere on the page
+        self.assertIn("payer_rates", g.losses(page(item(payers=(head,), pc=6)), page(item(payers=(("UHC", 50),), pc=5))))
+
+    def test_a_row_of_statistics_only_is_put_aside_while_its_service_stays(self):
+        none = dict.fromkeys(g.PRICES)
+        row = {**item("MRI", "70551", (("median_amount|UHC|T", 9), ("10th_percentile|UHC|T", 5)), s="inp"), **none}
+        stays = page(item("MRI", "70551", s="out"))
+        self.assertEqual(g.losses(page(row), stays), {})
+        self.assertIn("services", g.losses(page(row), page(item())))       # the median was all the page had for it
+        for kept in ({**row, "gross": 5.0}, {**row, "min": 5.0}, {**row, "pc": 3}, {**row, "payers": []},
+                     {**row, "payers": row["payers"] + [{"p": "standard_charge|UHC|T|negotiate", "r": 9}], "pc": 3}):
+            self.assertNotEqual(g.losses(page(kept), stays), {}, kept)
+
+    def test_a_price_read_as_the_code_is_not_a_lost_code(self):
+        def row(code="90_91", gross=9091.0, **more):
+            return {**item("MRI", code, ()), **dict.fromkeys(g.PRICES), "gross": gross, **more}
+        now = page(item("MRI", "70551", gross=9091.0), item("MRI", "70551", gross=125.5))
+        for old in (row(), row("125.50", 125.5), row("12550", 125.5)):
+            self.assertEqual(g.losses(page(old), now), {}, old)
+        for old in (row("70552"), row(gross=9092.0), row(cash=5.0), row(pc=1), row("A9091"), row("80", 80.0)):
+            self.assertIn("codes", g.losses(page(old), now), old)
+        self.assertIn("services", g.losses(page(row(desc="CT head")), now))
+        self.assertIn("services", g.losses(page(row(desc="")), now))
+
+    def test_a_description_in_place_of_the_code_is_no_code(self):
+        long = "Room and board, semi-private, two beds, general medicine floor"
+        now = page(item(long, "0120"))
+        self.assertEqual(g.losses(page(item(long, long[:48])), now), {})
+        self.assertIn("codes", g.losses(page(item(long, long[:47])), now))
+        self.assertIn("payer_rates", g.losses(page(item(long, long[:48], pc=3)), now))
+        self.assertIn("services", g.losses(page(item("MRI", "MRI")), now))
+        self.assertIn("codes", g.losses(page(item("10045", "10045")), page(item("10045", "99213"))))
+
+    TOP5 = (("Aetna PPO", 900), ("BCBS HMO", 800), ("Cigna", 700), ("Humana", 600), ("UHC", 500))
+
+    def test_losses_the_review_of_a94d585_hid(self):
+        """Every pair of work/REVIEW-loss-gate.md (2026-12-31), with a proven build too where the build itself shows the loss."""
+        A, others = self.TOP5, tuple((f"P{n}", 600 + n) for n in range(5))
+        mri = lambda pay, **k: item("MRI BRAIN", "70551", pay, **k)
+        two = (("Aetna", 900), ("UHC", 500))
+        low = tuple((f"Medicaid {n}", 100 + n) for n in range(5))
+        pairs = {
+            "6 inpatient rates; 5 and an unrelated outpatient one": (mri(A, pc=6, s="inp"), (mri(A, s="inp"), mri((("Tricare", 70),), s="out"))),
+            "the same, facility and professional": (mri(A, pc=6, bc="facility"), (mri(A, bc="facility"), mri((("Tricare", 70),), bc="professional"))),
+            "the same, no setting on the old page": (mri(A, pc=6), (mri(A[:4], s="inp"), mri((("Tricare", 70),), s="out"))),
+            "10 inpatient rates; 5 and 5 of other payers": (mri(A, pc=10, s="inp"), (mri(A, s="inp"), mri(low, s="out"))),
+            "UHC gone, five higher outpatient payers": (mri(two, s="inp"), (mri(two[:1], s="inp"), mri(others, s="out"))),
+            "charge number 1 loses all, number 2 gains": (mri(A[:3], s="inp", lc="1"), (mri((), s="inp", lc="1"), mri(A[:3], s="inp", lc="2"), mri(A[:3], s="out", lc="2"))),
+            "price is the code, other price now": (item("SUPPLY KIT", "125.50", (), gross=125.5, cash=None, min=None, max=None), (item("SUPPLY KIT", "270", (), gross=80.0),)),
+            "charge number 1250 at 1250": (item("BED ICU", "1250", (), gross=1250.0, cash=None, min=None, max=None), (item("BED ICU", "1300", (), gross=1300.0),)),
+            "no description, code 450 at 450": (item("", "450", (), gross=450.0, cash=None, min=None, max=None), (item("X", "270", ()),)),
+            "no code; both payers gone": (item("ROOM", "ROOM", two), (item("ROOM", "0120", tuple((f"X{n}", 2000 + n) for n in range(5))),)),
+            "digits that are the code": (item("10045", "10045"), (item("10045", "99213"),)),
+            "10 real rates, 5 now; a median on another row": (item("CT", "70450", tuple((f"standard_charge|{p}", r) for p, r in A), pc=10), (item("CT", "70450", A),)),
+        }
+        for name, (old, new) in pairs.items():
+            self.assertNotEqual(g.losses(page(old), page(*new)), {}, name)
+        median = item("MRI", "70551", (("median_amount|UHC|T", 9),))
+        old, new = pairs["10 real rates, 5 now; a median on another row"]
+        self.assertIn("payer_rates", g.losses(page(old, median), page(*new, item("MRI", "70551"))))
+        for name in ("UHC gone, five higher outpatient payers", "charge number 1 loses all, number 2 gains", "price is the code, other price now",
+                     "charge number 1250 at 1250", "no description, code 450 at 450", "no code; both payers gone", "digits that are the code"):
+            old, new = pairs[name]
+            self.assertNotEqual(g.losses(page(old), page(*new), proven=True), {}, name)
+
+    def test_real_rows_of_180016_and_440029_hold_when_their_dollar_rates_go(self):
+        none = dict.fromkeys(g.PRICES)
+        flu = {**item("Iiv no prsv increased ag im", "90662", (("median_amount|Passport|Medicare Advantag", 161.63), ("median_amount|Cigna|Commercial", 160.72),
+               ("median_amount|Humana|PPO/HMO Medicare Ad", 159.68), ("median_amount|Anthem|Medicare Advantage", 159.04),
+               ("median_amount|Key Benefit Administrators", 156.81)), pc=8, bc="facility", s="out"), **none}
+        fluzone = {**item("Fluzone vacc 3 yrs & > im", "Q2038", (("median_amount|Cigna|Open Access Plus/HMO", 283.79), ("median_amount|Humana|Medicare Advantage", 282.08),
+                   ("median_amount|Aetna|Medicare Advantage", 221.32), ("median_amount|BlueAdvantage|Medicare Adv", 220.78), ("median_amount|Cigna|Local Plus", 220.78)),
+                   pc=10, bc="facility", s="out"), **none}
+        now = {**item("Fluzone vacc 3 yrs & > im", "Q2038", (("Humana", 24.88), ("United", 6.02)), min=6.02, max=24.88, bc="facility", s="out"), "gross": None, "cash": None}
+        for row in (flu, fluzone):
+            for proven in (False, True):
+                self.assertIn("services", g.losses(page(row, item()), page(item()), proven=proven))
+        self.assertIn("payer_rates", g.losses(page(fluzone), page(now)))           # 10 counted, 2 there: only the file can tell
+        self.assertEqual(g.losses(page(fluzone), page(now), proven=True), {})
+
+    def test_a_rate_below_the_top_five_is_looked_for_in_the_build(self):
+        """030115, LIFILEUCEL: the page said inpatient; the file has Aetna 1,567,608.50 as an outpatient rate."""
+        name, more = "LIFILEUCEL TIL/DOSE 7.5B-72B SNIJ", {"gross": 3141500.0, "cash": None, "min": None, "max": None}
+        old = page(item(name, "6883060", (("Arizona Medical Network", 2019984.5), ("Aetna", 1611589.5), ("Aetna", 1567608.5)), s="inp", **more))
+        inp, high = (("Quiktrip", 1680702.5), ("Aetna", 1611589.5)), (("Arizona Medical Network", 2019984.5),) + tuple((f"P{n}", 1700000 + n) for n in range(4))
+        lc = {"lc": "6883060", **more}
+        new = page(item(name, "J9999", inp, s="inp", **lc), item(name, "J9999", high, s="out", pc=6, **lc))
+        build = lambda *hidden: lambda: [item(name, "J9999", inp, s="inp", **lc), item(name, "J9999", high + hidden, s="out", **lc)]
+        full = build(("Aetna", 1567608.5))
+        self.assertEqual(g.losses(old, new, full, proven=True), {})
+        self.assertIn("payer_rate_values", g.losses(old, new, build(), proven=True))              # dropped from the build
+        self.assertIn("payer_rate_values", g.losses(old, new, full))                              # another setting's rate, not proven
+        other = lambda: [{**i, "lc": "7"} if i["s"] == "out" else i for i in full()]
+        self.assertIn("payer_rate_values", g.losses(old, new, other, proven=True))                # another charge number's rate
+
+    def test_one_description_on_many_rows_is_looked_up_by_code(self):
+        """060011: 54,065 rows named "Ambulatory Surgery Groups - CPT/HCPCS". The work grows with the rows, not with their square."""
+        n, name = 400, "Ambulatory Surgery Groups - CPT/HCPCS"
+        top = tuple((f"H{i}", 90 + i) for i in range(5))
+        rows = lambda pay, **k: [item(name, str(10000 + i), pay, **k) for i in range(n)]
+        full = rows(top + (("A", 50), ("B", 40)))
+        with unittest.mock.patch.object(g, "_codes", wraps=g._codes) as codes, unittest.mock.patch.object(g, "_label", wraps=g._label) as label:
+            self.assertEqual(g.losses(page(*rows((("A", 50), ("B", 40)), s="inp")), page(*rows(top, pc=7, s="inp")), lambda: full), {})
+            self.assertLess(codes.call_count, 20 * n); self.assertLess(label.call_count, 40 * n)
+        lost = g.losses(page(*rows((("A", 50), ("B", 40)))), page(*rows(top, pc=7)), lambda: full[:-1] + [item(name, str(10000 + n - 1), top + (("B", 40),))])
+        self.assertEqual(lost, {"payers": (1, f"{10000 + n - 1} {name[:40]}: A 50")})
+
+    def test_capitals_in_a_setting_or_billing_class_are_no_difference(self):
+        """281365, code 74178: the list-price row says "facility", the payer row "Facility"."""
+        old = page(item(bc="facility", s="out"))
+        for bc, s in (("Facility", "out"), ("FACILITY", "Out")):
+            self.assertEqual(g.losses(old, page(item(bc=bc, s=s), item(bc="professional", s=s, gross=7.0))), {})
+            self.assertEqual(g.losses(page(item(bc=bc, s=s)), old), {})
+        parts = page(item(bc="facility", payers=(), gross=5573.85), item(bc="Facility", gross=None, max=3198.7))
+        self.assertEqual(g.losses(page(item(bc="facility", gross=5573.85, max=3198.7)), parts), {})
+        self.assertIn("billing_class", g.losses(old, page(item(bc="Professional", s="out"))))
+        top = tuple((f"H{i}", 90 + i) for i in range(5))
+        full = lambda bc: lambda: [item(bc=bc, payers=top + (("A", 50), ("B", 40)))]
+        self.assertEqual(g.losses(page(item(bc="facility")), page(item(bc="Facility", payers=top, pc=7)), full("Facility")), {})
+        self.assertIn("payers", g.losses(page(item(bc="facility")), page(item(bc="Facility", payers=top, pc=7)), lambda: [item(bc="Facility", payers=top), *full("Professional")()]))
+
+    def test_a_proven_build_clears_old_labels_and_counts_but_no_price(self):
+        both = (("A", 50), ("B", 40), ("C", 30))
+        old, split = page(item(payers=both, pc=9, s="inp")), page(item(payers=both[:2], s="inp"), item(payers=both[2:], s="out"))
+        self.assertEqual(g.losses(old, split, proven=True), {})
+        self.assertIn("payers", g.losses(old, split))
+        self.assertIn("payers", g.losses(old, page(item(payers=both[:2], s="inp"), item(payers=(("D", 30),), s="out")), proven=True))
+        self.assertIn("payers", g.losses(old, page(item(payers=both[:2], s="inp"), item(payers=(("C", 31),), s="out")), proven=True))
+        self.assertIn("gross", g.losses(page(item(payers=both, s="inp", gross=9.0)), page(item(payers=both, s="inp", gross=8.0), item(payers=both, s="out", gross=9.0)), proven=True))
+        # two rows merged into one must still hold the rates of both
+        self.assertIn("payer_rates", g.losses(page(item(pc=3, s="inp"), item(pc=3, s="out")), page(item(pc=3))))
+        # shown under both settings, now there once: one of the two is gone
+        twice = page(item(payers=both, s="inp"), item(payers=both, s="out"))
+        self.assertIn("payers", g.losses(twice, split, proven=True))
+
+    def test_only_an_ok_check_on_the_same_file_counts_as_proof(self):
+        both = (("A", 50), ("B", 40), ("C", 30))
+        old, new = page(item(payers=both, s="inp")), page(item(payers=both[:2], s="inp"), item(payers=both[2:], s="out"))
+        judge = lambda o, n, c: g.judge("000001", json.dumps(o).encode(), json.dumps(n).encode(), None, c)
+        self.assertIsNone(judge(old, new, {"ok": True}))
+        for checked in (None, {}, {"ok": False}, {"ok": "yes"}):
+            self.assertIn("loss", judge(old, new, checked))
+        self.assertIn("loss", judge(old, {**new, "source_updated": "2026-02-01"}, {"ok": True}))
+        undated = {**old, "source_updated": None}
+        self.assertIsNone(judge({**undated, "fetched_at": "2026-05-01T00:00:00Z"}, new, {"ok": True}))
+        self.assertIn("loss", judge({**undated, "fetched_at": "2025-05-01T00:00:00Z"}, new, {"ok": True}))
+        self.assertIn("loss", judge(undated, new, {"ok": True}))
 
     def test_pieces_of_file_tags_are_not_services(self):
         def piece(text="<Descr>Human Papillomavirus vaccine types 6", **more):    # live on 330047 until 2026-12-31
@@ -78,11 +239,16 @@ class Losses(unittest.TestCase):
 
 
 class Gate(unittest.TestCase):
-    def run_gate(self, old, new, put_ok=True):
+    def run_gate(self, old, new, put_ok=True, canonical=None, checked=None):
         run, out, saved = tempfile.mkdtemp(), tempfile.mkdtemp(), {}
         os.makedirs(os.path.join(out, "prices"))
         with open(os.path.join(run, "jobs.json"), "w") as f: json.dump([{"ccn": "000001", "why": "reparse"}], f)
         with open(os.path.join(out, "prices", "000001.json"), "w") as f: json.dump(new, f)
+
+        if canonical:
+            os.makedirs(os.path.join(run, "out"))
+            with gzip.open(os.path.join(run, "out", "000001.json.gz"), "wt") as f: json.dump(canonical, f)
+        with open(os.path.join(run, "reparse.jsonl"), "w") as f: f.write(json.dumps({"ccn": "000001", "source_check": checked}) + "\n")
 
         def put(local, key):
             with open(local, "rb") as f: saved[key] = f.read()
@@ -96,6 +262,18 @@ class Gate(unittest.TestCase):
         holds, _ = self.run_gate(page(item(), fetched_at="a"), page(item(), fetched_at="b"))
         self.assertTrue(holds["000001"].startswith("unchanged:"))
 
+    def test_the_check_reads_the_whole_build_and_the_source_check_of_the_run(self):
+        top = [{"payer": f"H{i}", "rate_dollar": 90 + i} for i in range(5)]
+        now = page(item(payers=tuple((p["payer"], p["rate_dollar"]) for p in top), pc=7))
+        canonical = lambda *low: {"ccn": "000001", "items": [{"code": "71046", "local_code": "9", "description": "Chest x-ray", "setting": None,
+                                  "payer_rates": top + [{"payer": p, "rate_dollar": r} for p, r in low]}]}
+        self.assertEqual(self.run_gate(page(item()), now, canonical=canonical(("A", 50), ("B", 40)))[0], {})
+        self.assertIn("payers", self.run_gate(page(item()), now, canonical=canonical(("A", 50)))[0]["000001"])
+        self.assertIn("could not judge", self.run_gate(page(item()), now)[0]["000001"])      # no build at hand: held
+        old = page(item(pc=9))
+        self.assertIn("payer_rates", self.run_gate(old, page(item(), item("MRI", "70551")))[0]["000001"])
+        self.assertEqual(self.run_gate(old, page(item(), item("MRI", "70551")), checked={"ok": True})[0], {})
+
     def test_a_page_the_live_guard_would_refuse_is_held_first(self):
         holds, saved = self.run_gate(page(item()), page(item(), item("MRI", "70551"), source_updated="2025-01-01"))
         self.assertIn("guard would refuse", holds["000001"]); self.assertEqual(saved, {})
@@ -106,6 +284,128 @@ class Gate(unittest.TestCase):
         self.assertEqual(holds, {})
         self.assertEqual(json.loads(saved["_pipeline/cloud/reparse/rollback/R1/000001.json"]), old)
         self.assertIn("rollback", self.run_gate(old, new, put_ok=False)[0]["000001"])
+
+
+class SourceCheck(unittest.TestCase):
+    HEAD = "description,code|1,code|1|type,code|2,code|2|type,billing_class,setting,standard_charge|gross,standard_charge|discounted_cash,payer_name,plan_name,standard_charge|negotiated_dollar,standard_charge|min,standard_charge|max,median_amount\n"
+    ROWS = ("X-ray,71046,CPT,900,CDM,facility,inpatient,100,80,Aetna,PPO,50,40,60,7\nX-ray,71046,CPT,900,CDM,facility,inpatient,100,80,UHC,HMO,40,40,60,\n"
+            "X-ray,71046,CPT,900,CDM,facility,outpatient,100,80,Aetna,PPO,50,40,60,\nX-ray,71046,CPT,901,CDM,facility,outpatient,120,80,,,,40,60,9\n")
+
+    def items(self):
+        def one(s, gross, lc, *rates):
+            return {"code": "71046", "local_code": lc, "description": "X-ray", "setting": s, "billing_class": "facility", "gross_charge": gross, "cash_discount": 80.0,
+                    "min_negotiated": 40.0, "max_negotiated": 60.0, "payer_rates": [{"payer": p, "plan": "", "rate_dollar": r} for p, r in rates]}
+        return [one("inpatient", 100.0, "900", ("Aetna", 50.0), ("UHC", 40.0)), one("outpatient", 100.0, "900", ("Aetna", 50.0)), one("outpatient", 120.0, "901")]
+
+    def check(self, items, text=None):
+        d = tempfile.mkdtemp()
+        with open(d + "/src", "w") as f: f.write("hospital_name,last_updated_on\nX,2026-01-01\n" + self.HEAD + self.ROWS if text is None else text)
+        with gzip.open(d + "/c.json.gz", "wt") as f: json.dump({"ccn": "000001", "items": items}, f)
+        return source_check.safe(d + "/src", d + "/c.json.gz")
+
+    def test_a_build_with_every_price_of_the_file_is_ok(self):
+        self.assertEqual(self.check(self.items()), {"ok": True, "rows": 4, "rates": 3})
+
+    def test_every_difference_is_refused(self):
+        def changed(f):
+            items = self.items(); f(items); return self.check(items)["ok"]
+        changes = {"rate gone": lambda i: i[0]["payer_rates"].pop(), "rate changed": lambda i: i[0]["payer_rates"][0].update(rate_dollar=51.0),
+                   "rate under the other setting": lambda i: i[1]["payer_rates"].append(i[0]["payer_rates"].pop()),
+                   "rate under the other charge number": lambda i: i[2]["payer_rates"].append(i[1]["payer_rates"].pop()),
+                   "all under the other charge number": lambda i: (i[2]["payer_rates"].extend(i[1]["payer_rates"]), i.pop(1)),
+                   "payers swapped": lambda i: (i[0]["payer_rates"][0].update(payer="UHC"), i[0]["payer_rates"][1].update(payer="Aetna")),
+                   "rate twice": lambda i: i[1]["payer_rates"].append(dict(i[1]["payer_rates"][0])), "item gone": lambda i: i.pop(),
+                   "list price gone": lambda i: i[2].update(gross_charge=100.0), "cash gone": lambda i: [x.update(cash_discount=None) for x in i],
+                   "minimum widened": lambda i: i[0].update(min_negotiated=1.0), "invented price": lambda i: i.append({**i[2], "gross_charge": 7.0, "payer_rates": []}),
+                   "other code": lambda i: [x.update(code="71047", local_code="1") for x in i], "billing class": lambda i: i[0].update(billing_class="professional")}
+        for name, f in changes.items(): self.assertFalse(changed(f), name)
+
+    def test_rates_stand_under_their_own_charge_number(self):
+        """Two charge numbers with one description, one CPT and the same prices: only the payer rates tell them apart."""
+        row = lambda lc, payer, rate: f"X-ray,71046,CPT,{lc},CDM,facility,inpatient,100,80,{payer},PPO,{rate},40,60,\n"
+        one = lambda lc, *rates: {**self.items()[0], "local_code": lc, "payer_rates": [{"payer": p, "plan": "", "rate_dollar": r} for p, r in rates]}
+        text = self.HEAD + row("900", "Aetna", 50) + row("900", "UHC", 40) + row("901", "Cigna", 45)
+        self.assertTrue(self.check([one("900", ("Aetna", 50.0), ("UHC", 40.0)), one("901", ("Cigna", 45.0))], text)["ok"])
+        for wrong in ([one("900", ("Aetna", 50.0)), one("901", ("Cigna", 45.0), ("UHC", 40.0))], [one("900"), one("901", ("Aetna", 50.0), ("UHC", 40.0), ("Cigna", 45.0))],
+                      [one("901", ("Aetna", 50.0), ("UHC", 40.0), ("Cigna", 45.0))], [one("901", ("Aetna", 50.0), ("UHC", 40.0)), one("900", ("Cigna", 45.0))]):
+            self.assertFalse(self.check(wrong, text)["ok"], wrong)
+        # the parser's own "REV 450" label is not a code of the file; a charge number outside the code columns is unknown, not wrong
+        alone = self.HEAD + row("900", "Aetna", 50)
+        self.assertTrue(self.check([{**one("REV 71046", ("Aetna", 50.0)), "code_type": "REV"}], alone)["ok"])
+        self.assertTrue(self.check([one("77777", ("Aetna", 50.0))], alone)["ok"])
+        # a row with two codes that both have an entry: the code the file names first, a revenue code last
+        three, one5 = lambda kind: self.HEAD.replace("code|2|type,", "code|2|type,code|3,code|3|type,", 1) + row("900", "Aetna", 50).replace("71046,CPT", kind), {**one("900", ("Aetna", 50.0)), "code": "5"}
+        for codes, entry, other in (("71046,CPT,5,LOCAL", one("900", ("Aetna", 50.0)), {**one5, "payer_rates": []}), ("5,RC,71046,CPT", one("900", ("Aetna", 50.0)), {**one5, "payer_rates": []}),
+                                    ("5,LOCAL,71046,CPT", one5, one("900"))):
+            self.assertTrue(self.check([entry, other], three(codes))["ok"], codes)
+        # 351309: a second row without the CPT stands under its revenue code, not under the CPT of the first
+        both = self.HEAD + row("900", "Aetna", 50) + row("900", "UHC", 40).replace("71046,CPT", "0250,RC")
+        self.assertTrue(self.check([one("900", ("Aetna", 50.0)), {**one("REV 0250", ("UHC", 40.0)), "code": "0250"}], both)["ok"])
+        # a row without its charge number, and two entries that differ in nothing else: it cannot tell
+        bare = self.HEAD + row("", "Aetna", 50)
+        for rates in (((("Aetna", 50.0),), ()), ((), (("Aetna", 50.0),))):
+            self.assertFalse(self.check([one("900", *rates[0]), one("901", *rates[1])], bare)["ok"])
+
+    def test_one_description_with_many_codes_is_placed_by_code(self):
+        """060011: 54,065 codes under one description. A row is compared with the entries of its own codes only."""
+        n, seen, place = 300, [], source_check.place
+        line = lambda c: f"Surgery Groups,{c},CPT,,,facility,outpatient,100,80,Aetna,PPO,50,40,60,\n"
+        items = [{**self.items()[1], "description": "Surgery Groups", "code": str(c), "local_code": None} for c in range(10000, 10000 + n)]
+        with unittest.mock.patch.object(source_check, "place", lambda codes, rc, entries: seen.append(len(entries)) or place(codes, rc, entries)):
+            text = self.HEAD + "".join(line(c) for c in range(10000, 10000 + n))
+            self.assertEqual(self.check(items, text), {"ok": True, "rows": n, "rates": n})
+            self.assertEqual((len(seen), max(seen)), (n, 1))
+            self.assertFalse(self.check(items[1:] + [{**items[0], "code": "9"}], text)["ok"])
+
+    def test_a_price_under_another_code_is_refused_without_any_rate(self):
+        text = self.HEAD + "X-ray,71046,CPT,900,CDM,facility,inpatient,100,80,,,,40,60,\n"
+        bare = {**self.items()[0], "payer_rates": []}
+        self.assertTrue(self.check([bare], text)["ok"])
+        self.assertFalse(self.check([{**bare, "code": "71047", "local_code": "1"}], text)["ok"])
+        self.assertFalse(self.check([], self.HEAD)["ok"])            # a file without rows proves nothing
+
+    def test_a_check_that_runs_out_of_memory_or_time_is_not_ok(self):
+        d = tempfile.mkdtemp()
+        with open(d + "/src", "w") as f: f.write(self.HEAD + self.ROWS)
+        with gzip.open(d + "/c.json.gz", "wt") as f: json.dump({"ccn": "000001", "items": self.items()}, f)
+        self.assertEqual(source_check.limited(d + "/src", d + "/c.json.gz"), {"ok": True, "rows": 4, "rates": 3})
+        saved = source_check.MEMORY, source_check.SECONDS
+        try:
+            source_check.MEMORY = 20 * 2**20; self.assertIs(source_check.limited(d + "/src", d + "/c.json.gz")["ok"], False)
+            source_check.MEMORY, source_check.SECONDS = saved[0], 0.001; self.assertIs(source_check.limited(d + "/src", d + "/c.json.gz")["ok"], False)
+        finally: source_check.MEMORY, source_check.SECONDS = saved
+
+    def test_what_it_cannot_read_is_never_ok(self):
+        for text in ("", "<html></html>", "a,b\n1,2\n", "[]", "{", '{"standard_charge_information": []}', self.HEAD.replace("negotiated_dollar", "rate") + self.ROWS,
+                     self.HEAD.replace("median_amount", "standard_charge|gross") + self.ROWS):
+            r = self.check(self.items(), text); self.assertIs(r["ok"], False, text[:40]); self.assertTrue(r["why"])
+        self.assertIs(source_check.safe("/none", "/none")["ok"], False)
+
+    def test_wide_and_json_files(self):
+        items = self.items()[:1]
+        wide = ("description,code|1,code|1|type,setting,billing_class,standard_charge|gross,standard_charge|discounted_cash,standard_charge|Aetna|PPO|negotiated_dollar,"
+                "standard_charge|UHC|HMO|negotiated_dollar,median_amount|UHC|HMO,standard_charge|min,standard_charge|max\nX-ray,71046,CPT,inpatient,facility,100,80,50,40,9,40,60\n")
+        charge = lambda uhc: {"setting": "inpatient", "billing_class": "facility", "gross_charge": 100, "discounted_cash": 80, "minimum": 40, "maximum": 60,
+                              "payers_information": [{"payer_name": "Aetna", "standard_charge_dollar": 50}, {"payer_name": "UHC", "standard_charge_dollar": uhc}]}
+        doc = lambda uhc: json.dumps({"standard_charge_information": [{"description": "X-ray", "code_information": [{"code": "71046", "type": "CPT"}], "standard_charges": [charge(uhc)]}]})
+        for text in (wide, doc(40)): self.assertTrue(self.check(items, text)["ok"], self.check(items, text))
+        for text in (wide.replace(",50,40,9", ",50,41,9"), doc(41)): self.assertFalse(self.check(items, text)["ok"])
+
+    def test_the_builder_ships_and_runs_it_for_reruns_only(self):
+        here = os.path.dirname(os.path.abspath(__file__))
+        for name, files in (("daytona_reparse.py", '"preslim.py", "source_check.py"):'), ("cloud_consume.py", '"normhash.py", "source_check.py"]')):
+            with open(os.path.join(here, name)) as f: self.assertIn(files, f.read(), name)
+        before, real = cloud_consume.build_code(), open                # a batch built before a change of the check is built again
+        changed = lambda path, *m, **k: io.BytesIO(b"other") if str(path).endswith("source_check.py") else real(path, *m, **k)
+        with unittest.mock.patch("builtins.open", changed): self.assertNotEqual(cloud_consume.build_code(), before)
+        saved = reparse.mc.build, reparse.normhash, reparse.source_check.limited
+        run = tempfile.mkdtemp(); os.makedirs(run + "/out")
+        with open(run + "/out/000001.rust-receipt.json", "w") as f: json.dump({"input_sha256": "a", "build_id": "b", "items": 1}, f)
+        reparse.mc.build, reparse.normhash, reparse.source_check.limited = lambda *a: {}, lambda p: ("n",), lambda s, c: {"ok": True}
+        try:
+            self.assertEqual(reparse._one(({"ccn": "000001", "why": "reparse"}, run, False))["source_check"], {"ok": True})
+            self.assertNotIn("source_check", reparse._one(({"ccn": "000001"}, run, False)))
+        finally: reparse.mc.build, reparse.normhash, reparse.source_check.limited = saved
 
 
 class Dates(unittest.TestCase):

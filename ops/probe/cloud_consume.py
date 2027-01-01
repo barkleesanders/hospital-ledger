@@ -160,7 +160,7 @@ def reparse(run, lane, aliases):
         return
     box = Box("hl-build-" + os.path.basename(run))
     try:
-        box.put(HERE, "/Volumes/Share/app", ["reparse.py", "mini_consume.py", "normhash.py"])
+        box.put(HERE, "/Volumes/Share/app", ["reparse.py", "mini_consume.py", "normhash.py", "source_check.py"])
         box.put(LIB, "/Volumes/Share/app", ["hl-ingest"])
         box.put(os.path.dirname(aliases), "/Volumes/Share/app", [os.path.basename(aliases)])
         box.put(run, "/Volumes/Share/run", ["src"])
@@ -439,7 +439,7 @@ def build_code():
     """One hash over the code that builds pages: a build made before a fix is not published after it."""
     h = hashlib.sha256()
     for path in [daytona_reparse.script(n) for n in daytona_reparse.SLIM] + \
-                [os.path.join(HERE, n) for n in ("reparse.py", "normhash.py", "preslim.py", "mini_consume.py", "daytona_reparse.py")]:
+                [os.path.join(HERE, n) for n in ("reparse.py", "normhash.py", "preslim.py", "mini_consume.py", "daytona_reparse.py", "source_check.py")]:
         with open(path, "rb") as f: h.update(hashlib.sha256(f.read()).digest())
     return h.hexdigest()
 

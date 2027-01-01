@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import mini_consume as mc
+import source_check
 from normhash import normhash
 
 mc.INGEST = os.environ.get("HL_INGEST", os.path.join(HERE, "hl-ingest"))
@@ -35,6 +36,8 @@ def _one(args):
                 r = json.load(f)
             res.update(input_sha256=r["input_sha256"], build_id=r["build_id"], items=r["items"])
             res["norm_sha"] = normhash(os.path.join(run, "out", ccn + ".json.gz"))[0]
+            if job.get("why") == "reparse":        # the loss check (reparse_gate.py) asks what the file itself says
+                res["source_check"] = source_check.limited(os.path.join(run, "src", ccn), os.path.join(run, "out", ccn + ".json.gz"))
             if validate:
                 res.update(mc.validate(job, run))
     except Exception as e:
