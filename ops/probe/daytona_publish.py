@@ -130,7 +130,8 @@ def check(run, bundle, mode, work, mem=daytona_reparse.MEM):
            *shape)
         stage = os.path.join(work, "stage.sh")
         with open(stage, "w") as f: f.write(STAGE)
-        dt("put", tar, "/tmp/in.tar"); dt("put", stage, "/tmp/stage.sh")
+        dt("put", tar, "/tmp/in.tar"); os.remove(tar)    # half a gigabyte, for the minutes the checks take
+        dt("put", stage, "/tmp/stage.sh")
         t["setup_s"] = round(time.time() - t0, 1); t1 = time.time()
         dt("exec", f"MODE='{mode}' HL_RUN_ID='{os.path.basename(run)}' HL_MAX_RAW_CANONICAL='{os.environ.get('HL_MAX_RAW_CANONICAL', '')}' bash /tmp/stage.sh",
            "--timeout", str(CHECK_S))

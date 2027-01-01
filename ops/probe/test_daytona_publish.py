@@ -258,7 +258,9 @@ class Publish(unittest.TestCase):
         bundle = os.path.join(self.run_, "b"); open(bundle, "w").close(); lib = tempfile.mkdtemp(); open(os.path.join(lib, "hl-ingest.x86_64"), "w").close()
         def fake(cmd, env=None, **kw):
             calls.append((cmd, env))
-            if cmd[1] == "exec": raise RuntimeError("stop here")
+            if cmd[1] == "exec":
+                self.assertFalse(os.path.exists(os.path.join(work, "in.tar")))       # half a gigabyte is not kept here while the checks run
+                raise RuntimeError("stop here")
             if cmd[1] == "put" and len(calls) == 2:      # pages are gzipped already: a second gzip took 161 s of a 392 s publish
                 with tarfile.open(cmd[2], "r:") as tf: self.assertIn("bundle.tgz", tf.getnames())
                 self.assertIn(f"tar xf {cmd[3]} ", D.STAGE)
