@@ -50,10 +50,15 @@ def order(commands, times):
     return sorted(commands, key=lambda c: -times.get(name(c), float("inf")))
 
 
+STOP_SIGNALS = (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)
 running, lock, stopping = set(), threading.Lock(), threading.Event()
 
 
 def stop_all(*_):
+    # Ctrl-C reaches this process twice: from the terminal and from verify.sh. A second signal inside this handler
+    # could wait for ever on the locks the first one holds, so ignore it from here on.
+    for s in STOP_SIGNALS:
+        signal.signal(s, signal.SIG_IGN)
     stopping.set()
     with lock:
         for p in running:
@@ -88,6 +93,16 @@ def run(command, limit, env):
         return command, rc, time.monotonic() - began, out.read()
 
 
+def finished(futures):
+    """Each result as it comes. Python runs a signal handler only when the main thread is awake, and a signal that
+    lands on another thread does not wake it (the gate hung in 7 of 32 Ctrl-C tries, 2027-01-01). So never wait long."""
+    waiting = set(futures)
+    while waiting:
+        done, waiting = concurrent.futures.wait(waiting, timeout=0.2, return_when=concurrent.futures.FIRST_COMPLETED)
+        for f in done:
+            yield f.result()
+
+
 def main(queue, times_path=TIMES):
     commands = [line for line in Path(queue).read_text().splitlines() if line.strip()]
     if not commands:
@@ -104,12 +119,11 @@ def main(queue, times_path=TIMES):
     limit = float(os.environ.get("VERIFY_STEP_TIMEOUT_S") or 300)
     # Each suite would otherwise start one worker per processor it can see.
     env = {"VITEST_MAX_WORKERS": "2", **os.environ}
-    for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+    for s in STOP_SIGNALS:
         signal.signal(s, stop_all)
     began, done = time.monotonic(), {}
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
-        for f in concurrent.futures.as_completed([pool.submit(run, c, limit * (6 if c.split() == ["npm", "run", "build"] else 1), env) for c in order(commands, times)]):
-            command, rc, seconds, out = f.result()
+        for command, rc, seconds, out in finished([pool.submit(run, c, limit * (6 if c.split() == ["npm", "run", "build"] else 1), env) for c in order(commands, times)]):
             done[command] = (rc, seconds)
             sys.stdout.buffer.write(f"\n> {name(command)}\n".encode() + out)
             print(f"step {'PASS' if rc == 0 else 'FAIL'} {seconds:6.1f} s  {name(command)}", flush=True)

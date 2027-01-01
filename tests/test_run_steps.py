@@ -1,7 +1,9 @@
 """scripts/run_steps.py and scripts/verify_steps.sh: every queued check runs, and no failure is lost."""
+import concurrent.futures
 import importlib.util
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -71,6 +73,32 @@ class RunSteps(unittest.TestCase):
         p.terminate()
         self.assertNotEqual(p.wait(timeout=20), 0)
         self.assertGone(int((self.dir / "child").read_text()))
+
+    def test_ctrl_c_reaches_everyone_at_once_and_never_hangs(self):
+        # A terminal signals verify.sh and run_steps.py together. That hung about one try in five, so try 40 times.
+        script = ("set -euo pipefail\nsource scripts/verify_steps.sh\n"
+                  "for i in 1 2; do step bash -c \"echo > '$T/$N.$i'; sleep 50 # $i\"; done\nrun_steps")
+
+        def once(n):
+            p = subprocess.Popen(["bash", "-c", script], cwd=REPO, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True,
+                                 env={**os.environ, "VERIFY_PYTHON": sys.executable, "VERIFY_RECORD": "", "VERIFY_JOBS": "2", "T": str(self.dir), "N": str(n)})
+            try:
+                until = time.monotonic() + 30
+                while len(list(self.dir.glob(f"{n}.*"))) < 2 and time.monotonic() < until:
+                    time.sleep(0.02)
+                os.killpg(p.pid, signal.SIGINT)
+                return p.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                return "hung"
+            finally:
+                if p.poll() is None:
+                    os.killpg(p.pid, signal.SIGKILL)
+                    p.wait()
+
+        with concurrent.futures.ThreadPoolExecutor(8) as pool:
+            codes = list(pool.map(once, range(40)))
+        self.assertEqual(codes.count("hung"), 0, codes)
+        self.assertNotIn(0, codes)
 
     def test_the_stale_bundle_check_runs_before_the_build_that_rewrites_the_bundle(self):
         lines = (REPO / "scripts" / "verify.sh").read_text().splitlines()
