@@ -7,6 +7,10 @@ column per payer, JSON) and compares, for each service (description, setting, bi
     the row and never under another charge number. A row that fits two entries of the build equally well: not ok.
   - the list, cash, minimum and maximum prices: every one the file states is there under one of the row's
     codes, and none is there that the file does not state
+Some files repeat each payer's own rate as minimum and maximum. The parser joins such rows, gives the item the lowest
+and the highest of these rates and marks it (min_max_source "payer_rates"). The rates between them then are in the
+build as rates only. That is accepted when the mark is true and no rated row of the same group states another range.
+An item without the mark may span them too, when another row of the file states that minimum and maximum (150169).
 reparse_gate.py trusts a build's rate counts over an old page's only when this says ok. Anything this reader
 does not understand, or a file over its size limits, is "not ok" with a reason, never an ok.
 """
@@ -82,7 +86,7 @@ def rows(path):
 
 
 def columns(h):
-    at = {n: h.index(n) for n in ("description", "setting", "payer_name", "standard_charge|negotiated_dollar", *(n for _, n in PRICES)) if n in h}
+    at = {n: h.index(n) for n in ("description", "setting", "payer_name", "modifiers", "standard_charge|negotiated_dollar", *(n for _, n in PRICES)) if n in h}
     bc = [i for i, n in enumerate(h) if re.fullmatch(r"bill+ing[_.]class", n)]
     if bc: at["billing"] = bc[0]
     at["codes"] = [(i, h.index(n + "|type") if n + "|type" in h else len(h)) for i, n in enumerate(h) if re.fullmatch(r"code\|\d+", n)]
@@ -106,7 +110,7 @@ def csv_row(row, at):
     get = lambda k: row[at[k]].strip() if k in at and at[k] < len(row) else ""
     if "wide" in at: rates = [(p, amount(row[i])) for i, p in at["wide"] if i < len(row)]
     else: rates = [(get("payer_name"), amount(get("standard_charge|negotiated_dollar")))]
-    return {"desc": get("description"), "s": get("setting"), "bc": get("billing"),
+    return {"desc": get("description"), "s": get("setting"), "bc": get("billing"), "modifier": get("modifiers").upper(),
             "codes": [row[i] for i, _ in at["codes"] if i < len(row) and row[i].strip()],
             "revenue": [row[i] for i, t in at["codes"] if i < len(row) and revenue(row[t] if t < len(row) else "")],
             "prices": {f: amount(get(n)) for f, n in PRICES}, "rates": rates}
@@ -147,7 +151,7 @@ def canonical_rows(path):
         yield {"desc": i.get("description"), "s": i.get("setting"), "bc": i.get("billing_class"),
                "codes": [c for c in (i.get("code"), None if str(i.get("local_code")) in (f"REV {i.get('code')}", f"APR-DRG {i.get('code')}")
                                      else i.get("local_code")) if c],       # the parser's own label, not a code of the file
-               "prices": {f: number(i.get(k)) for f, k in CANONICAL.items()},
+               "joined": "min_max_source" in i, "prices": {f: number(i.get(k)) for f, k in CANONICAL.items()},
                "rates": [(p.get("payer"), number(p.get("rate_dollar"))) for p in i.get("payer_rates") or []]}
 
 
@@ -192,14 +196,36 @@ def rate_sums(key, r, sums):
         s[0] += 1; s[1] = (s[1] + h64(text(str(payer)[:90])[:60], n)) % 2**64
 
 
+def repeats(r):
+    """A row whose minimum and maximum are only its own payer rate."""
+    return len(r["rates"]) == 1 and r["rates"][0][1] is not None and r["prices"]["min"] == r["prices"]["max"] == r["rates"][0][1] > 0
+
+
+def covering(k, codes, r, spans):
+    """The joined items under one of the row's codes, with its list and cash price, that span the row's own rate: {(lowest, highest, marked)}"""
+    p = r["prices"]
+    return {x for c in codes or (None,) for x in spans.get(h64(k, c, p["gross"], p["cash"]), ()) if x[0] <= p["min"] <= x[1]}
+
+
 def check(source, canonical):
     built, sums, entries = {}, {}, {}                 # built: (service, field, price) -> hashes of the codes it stands under
+    spans, joined, ranged = {}, set(), set()          # items that can hold joined rows, by code and price; groups of rows that need one; groups with a range of their own
+    unmarked, pairs = set(), set()                    # a minimum and maximum without the mark that some row has to state; the pairs rows state
     for r in canonical_rows(canonical):
         k, codes = service(r), frozenset(h64(code(c)) for c in r["codes"])
         for c in codes or (None,): entries.setdefault((k, c), set()).add(codes)      # by code: one description can have 54,065 entries (060011)
         rate_sums((k, codes), r, sums)
         for f, n in r["prices"].items():
             if n is not None: built.setdefault(h64(k, f, n), set()).update(codes)
+        lo, hi = r["prices"]["min"], r["prices"]["max"]
+        real = lo is not None and hi is not None and lo < hi and {lo, hi} <= {n for _, n in r["rates"]}
+        if r["joined"]:
+            if not real: return {"ok": False, "why": f"a minimum and maximum marked as payer rates that are none for {str(r['desc'])[:60]}"}
+            for c in codes or (None,):                # a row may leave the list or cash price blank
+                for g in {r["prices"]["gross"], None}:
+                    for cash in {r["prices"]["cash"], None}: spans.setdefault(h64(k, c, g, cash), []).append((lo, hi, True))
+        elif real:                                    # most items of most files: one short entry each, under the charge number if there is one
+            spans.setdefault(h64(k, h64(code(r["codes"][-1])) if codes else None, r["prices"]["gross"], r["prices"]["cash"]), []).append((lo, hi, False))
     want, stated, count, placed = {}, set(), 0, {}
     for r in rows(source):
         count += 1; k = service(r)
@@ -209,14 +235,27 @@ def check(source, canonical):
             if (k, codes) not in placed: placed[k, codes] = place(codes, {h64(code(c)) for c in r["revenue"]}, near(k, codes, entries))
             if placed[k, codes] is None: return {"ok": False, "why": f"no single entry of the build fits the codes of {str(r['desc'])[:60]}"}
             rate_sums((k, placed[k, codes]), r, want)
+        own = repeats(r)
+        if not own and None not in (r["prices"]["min"], r["prices"]["max"]): pairs.add(h64(k, r["prices"]["min"], r["prices"]["max"]))
+        if spans and any(n for _, n in r["rates"]):
+            group = h64(k, *sorted(set(codes) - {h64(code(c)) for c in r["revenue"]} or codes), r["prices"]["gross"], r["prices"]["cash"], r.get("modifier", ""))
+            if not own: ranged.add(group)
         for f, n in r["prices"].items():
             if n is None: continue
             key = h64(k, f, n); stated.add(key)
+            if own and f in ("min", "max") and (key not in built or codes and built[key] and built[key].isdisjoint(codes)):
+                by = covering(k, codes, r, spans)
+                if by:
+                    joined.add(group)
+                    if not any(marked for _, _, marked in by): unmarked.add(frozenset(h64(k, lo, hi) for lo, hi, _ in by))
+                    continue
             if key not in built: return {"ok": False, "why": f"the file states {f} {n} for {str(r['desc'])[:60]}, the build does not"}
             if codes and built[key] and built[key].isdisjoint(codes):
                 return {"ok": False, "why": f"{f} {n} for {str(r['desc'])[:60]} stands under another code in the build"}
     if not count: return {"ok": False, "why": "no rows read"}
     if set(built) - stated: return {"ok": False, "why": "the build states a price the file does not"}
+    if any(u.isdisjoint(pairs) for u in unmarked): return {"ok": False, "why": "payer rates were joined, and the minimum and maximum of the item are not marked as such"}
+    if joined & ranged: return {"ok": False, "why": "payer rates were joined beside a row with a minimum and maximum of its own"}
     if misplaced(placed): return {"ok": False, "why": "payer rates stand under another charge number in the build"}
     if want != sums:
         n = sum(want.get(k) != sums.get(k) for k in {*want, *sums})

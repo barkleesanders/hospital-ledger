@@ -416,6 +416,29 @@ class SourceCheck(unittest.TestCase):
             every = set().union(*(entries.get((1, c), ()) for c in (*codes, None)))
             if every: self.assertEqual(place(codes, rc, source_check.near(1, codes, entries)), place(codes, rc, every), (codes, rc, every))
 
+    def test_own_rates_as_minimum_and_maximum_may_be_joined(self):
+        """520062: each payer row repeats its own rate as minimum and maximum; the build joins them and marks the item."""
+        row = lambda payer, rate, lo, hi, gross=100: f"X-ray,71046,CPT,900,CDM,facility,inpatient,{gross},80,{payer},PPO,{rate},{lo},{hi},\n"
+        text = self.HEAD + row("Aetna", 50, 50, 50) + row("UHC", 40, 40, 40) + row("Cigna", 45, 45, 45)
+        rates = [{"payer": p, "plan": "", "rate_dollar": r} for p, r in (("Aetna", 50.0), ("UHC", 40.0), ("Cigna", 45.0))]
+        item = {**self.items()[0], "min_negotiated": 40.0, "max_negotiated": 50.0, "payer_rates": rates, "min_max_source": "payer_rates"}
+        self.assertEqual(self.check([item], text), {"ok": True, "rows": 3, "rates": 3})
+        self.assertTrue(self.check([item], text + row("", "", "", "").replace(",100,", ",,"))["ok"])
+        # blank list price on the payer rows, filled from a row of its own
+        self.assertTrue(self.check([item], text.replace(",100,", ",,") + row("", "", "", ""))["ok"])
+        unmarked = {k: v for k, v in item.items() if k != "min_max_source"}
+        # 150169: a row without a dollar rate states the pair, so the item needs no mark
+        self.assertTrue(self.check([unmarked], text + row("MVP", "", 40, 50))["ok"])
+        for name, items, source in (("no mark", [unmarked], text), ("not the lowest", [{**item, "min_negotiated": 45.0}], text), ("no rate", [{**item, "min_negotiated": 1.0}], text),
+                                    ("one value", [{**item, "max_negotiated": 40.0}], text), ("rate gone", [{**item, "payer_rates": rates[:2]}], text),
+                                    ("a minimum of another row", [{**item, "min_negotiated": 30.0}, {**unmarked, "min_negotiated": 30.0, "max_negotiated": 60.0, "payer_rates": []}], text + row("", "", 30, 60)),
+                                    ("another list price", [item, {**unmarked, "gross_charge": 200.0, "payer_rates": []}], text.replace(",100,80,Cigna", ",200,80,Cigna")),
+                                    ("a row with a real range", [item, {**unmarked, "min_negotiated": 30.0, "max_negotiated": 60.0, "payer_rates": [{"payer": "MVP", "plan": "", "rate_dollar": 42.0}]}], text + row("MVP", 42, 30, 60))):
+            self.assertFalse(self.check(items, source)["ok"], name)
+        # a real range in another group (list price) is no reason
+        other = {**unmarked, "gross_charge": 200.0, "min_negotiated": 30.0, "max_negotiated": 60.0, "payer_rates": [{"payer": "MVP", "plan": "", "rate_dollar": 42.0}]}
+        self.assertTrue(self.check([item, other], text + row("MVP", 42, 30, 60, 200))["ok"])
+
     def test_a_price_under_another_code_is_refused_without_any_rate(self):
         text = self.HEAD + "X-ray,71046,CPT,900,CDM,facility,inpatient,100,80,,,,40,60,\n"
         bare = {**self.items()[0], "payer_rates": []}
