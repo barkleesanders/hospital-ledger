@@ -310,6 +310,14 @@ class LargeServices(unittest.TestCase):
         new = self.rows(300); new[150]["payers"] = new[150]["payers"][:4]; new[150]["pc"] = 5
         self.assertEqual(set(g.losses({"items": self.rows(300)}, {"items": new})), {"payer_rate_values"})
 
+    def test_rows_without_a_charge_number_or_label_count_and_others_do_not(self):
+        row = lambda **k: {"code": "C1", "desc": "A", "pc": 1, "payers": [{"p": "Aetna", "r": 5.0}], **k}
+        loss = lambda old, new, *build: set(g.losses({"items": old}, {"items": new}, *build))
+        self.assertEqual(loss([row(lc="1")], [row()]), set())
+        self.assertEqual(loss([row(lc="1")], [row(lc="1", payers=[{"p": "UHC", "r": 5.0}]), row(lc="2")]), {"payers"})
+        other = row(s="out", payers=[{"p": "UHC", "r": 9.0}])                 # the rate is in the build, but under another setting
+        self.assertEqual(loss([row(s="inp")], [other], lambda: [row(s="out")]), {"setting", "payers"})
+
 
 class SourceCheck(unittest.TestCase):
     HEAD = "description,code|1,code|1|type,code|2,code|2|type,billing_class,setting,standard_charge|gross,standard_charge|discounted_cash,payer_name,plan_name,standard_charge|negotiated_dollar,standard_charge|min,standard_charge|max,median_amount\n"
