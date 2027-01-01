@@ -204,8 +204,8 @@ class Battery:
         self.never_run: list[str] = []
         waiting: list[str] = []
         for line in verify_commands(self.verify_text):
-            if re.match(r"step\s", line):
-                waiting.append(re.sub(r"^step\s+", "", line))
+            if re.match(r"\s*step\s", line):
+                waiting.append(re.sub(r"^\s*step\s+", "", line))
             elif line.strip() == "run_steps":
                 for queued in waiting:
                     self._ingest(queued, depth=0)

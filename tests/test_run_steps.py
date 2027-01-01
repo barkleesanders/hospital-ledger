@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -45,9 +46,36 @@ class RunSteps(unittest.TestCase):
         self.assertIn("queued twice", self.run_queue("step true\nstep true\nrun_steps").stderr)
 
     def test_a_step_that_hangs_is_stopped_with_its_children(self):
-        r = self.run_queue("step bash -c 'sleep 50 & wait'\nrun_steps", VERIFY_STEP_TIMEOUT_S="0.3")
+        r = self.run_queue("step bash -c 'sleep 50 & echo $! > \"$T/child\"; wait'\nrun_steps", VERIFY_STEP_TIMEOUT_S="0.5")
         self.assertEqual(r.returncode, 1)
         self.assertIn("(exit 124)", r.stderr)
+        self.assertGone(int((self.dir / "child").read_text()))
+
+    def assertGone(self, pid):
+        for _ in range(100):
+            stat = subprocess.run(["ps", "-o", "stat=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
+            if not stat or stat.startswith("Z"):
+                return
+            time.sleep(0.05)
+        self.fail(f"process {pid} is still running")
+
+    def test_a_signal_to_the_gate_stops_the_running_checks(self):
+        script = ("set -euo pipefail\nsource scripts/verify_steps.sh\n"
+                  "step bash -c 'echo $$ > \"$T/child.new\"; mv \"$T/child.new\" \"$T/child\"; sleep 50'\nrun_steps")
+        p = subprocess.Popen(["bash", "-c", script], cwd=REPO, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                             env={**os.environ, "VERIFY_PYTHON": sys.executable, "VERIFY_RECORD": "", "T": str(self.dir)})
+        for _ in range(200):
+            if (self.dir / "child").exists():
+                break
+            time.sleep(0.05)
+        p.terminate()
+        self.assertNotEqual(p.wait(timeout=20), 0)
+        self.assertGone(int((self.dir / "child").read_text()))
+
+    def test_the_stale_bundle_check_runs_before_the_build_that_rewrites_the_bundle(self):
+        lines = (REPO / "scripts" / "verify.sh").read_text().splitlines()
+        self.assertLess(lines.index("npm run test:faq"), lines.index("run_steps"))
+        self.assertIn("step npm run build", lines)
 
     def test_slowest_first_and_unknown_before_all(self):
         times = {"python a.py": 1, "npm run build": 9}

@@ -6,8 +6,9 @@
 Every command runs, also after a failure, so one pass shows every red check. The whole output of a
 check is printed when it ends. Exit 0 only when every queued command ran and returned 0.
 Order comes from the seconds in scripts/step_times.json; a command not listed there runs first.
-VERIFY_RECORD=1 rewrites that file from this run. VERIFY_JOBS sets how many run at once (default:
-the processors this machine may really use). VERIFY_STEP_TIMEOUT_S (default 300) ends a check that hangs.
+VERIFY_RECORD=1 rewrites that file from this run (commit it: verify.sh ends red while it differs). VERIFY_JOBS sets how many run at once (default:
+the processors this machine may really use). VERIFY_STEP_TIMEOUT_S (default 300) ends a check that hangs;
+`npm run build` gets six times that, because it copies public/, which can hold many GB before a deploy.
 """
 import concurrent.futures
 import json
@@ -58,7 +59,7 @@ def stop_all(*_):
         for p in running:
             try:
                 os.killpg(p.pid, signal.SIGKILL)
-            except ProcessLookupError:
+            except (ProcessLookupError, PermissionError):   # macOS answers EPERM for a group that just ended
                 pass
     if _:
         os._exit(143)
@@ -107,7 +108,7 @@ def main(queue, times_path=TIMES):
         signal.signal(s, stop_all)
     began, done = time.monotonic(), {}
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
-        for f in concurrent.futures.as_completed([pool.submit(run, c, limit, env) for c in order(commands, times)]):
+        for f in concurrent.futures.as_completed([pool.submit(run, c, limit * (6 if c.split() == ["npm", "run", "build"] else 1), env) for c in order(commands, times)]):
             command, rc, seconds, out = f.result()
             done[command] = (rc, seconds)
             sys.stdout.buffer.write(f"\n> {name(command)}\n".encode() + out)

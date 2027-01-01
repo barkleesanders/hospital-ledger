@@ -11,7 +11,12 @@ step() {
 }
 run_steps() {
   local rc=0
-  "$VERIFY_PYTHON" scripts/run_steps.py "$STEP_QUEUE" || rc=$?
+  # In the background, so a signal to verify.sh reaches the running checks at once.
+  "$VERIFY_PYTHON" scripts/run_steps.py "$STEP_QUEUE" &
+  STEP_RUNNER=$!
+  trap 'kill -TERM "$STEP_RUNNER" 2>/dev/null; wait "$STEP_RUNNER"; exit 143' TERM INT HUP
+  wait "$STEP_RUNNER" || rc=$?
+  trap - TERM INT HUP
   : > "$STEP_QUEUE"
   return "$rc"
 }

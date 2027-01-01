@@ -16,6 +16,9 @@ source scripts/verify_steps.sh
 # Fingerprint tracked files now; compared again at the end of the battery.
 TREE_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh)"
 TREE_FILES_BEFORE="$(bash scripts/tracked_tree_fingerprint.sh --files)"
+# Before the queue, alone: it fails when the committed public/faq-island.js is stale, and `npm run build`
+# in the queue rewrites that file.
+npm run test:faq
 step "$VERIFY_PYTHON" scripts/check_gate_coverage.py
 # Identity admission (INVENTORY M2): no similarity matching in identity paths, no raw
 # ACCEPT verdict outside hl_admission. tests/test_admission.py (unittest discover below)
@@ -88,7 +91,6 @@ step "$VERIFY_PYTHON" -m py_compile scripts/tune_ingest_workers.py scripts/inges
 step shasum -a 256 ops/wave/vm_wave.py pipeline/vm_wave.py
 step cmp ops/wave/vm_wave.py pipeline/vm_wave.py
 step npm run typecheck
-step npm run test:faq
 step npm run test:fetch-proxy
 step npm run test:submissions
 step node --test tests/client-ux.test.js

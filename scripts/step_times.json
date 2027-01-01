@@ -7,7 +7,6 @@
  "python scripts/test_hl_offvm.py": 6.1,
  "python scripts/test_harvest_edge_guard.py": 4.5,
  "python scripts/test_canonical_stream.py": 2.5,
- "npm run test:faq": 2.2,
  "python ops/probe/test_consume.py": 1.4,
  "python ops/probe/test_daytona_publish.py": 1.4,
  "python ops/probe/test_counts_refresh.py": 1.3,
