@@ -322,7 +322,7 @@ def main():
             'desc': entries[0].get('desc', '') if entries else '',
             'type': entries[0].get('type', '') if entries else '',
             'stats': {
-                'hospital_count': len(enriched),
+                'hospital_count': len({h['ccn'] for h in enriched}),
                 'cash_p50': round(median(normal_cash), 2) if normal_cash else None,
                 'cash_min': round(min(normal_cash), 2) if normal_cash else None,
                 'cash_max': round(max(normal_cash), 2) if normal_cash else None,

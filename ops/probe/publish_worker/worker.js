@@ -2,6 +2,8 @@
 // No delete route. Live keys (prices/, meta/) need the publish lock; index and manifest are compare-and-swap.
 const LOCK = "_pipeline/publish.lock";
 const LIVE = /^(prices\/(index|[0-9]{6}|[0-9]{5}[A-Z])\.json|meta\/(manifest|summary|hospitals)\.json)$/;
+// Totals rebuilt from the live price files. Same lock as live keys, so a rebuild never overlaps a publish.
+const TOTALS = /^(aggregates\/((cpt-detail|payer)\/[A-Za-z0-9][A-Za-z0-9._-]*|compliance-ranking|payers-index)\.json|indexes\/cpt-index\.json)$/;
 const CAS = /^(prices\/index\.json|meta\/manifest\.json)$/;
 const SIDE = /^_pipeline\/(store|staging|cloud)\/[A-Za-z0-9._\/-]+$/;
 // What the submissions processor writes back. Never the hospital's own upload (raw/).
@@ -15,7 +17,7 @@ async function authed(req, token) {
 	return !!token && d === 0;
 }
 const json = (o, status = 200) => Response.json(o, { status });
-const writable = (k) => (LIVE.test(k) || SIDE.test(k) || SUBMISSION.test(k)) && !k.includes("..") && !k.includes("150042");
+const writable = (k) => (LIVE.test(k) || TOTALS.test(k) || SIDE.test(k) || SUBMISSION.test(k)) && !k.includes("..") && !k.includes("150042");
 async function readLock(env) {
 	const o = await env.PARSED.get(LOCK);
 	if (!o) return { cur: null, etag: null };
@@ -41,7 +43,7 @@ async function lock(env, action, owner, ttl) {
 // null when the request may write key, else the refusal
 async function refuse(req, env, key) {
 	if (!writable(key)) return json({ error: "key not writable" }, 403);
-	if (!LIVE.test(key)) return null;
+	if (!LIVE.test(key) && !TOTALS.test(key)) return null;
 	const { cur } = await readLock(env);
 	if (!live(cur) || cur.owner !== req.headers.get("x-lock-owner")) return json({ error: "publish lock not held" }, 409);
 	if (CAS.test(key) && !req.headers.get("x-if-match")) return json({ error: "x-if-match required" }, 428);

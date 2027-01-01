@@ -47,7 +47,7 @@ Measured 2026-12-26: 5,408 URLs in ~100 s. The wave's full-download probe did
 
 R2 access is only through the `hl-publish` Worker (`publish_worker/`, bearer token
 `~/.config/hl-cloud/token` = Worker secret `PUBLISH_TOKEN`). It has no delete route, requires the
-publish lock for live keys and compare-and-swap for `prices/index.json` and `meta/manifest.json`.
+publish lock for live keys and for the totals (`aggregates/`, `indexes/cpt-index.json`), and compare-and-swap for `prices/index.json` and `meta/manifest.json`.
 Workers Builds deploys it from main when `ops/probe/publish_worker/` changes. Outside the live keys and
 `_pipeline/` it writes only what the submissions job returns (`submissions/<id>/`, never `raw/`).
 

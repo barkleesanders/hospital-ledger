@@ -49,6 +49,14 @@ assert.equal(await status("POST", "/mp/prices/index.json", { "x-lock-owner": "a"
 assert.equal(await status("DELETE", "/o/prices/010001.json"), 404);
 assert.equal(await status("POST", "/lock/release?owner=a"), 200);
 assert.equal(await status("POST", "/lock/acquire?owner=b"), 200);
+// totals: written only by the holder of the publish lock, and nothing beside the known files
+for (const k of ["aggregates/cpt-detail/70551.json", "aggregates/payer/bcbs.json", "aggregates/payers-index.json", "aggregates/compliance-ranking.json", "indexes/cpt-index.json"]) {
+	assert.equal(await status("PUT", `/o/${k}`, {}, "{}"), 409, `${k} without the lock`);
+	assert.equal(await status("PUT", `/o/${k}`, { "x-lock-owner": "a" }, "{}"), 409, `${k} not the holder`);
+	assert.equal(await status("PUT", `/o/${k}`, { "x-lock-owner": "b" }, "{}"), 200, k);
+}
+for (const k of ["aggregates/x.json", "aggregates/payer/a/b.json", "aggregates/payer/..%2f..%2fprices%2findex.json", "aggregates/cpt-detail/.json", "aggregates/payer/a.html", "indexes/other.json", "indexes/cpt-index.json.bak"])
+	assert.equal(await status("PUT", `/o/${k}`, { "x-lock-owner": "b" }, "1"), 403, k);
 // submissions: the processor's own files only, never a raw upload, and listing never leaves the prefix
 const id = "3e73ae11-ce86-4bd1-8539-f799d0d8ec7e";
 for (const f of ["submission.json", "report.json", "report.md", "normalized/050075_x_standardcharges.json"])
