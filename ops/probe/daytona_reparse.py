@@ -145,7 +145,7 @@ def main():
     with open(wrap, "w") as f: f.write(WRAP)
     os.chmod(wrap, 0o755)
     with tarfile.open(app, "w:gz") as tf:
-        for n in ("reparse.py", "mini_consume.py", "normhash.py", "preslim.py", "source_check.py"):
+        for n in ("reparse.py", "mini_consume.py", "normhash.py", "preslim.py", "source_check.py", "reviewed_dates.json"):
             tf.add(os.path.join(HERE, n), n)
         for n in SLIM: tf.add(script(n), "scripts/" + n)
         tf.add(a.aliases, "header_aliases.json")

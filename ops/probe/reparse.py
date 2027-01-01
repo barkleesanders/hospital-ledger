@@ -19,6 +19,8 @@ from normhash import normhash
 
 mc.INGEST = os.environ.get("HL_INGEST", os.path.join(HERE, "hl-ingest"))
 os.environ.setdefault("HPT_HEADER_ALIASES", os.path.join(HERE, "header_aliases.json"))
+# dates a person read in files that state none the parser accepts, by sha256 of the file. Without the list no build starts.
+os.environ.setdefault("HPT_REVIEWED_DATES", os.path.join(HERE, "reviewed_dates.json"))
 
 
 def _init(run):

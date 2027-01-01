@@ -12,6 +12,7 @@ import importlib.util
 import json
 import os
 import sys
+import tarfile
 import tempfile
 import unittest
 from unittest import mock
@@ -40,7 +41,7 @@ class DaytonaReparseExit(unittest.TestCase):
 
         here = os.path.join(self.tmp, "here")
         os.mkdir(here)
-        for n in ("reparse.py", "mini_consume.py", "normhash.py", "preslim.py", "source_check.py", *self.mod.SLIM):
+        for n in ("reparse.py", "mini_consume.py", "normhash.py", "preslim.py", "source_check.py", "reviewed_dates.json", *self.mod.SLIM):
             with open(os.path.join(here, n), "w") as f:
                 f.write("# stub\n")
         lib = os.path.join(self.tmp, "lib")
@@ -85,6 +86,20 @@ class DaytonaReparseExit(unittest.TestCase):
         self.assertEqual(cm.exception.code, 1)
         self.assertEqual(self.calls, [0])
         self.assertEqual(self._report()["sandboxes"][0]["error"], "dt create rc=1: boom")
+
+    def test_the_sandbox_gets_the_reviewed_dates(self):
+        seen = []
+        def one(i, jobs, run_dir, app, *a):
+            with tarfile.open(app) as tf:
+                seen.append(tf.getnames())
+            return {}
+        with mock.patch.object(self.mod, "one", one), mock.patch("sys.stdout"):
+            self.mod.main()
+        self.assertIn("reviewed_dates.json", seen[0])        # beside reparse.py, which names it to the parser
+        self.assertIn("reparse.py", seen[0])
+        os.remove(os.path.join(self.mod.HERE, "reviewed_dates.json"))
+        with self.assertRaises(FileNotFoundError):           # never a build that leaves the list out unseen
+            self.mod.main()
 
     def test_clean_run_returns_normally(self):
         self._stub_one({"run_s": 1.0})

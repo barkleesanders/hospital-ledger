@@ -219,7 +219,7 @@ def native_parse(raw_path, rec, workdir):
     app, inside = "/Volumes/Share/app", "/Volumes/Share/run"
     box = cc.Box(WORK_PREFIX + rec["id"][:8], **PARSER_LIMITS)
     try:
-        box.put(cc.HERE, app, ["reparse.py", "mini_consume.py", "normhash.py"])
+        box.put(cc.HERE, app, ["reparse.py", "mini_consume.py", "normhash.py", "reviewed_dates.json"])
         box.put(cc.LIB, app, ["hl-ingest"])
         box.put(os.path.join(sync_state.SOURCE, "hl-fleet", "data"), app, ["header_aliases.json"])
         box.put(run, inside, ["src", "jobs.json"])

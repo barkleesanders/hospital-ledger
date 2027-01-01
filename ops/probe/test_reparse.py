@@ -498,7 +498,7 @@ class SourceCheck(unittest.TestCase):
 
     def test_the_builder_ships_and_runs_it_for_reruns_only(self):
         here = os.path.dirname(os.path.abspath(__file__))
-        for name, files in (("daytona_reparse.py", '"preslim.py", "source_check.py"):'), ("cloud_consume.py", '"normhash.py", "source_check.py"]')):
+        for name, files in (("daytona_reparse.py", '"preslim.py", "source_check.py", "reviewed_dates.json"):'), ("cloud_consume.py", '"normhash.py", "source_check.py", "reviewed_dates.json"]')):
             with open(os.path.join(here, name)) as f: self.assertIn(files, f.read(), name)
         before, real = cloud_consume.build_code(), open                # a batch built before a change of the check is built again
         changed = lambda path, *m, **k: io.BytesIO(b"other") if str(path).endswith("source_check.py") else real(path, *m, **k)
@@ -511,6 +511,55 @@ class SourceCheck(unittest.TestCase):
             self.assertEqual(reparse._one(({"ccn": "000001", "why": "reparse"}, run, False))["source_check"], {"ok": True})
             self.assertNotIn("source_check", reparse._one(({"ccn": "000001"}, run, False)))
         finally: reparse.mc.build, reparse.normhash, reparse.source_check.limited = saved
+
+
+class ReviewedDates(unittest.TestCase):
+    """reviewed_dates.json: a date a person read, for one file by its sha256. The parser reads it (HPT_REVIEWED_DATES)."""
+    LIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reviewed_dates.json")
+
+    def test_every_entry_is_one_the_parser_accepts_and_says_where_the_date_stands(self):
+        with open(self.LIST) as f: entries = json.load(f, object_pairs_hook=lambda pairs: pairs)
+        self.assertEqual(len({sha for sha, _ in entries}), len(entries), "a file is listed twice")
+        for sha, entry in entries:
+            entry = dict(entry)
+            self.assertRegex(sha, r"\A[0-9a-f]{64}\Z")
+            day = datetime.date.fromisoformat(entry["date"])
+            self.assertEqual(str(day), entry["date"], sha)
+            self.assertTrue(datetime.date(2019, 1, 1) <= day <= datetime.date.today(), (sha, entry["date"]))
+            self.assertTrue(entry["evidence"].strip() and entry["url"].startswith("http") and entry["ccns"], sha)
+
+    def test_the_parser_gets_the_list_beside_reparse_py(self):
+        self.assertEqual(os.environ["HPT_REVIEWED_DATES"], self.LIST)
+        run = tempfile.mkdtemp()
+        stub = os.path.join(run, "stub")
+        with open(stub, "w") as f: f.write('#!/bin/sh\nsha256sum "$HPT_REVIEWED_DATES" >&2; exit 1\n')
+        os.chmod(stub, 0o755)
+        with open(self.LIST, "rb") as f: sha = hashlib.sha256(f.read()).hexdigest()
+        with unittest.mock.patch.object(reparse.mc, "INGEST", stub):
+            self.assertIn(sha, reparse.mc.build({"ccn": "000001", "name": "x", "url": "u"}, run)["skip"])
+
+    def test_it_is_deployed_and_a_change_makes_older_builds_stale(self):
+        import follow_main
+        self.assertEqual(follow_main.layout("probe", "ops/probe/reviewed_dates.json"), "reviewed_dates.json")
+        before, real = cloud_consume.build_code(), open
+        changed = lambda path, *m, **k: io.BytesIO(b"{}") if str(path).endswith("reviewed_dates.json") else real(path, *m, **k)
+        with unittest.mock.patch("builtins.open", changed): self.assertNotEqual(cloud_consume.build_code(), before)
+
+    def test_the_publish_checks_take_the_date_for_a_page_without_one(self):
+        items = [{"desc": "Chest", "code": "71046", "gross": 100.0}]
+        live = {"source_updated": None, "fetched_at": "2026-12-20T00:00:00+00:00", "source_url": "u", "items": items}
+        def held(date, floor=None):
+            stats = {"source_updated": date, "rows": 1, "priced_share": 1.0}
+            with unittest.mock.patch.multiple(mini_consume, get=lambda p: json.dumps(live).encode(), raw_over=lambda *a: False, canonical_stats=lambda p: stats):
+                return mini_consume.validate({"ccn": "000001", "why": "reparse", **({"floor": floor} if floor else {})}, "/x").get("hold")
+        self.assertEqual(held(None), "file declares no update date")
+        self.assertIsNone(held("2022-07-01"))
+        self.assertIn("older than the publisher's own file", held("2022-07-01", "2026-01-01"))       # a person's date is no way around it
+        old, new = json.dumps(live).encode(), {**live, "source_updated": "2022-07-01"}
+        self.assertIsNone(g.judge("000001", old, json.dumps(new).encode()))
+        with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
+            json.dump(new, f); f.flush()
+            self.assertFalse(guard.check([(f.name, "prices/000001.json")], lambda key: (old, None), {})[0])
 
 
 class Dates(unittest.TestCase):

@@ -212,5 +212,9 @@ not change, and saves the old object to R2 `_pipeline/cloud/reparse/rollback/<ru
 A rate that left the top five is looked for in the whole build. `source_check.py` runs beside the parser and
 compares the build with the hospital's file (field `source_check` in `reparse.jsonl`); only its ok lets the gate
 put aside the setting labels and rate counts of an older build. Without it the page is held.
+`reviewed_dates.json` holds dates a person read in files that state none the parser accepts, by the sha256 of the
+file: `{"<sha256>": {"date": "YYYY-MM-DD", "ccns": [...], "url": "...", "evidence": "..."}}`. `reparse.py` names it to
+the parser (`HPT_REVIEWED_DATES`). A date the file states goes before it, and another version of the file has another
+sha256, so an entry never outlives its file. Add an entry only after reading the raw file.
 Stop: `touch ~/.local/state/hl-reparse/STOP`. Counts: `reparse_all.py report`.
 

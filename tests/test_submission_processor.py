@@ -387,7 +387,7 @@ class NativeParseTests(unittest.TestCase):
 
         class Box:
             def __init__(self, name, **kw): seen.update(kw, name=name)
-            def put(self, *a): pass
+            def put(self, host, inside, names): seen.setdefault("put", []).extend(names)
             def exec(self, *a, **kw): pass
             def close(self): seen["closed"] = True
             def get(self, inside, run, names):
@@ -410,6 +410,7 @@ class NativeParseTests(unittest.TestCase):
             kind, seen = self.outcome(line)
             self.assertIs(kind, RuntimeError, line)
             self.assertTrue(seen["closed"])
+        self.assertIn("reviewed_dates.json", seen["put"])        # reparse.py names it to the parser
         self.assertIn("--memory", seen["extra"])
         self.assertEqual(seen["extra"][seen["extra"].index("--network") + 1], "none")
 
