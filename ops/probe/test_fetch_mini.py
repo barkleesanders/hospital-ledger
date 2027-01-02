@@ -17,8 +17,12 @@ runpy.run_path(sys.argv[0], run_name="__main__")
 
 
 def fetch(run, **env):
+    """Every setting hl_disk reads points into this test's own folder: what this computer stores or claims decides nothing."""
+    disk = os.path.join(run, "disk")
+    own = {"HL_DISK_ROOTS": os.path.join(disk, "hl"), "HL_RUNS_DIR": os.path.join(disk, "hl", "runs"),
+           "HL_DISK_BOOK": os.path.join(disk, "claims.json"), "HL_DISK_CAP_BYTES": str(8 * 1024 ** 3), "HL_DISK_WAIT_S": "0"}
     r = subprocess.run([sys.executable, "-c", FETCH, os.path.join(HERE, "fetch.py"), run], capture_output=True, text=True,
-                       env={**os.environ, **env}, timeout=120)
+                       env={**os.environ, **own, **env}, timeout=120)
     path = os.path.join(run, "waits")
     return r, open(path).read().split() if os.path.exists(path) else []
 
