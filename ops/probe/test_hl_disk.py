@@ -392,6 +392,18 @@ class Wired(unittest.TestCase):
             D.publish(self.run_, "b", "--live")
         self.assertEqual(full.call_count, 1)
 
+    def test_the_second_check_does_not_wait_for_the_claim_of_the_first(self):
+        import daytona_publish as D
+        with open(os.path.join(self.run_, "jobs.json"), "w") as f: f.write("[]")
+        tries = []
+
+        def check(run, bundle, mode, work, mem):
+            H.claim(work, 12 * MB, "the packed copy for the check sandbox", 0)                 # the limit holds one copy, not two
+            tries.append(work); raise RuntimeError("dt create rc=1")
+        with mock.patch.object(D, "snapshot", return_value={}), mock.patch.object(D, "starved", return_value=False), mock.patch.object(D, "check", check):
+            self.assertEqual(D.publish(self.run_, "b", "--live"), 1)
+        self.assertEqual(len(tries), 2)
+
     def test_a_publish_step_without_room_keeps_the_build_and_costs_no_try(self):
         import reparse_all as R
         R.D = tempfile.mkdtemp(); jobs = os.path.join(R.D, "1.json"); p = mock.Mock(returncode=4); p.poll.return_value = 4
@@ -480,9 +492,11 @@ class Wired(unittest.TestCase):
         full = H.NoRoom("no room for the checked pages")
         self.assertEqual(self.consume({"010001": MB}, "--live", "--reparse", jobs, publish=full)[0], 4)
         self.assertFalse(os.path.exists(jobs + ".run"))                                        # so reparse_all.py counts no try
+        kept = set(os.listdir(H.RUNS)); self.assertGreater(len(kept), 1)
         H.waiting(consume.S, "", []); self.assertEqual(self.consume({"010001": MB}, "--live", publish=full)[0], 0)
         self.assertIn("", H.waits(consume.S))
-        self.consume({"010001": MB}, "--live"); self.assertFalse(os.path.exists(os.path.join(consume.S, "cloud_inflight.json")))    # recover() let go of it
+        self.assertEqual(set(os.listdir(H.RUNS)), kept)                                        # its own folder went, no other
+        self.assertFalse(os.path.exists(os.path.join(consume.S, "cloud_inflight.json")))
 
 
 if __name__ == "__main__":

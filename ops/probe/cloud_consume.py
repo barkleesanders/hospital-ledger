@@ -636,11 +636,13 @@ def main():
     if a.live: consume.save("cloud_inflight.json", {"run": run, "batch": batch})
     t = time.time()
     try: rc = publisher(lane, batch)(run, bundle, "--live" if a.live else "")
-    except hl_disk.NoRoom as e:      # before the first upload (daytona_publish): the re-run keeps the build, recover() clears any other
+    except hl_disk.NoRoom as e:      # before the first upload (daytona_publish): the re-run keeps its build, any other goes
         print(f"DISK: {e}", file=sys.stderr, flush=True)
         waits_for_room(batch)
-        if a.reparse: os.remove(a.reparse + ".run")
-        return NO_ROOM if a.reparse else 0
+        if a.reparse: os.remove(a.reparse + ".run"); return NO_ROOM
+        shutil.rmtree(run, ignore_errors=True)               # hl-runs-prune.py skips a run without a report: it would stay for good
+        if a.live: os.remove(os.path.join(S, "cloud_inflight.json"))
+        return 0
     timing["publish_s"] = round(time.time() - t, 1)
     timing["total_s"] = round(time.time() - t0, 1)
     if not os.path.exists(os.path.join(run, "report.json")):

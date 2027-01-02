@@ -260,7 +260,7 @@ def _publish(run, bundle, mode):
                 why = rep["status"]
             except hl_disk.NoRoom: raise                 # a second sandbox would find no more room here
             except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired) as e:
-                why = f"{type(e).__name__}: {e}"[:300]
+                why = f"{type(e).__name__}: {e}"[:300]; hl_disk.release(work)     # or the second attempt waits for the claim of the first
             short = starved(work, text + why)
             # "LIVE PUBLISH FAILED" in a sandbox is a step that broke there: nothing left it, so trying again is safe
             if rep and not (rc and (short or why.startswith("LIVE PUBLISH FAILED"))): break
