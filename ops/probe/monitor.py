@@ -8,6 +8,9 @@ every RESEND_H hours. An ack shows the item was consumed, not that it was read.
 """
 import datetime, email.utils, json, os, subprocess, sys, urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hl_disk
+
 SITE = "https://hospitalledger.com"
 MANIFEST = SITE + "/api/manifest"
 # Copies of hospital prices and grades that a publish does not rebuild (one object per family).
@@ -17,6 +20,7 @@ MAX_PUBLISH_AGE_H = 192     # quiet days publish nothing; the weekly harvest is 
 MAX_DETECT_AGE_H = 30       # detection runs daily
 MAX_IDENTITY_AGE_H = 200    # the identity sweep runs weekly
 MIN_IDENTITY_JUDGED = 0.4   # measured 2026-12-28: 3,407 of 5,609 judged (0.61); under this the sweep saw too little
+MAX_DISK_WAIT_H = 24         # the consumer runs four times a day
 RESEND_H = 2
 ALERT_CMD = os.environ.get("HL_ALERT_CMD") or os.path.expanduser("~/tools/fleet-alert/fleet_alert.py")
 
@@ -164,6 +168,9 @@ def main():
             found["consume_failed"] = "last consumer run failed (rc, time): " + f.read().strip()
     except FileNotFoundError:
         pass
+    since = min(hl_disk.waits(state_dir).values(), default=None)
+    if since and age_h(since, datetime.datetime.now(datetime.timezone.utc)) > MAX_DISK_WAIT_H:
+        found["disk_wait"] = f"hospital pages have waited for room on the Oracle disk since {since}: run `hl_disk.py status` in ~/tools/hl-probe"
     for key, name in (("discovery_bridge", "discovery-failed"), ("follow_probe", "follow-failed-probe"),
                       ("follow_app", "follow-failed-app")):
         try:

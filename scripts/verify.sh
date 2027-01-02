@@ -69,6 +69,8 @@ step "$VERIFY_PYTHON" ops/probe/test_daytona_publish.py
 # Re-run of live pages (2026-12-29): a loss is held, an older file never passes, the old page is saved first.
 step "$VERIFY_PYTHON" ops/probe/test_reparse.py
 step "$VERIFY_PYTHON" ops/probe/test_fetch_mini.py
+# One disk limit for everything Hospital Ledger writes on its host (2027-01-02): a full disk puts work off, it loses none.
+step "$VERIFY_PYTHON" ops/probe/test_hl_disk.py
 # Discovery intake and follow-main (2026-12-29): promotions reach the universe without replacing a URL,
 # unreadable data fails closed; a deployed copy follows main or keeps the last good one.
 step "$VERIFY_PYTHON" ops/probe/test_discovery_bridge.py

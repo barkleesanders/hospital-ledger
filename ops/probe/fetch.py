@@ -21,7 +21,7 @@ def prefetched(job):
     path, dest = os.path.join(src, job["ccn"]), os.path.join(run, "src", job["ccn"])
     size = os.path.getsize(path) if os.path.isfile(path) else 0
     if not size or size != want["bytes"] or mc.is_html(path): return None
-    if size > mc.disk_budget(dest): return mc.no_room(dest)
+    if size > mc.disk_budget(dest): return mc.no_room(dest, size)
     shutil.copyfile(path, dest)
     return {"bytes": size, "fetch_s": 0.0, "via": "prefetched"}
 
@@ -48,7 +48,8 @@ def via_mini(job):
         except subprocess.TimeoutExpired:
             mc.drop(dest); return None
         if rc in (None, 63):
-            mc.drop(dest); return mc.no_room(dest)
+            seen = budget if rc == 63 else os.path.getsize(dest)
+            mc.drop(dest); return mc.no_room(dest, seen)     # without `seen` a page of unknown size is downloaded for ever
         if rc == 0 and os.path.getsize(dest) > 0 and not mc.is_html(dest):
             return {"bytes": os.path.getsize(dest), "fetch_s": round(time.time() - t0, 1), "via": "mini"}
         mc.drop(dest)

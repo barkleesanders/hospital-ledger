@@ -17,8 +17,10 @@ from unittest import mock
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault("HL_PROBE_STATE", tempfile.mkdtemp())
 sys.path.insert(0, os.path.join(REPO, "ops", "probe"))
+sys.path.insert(0, os.path.join(REPO, "tests"))
 import cloud_consume  # noqa: E402
 import daytona_reparse  # noqa: E402
+from hl_disk_env import own_disk_limit  # noqa: E402
 
 REAL_RUN = subprocess.run
 MB = 10**6
@@ -44,6 +46,7 @@ class Batch(unittest.TestCase):
                     f.write(text)
                 tf.add(path, "hl-fleet/" + ("data/" if name.endswith("json") else "") + name)
         self.fanouts, self.boxes, self.published = [], [], []
+        own_disk_limit(self, cloud_consume.hl_disk, free=10**12)
 
     def run_batch(self, sizes, attempts=(), lane="auto", mode=()):
         """attempts[k](ccns) -> (rc, [lines]) of the k-th Daytona fan-out; the default builds everything."""
@@ -52,7 +55,7 @@ class Batch(unittest.TestCase):
             self.runs = tempfile.mkdtemp(dir=self.tmp)               # run directories are named by the second
         with open(jobs, "w") as f:
             json.dump([], f)
-        batch = [{"ccn": c, "name": c, "url": "https://x.test/" + c, "why": "reparse", "total": 0, "head_sha": "r"} for c in sizes]
+        batch = [{"ccn": c, "name": c, "url": "https://x.test/" + c, "why": "reparse", "total": sizes[c], "head_sha": "r"} for c in sizes]
 
         def run(cmd, **kw):
             if cmd[-1] == "--version":
@@ -130,7 +133,13 @@ class Batch(unittest.TestCase):
         return os.path.exists(os.path.join(self.runs, run, *parts))
 
     def test_a_batch_built_ahead_is_published_later_without_a_second_build(self):
-        with mock.patch.object(cloud_consume.fcntl, "flock", side_effect=AssertionError("--prepare took the consumer lock")):
+        real, book = cloud_consume.fcntl.flock, cloud_consume.hl_disk.BOOK + ".lock"
+
+        def flock(f, how):                                           # the claims book is the only lock a preparation may take
+            if getattr(f, "name", f) != book:
+                raise AssertionError("--prepare took the consumer lock")
+            return real(f, how)
+        with mock.patch.object(cloud_consume.fcntl, "flock", flock):
             self.run_batch({"000001": 10, "000002": 10}, mode=("--prepare",))
         self.assertEqual((len(self.fanouts), self.published), (1, []))
         with open(os.path.join(self.tmp, "jobs.json.preparing")) as f:
@@ -218,6 +227,9 @@ class Container(unittest.TestCase):
 
 
 class Sandbox(unittest.TestCase):
+    def setUp(self):
+        own_disk_limit(self, daytona_reparse.hl_disk, free=10**12)
+
     def one(self, size, fail_on, result=b"", sources=(("000001", 1000),), **kw):
         """one() over a stubbed dt: the call that mentions `fail_on` fails; `result` is what `dt get` writes."""
         calls = []
@@ -227,7 +239,8 @@ class Sandbox(unittest.TestCase):
             if cmd[1] == "get":
                 with open(cmd[3], "wb") as f:
                     f.write(result)
-            return subprocess.CompletedProcess(cmd, int(any(fail_on in str(x) for x in cmd[1:4])), stdout="", stderr="boom")
+            said = f"out-bytes={len(result)}\n" if "out-bytes" in str(cmd[2:3]) else ""      # as the packing step prints it
+            return subprocess.CompletedProcess(cmd, int(any(fail_on in str(x) for x in cmd[1:4])), stdout=said, stderr="boom")
         extract = tarfile.TarFile.extractall                         # Python before 3.11.4 (the gate image) has no filter=
         old = {} if hasattr(tarfile, "data_filter") else {"extractall": lambda tf, path, filter=None: extract(tf, path)}
         with tempfile.TemporaryDirectory() as d, mock.patch.object(subprocess, "run", run), \
