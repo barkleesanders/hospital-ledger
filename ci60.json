@@ -16,5 +16,14 @@
     "tests/e2e/**",
     "**/*e2e*",
     "**/*slow*"
-  ]
+  ],
+  "database": {
+    "enabled": true,
+    "hard_limit_seconds": 60,
+    "query_counts_file": "ci60/query-counts.json",
+    "query_counts_baseline": "ci60/query-counts.baseline.json",
+    "query_counts_command": "python3 ci60/count-queries.py",
+    "query_count_max_increase": 0,
+    "waivers": []
+  }
 }

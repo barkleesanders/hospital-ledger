@@ -1,0 +1,8 @@
+{
+  "counts": {
+    "src/lib/submissions.ts": 1,
+    "src/routes/api/fetch-proxy.ts": 1,
+    "src/routes/api/submissions.ts": 1
+  },
+  "method": "static query sites per query file (ci60/count-queries.py)"
+}
