@@ -982,7 +982,7 @@ def process_one(store, rec, mp, listed, parse=native_parse, tell=alert, idle=Non
         if rec["size_bytes_declared"] > MAX_SOURCE_BYTES:
             raise TooBig(f"the file is {rec['size_bytes_declared']} bytes, over the {MAX_SOURCE_BYTES} this host takes")
         # raw file, the copy the parser reads, and what it builds; no room puts the file off, like other host trouble
-        hl_disk.require(workdir, rec["size_bytes_declared"] * 4, "an uploaded hospital file")
+        hl_disk.claim(workdir, rec["size_bytes_declared"] * 4, "an uploaded hospital file")
         raw_path = os.path.join(workdir, "raw" + os.path.splitext(rec["filename"])[1])
         got = store.download(rec["raw_key"], raw_path)
         if got is None:
@@ -1006,14 +1006,15 @@ def process_one(store, rec, mp, listed, parse=native_parse, tell=alert, idle=Non
         log("submission-process-failed", id=sid, error=str(e)[:400])
         note = (f"submission {sid} failed to process: {str(e)[:200]}", "failed")
     except Exception as e:                  # this host or R2, not the file: `uploaded` again, claimed_at paces the retry
-        if waiting:
-            p["attempts"] -= 1              # the publisher was busy the whole time: not a failed run
+        if waiting or isinstance(e, hl_disk.NoRoom):
+            p["attempts"] -= 1              # the publisher was busy the whole time, or this disk had no room: not a failed run
         rec["status"] = "uploaded"
         log("submission-deferred", id=sid, why=f"{type(e).__name__}: {e}"[:400])
         store.put_record(rec)
         note = (f"submission {sid} is waiting: {type(e).__name__}: {str(e)[:200]}", "failed")
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
+        hl_disk.release(workdir)
     if note is None:
         return True
     try:

@@ -89,7 +89,12 @@ def host_capacity(path=None):
     """The largest single source this host can fetch and build now, with what is built from it. Sources that a dead
     run left do not count against it: they are removed before the batch starts."""
     free = mini_consume.disk_budget(os.path.join(path or RUNS, "x")) + sum(n for _, n in hl_disk.dead_sources())
-    return max(0, min(hl_disk.sources_for(free), int((TMPFS_BYTES - WORK_FLOOR) / WORK_FACTOR)))
+    return max(0, min(hl_disk.sources_for(free), build_max()))
+
+
+def build_max():
+    """The largest source the build container takes. Over it, room on this disk would not help."""
+    return int((TMPFS_BYTES - WORK_FLOOR) / WORK_FACTOR)
 
 
 def room(batch):
@@ -100,9 +105,29 @@ def room(batch):
     except hl_disk.NoRoom as e:
         print(f"DISK: {e}", file=sys.stderr, flush=True)
         return [], batch
-    left = hl_disk.budget(RUNS, fresh=True)
-    if hl_disk.need_of(batch) > left: left += hl_disk.evict(hl_disk.need_of(batch) - left)
-    return hl_disk.fit(batch, left)
+    return hl_disk.fit(batch, hl_disk.make_room(RUNS, hl_disk.need_of(batch)))
+
+
+def pick(a, only, holds, names):
+    """(the detector's and the discovery bridge's pages for this run, the pages left out because this disk has no room)."""
+    capacity, short = host_capacity(), []
+    batch = consume.select(a.limit, only, holds, names, time.time(), capacity, short)
+    try:
+        batch += discovery_jobs(batch, a.limit, only, holds, names, capacity, short)
+    except Exception as e:       # the detector's batch still runs; no candidate is taken
+        print(f"DISCOVERY CANDIDATES SKIPPED: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+    return batch, [j for j in short if capacity < j["total"] <= build_max()]
+
+
+def pick_with_room(a, only, holds, names):
+    """pick(); when only pages without room are left, clear and wait for the smallest of them first."""
+    batch, short = pick(a, only, holds, names)
+    if batch or not short: return batch, short
+    try: hl_disk.require(RUNS, hl_disk.need_of([min(short, key=lambda j: j["total"])]), f"the smallest of {len(short)} pages")
+    except hl_disk.NoRoom as e:
+        print(f"DISK: {e}", file=sys.stderr, flush=True)
+        return batch, short
+    return pick(a, only, holds, names)
 
 
 def fit_build(sizes):
@@ -139,7 +164,7 @@ def build_on_daytona(run, out, aliases):
     when the first ran out). -> [reparse line]. A source that fails twice is deferred, and a batch with no
     result at all stops the run before anything is staged. Never builds here."""
     with open(os.path.join(run, "jobs.fetched.json")) as f: todo = json.load(f)
-    src, lines, answered = os.path.join(run, "src"), {}, False
+    src, lines, answered, unfetched = os.path.join(run, "src"), {}, False, {}
     for attempt in (1, 2):
         work = os.path.join(run, "daytona", str(attempt)); os.makedirs(work)
         with open(os.path.join(work, "jobs.json"), "w") as f: json.dump(todo, f)
@@ -149,14 +174,19 @@ def build_on_daytona(run, out, aliases):
                              "--src-dir", src, "--aliases", aliases, "--no-validate", *(["--mem", "8"] if starved else [])]).returncode
         for d in sorted(os.listdir(work)):
             path = os.path.join(work, d, "reparse.jsonl")
+            if os.path.exists(os.path.join(work, d, "no-room")):       # built, but this disk could not take the result
+                with open(os.path.join(work, d, "no-room")) as f: why = f.read()
+                with open(os.path.join(work, d, "jobs.json")) as f: unfetched.update((j["ccn"], why) for j in json.load(f))
             if not os.path.exists(path): continue
             answered = True
             with open(path) as f: lines.update((r["ccn"], r) for r in map(json.loads, f))
             sh(["cp", "-alf", os.path.join(work, d, "out") + "/.", out])       # links: a second copy would take the disk twice. -f: a retry replaces
             if os.path.isdir(os.path.join(work, d, "pages")): sh(["cp", "-alf", os.path.join(work, d, "pages"), run])
-        todo = [j for j in todo if j["ccn"] not in lines or out_of_room(lines[j["ccn"]])]
+        todo = [j for j in todo if j["ccn"] not in unfetched and (j["ccn"] not in lines or out_of_room(lines[j["ccn"]]))]
         if not todo: break
         print(f"Daytona attempt {attempt} (rc {rc}): no result for {len(todo)} source(s): {[j['ccn'] for j in todo]}", file=sys.stderr, flush=True)
+    for c, why in unfetched.items(): lines[c] = {"ccn": c, "defer": why}        # a second build would find no more room
+    if not answered and unfetched: raise hl_disk.NoRoom(next(iter(unfetched.values())))
     if not answered:
         sh(["rm", "-rf", src])
         raise NoBuild(f"Daytona failed twice; nothing built, staged or published, and nothing was built here. The next batch tries again. Logs: {run}/daytona")
@@ -330,14 +360,14 @@ def site_registry():
         return {h["ccn"]: h for h in json.load(resp)}
 
 
-def discovery_jobs(batch, limit, only, holds, names, capacity=0):
+def discovery_jobs(batch, limit, only, holds, names, capacity=0, short=None):
     """The discovery bridge's candidates, in the capacity the detector's lists left."""
     have = {j["ccn"] for j in batch}
     candidates = [e for e in consume.load("candidates.json", []) if e["ccn"] not in have]
     if not candidates or len(batch) >= limit: return []
     jobs, left = consume.discovery_batch(candidates, only, holds, names, site_registry(), denied_pairs(), consume.load("skips.json", {}),
                                          S, limit - len(batch), consume.MAX_BATCH_BYTES - sum(j.get("total") or 0 for j in batch), time.time(),
-                                         0 if batch else capacity)
+                                         0 if batch else capacity, short, capacity)
     for c, why in sorted(left.items()): print(f"discovery: {c} left out: {why}", flush=True)
     print(f"discovery: {len(jobs)} of {len(candidates)} candidates in this batch", flush=True)
     return jobs
@@ -526,7 +556,11 @@ def main():
     with urllib.request.urlopen(req, timeout=120) as resp:
         names = {h["ccn"]: h.get("name") or h["ccn"] for h in json.load(resp)["hospitals"]}
     only = set(a.ccns.split(",")) if a.ccns else None
-    capacity = host_capacity()
+    short = []                                               # pages left out because this disk has no room
+
+    def waits_for_room(pages):
+        """For hl-monitor. Only a run that looked at every page may say that none waits; reparse_all.py keeps its own note."""
+        if a.live and not a.reparse and (pages or not (only or a.restore)): hl_disk.waiting(S, "", pages)
     if a.reparse:
         batch, left = reparse_jobs(a.reparse, holds, names, denied_pairs())
         batch, moved = not_moved(batch, live_urls(batch))
@@ -534,17 +568,14 @@ def main():
         for c, why in sorted(left.items()): print(f"reparse: {c} left out: {why}", flush=True)
         with open(a.reparse + ".left", "w") as f: json.dump(left, f)
     elif a.restore:
-        batch, left = consume.restore_batch(a.restore, only, holds, names, site_registry(), denied_pairs(), a.limit, capacity)
+        batch, left = consume.restore_batch(a.restore, only, holds, names, site_registry(), denied_pairs(), a.limit, host_capacity())
         for c, why in sorted(left.items()): print(f"restore: {c} left out: {why}", flush=True)
     else:
-        batch = consume.select(a.limit, only, holds, names, time.time(), capacity)
-        try:
-            batch += discovery_jobs(batch, a.limit, only, holds, names, capacity)
-        except Exception as e:       # the detector's batch still runs; no candidate is taken
-            print(f"DISCOVERY CANDIDATES SKIPPED: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+        batch, short = pick_with_room(a, only, holds, names)
     batch = consume.floor_replaced(batch, consume.load("state.json", {"urls": {}})["urls"])
     if not batch:
-        print("nothing to consume"); return 0
+        waits_for_room(short)
+        print("nothing to consume" + (f"; {len(short)} page(s) wait for room on this disk" if short else "")); return 0
     if raised:
         if [j["ccn"] for j in batch] != [a.ccns]: raise SystemExit(f"size hold not lifted: the batch is not just {a.ccns}")
         os.environ["HL_MAX_RAW_CANONICAL"] = raised
@@ -562,17 +593,17 @@ def main():
         asked = len(batch)
         batch, wait = room(batch)
         if a.reparse and len(batch) < asked: batch = []          # its driver sizes the batch: all of it or none
-        flag = os.path.join(S, "disk-wait")                      # hl-monitor reports one that lasts
+        short += wait
         if wait:
             print(f"DISK: {len(wait)} page(s) wait for room on this disk: {[j['ccn'] for j in wait]}", file=sys.stderr, flush=True)
         if not batch:
-            if not os.path.exists(flag): note(flag, datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))
+            waits_for_room(short)
             return NO_ROOM if a.reparse else 0
-        if os.path.exists(flag): os.remove(flag)
         run = new_run()
         try: hl_disk.claim(run, hl_disk.need_of(batch), f"a batch of {len(batch)} page(s)")
         except hl_disk.NoRoom as e:                              # another run took the room in this moment
             print(f"DISK: {e}", file=sys.stderr, flush=True)
+            waits_for_room(batch)
             shutil.rmtree(run, ignore_errors=True); return NO_ROOM if a.reparse else 0
         with open(os.path.join(run, "jobs.json"), "w") as f: json.dump(batch, f)
         started = a.reparse and a.reparse + (".preparing" if a.prepare else ".run")
@@ -587,7 +618,15 @@ def main():
             if a.prepare and len(ok) > 1: open(a.reparse + ".nobuild", "w").close()     # .preparing still names the folder to remove
             elif started and len(ok) > 1: os.remove(started)
         try: timing = build_batch(run, batch, a.lane, aliases, build_id, source, nobuild)
+        except hl_disk.NoRoom as e:                              # nothing built could be stored here: no page is to blame
+            print(f"DISK: {e}", file=sys.stderr, flush=True)
+            waits_for_room(batch)
+            if started and os.path.exists(started): os.remove(started)
+            shutil.rmtree(run, ignore_errors=True); return NO_ROOM if a.reparse else 0
         finally: hl_disk.release(run)
+        with open(os.path.join(run, "reparse.jsonl")) as f:
+            short += [{"ccn": r["ccn"]} for r in map(json.loads, f) if hl_disk.about_room(r.get("defer"))]
+        waits_for_room(short)
         lane = timing["lane"]
         timing["prepare_s"] = round(time.time() - t0, 1)
         if a.prepare:
@@ -595,7 +634,14 @@ def main():
             print(f"prepared {run}: {len(batch)} page(s), {timing['prepare_s']}s", flush=True)
             return 0
     if a.live: consume.save("cloud_inflight.json", {"run": run, "batch": batch})
-    t = time.time(); rc = publisher(lane, batch)(run, bundle, "--live" if a.live else ""); timing["publish_s"] = round(time.time() - t, 1)
+    t = time.time()
+    try: rc = publisher(lane, batch)(run, bundle, "--live" if a.live else "")
+    except hl_disk.NoRoom as e:      # before the first upload (daytona_publish): the re-run keeps the build, recover() clears any other
+        print(f"DISK: {e}", file=sys.stderr, flush=True)
+        waits_for_room(batch)
+        if a.reparse: os.remove(a.reparse + ".run")
+        return NO_ROOM if a.reparse else 0
+    timing["publish_s"] = round(time.time() - t, 1)
     timing["total_s"] = round(time.time() - t0, 1)
     if not os.path.exists(os.path.join(run, "report.json")):
         raise SystemExit(f"no report (rc={rc}); see {run}/publish.log")

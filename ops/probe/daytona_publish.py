@@ -72,12 +72,19 @@ def snapshot(dest, ccns):
     import hl_r2_guard
     names = {"prices/index.json": "idx", "meta/summary.json": "summary", "meta/hospitals.json": "hospitals", "meta/manifest.json": "manifest"}
 
+    end = time.monotonic() + hl_disk.WAIT_S                 # one wait for all files, not one for each
+
     def read(key, head=False):
         body, etag = (r2_cloud.guard_head if head else r2_cloud.guard_fetch)(key)
         if body is None: return key, None
         name = names.get(key) or key.replace("/", "_")
-        hl_disk.require(dest, len(body), f"the live copy of {key}")
-        with open(os.path.join(dest, name), "wb") as f: f.write(body)
+        path = os.path.join(dest, name)
+        # eight at a time: each claims its bytes. The header fields of the denied pages (4 KB each) only look
+        (hl_disk.require if head else hl_disk.claim)(path, len(body), f"the live copy of {key}", max(0, end - time.monotonic()))
+        try:
+            with open(path, "wb") as f: f.write(body)
+        finally:
+            if not head: hl_disk.release(path)
         return key, {"etag": etag, "size": len(body), "file": name, "head": head, "sha256": hashlib.sha256(body).hexdigest()}
 
     with ThreadPoolExecutor(8) as ex:
@@ -116,7 +123,7 @@ def check(run, bundle, mode, work, mem=daytona_reparse.MEM):
 
     prebuilt = os.path.join(run, "prebuilt")
     size = sum(os.path.getsize(os.path.join(d, n)) for top in (prebuilt, os.path.join(run, "pages"), os.path.join(work, "snap")) for d, _, ns in os.walk(top) for n in ns)
-    hl_disk.require(work, size, "the packed copy for the check sandbox")
+    hl_disk.claim(work, size, "the packed copy for the check sandbox")
     with tarfile.open(tar, "w") as tf:      # pages and canonicals are gzipped already: packing them again took minutes here
         for n in APP: tf.add(os.path.join(HERE, n), "app/" + n)
         tf.add(os.path.join(LIB, "hl-ingest.x86_64"), "app/hl-ingest")
@@ -133,14 +140,14 @@ def check(run, bundle, mode, work, mem=daytona_reparse.MEM):
            *shape)
         stage = os.path.join(work, "stage.sh")
         with open(stage, "w") as f: f.write(STAGE)
-        dt("put", tar, "/tmp/in.tar"); os.remove(tar)    # half a gigabyte, for the minutes the checks take
+        dt("put", tar, "/tmp/in.tar"); os.remove(tar); hl_disk.release(work)    # half a gigabyte, for the minutes the checks take
         dt("put", stage, "/tmp/stage.sh")
         t["setup_s"] = round(time.time() - t0, 1); t1 = time.time()
         dt("exec", f"MODE='{mode}' HL_RUN_ID='{os.path.basename(run)}' HL_MAX_RAW_CANONICAL='{os.environ.get('HL_MAX_RAW_CANONICAL', '')}' bash /tmp/stage.sh",
            "--timeout", str(CHECK_S))
         t["check_s"] = round(time.time() - t1, 1)
         said = dt("exec", "echo back-bytes=$(( $(stat -c %s /tmp/out.tgz) + $(du -sb /data/overlay | cut -f1) ))")
-        hl_disk.require(work, hl_disk.told(said, "back-bytes"), "the checked pages")
+        hl_disk.claim(work, hl_disk.told(said, "back-bytes"), "the checked pages")
         dt("get", "/tmp/out.tgz", os.path.join(work, "out.tgz"))
         with tarfile.open(os.path.join(work, "out.tgz")) as tf: tf.extractall(work, filter="data")
     finally:
@@ -230,6 +237,7 @@ def publish(run, bundle, mode):
     try:
         return _publish(run, bundle, mode)
     finally:                                             # whatever happened, only the logs stay on this disk
+        for n in (1, 2): hl_disk.release(os.path.join(run, "publish", str(n)))
         shutil.rmtree(os.path.join(run, "pages"), ignore_errors=True)
         for n in (1, 2):
             for d in ("snap", "overlay", "run"): shutil.rmtree(os.path.join(run, "publish", str(n), d), ignore_errors=True)
@@ -250,6 +258,7 @@ def _publish(run, bundle, mode):
                 with open(os.path.join(work, "rc")) as f: rc = int(f.read())
                 with open(os.path.join(work, "run", "report.json")) as f: rep = json.load(f)
                 why = rep["status"]
+            except hl_disk.NoRoom: raise                 # a second sandbox would find no more room here
             except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired) as e:
                 why = f"{type(e).__name__}: {e}"[:300]
             short = starved(work, text + why)

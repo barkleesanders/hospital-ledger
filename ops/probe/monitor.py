@@ -8,6 +8,9 @@ every RESEND_H hours. An ack shows the item was consumed, not that it was read.
 """
 import datetime, email.utils, json, os, subprocess, sys, urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hl_disk
+
 SITE = "https://hospitalledger.com"
 MANIFEST = SITE + "/api/manifest"
 # Copies of hospital prices and grades that a publish does not rebuild (one object per family).
@@ -165,12 +168,9 @@ def main():
             found["consume_failed"] = "last consumer run failed (rc, time): " + f.read().strip()
     except FileNotFoundError:
         pass
-    try:
-        with open(os.path.join(state_dir, "disk-wait")) as f: since = f.read().strip()
-        if age_h(since, datetime.datetime.now(datetime.timezone.utc)) > MAX_DISK_WAIT_H:
-            found["disk_wait"] = f"no hospital page has fitted on the Oracle disk since {since}: run `hl_disk.py status` in ~/tools/hl-probe"
-    except FileNotFoundError:
-        pass
+    since = min(hl_disk.waits(state_dir).values(), default=None)
+    if since and age_h(since, datetime.datetime.now(datetime.timezone.utc)) > MAX_DISK_WAIT_H:
+        found["disk_wait"] = f"hospital pages have waited for room on the Oracle disk since {since}: run `hl_disk.py status` in ~/tools/hl-probe"
     for key, name in (("discovery_bridge", "discovery-failed"), ("follow_probe", "follow-failed-probe"),
                       ("follow_app", "follow-failed-app")):
         try:

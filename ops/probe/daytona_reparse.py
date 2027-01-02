@@ -97,11 +97,11 @@ def one(i, jobs, run, app, validate, srcdir, mem=MEM):
         dt("put", os.path.join(d, "jobs.json"), "/data/run/jobs.json")
         if srcdir:                                       # sources fetched by this host
             large, small = split(jobs, srcdir)
-            hl_disk.require(tar, sum(os.path.getsize(os.path.join(srcdir, c)) for c in small), "the packed small sources")
+            hl_disk.claim(d, sum(os.path.getsize(os.path.join(srcdir, c)) for c in small), "the packed small sources")
             with tarfile.open(tar, "w:gz", compresslevel=1) as tf:
                 for c in small: tf.add(os.path.join(srcdir, c), "src/" + c)
             dt("put", tar, "/tmp/src.tar.gz"); dt("exec", "mkdir -p /data/run/src && tar xzf /tmp/src.tar.gz -C /data/run && rm /tmp/src.tar.gz")
-            os.remove(tar)
+            os.remove(tar); hl_disk.release(d)
             for c in large: dt("put", os.path.join(srcdir, c), "/data/run/src/" + c)
         t["setup_s"] = round(time.time() - t0, 1); t1 = time.time()
         try:
@@ -116,17 +116,20 @@ def one(i, jobs, run, app, validate, srcdir, mem=MEM):
             except Exception as e: t["pages_error"] = str(e)[:200]
             t["pages_s"] = round(time.time() - t1, 1)
         said = dt("exec", "cd /data/run && mkdir -p pages && tar cf /tmp/out.tar reparse.jsonl out pages && echo out-bytes=$(stat -c %s /tmp/out.tar)")
-        hl_disk.require(d, 2 * hl_disk.told(said, "out-bytes"), "the built pages and their archive")
+        hl_disk.claim(d, 2 * hl_disk.told(said, "out-bytes"), "the built pages and their archive")
         dt("get", "/tmp/out.tar", os.path.join(d, "out.tar"))
         with tarfile.open(os.path.join(d, "out.tar")) as tf: tf.extractall(d, filter="data")
         os.remove(os.path.join(d, "out.tar"))
     except Exception as e:
         t.setdefault("error", str(e)[:300])
+        if isinstance(e, hl_disk.NoRoom):                # cloud_consume passes this on: the pages lose no try
+            with open(os.path.join(d, "no-room"), "w") as f: f.write(str(e))
         if os.path.exists(os.path.join(d, "reparse.jsonl")): os.remove(os.path.join(d, "reparse.jsonl"))    # half unpacked: no result
         for n in ("out", "pages"): shutil.rmtree(os.path.join(d, n), ignore_errors=True)
     finally:
         for n in ("src.tar.gz", "out.tar"):
             if os.path.exists(os.path.join(d, n)): os.remove(os.path.join(d, n))
+        hl_disk.release(d)
         try: dt("delete")
         except Exception as e: t["delete_error"] = str(e)[:200]
     return t

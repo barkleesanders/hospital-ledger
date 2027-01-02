@@ -564,7 +564,23 @@ class ProcessTests(unittest.TestCase):
         self.free = 10 * 1024**3
         _, rec = self.run_one(store=store)
         self.assertEqual(asked, [])
-        self.assertEqual((rec["status"], rec["processing"]["attempts"]), ("uploaded", 1))
+        self.assertEqual((rec["status"], rec["processing"]["attempts"]), ("uploaded", 0))
+
+    def test_a_full_disk_never_rejects_a_file(self):
+        self.free, p = 10 * 1024**3, None
+        for _ in range(ps.MAX_ATTEMPTS + 3):
+            _, rec = self.run_one(processing=p)
+            p = rec["processing"]
+            self.assertEqual((rec["status"], p["attempts"]), ("uploaded", 0))
+        self.free = 10**12
+        self.assertEqual(self.run_one(processing=p)[1]["status"], "processed")
+
+    def test_the_room_for_an_upload_is_claimed_while_it_is_in_work(self):
+        store, seen = FakeStore(self.DOC), []
+        real = store.download
+        store.download = lambda *a: (seen.append(ps.hl_disk.promised()), real(*a))[1]
+        self.run_one(store=store)
+        self.assertEqual((seen, ps.hl_disk.promised()), ([4 * len(self.DOC)], 0))
 
     def test_hospital_ledger_files_at_their_own_limit_put_the_file_back(self):
         store = FakeStore(self.DOC)

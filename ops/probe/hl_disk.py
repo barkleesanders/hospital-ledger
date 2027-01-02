@@ -104,11 +104,21 @@ def _book(change=None):
         return rows
 
 
-def promised(path=None):
-    """Bytes other runs claimed and have not written yet."""
+def _in(path, folder):
+    return (path + os.sep).startswith(folder + os.sep)
+
+
+def promised(path=None, rows=None):
+    """Bytes other work claimed and has not written yet. A claim inside a claimed folder (one sandbox's results in its run)
+    uses up what the folder claimed, so of the two the larger one counts."""
     path = os.path.realpath(path) if path else ""
-    return sum(max(0, r["bytes"] - size_of(r["run"])) for r in _book()
-               if not (path + os.sep).startswith(r["run"] + os.sep))
+    rows = [r for r in (_book() if rows is None else rows) if not _in(path, r["run"])]
+    rest = [max(0, r["bytes"] - size_of(r["run"])) for r in rows]
+    total = 0
+    for i, r in enumerate(rows):
+        if any(_in(r["run"], o["run"]) for o in rows if o is not r): continue
+        total += max(rest[i], sum(rest[k] for k, o in enumerate(rows) if o is not r and _in(o["run"], r["run"])))
+    return total
 
 
 def budget(path, fresh=False):
@@ -138,22 +148,25 @@ def own(run):
 def dead_sources(now=None):
     """[(path, bytes)] of sources that a dead run left: <run>/src and <run>/daytona of a run without a result or a finished
     build, whose owner is gone. Everything there is downloaded or built again from jobs.json, which stays."""
-    now, out, consumers = now or time.time(), [], None
+    now, out = now or time.time(), []
     for run in sorted(glob.glob(os.path.join(RUNS, "*"))):
-        has = lambda n: os.path.exists(os.path.join(run, n))
-        if has("prepared.json") or not has("jobs.json"): continue
-        parts = [os.path.join(run, n) for n in ("src", "daytona") if os.path.isdir(os.path.join(run, n))]
-        if not parts: continue
-        if has(OWNER):
-            with open(os.path.join(run, OWNER)) as f: mark = f.read().split()
-            if len(mark) != 2 or alive(mark): continue
-        else:                                       # made before this file existed: no consumer of any kind may be running
-            if consumers is None: consumers = running("cloud_consume.py")
-            if consumers: continue
-        newest = max((os.lstat(os.path.join(d, n)).st_mtime for p in parts for d, _, ns in os.walk(p) for n in ns), default=0)
-        if now - max(newest, os.stat(run).st_mtime) < DEAD_AFTER_S: continue
-        out += [(p, size_of(p)) for p in parts]
+        try: out += _dead(run, now)
+        except FileNotFoundError: pass              # another process removed it during the look
     return out
+
+
+def _dead(run, now):
+    has = lambda n: os.path.exists(os.path.join(run, n))
+    if has("prepared.json") or not has("jobs.json"): return []
+    parts = [os.path.join(run, n) for n in ("src", "daytona") if os.path.isdir(os.path.join(run, n))]
+    if not parts: return []
+    if has(OWNER):
+        with open(os.path.join(run, OWNER)) as f: mark = f.read().split()
+        if len(mark) != 2 or alive(mark): return []
+    elif running("cloud_consume.py"): return []     # made before this file existed: no consumer of any kind may be running
+    newest = max((os.lstat(os.path.join(d, n)).st_mtime for p in parts for d, _, ns in os.walk(p) for n in ns), default=0)
+    if now - max(newest, os.stat(run).st_mtime) < DEAD_AFTER_S: return []
+    return [(p, size_of(p)) for p in parts]
 
 
 def running(name):
@@ -175,22 +188,28 @@ def evict(need=None, apply=True):
         if need is not None and freed >= need: break
         if apply:
             shutil.rmtree(path, ignore_errors=True)
+            if os.path.exists(path): continue
             note("evicted", path=path, bytes=n, why="sources of a dead run; jobs.json beside them names every URL")
         freed += n
     if freed and apply: _seen["at"] = 0.0
     return freed
 
 
+def make_room(path, need):
+    """Remove dead sources until `need` bytes may be written at `path` or none is left. -> bytes that may be written.
+    Measured again after each round: removing one of two names of a file (cloud_consume links them) frees nothing."""
+    left = budget(path, fresh=True)
+    while need > left and evict(need - left): left = budget(path, fresh=True)
+    return left
+
+
 def require(path, need, what, wait=None):
     """Return when `need` bytes may be written at `path`; evict, then wait, then raise NoRoom."""
     wait = WAIT_S if wait is None else wait
-    end, tried, left = time.monotonic() + wait, False, 0
+    end = time.monotonic() + wait
     while True:
-        left = budget(path, fresh=True)
+        left = make_room(path, need)
         if need <= left: return left
-        if not tried:
-            tried = True
-            if evict(need - left): continue
         if time.monotonic() >= end: break
         time.sleep(min(15, max(0.05, end - time.monotonic())))
     note("no-room", what=what, need=need, left=left, cap=CAP, floor=FLOOR, used=_seen["bytes"])
@@ -206,8 +225,7 @@ def claim(run, need, what, wait=None):
         got = []
 
         def add(rows):
-            others = sum(max(0, r["bytes"] - size_of(r["run"])) for r in rows if r["run"] != run)
-            at = os.path.dirname(run)
+            others, at = promised(run, rows), os.path.dirname(run)
             if min(shutil.disk_usage(at).free - FLOOR, CAP - used(True)) - others < need: return rows
             got.append(1)
             return [r for r in rows if r["run"] != run] + [{"run": run, "bytes": size_of(run) + need, "mark": me(), "what": what}]
@@ -237,6 +255,7 @@ def most():
     """Largest source bytes one run could ever take: CAP without the files that stay. What a run without a result holds
     is work in progress: it goes away, so it is a reason to wait and not to give up."""
     passing = sum(size_of(r) for r in glob.glob(os.path.join(RUNS, "*")) if not os.path.exists(os.path.join(r, "report.json")))
+    passing += sum(size_of(r) for root in ROOTS for r in glob.glob(os.path.join(root, "hl-submission-*")))      # an upload being read
     return sources_for(CAP - used(True) + passing)
 
 
@@ -252,6 +271,33 @@ def told(text, name):
     m = re.search(rf"^{name}=(\d+)\s*$", text or "", re.M)
     if not m: raise NoRoom(f"the sandbox gave no {name}; nothing is written without a size")
     return int(m.group(1))
+
+
+def about_room(text):
+    """True when a page was put off because of this disk: it says nothing about the page, so it costs no try."""
+    return bool(re.search(r"\bno room for |source does not fit: ", text or ""))
+
+
+def waiting(folder, who, pages, mark=False):
+    """Keep or end the note that `who` has pages waiting for room, with the time it began. hl-monitor reports one that lasts.
+    One note for each writer: the consumer, whose pages all fit, must not end the wait of the re-run. With `mark` the note
+    counts only while this process lives."""
+    path = os.path.join(folder, "disk-wait" + who)
+    if not pages:
+        if os.path.exists(path): os.remove(path)
+    elif who not in waits(folder):
+        with open(path, "w") as f: f.write(" ".join([time.strftime("%FT%T+00:00", time.gmtime()), *(map(str, me()) if mark else ())]))
+
+
+def waits(folder):
+    """{who: since} of the notes that count now."""
+    out = {}
+    for path in glob.glob(os.path.join(folder, "disk-wait*")):
+        try:
+            with open(path) as f: since, *mark = f.read().split()
+        except (FileNotFoundError, ValueError): continue
+        if not mark or alive(mark): out[os.path.basename(path)[len("disk-wait"):]] = since
+    return out
 
 
 def status():

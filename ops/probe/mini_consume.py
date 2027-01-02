@@ -98,9 +98,10 @@ def disk_budget(dest):
     return hl_disk.budget(dest)
 
 
-def no_room(dest):
+def no_room(dest, seen=0):
+    """`seen`: bytes the source has at least, so that the next try asks for that much."""
     free = shutil.disk_usage(os.path.dirname(dest)).free
-    return {"defer": f"source does not fit: {free} bytes free, {DISK_RESERVE_BYTES} must stay free, and Hospital Ledger files have their own limit (hl_disk.py)"}
+    return {"defer": f"source does not fit: it has over {seen} bytes; {free} bytes free, {DISK_RESERVE_BYTES} must stay free, and Hospital Ledger files have their own limit (hl_disk.py)"}
 
 
 def drop(path):
@@ -145,7 +146,8 @@ def fetch(job, run):
                                "-o", dest, *extra, url], dest)
             # 63 = the declared or received length passes the budget; 23 = the disk would not take the bytes
             if rc in (None, 23, 63):
-                drop(dest); return no_room(dest)
+                seen = budget if rc == 63 else os.path.getsize(dest) if os.path.exists(dest) else 0
+                drop(dest); return no_room(dest, seen)
             if rc == 0 and os.path.exists(dest) and os.path.getsize(dest) > 0 and not is_html(dest):
                 return {"bytes": os.path.getsize(dest), "fetch_s": round(time.time() - t0, 1)}
             drop(dest)                                   # a partial file is never left to be built
