@@ -82,7 +82,7 @@ whole (`DEFERRED <ccn>: ...`), never cut and never recorded as a skip:
 
 | What | Bound | Where |
 |---|---|---|
-| Host disk | a fetch stops before free space goes under 8 GiB, the floor `hl-ingest` itself refuses to build below | `mini_consume.fetch`, `fetch.py` |
+| Host disk | `hl_disk.py`, asked before every large write and during each download: all Hospital Ledger folders together hold 8 GiB at most, and 10 GiB stay free on the disk. What does not fit first clears sources of dead runs, then waits 10 minutes, then is put off to the next run. Why these numbers: the head of that file. See: `python3 hl_disk.py status` | `hl_disk`, called by `mini_consume`, `fetch`, `daytona_reparse`, `daytona_publish`, `cloud_consume`, `reparse_all`, `r2_cloud`, `process_submissions` |
 | Build work space (RAM-backed, 7 GiB) | 1.3 x source bytes + 1 GiB (measured peak 1.28 x) | `cloud_consume.fit_build` |
 | Daytona sandbox | 5 GiB, or for a larger shard the larger of the build work space and 2 x source bytes, plus 1 GiB; Daytona allows 10 | `daytona_reparse.disk_gib` |
 | Raw canonical | 1 GB, counted from the stream; over it = hold. `HL_MAX_RAW_CANONICAL` raises it (at most 4 GB) for a run that names one CCN | `mini_consume.validate` |

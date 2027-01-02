@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import consume
+import consume, hl_disk
 
 D = os.environ.get("HL_REPARSE_STATE") or os.path.expanduser("~/.local/state/hl-reparse")
 SITE = "https://hospitalledger.com"
@@ -30,7 +30,7 @@ MAX_TRIES = 3
 # 180 s. Two at a time keep the one publisher busy. READY bounds the built batches that wait on this disk.
 PREPARING, READY = 2, 2
 POLL_S = 10                                 # between looks at a running publish step
-STALE = 3                                   # cloud_consume.STALE
+STALE, NO_ROOM = 3, 4                       # cloud_consume.STALE and NO_ROOM
 RUNS = os.path.expanduser("~/.local/share/hl-cloud/runs")
 # reasons that are about this run or this host, not about the file: tried again, up to MAX_TRIES
 TRANSIENT = ("rollback copy", "reparse gate could not judge", "unreadable after", "fetch error", "fetch host error",
@@ -242,12 +242,11 @@ def consumer(jobs, limit, lane, *mode):
 
 
 def room_for(ccns, planned, slots):
-    """A second preparation starts only when the sources of all of them fit on this disk beside the reserve."""
-    working = [s for s in slots if s.get("proc") and s["proc"].poll() is None]
-    if not working: return True
-    size = lambda cs: sum(planned.get(c, {}).get("total") or UNKNOWN_BYTES for c in cs)
-    from mini_consume import disk_budget             # sources, and the packed copy sent to Daytona
-    return 1.5 * (size(ccns) + sum(size(s["ccns"]) for s in working)) <= disk_budget(os.path.join(os.path.dirname(RUNS), "x"))
+    """A preparation starts only when its sources and what is built from them fit in both limits of hl_disk.py, beside what
+    the preparations under way have claimed there and not written yet."""
+    need = hl_disk.need_of([planned.get(c, {}) for c in ccns])
+    left = hl_disk.budget(RUNS, fresh=True)
+    return need <= left or need <= left + hl_disk.evict(need - left)
 
 
 def read_left(jobs):
@@ -265,7 +264,7 @@ def reconcile():
 
 
 def run(limit, lane):
-    bad, slots, built, misses = 0, [], 0, {}
+    bad, slots, built, misses, short = 0, [], 0, {}, []
     for old in read("preparing.json", []):       # built before a restart: still good; half built: done again
         if ready(old): slots.append({**old, "proc": None})
         else: discard(old)
@@ -281,7 +280,15 @@ def run(limit, lane):
         reconcile()
         if slots: busy |= {j["ccn"] for j in (consume.load("cloud_inflight.json", None) or {}).get("batch", ())}
         ccns = next_batch(planned, checkpoint(), limit, consume.MAX_BATCH_BYTES, busy)
-        if not ccns or not room_for(ccns, planned, slots): return False
+        short.clear()
+        while ccns and not room_for(ccns, planned, slots):
+            size = planned[ccns[0]].get("total") or 0
+            if not slots and len(ccns) == 1 and size > hl_disk.most():             # no wait would ever make room for it
+                mark(ccns[0], "held", f"source of {size} bytes is over the {hl_disk.most()} this host may hold (hl_disk.py)")
+                return True
+            if slots or len(ccns) == 1: short.append(len(ccns)); return False      # wait; the loop below comes back here
+            ccns = ccns[:len(ccns) // 2]                                           # nothing else runs: a smaller batch may fit
+        if not ccns: return False
         slots.append(new_slot(ccns, planned))
         try:
             save_slots(slots)                                                     # on disk before the build begins
@@ -303,9 +310,15 @@ def run(limit, lane):
             if start_more(): continue
             if not slots:
                 if os.path.exists(os.path.join(D, "STOP")): continue
+                if short:                        # pages are left, the disk limit holds them
+                    print(f"reparse: no room on this disk for the next page; waiting. {hl_disk.CAP} bytes is the limit for Hospital "
+                          f"Ledger files, {hl_disk.FLOOR} must stay free", flush=True)
+                    time.sleep(300); continue
                 print("reparse: every planned page has a result", flush=True); return 0
             slot = next((s for s in slots if not s["proc"] or s["proc"].poll() is not None), None)
             if not slot: time.sleep(5); continue
+            if slot["proc"] and slot["proc"].returncode == NO_ROOM:      # another job took the room first: no page is to blame
+                slots.remove(slot); save_slots(slots); time.sleep(60); continue
             if ready(slot):
                 if not slot.get("counted"): built += 1; slot["counted"] = True
                 outcome = publish_slot(slot, limit, lane, done, start_more)

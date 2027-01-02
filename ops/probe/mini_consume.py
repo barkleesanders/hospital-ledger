@@ -25,8 +25,8 @@ QUARANTINE = {"150042"}
 # There is no per-file source size cap: the fetch and the native parser stream (measured 2026-12-29: a
 # 3,442,779,351-byte CSV built at 16 MB parser RSS). What binds is computed where it binds: free disk here,
 # the build's work space (cloud_consume.build_need) and the RAW canonical, which is loaded whole below.
-# hl-ingest refuses to build with less than 8 GiB free on the internal disk (guard.rs), so a fetch leaves that.
-DISK_RESERVE_BYTES = int(os.environ.get("HL_DISK_RESERVE_BYTES") or 8 * 1024 ** 3)
+# hl-ingest refuses to build with less than 8 GiB free on the internal disk (guard.rs); a fetch leaves more than that.
+DISK_RESERVE_BYTES = int(os.environ.get("HL_DISK_RESERVE_BYTES") or 10 * 1024 ** 3)      # as hl_disk.FLOOR
 # a stalled transfer is cut; a large one that keeps moving is not (a total time limit is a size limit)
 FETCH_LIMITS = ["--speed-limit", "10000", "--speed-time", "300", "-m", "7200"]
 FETCH_TIMEOUT = 7260
@@ -92,13 +92,15 @@ METHODS = [["-A", UAS[0]], ["-A", UAS[1]],
 
 
 def disk_budget(dest):
-    """Bytes a download to `dest` may still write."""
-    return shutil.disk_usage(os.path.dirname(dest)).free - DISK_RESERVE_BYTES
+    """Bytes a download to `dest` may still write: what the floor and the Hospital Ledger limit leave (hl_disk.py)."""
+    try: import hl_disk
+    except ImportError: return shutil.disk_usage(os.path.dirname(dest)).free - DISK_RESERVE_BYTES    # a sandbox copy without it
+    return hl_disk.budget(dest)
 
 
 def no_room(dest):
     free = shutil.disk_usage(os.path.dirname(dest)).free
-    return {"defer": f"source does not fit: {free} bytes free, {DISK_RESERVE_BYTES} must stay free for the build"}
+    return {"defer": f"source does not fit: {free} bytes free, {DISK_RESERVE_BYTES} must stay free, and Hospital Ledger files have their own limit (hl_disk.py)"}
 
 
 def drop(path):

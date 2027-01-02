@@ -3,6 +3,7 @@
 import datetime, gzip, hashlib, io, json, os, sys, tempfile, time, unittest, unittest.mock
 os.environ.setdefault("HL_PROBE_STATE", tempfile.mkdtemp())
 os.environ["HL_REPARSE_STATE"] = tempfile.mkdtemp()
+os.environ.update(HL_DISK_ROOTS=tempfile.mkdtemp(), HL_DISK_BOOK=os.path.join(tempfile.mkdtemp(), "claims.json"), HL_DISK_WAIT_S="0")      # not this host's disk
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import random
 import cloud_consume, mini_consume, reparse, reparse_all, reparse_gate as g, source_check

@@ -55,6 +55,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.join(_HERE, "..", "ops", "probe"), _HERE):
     sys.path.insert(0, _p)
 import hl_admission  # noqa: E402  (the one admission function; INVENTORY M2)
+import hl_disk  # noqa: E402  (the one disk limit)
 import r2_cloud  # noqa: E402
 
 PROCESSOR_VERSION = "2.0.0"
@@ -980,8 +981,8 @@ def process_one(store, rec, mp, listed, parse=native_parse, tell=alert, idle=Non
             raise BadFile(f"{MAX_ATTEMPTS} runs did not finish this file")
         if rec["size_bytes_declared"] > MAX_SOURCE_BYTES:
             raise TooBig(f"the file is {rec['size_bytes_declared']} bytes, over the {MAX_SOURCE_BYTES} this host takes")
-        if shutil.disk_usage(workdir).free < rec["size_bytes_declared"] * 4 + 8 * 1024**3:
-            raise RuntimeError("not enough free disk")
+        # raw file, the copy the parser reads, and what it builds; no room puts the file off, like other host trouble
+        hl_disk.require(workdir, rec["size_bytes_declared"] * 4, "an uploaded hospital file")
         raw_path = os.path.join(workdir, "raw" + os.path.splitext(rec["filename"])[1])
         got = store.download(rec["raw_key"], raw_path)
         if got is None:

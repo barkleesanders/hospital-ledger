@@ -39,6 +39,7 @@ def get_file(key, dest):
             print(f"GET {key} -> {r[0]}", file=sys.stderr); return False
         try:
             n = 0
+            room_for(dest, int(r.headers["x-size"]))
             with r, open(dest + ".tmp", "wb") as f:
                 for b in iter(lambda: r.read(1 << 20), b""):
                     f.write(b); n += len(b)
@@ -49,6 +50,13 @@ def get_file(key, dest):
             pass
         time.sleep(3)
     return False
+
+
+def room_for(dest, size):
+    """On the host that runs the consumer, a download stays inside the disk limit. Sandbox copies come without hl_disk.py."""
+    try: import hl_disk
+    except ImportError: return
+    hl_disk.require(dest, size, f"a download of {size} bytes", wait=0)
 
 
 def remember(key, tag):

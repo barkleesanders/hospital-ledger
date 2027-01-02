@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import daytona_reparse, mini_consume as mc, r2_cloud
+import daytona_reparse, hl_disk, mini_consume as mc, r2_cloud
 
 LIB = os.path.expanduser("~/.local/lib/hl-cloud")
 META = ("prices/index.json", "meta/summary.json", "meta/hospitals.json", "meta/manifest.json")
@@ -76,6 +76,7 @@ def snapshot(dest, ccns):
         body, etag = (r2_cloud.guard_head if head else r2_cloud.guard_fetch)(key)
         if body is None: return key, None
         name = names.get(key) or key.replace("/", "_")
+        hl_disk.require(dest, len(body), f"the live copy of {key}")
         with open(os.path.join(dest, name), "wb") as f: f.write(body)
         return key, {"etag": etag, "size": len(body), "file": name, "head": head, "sha256": hashlib.sha256(body).hexdigest()}
 
@@ -111,9 +112,11 @@ def check(run, bundle, mode, work, mem=daytona_reparse.MEM):
         r = subprocess.run([daytona_reparse.DT, *a], env=env, capture_output=True, text=True, timeout=CHECK_S + 100)
         with open(os.path.join(work, "dt.log"), "a") as log: log.write(f"$ {a[:2]}\n{r.stdout[-8000:]}{r.stderr[-4000:]}\n")
         if r.returncode: raise RuntimeError(f"dt {a[0]} rc={r.returncode}: {(r.stderr or r.stdout)[-300:]}")
+        return r.stdout
 
     prebuilt = os.path.join(run, "prebuilt")
     size = sum(os.path.getsize(os.path.join(d, n)) for top in (prebuilt, os.path.join(run, "pages"), os.path.join(work, "snap")) for d, _, ns in os.walk(top) for n in ns)
+    hl_disk.require(work, size, "the packed copy for the check sandbox")
     with tarfile.open(tar, "w") as tf:      # pages and canonicals are gzipped already: packing them again took minutes here
         for n in APP: tf.add(os.path.join(HERE, n), "app/" + n)
         tf.add(os.path.join(LIB, "hl-ingest.x86_64"), "app/hl-ingest")
@@ -136,6 +139,8 @@ def check(run, bundle, mode, work, mem=daytona_reparse.MEM):
         dt("exec", f"MODE='{mode}' HL_RUN_ID='{os.path.basename(run)}' HL_MAX_RAW_CANONICAL='{os.environ.get('HL_MAX_RAW_CANONICAL', '')}' bash /tmp/stage.sh",
            "--timeout", str(CHECK_S))
         t["check_s"] = round(time.time() - t1, 1)
+        said = dt("exec", "echo back-bytes=$(( $(stat -c %s /tmp/out.tgz) + $(du -sb /data/overlay | cut -f1) ))")
+        hl_disk.require(work, hl_disk.told(said, "back-bytes"), "the checked pages")
         dt("get", "/tmp/out.tgz", os.path.join(work, "out.tgz"))
         with tarfile.open(os.path.join(work, "out.tgz")) as tf: tf.extractall(work, filter="data")
     finally:

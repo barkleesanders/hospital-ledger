@@ -11,13 +11,13 @@ publish_stage.py (the Mini consumer and publisher code) in another sandbox, and 
 hl-publish Worker (daytona_publish.py). --lane oracle and --restore still run publish_stage.py in a container here.
 Selection, skips and ack are consume.py's. An interrupted live publish is finished first.
 """
-import argparse, datetime, fcntl, hashlib, json, math, os, re, resource, subprocess, sys, tarfile, tempfile, time, urllib.request
+import argparse, datetime, fcntl, hashlib, json, math, os, re, resource, shutil, subprocess, sys, tarfile, tempfile, time, urllib.request
 
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import consume, daytona_publish, daytona_reparse, mini_consume, r2_cloud, sync_state
+import consume, daytona_publish, daytona_reparse, hl_disk, mini_consume, r2_cloud, sync_state
 
 S = consume.S
 RUNS = os.path.expanduser("~/.local/share/hl-cloud/runs")
@@ -86,9 +86,23 @@ class Box:
 
 
 def host_capacity(path=None):
-    """The largest single source this host can fetch and build now."""
-    free = mini_consume.disk_budget(os.path.join(path or os.path.expanduser("~"), "x"))
-    return max(0, min(free, int((TMPFS_BYTES - WORK_FLOOR) / WORK_FACTOR)))
+    """The largest single source this host can fetch and build now, with what is built from it. Sources that a dead
+    run left do not count against it: they are removed before the batch starts."""
+    free = mini_consume.disk_budget(os.path.join(path or RUNS, "x")) + sum(n for _, n in hl_disk.dead_sources())
+    return max(0, min(hl_disk.sources_for(free), int((TMPFS_BYTES - WORK_FLOOR) / WORK_FACTOR)))
+
+
+def room(batch):
+    """(jobs whose sources and builds fit on this disk now, the rest). Evicts and waits before it gives up on all of them:
+    an empty first list means that not even the smallest page fits."""
+    small = min(batch, key=lambda j: j.get("total") or hl_disk.UNKNOWN_BYTES)
+    try: hl_disk.require(RUNS, hl_disk.need_of([small]), f"the smallest of {len(batch)} pages")
+    except hl_disk.NoRoom as e:
+        print(f"DISK: {e}", file=sys.stderr, flush=True)
+        return [], batch
+    left = hl_disk.budget(RUNS, fresh=True)
+    if hl_disk.need_of(batch) > left: left += hl_disk.evict(hl_disk.need_of(batch) - left)
+    return hl_disk.fit(batch, left)
 
 
 def fit_build(sizes):
@@ -138,8 +152,8 @@ def build_on_daytona(run, out, aliases):
             if not os.path.exists(path): continue
             answered = True
             with open(path) as f: lines.update((r["ccn"], r) for r in map(json.loads, f))
-            sh(["cp", "-a", os.path.join(work, d, "out") + "/.", out])
-            if os.path.isdir(os.path.join(work, d, "pages")): sh(["cp", "-a", os.path.join(work, d, "pages"), run])
+            sh(["cp", "-alf", os.path.join(work, d, "out") + "/.", out])       # links: a second copy would take the disk twice. -f: a retry replaces
+            if os.path.isdir(os.path.join(work, d, "pages")): sh(["cp", "-alf", os.path.join(work, d, "pages"), run])
         todo = [j for j in todo if j["ccn"] not in lines or out_of_room(lines[j["ccn"]])]
         if not todo: break
         print(f"Daytona attempt {attempt} (rc {rc}): no result for {len(todo)} source(s): {[j['ccn'] for j in todo]}", file=sys.stderr, flush=True)
@@ -169,6 +183,8 @@ def reparse(run, lane, aliases):
             sh(DOCKER + ["exec", "-i", box.name, "sh", "-c", "cat > /Volumes/Share/run/jobs.json"], stdin=f)
         box.exec(["python3", "/Volumes/Share/app/reparse.py", "/Volumes/Share/run", "--jobs", "2", "--no-validate"])
         box.get("/Volumes/Share/run", run, ["reparse.jsonl"])
+        said = box.exec(["sh", "-c", "echo out-bytes=$(du -sb /Volumes/Share/run/out | cut -f1)"], capture_output=True, text=True).stdout
+        hl_disk.require(out, hl_disk.told(said, "out-bytes"), "the built pages")
         box.get("/Volumes/Share/run/out", out, ["."])
     finally:
         box.close()
@@ -418,11 +434,13 @@ def new_run():
         run = os.path.join(RUNS, f"{datetime.datetime.now(datetime.timezone.utc):%Y%m%dT%H%M%SZ}")
         try: os.makedirs(run)
         except FileExistsError: time.sleep(1); continue
+        hl_disk.own(run)                                 # while this process lives, nobody clears the folder
         os.makedirs(os.path.join(run, "src"))
         return run
 
 
 STALE, MAX_AGE_S = 3, 48 * 3600         # exit code of a refused build; a source may have changed after two days
+NO_ROOM = 4                             # exit code of a --reparse batch that the disk limit put off (hl_disk.py): no page is to blame
 
 
 def note(path, text):
@@ -541,7 +559,21 @@ def main():
         lane = timing["lane"]
         note(a.reparse + ".run", run)
     else:
+        asked = len(batch)
+        batch, wait = room(batch)
+        if a.reparse and len(batch) < asked: batch = []          # its driver sizes the batch: all of it or none
+        flag = os.path.join(S, "disk-wait")                      # hl-monitor reports one that lasts
+        if wait:
+            print(f"DISK: {len(wait)} page(s) wait for room on this disk: {[j['ccn'] for j in wait]}", file=sys.stderr, flush=True)
+        if not batch:
+            if not os.path.exists(flag): note(flag, datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))
+            return NO_ROOM if a.reparse else 0
+        if os.path.exists(flag): os.remove(flag)
         run = new_run()
+        try: hl_disk.claim(run, hl_disk.need_of(batch), f"a batch of {len(batch)} page(s)")
+        except hl_disk.NoRoom as e:                              # another run took the room in this moment
+            print(f"DISK: {e}", file=sys.stderr, flush=True)
+            shutil.rmtree(run, ignore_errors=True); return NO_ROOM if a.reparse else 0
         with open(os.path.join(run, "jobs.json"), "w") as f: json.dump(batch, f)
         started = a.reparse and a.reparse + (".preparing" if a.prepare else ".run")
         if started: note(started, run)
@@ -554,7 +586,8 @@ def main():
             # that failed alone does count: it may be the cause, and must not be picked first for ever.
             if a.prepare and len(ok) > 1: open(a.reparse + ".nobuild", "w").close()     # .preparing still names the folder to remove
             elif started and len(ok) > 1: os.remove(started)
-        timing = build_batch(run, batch, a.lane, aliases, build_id, source, nobuild)
+        try: timing = build_batch(run, batch, a.lane, aliases, build_id, source, nobuild)
+        finally: hl_disk.release(run)
         lane = timing["lane"]
         timing["prepare_s"] = round(time.time() - t0, 1)
         if a.prepare:

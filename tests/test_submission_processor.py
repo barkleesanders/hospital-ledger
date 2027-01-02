@@ -21,6 +21,8 @@ import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "scripts"))
+# the disk limit (ops/probe/hl_disk.py) looks at an empty folder here, not at this host's files, and does not wait
+os.environ.update(HL_DISK_ROOTS=tempfile.mkdtemp(), HL_DISK_BOOK=os.path.join(tempfile.mkdtemp(), "claims.json"), HL_DISK_WAIT_S="0")
 
 
 def load(name, path):
@@ -478,7 +480,7 @@ class ProcessTests(unittest.TestCase):
         ps.REGISTRY_DB, ps.official_validator = db, lambda path, fmt: ("skipped: test", [])
         os.environ["HOME"] = self.home.name
         self.told = []
-        # The guard wants 8 GiB free. Say how much there is, so a small test machine gives the same answer.
+        # hl_disk.py wants 10 GiB free. Say how much there is, so a small test machine gives the same answer.
         self.free = 10**12
         real = ps.shutil.disk_usage
         self.addCleanup(setattr, ps.shutil, "disk_usage", real)
@@ -558,10 +560,19 @@ class ProcessTests(unittest.TestCase):
 
     def test_a_nearly_full_disk_puts_the_file_back_before_the_download(self):
         store = FakeStore(self.DOC)
-        store.download = lambda *a: self.fail("downloaded onto a full disk")
-        self.free = 8 * 1024**3
+        asked, store.download = [], lambda *a: asked.append("downloaded onto a full disk")       # a fail() here would be caught as host trouble
+        self.free = 10 * 1024**3
         _, rec = self.run_one(store=store)
+        self.assertEqual(asked, [])
         self.assertEqual((rec["status"], rec["processing"]["attempts"]), ("uploaded", 1))
+
+    def test_hospital_ledger_files_at_their_own_limit_put_the_file_back(self):
+        store = FakeStore(self.DOC)
+        asked, store.download = [], lambda *a: asked.append("downloaded over the limit")       # a fail() here would be caught as host trouble
+        cap, ps.hl_disk.CAP = ps.hl_disk.CAP, 0
+        self.addCleanup(setattr, ps.hl_disk, "CAP", cap)
+        _, rec = self.run_one(store=store)
+        self.assertEqual((asked, rec["status"]), ([], "uploaded"))
 
     def test_waiting_for_the_publisher_is_not_an_attempt(self):
         def busy(wait): raise TimeoutError("busy")

@@ -17,6 +17,7 @@ MAX_PUBLISH_AGE_H = 192     # quiet days publish nothing; the weekly harvest is 
 MAX_DETECT_AGE_H = 30       # detection runs daily
 MAX_IDENTITY_AGE_H = 200    # the identity sweep runs weekly
 MIN_IDENTITY_JUDGED = 0.4   # measured 2026-12-28: 3,407 of 5,609 judged (0.61); under this the sweep saw too little
+MAX_DISK_WAIT_H = 24         # the consumer runs four times a day
 RESEND_H = 2
 ALERT_CMD = os.environ.get("HL_ALERT_CMD") or os.path.expanduser("~/tools/fleet-alert/fleet_alert.py")
 
@@ -162,6 +163,12 @@ def main():
     try:
         with open(os.path.join(state_dir, "consume-failed")) as f:
             found["consume_failed"] = "last consumer run failed (rc, time): " + f.read().strip()
+    except FileNotFoundError:
+        pass
+    try:
+        with open(os.path.join(state_dir, "disk-wait")) as f: since = f.read().strip()
+        if age_h(since, datetime.datetime.now(datetime.timezone.utc)) > MAX_DISK_WAIT_H:
+            found["disk_wait"] = f"no hospital page has fitted on the Oracle disk since {since}: run `hl_disk.py status` in ~/tools/hl-probe"
     except FileNotFoundError:
         pass
     for key, name in (("discovery_bridge", "discovery-failed"), ("follow_probe", "follow-failed-probe"),
