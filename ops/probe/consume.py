@@ -37,9 +37,9 @@ def publisher_idle(seconds, path=None):
         yield
 
 
-def select(limit, only, holds, names, now, alone_max=MAX_BATCH_BYTES, short=None):
+def select(limit, only, holds, names, now, alone_max=MAX_BATCH_BYTES):
     """MAX_BATCH_BYTES bounds a batch of several files. One larger file may run alone, up to `alone_max`,
-    what the building host can take now (cloud_consume.host_capacity). `short` collects the files over that."""
+    what the building host can take now (cloud_consume.host_capacity)."""
     state, uni = load("state.json", {"urls": {}})["urls"], load("universe.json", {})
     skips = load("skips.json", {})
     flagged = [(c, e["url"], "changed") for e in load("changed.json", []) for c in e["ccns"]]
@@ -56,7 +56,6 @@ def select(limit, only, holds, names, now, alone_max=MAX_BATCH_BYTES, short=None
         total = fp.get("total") or 0
         if total > alone_max:
             print(f"select: {c} left out: source of {total} bytes is over what this host can take now ({alone_max})", file=sys.stderr)
-            if short is not None: short.append({"ccn": c, "total": total})
             continue
         if batch and size + total > MAX_BATCH_BYTES: continue
         size += total
@@ -69,7 +68,7 @@ RESTORE_MAX = 10                    # a restore batch is read back by a person; 
 RESTORE_UNKNOWN_BYTES = 1024 ** 3    # a source of unknown size is budgeted at this
 
 
-def discovery_batch(candidates, only, holds, live_names, registry, denied, skips, state_dir, limit, room, now, alone_max=0, short=None, host=0):
+def discovery_batch(candidates, only, holds, live_names, registry, denied, skips, state_dir, limit, room, now, alone_max=0):
     """Jobs for the discovery bridge's candidates (discovery_bridge.py, STATE/candidates.json), taken
     after the detector's own lists with the capacity left (`limit` jobs, `room` bytes). When the detector
     took nothing, the caller passes `alone_max` and one file over `room` may run alone (see select).
@@ -92,9 +91,7 @@ def discovery_batch(candidates, only, holds, live_names, registry, denied, skips
         elif c not in live_names: new[c] = e
         else:
             total = e.get("total") or RESTORE_UNKNOWN_BYTES
-            if len(jobs) >= limit or (size + total > room and (jobs or total > alone_max)):
-                if short is not None and total > host: short.append({"ccn": c, "total": total})
-                continue
+            if len(jobs) >= limit or (size + total > room and (jobs or total > alone_max)): continue
             size += total
             jobs.append({"ccn": c, "name": live_names[c], "url": url, "why": "discovery", "source": "discovery",
                          "total": e.get("total"), "head_sha": e["head_sha"], "floor": e.get("floor") or ""})
@@ -105,9 +102,6 @@ def discovery_batch(candidates, only, holds, live_names, registry, denied, skips
         taken, why = restore_batch(path, None, holds, live_names, registry, denied, limit - len(jobs),
                                    alone_max or MAX_BATCH_BYTES)
         left.update(why)
-        if short is not None:
-            over = {c: new[c].get("total") or RESTORE_UNKNOWN_BYTES for c, w in why.items() if c in new and "byte bound" in w}
-            short += [{"ccn": c, "total": n} for c, n in over.items() if n > host]
         for j in taken:
             total = new[j["ccn"]].get("total") or RESTORE_UNKNOWN_BYTES
             if size + total > room and (jobs or total > alone_max): left[j["ccn"]] = "over this batch's byte bound; rerun"; continue

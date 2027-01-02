@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """fetch.py's Mini leg: a host that answers only a browser-header request is still read (assets.northside.com, 2026-12-29)."""
-import json, os, re, subprocess, sys, tempfile, unittest
+import json, os, subprocess, sys, tempfile, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # fetch.py as a command, with the 3 s wait between two tries recorded in RUN/waits instead of slept.
@@ -47,28 +47,6 @@ class MiniLeg(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             out = json.loads(r.stdout.splitlines()[-1])
             self.assertEqual((out["ok"], out["failed"], list(out["deferred"])), (0, {}, ["110008"]), out)
-
-    def test_a_page_stopped_on_the_mini_says_how_much_it_saw(self):
-        """Without the number a page of unknown size that only the Mini can read is downloaded for ever."""
-        with tempfile.TemporaryDirectory() as t:
-            for name, body in (("curl", "exit 22\n"), ("ssh", "echo 12345; exit 63\n")):
-                with open(os.path.join(t, name), "w") as f: f.write("#!/bin/sh\n" + body)
-                os.chmod(os.path.join(t, name), 0o755)
-            run = os.path.join(t, "run"); os.makedirs(run)
-            with open(os.path.join(run, "jobs.json"), "w") as f:
-                json.dump([{"ccn": "110008", "url": "https://assets.example.org/a.json"}], f)
-            r, _ = fetch(run, PATH=t + os.pathsep + os.environ["PATH"], HL_DISK_RESERVE_BYTES="1")
-            said = json.loads(r.stdout.splitlines()[-1])["deferred"]["110008"]
-            self.assertGreater(int(re.search(r"it has over (\d+) bytes", said).group(1)), 0, said)
-
-    def test_a_prefetched_file_without_room_says_its_size(self):
-        with tempfile.TemporaryDirectory() as t:
-            run, body = os.path.join(t, "run"), "x" * 77; os.makedirs(run)
-            with open(os.path.join(t, "110008"), "w") as f: f.write(body)
-            with open(os.path.join(t, "manifest.json"), "w") as f: json.dump({"110008": {"url": "https://h/a", "bytes": 77}}, f)
-            with open(os.path.join(run, "jobs.json"), "w") as f: json.dump([{"ccn": "110008", "url": "https://h/a"}], f)
-            r, _ = fetch(run, HL_DISK_RESERVE_BYTES=str(10**18), HL_PREFETCHED=t)
-            self.assertIn("it has over 77 bytes", json.loads(r.stdout.splitlines()[-1])["deferred"]["110008"])
 
     def test_a_prefetched_file_is_used_only_when_url_and_size_match(self):
         body = '{"hospital_name":"x"}'

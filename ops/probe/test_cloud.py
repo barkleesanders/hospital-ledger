@@ -2,7 +2,6 @@
 """Cloud consumer safety: upload order, abort when live moved, when an interrupted run is resumed."""
 import json, os, sys, tempfile
 os.environ.setdefault("HL_PROBE_STATE", tempfile.mkdtemp())
-os.environ.update(HL_DISK_ROOTS=tempfile.mkdtemp(), HL_DISK_BOOK=os.path.join(tempfile.mkdtemp(), "claims.json"), HL_DISK_WAIT_S="0")      # not this host's disk
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cloud_consume, r2_cloud
 

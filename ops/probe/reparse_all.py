@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import consume, hl_disk
+import consume
 
 D = os.environ.get("HL_REPARSE_STATE") or os.path.expanduser("~/.local/state/hl-reparse")
 SITE = "https://hospitalledger.com"
@@ -30,7 +30,7 @@ MAX_TRIES = 3
 # 180 s. Two at a time keep the one publisher busy. READY bounds the built batches that wait on this disk.
 PREPARING, READY = 2, 2
 POLL_S = 10                                 # between looks at a running publish step
-STALE, NO_ROOM = 3, 4                       # cloud_consume.STALE and NO_ROOM
+STALE = 3                                   # cloud_consume.STALE
 RUNS = os.path.expanduser("~/.local/share/hl-cloud/runs")
 # reasons that are about this run or this host, not about the file: tried again, up to MAX_TRIES
 TRANSIENT = ("rollback copy", "reparse gate could not judge", "unreadable after", "fetch error", "fetch host error",
@@ -158,11 +158,6 @@ def quiet_seconds(now):
 
 def record(c, state, why, done, **more):
     tries = done.get(c, {}).get("tries", 0) + 1
-    if state == "retry" and hl_disk.about_room(why):     # this disk, not the page: no try. What was seen of its size makes
-        seen, planned = re.search(r"it has over (\d+) bytes", why), read("plan.json", {})      # the next start wait for that room
-        if seen and c in planned and int(seen.group(1)) > (planned[c].get("total") or 0):
-            planned[c] = {**planned[c], "total": int(seen.group(1))}; write("plan.json", planned)
-        tries -= 1
     if state == "retry" and tries >= MAX_TRIES: state = "failed"
     mark(c, state, why[:600], tries=tries, **more)
 
@@ -186,7 +181,7 @@ def settle_batch(jobs_path, batch, done):
     for c in batch:
         if done.get(c, {}).get("run") == run: continue                    # recorded before a kill
         state, why = classify(rep.get("ccns", {}).get(c, {}), published, c)
-        if not finished and state in ("published", "retry") and not hl_disk.about_room(why): state, why = "retry", "batch did not finish: " + status[:200]
+        if not finished and state in ("published", "retry"): state, why = "retry", "batch did not finish: " + status[:200]
         record(c, state, why, done, run=run)
     # A consumer that ended between the publish and its last step still needs its pages: recover() stores them.
     stored = (consume.load("cloud_inflight.json", None) or {}).get("run") != run
@@ -247,10 +242,12 @@ def consumer(jobs, limit, lane, *mode):
 
 
 def room_for(ccns, planned, slots):
-    """A preparation starts only when its sources and what is built from them fit in both limits of hl_disk.py, beside what
-    the preparations under way have claimed there and not written yet."""
-    need = hl_disk.need_of([planned.get(c, {}) for c in ccns])
-    return need <= hl_disk.make_room(RUNS, need)
+    """A second preparation starts only when the sources of all of them fit on this disk beside the reserve."""
+    working = [s for s in slots if s.get("proc") and s["proc"].poll() is None]
+    if not working: return True
+    size = lambda cs: sum(planned.get(c, {}).get("total") or UNKNOWN_BYTES for c in cs)
+    from mini_consume import disk_budget             # sources, and the packed copy sent to Daytona
+    return 1.5 * (size(ccns) + sum(size(s["ccns"]) for s in working)) <= disk_budget(os.path.join(os.path.dirname(RUNS), "x"))
 
 
 def read_left(jobs):
@@ -268,12 +265,7 @@ def reconcile():
 
 
 def run(limit, lane):
-    bad, slots, built, misses, short, naps = 0, [], 0, {}, [], [0]
-    waits = lambda pages: hl_disk.waiting(consume.S, "-reparse", pages, mark=True)       # for hl-monitor
-
-    def pause():
-        """The disk put a batch off. Wait longer each time: every new try downloads and builds again."""
-        waits([1]); naps[0] += 1; time.sleep(min(3600, 60 * 2 ** (naps[0] - 1)))
+    bad, slots, built, misses = 0, [], 0, {}
     for old in read("preparing.json", []):       # built before a restart: still good; half built: done again
         if ready(old): slots.append({**old, "proc": None})
         else: discard(old)
@@ -289,15 +281,7 @@ def run(limit, lane):
         reconcile()
         if slots: busy |= {j["ccn"] for j in (consume.load("cloud_inflight.json", None) or {}).get("batch", ())}
         ccns = next_batch(planned, checkpoint(), limit, consume.MAX_BATCH_BYTES, busy)
-        short.clear()
-        while ccns and not room_for(ccns, planned, slots):
-            size = planned[ccns[0]].get("total") or 0
-            if not slots and len(ccns) == 1 and size > hl_disk.most():             # no wait would ever make room for it
-                mark(ccns[0], "held", f"source of {size} bytes is over the {hl_disk.most()} this host may hold (hl_disk.py)")
-                return True
-            if slots or len(ccns) == 1: short.append(len(ccns)); return False      # wait; the loop below comes back here
-            ccns = ccns[:len(ccns) // 2]                                           # nothing else runs: a smaller batch may fit
-        if not ccns: return False
+        if not ccns or not room_for(ccns, planned, slots): return False
         slots.append(new_slot(ccns, planned))
         try:
             save_slots(slots)                                                     # on disk before the build begins
@@ -319,15 +303,9 @@ def run(limit, lane):
             if start_more(): continue
             if not slots:
                 if os.path.exists(os.path.join(D, "STOP")): continue
-                if short:                        # pages are left, the disk limit holds them
-                    print(f"reparse: no room on this disk for the next page; waiting. {hl_disk.CAP} bytes is the limit for Hospital "
-                          f"Ledger files, {hl_disk.FLOOR} must stay free", flush=True)
-                    waits(short); time.sleep(300); continue
                 print("reparse: every planned page has a result", flush=True); return 0
             slot = next((s for s in slots if not s["proc"] or s["proc"].poll() is not None), None)
             if not slot: time.sleep(5); continue
-            if slot["proc"] and slot["proc"].returncode == NO_ROOM:      # another job took the room first: no page is to blame
-                slots.remove(slot); save_slots(slots); pause(); continue
             if ready(slot):
                 if not slot.get("counted"): built += 1; slot["counted"] = True
                 outcome = publish_slot(slot, limit, lane, done, start_more)
@@ -336,15 +314,10 @@ def run(limit, lane):
                 key = tuple(slot["ccns"])
                 first, n = misses.get(key, (built, 0)); misses[key] = (first, n + 1)
                 outcome = unbuilt_slot(slot, done, n >= 2 and built > first)
-            if outcome == "no room": pause(); continue
             if outcome == "waiting": continue
             if outcome != "again": slots.remove(slot); save_slots(slots)
             if os.path.exists(os.path.join(D, "inflight.json")): os.remove(os.path.join(D, "inflight.json"))
-            if outcome == "ok":
-                bad, done = 0, checkpoint()
-                if all(hl_disk.about_room(done.get(c, {}).get("why")) for c in slot["ccns"]): pause()
-                else: naps[0] = 0; waits([])
-                continue
+            if outcome == "ok": bad = 0; continue
             bad += 1
             if bad >= 8:
                 print("reparse: 8 batches in a row failed; stopping", file=sys.stderr); return 1
@@ -352,7 +325,6 @@ def run(limit, lane):
         print("reparse: STOP file present", flush=True)
         return 0
     finally:                                     # builds under way end by themselves, so no sandbox is left behind
-        waits([])
         for s in slots:                          # and stay for the next start
             if s["proc"]: s["proc"].wait()
 
@@ -381,8 +353,7 @@ def unbuilt_slot(slot, done, count=False):
 
 def publish_slot(slot, limit, lane, done, meanwhile=lambda: False):
     """Publish a built batch. "ok"; "bad"; "stale": it must be built again; "waiting": it could not start yet;
-    "again": the publish step failed before it took the build, which is kept and held against no page; "no room": the same
-    because of this disk.
+    "again": the publish step failed before it took the build, which is kept and held against no page.
     `meanwhile` begins the next preparation, if one may begin: the checks run in a sandbox for minutes, and this host
     did nothing in that time (2027-01-01: two batches took about 950 s, of which 600 s were such waits)."""
     jobs, ccns, build = slot["jobs"], slot["ccns"], ready(slot)
@@ -404,7 +375,6 @@ def publish_slot(slot, limit, lane, done, meanwhile=lambda: False):
     ran, inflight = os.path.exists(jobs + ".run"), os.path.join(D, "inflight.json")
     if not ran and (rc or not os.path.exists(jobs + ".left")):
         os.remove(inflight)
-        if rc == NO_ROOM: return "no room"
         if rc == STALE:
             shutil.rmtree(build, ignore_errors=True); return "stale"
         if rc: print(f"reparse: the publish step failed before it began (rc {rc}); the build is kept", flush=True); return "again"

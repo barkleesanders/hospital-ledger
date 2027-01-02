@@ -4,7 +4,6 @@ import contextlib, gzip, hashlib, http.client, io, json, os, sys, tarfile, tempf
 from unittest import mock
 
 os.environ.setdefault("HL_PROBE_STATE", tempfile.mkdtemp())
-os.environ.update(HL_DISK_ROOTS=tempfile.mkdtemp(), HL_DISK_BOOK=os.path.join(tempfile.mkdtemp(), "claims.json"), HL_DISK_WAIT_S="0", HL_DISK_RESERVE_BYTES="1")      # not this host's disk
 HERE = os.path.dirname(os.path.abspath(__file__)); SCRIPTS = os.path.join(HERE, "..", "..", "scripts")
 sys.path[:0] = [HERE, SCRIPTS]
 import cloud_consume, daytona_publish as D, daytona_reparse, hl_r2_guard, preslim, r2_cloud, snapshot_site

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Offline checks for the consumer's selection and publish-diff gates."""
 import gzip, json, os, subprocess, tempfile, unittest
-os.environ.update(HL_DISK_ROOTS=tempfile.mkdtemp(), HL_DISK_BOOK=os.path.join(tempfile.mkdtemp(), "claims.json"), HL_DISK_WAIT_S="0")      # not this host's disk
 import consume, mini_consume
 
 
